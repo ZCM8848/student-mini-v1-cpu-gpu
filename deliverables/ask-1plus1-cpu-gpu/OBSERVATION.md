@@ -1,0 +1,68 @@
+# 项目观察记录
+
+观察范围严格限制在 `/mnt/hotmodels/SOC` 内；`source/` 只读，未创建、修改或删除其中任何文件。
+以下路径均相对于交付包目录 `deliverables/ask-1plus1-cpu-gpu/`。
+
+## 1. 交付身份与路线
+
+- [`source/student-mini-v1-cpu-gpu/SPEC.json`](../../source/student-mini-v1-cpu-gpu/SPEC.json)
+  的 `routes.B` 是 **CPU + GPU**，平台为 `["cpu","gpu"]`，6 个 baseline、2 条优化链；
+  `routes.A` 的专用加速器不作为本任务输入。
+- [`release.json`](../../source/student-mini-v1-cpu-gpu/release.json) 的总体状态是
+  `PARTIAL_NOT_RELEASED`；`one_hour.achieved=false`，资源限制门未过。本任务不依赖该发布状态，
+  也不声称完整发布。
+- [`README.md`](../../source/student-mini-v1-cpu-gpu/README.md) 说明该包是 CPU+GPU 课程的
+  白名单交付，包含 NanoChat 会话、物理实现和证据。
+
+## 2. 冻结硬件
+
+| 平台 | 交付规格 | 来源 |
+|---|---|---|
+| CPU | VexRiscv RV32IM，单 hart，4 KiB I/D cache profile | `SPEC.json` 的 `hardware.cpu` |
+| GPU | Vortex，1 core / 2 warps / 4 threads，L2=0，功能后端 SimX、性能后端 RTLSIM | `SPEC.json` 的 `hardware.gpu` |
+| 物理 | SKY130HD，100 MHz，mini profile | `SPEC.json` 的 `hardware.physical` |
+
+## 3. LLM 与冻结会话
+
+- [`data/nano/model-card.json`](../../source/student-mini-v1-cpu-gpu/data/nano/model-card.json)
+  ：1 layer、hidden=16、1 head、2 路由专家/激活 1、1 个共享专家、11,344 参数、vocab 256、
+  context 32、最多生成 12 token；权重为 PTQ INT8，SHA-256
+  `809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74`。
+- [`data/nano/sessions.json`](../../source/student-mini-v1-cpu-gpu/data/nano/sessions.json)
+  ：12 个冻结测试问题 × CPU/GPU；算术三题的期望 token 都是 `[92,16,15,8,4]`，
+  期望文本 `等于二。`。
+- 模型卡声明 `runtime_answer_lookup=false`，并区分“CPU 参考质量”与
+  “VexRiscv/Vortex 目标平台执行”。
+- 本次问题 `1+1等于几` 逐字不在 `inputs.json` 的 train/validation/test 中，也不在冻结会话中；
+  因此必须真实生成，不能查表。
+
+## 4. 数值与固件合同
+
+- [`sources/software/student_mini_native_nano.c`](../../source/student-mini-v1-cpu-gpu/sources/software/student_mini_native_nano.c)
+  ：`mini_native_generate` 的完整自回归循环、BF16 舍入、INT8 激活量化、RoPE、attention、
+  MoE expert、LM head 与 argmax。
+- [`sources/software/student_mini_native_nano.h`](../../source/student-mini-v1-cpu-gpu/sources/software/include/student_mini_native_nano.h)
+  ：19 个 tensor 的 enum 顺序和 attention/expert backend ABI。
+- [`sources/software/operator_scalar.c`](../../source/student-mini-v1-cpu-gpu/sources/software/operator_scalar.c)
+  ：BF16 RNE、Q5.11 饱和、Q22→INT8 RNE、LUT 索引、整数 RNE 除法。
+- [`sources/software/include/numeric_luts.h`](../../source/student-mini-v1-cpu-gpu/sources/software/include/numeric_luts.h)
+  ：1025 项 exp Q1.15 表与 2049 项 SiLU Q11 表。
+- [`sources/build/student-mini/native-nano/.../ptq.npz`](../../source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz)
+  ：INT8 权重与 per-tensor scale；本实现用标准库解析 NPY/NPZ 并校验 SHA。
+- [`sources/build/student-mini/native-nano/.../inputs.json`](../../source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/inputs.json)
+  ：字符 tokenizer 与完整 dataset 划分。
+- [`sources/build/student-mini/native-nano/.../candidate.json`](../../source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/candidate.json)
+  ：`quality.ptq_exact` 给出 12 题的 token 级 golden，本实现用它作为第二重回归。
+
+## 5. 为什么没有直接跑 RTL
+
+- 包内 [`sources/third_party/sources.lock.json`](../../source/student-mini-v1-cpu-gpu/sources/third_party/sources.lock.json)
+  的 `vortex`、`vortex-toolchain-prebuilt`、`llvm-vortex`、`pocl-vortex` 等都是 `fetch=false`；
+  VexRiscv/Vortex RTL 和工具链不在本目录。
+- 交付树中只有 CPU 固件源码、NanoChat C/Python 语义、模型、golden 和物理实现产物，
+  没有可直接启动的 VexRiscv/Vortex 仿真器。
+- 任务要求不观察目录外文件，因此不能使用发布机上的外部 vendor 目录（例如脚本里出现的
+  `/mnt/d/...` 路径）。
+
+因此实现选择“按交付的算子 ABI 做功能级目标执行”，并用两套目标执行模型区分 CPU/GPU，
+而不是把主机 Python 当作被测 CPU/GPU。该边界在 README 和每条会话的 `boundary` 字段中明确写出。
