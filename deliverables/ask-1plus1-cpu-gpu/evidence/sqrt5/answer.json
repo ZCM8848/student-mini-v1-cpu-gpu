@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-19T17:29:50.054328+00:00",
+  "question": "根号五等于几",
+  "prompt_tokens": [
+    1,
+    2,
+    5,
+    5,
+    5,
+    92,
+    16,
+    27,
+    3
+  ],
+  "platforms": {
+    "cpu": {
+      "backend": "vexriscv-rv32im-functional",
+      "target": "VexRiscv RV32IM, one hart, 4 KiB I/D-cache profile (SPEC.json hardware.cpu)",
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "token_sha256": "d2bf8b87b2def3fc52de5fcb7385c7e4cea329ab0d4c17478befd950a2537795",
+      "session": "session-cpu.json"
+    },
+    "gpu": {
+      "backend": "vortex-simx-functional",
+      "target": "Vortex, 1 core / 2 warps / 4 threads (8 lanes), no L2, SimX functional backend (SPEC.json hardware.gpu)",
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "token_sha256": "d2bf8b87b2def3fc52de5fcb7385c7e4cea329ab0d4c17478befd950a2537795",
+      "session": "session-gpu.json"
+    }
+  },
+  "platforms_equal": true,
+  "bitwise_parity": true,
+  "bitwise_parity_by_step": [
+    {
+      "step": 0,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 1,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 2,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 3,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 4,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 5,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 6,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 7,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 8,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 9,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    },
+    {
+      "step": 10,
+      "final_hidden_bf16": true,
+      "logits_bf16": true
+    }
+  ],
+  "question_membership": {
+    "train": false,
+    "validation": false,
+    "test": false,
+    "frozen_sessions": false
+  },
+  "runtime_answer_lookup": false,
+  "regression": {
+    "schema_version": 1,
+    "source": "source/student-mini-v1-cpu-gpu/data/nano/sessions.json",
+    "source_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "cases": [
+      {
+        "platform": "cpu",
+        "index": 0,
+        "domain": "greeting",
+        "question": "你好呀",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 1,
+        "domain": "greeting",
+        "question": "早上好",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 2,
+        "domain": "greeting",
+        "question": "嗨",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 3,
+        "domain": "identity",
+        "question": "你叫什么",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 4,
+        "domain": "identity",
+        "question": "你是谁呀",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 5,
+        "domain": "identity",
+        "question": "介绍自己",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 6,
+        "domain": "weather",
+        "question": "今天天气怎么样？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 7,
+        "domain": "weather",
+        "question": "今天会下雨吗？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 8,
+        "domain": "weather",
+        "question": "现在冷不冷？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 9,
+        "domain": "arithmetic",
+        "question": "一加一等于几？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 10,
+        "domain": "arithmetic",
+        "question": "1+1是多少？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      },
+      {
+        "platform": "cpu",
+        "index": 11,
+        "domain": "arithmetic",
+        "question": "一加一？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 0,
+        "domain": "greeting",
+        "question": "你好呀",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 1,
+        "domain": "greeting",
+        "question": "早上好",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 2,
+        "domain": "greeting",
+        "question": "嗨",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "actual_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "actual_text": "你好！",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 3,
+        "domain": "identity",
+        "question": "你叫什么",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 4,
+        "domain": "identity",
+        "question": "你是谁呀",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 5,
+        "domain": "identity",
+        "question": "介绍自己",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "actual_text": "我是小助手。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 6,
+        "domain": "weather",
+        "question": "今天天气怎么样？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 7,
+        "domain": "weather",
+        "question": "今天会下雨吗？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 8,
+        "domain": "weather",
+        "question": "现在冷不冷？",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "actual_text": "我无法获知实时天气。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 9,
+        "domain": "arithmetic",
+        "question": "一加一等于几？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 10,
+        "domain": "arithmetic",
+        "question": "1+1是多少？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      },
+      {
+        "platform": "gpu",
+        "index": 11,
+        "domain": "arithmetic",
+        "question": "一加一？",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "actual_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "actual_text": "等于二。",
+        "pass": true
+      }
+    ],
+    "summary": {
+      "passed": 24,
+      "total": 24,
+      "cpu_passed": 12,
+      "gpu_passed": 12,
+      "cross_platform_token_equal": true
+    }
+  },
+  "bindings": {
+    "checkpoint": "source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz",
+    "checkpoint_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "tokenizer_inputs": "source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/inputs.json",
+    "tokenizer_inputs_sha256": "1907fbdd67992819acab34f0c0822556a06654fc567e341610b8c80be4ff9be1",
+    "numeric_lut_header": "source/student-mini-v1-cpu-gpu/sources/software/include/numeric_luts.h",
+    "numeric_lut_header_sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17"
+  },
+  "boundary": "Functional target-model execution at the delivered CPU/GPU operator ABI. No host GPU/CUDA/OpenCL is used. Not RTL/gate/physical sign-off."
+}

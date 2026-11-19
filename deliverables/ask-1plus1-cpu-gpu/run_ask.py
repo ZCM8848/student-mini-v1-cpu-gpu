@@ -176,7 +176,7 @@ def question_membership(question: str) -> dict[str, bool]:
 def _answer_markdown(summary: dict) -> str:
     platforms = summary["platforms"]
     lines = [
-        "# 1+1等于几 — CPU / GPU 目标模型会话",
+        f"# {summary['question']} — CPU / GPU 目标模型会话",
         "",
         f"- 问题：`{summary['question']}`",
         f"- 提示 token：`{summary['prompt_tokens']}`",

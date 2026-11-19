@@ -1,6 +1,11 @@
-# 1+1等于几：在 student-mini-v1 的 CPU / GPU 目标模型上提问
+# student-mini-v1 CPU / GPU 目标模型提问记录
+
+本交付用同一份 NanoChat 权重和同一套 CPU/GPU 目标模型回答了两个问题：
+`1+1等于几` 与追加的 `根号五等于几`。
 
 ## 结论
+
+### 提问 1：1+1等于几
 
 在交付包的 **CPU（VexRiscv RV32IM）** 和 **GPU（Vortex，1 core / 2 warps / 4 threads，SimX）**
 两个目标执行模型上，完整运行 student-mini-v1 NanoChat 的逐 token 自回归推理：
@@ -16,16 +21,34 @@ GPU：[92, 16, 15, 8, 4] -> 等于二。
 - 该问题逐字不在训练集、验证集、测试集或 12 个冻结会话中；`runtime_answer_lookup=false`，
   实际执行了 5 步真实自回归生成（P1 1 次、P2 4 次、P3 26 次）。
 
+### 提问 2：根号五等于几
+
+同一 LLM、同一 CPU/GPU 目标模型、同一检查点，追加提问 `根号五等于几`：
+
+```text
+问题：根号五等于几
+prompt tokens：[1, 2, 5, 5, 5, 92, 16, 27, 3]
+CPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气。
+GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气。
+```
+
+- 该模型的字符表只有 106 个字符，`根`、`号`、`五` 均不在表中，编码时都变成 `UNK=5`。
+- 模型只训练了问候、身份、天气诚实回退、固定算术四类；没有根号/开方域。它实际给出的是
+  **天气回退句**，不是数学答案。
+- 数学上 `√5 ≈ 2.2360679…`，但这不是该 LLM 的输出；本记录不把外部算术结论冒充为模型回答。
+- CPU/GPU 的 token、逐 step final hidden 和 256 维 logits 仍完全一致；12 题回归仍为 24/24。
+- 证据在 `evidence/sqrt5/`（`answer.json`、`answer.md`、`session-cpu.json`、`session-gpu.json`）。
+
 ## 项目观察
 
-工作区根目录只有 `source/student-mini-v1-cpu-gpu` 发布树。项目是 `student-mini-v1` 的
+工作区中的发布树是 `source/student-mini-v1-cpu-gpu`。项目是 `student-mini-v1` 的
 **route B：CPU + GPU** 工作包：
 
 | 项目 | 交付定义 |
 |---|---|
 | CPU | VexRiscv RV32IM，单 hart，4 KiB cache profile |
 | GPU | Vortex，1 core，2 warps，4 threads，无 L2，功能后端 SimX |
-| LLM | NanoChat：1 layer、hidden=16、1 head、2 路由专家（激活 1）+1 共享专家、11,344 参数、字符词表 256、context=32、最多 12 token |
+| LLM | NanoChat：1 layer、hidden=16、1 head、2 路由专家（激活 1）+1 共享专家、11,344 参数、字符表 106（容量 256）、context=32、最多 12 token |
 | 冻结会话 | `data/nano/sessions.json`：12 个测试问题 × CPU/GPU |
 | 权重 | `sources/build/student-mini/native-nano/.../ptq.npz`，SHA-256 `809472c0…` |
 | 数值语义 | `sources/software/student_mini_native_nano.c`、`operator_scalar.c`、`numeric_luts.h` |
@@ -70,11 +93,17 @@ deliverables/ask-1plus1-cpu-gpu/
 │   ├── cpu_vexriscv.py        # CPU 目标模型
 │   └── gpu_vortex.py          # GPU 目标模型
 └── evidence/
-    ├── answer.json            # 结论、成员检查、逐 step 位级一致性
-    ├── answer.md              # 人类可读结论
-    ├── session-cpu.json       # CPU 完整会话（prompt/tokens/logits/hidden/work）
-    ├── session-gpu.json       # GPU 完整会话
-    └── regression.json        # 12 题 × CPU/GPU 的 24 条回归
+    ├── answer.json            # 1+1 结论、成员检查、逐 step 位级一致性
+    ├── answer.md              # 1+1 人类可读结论
+    ├── session-cpu.json       # 1+1 CPU 完整会话
+    ├── session-gpu.json       # 1+1 GPU 完整会话
+    ├── regression.json        # 12 题 × CPU/GPU 的 24 条回归
+    └── sqrt5/                 # 追加提问：根号五等于几
+        ├── answer.json
+        ├── answer.md
+        ├── session-cpu.json
+        ├── session-gpu.json
+        └── regression.json
 ```
 
 ## 复现
@@ -85,6 +114,7 @@ deliverables/ask-1plus1-cpu-gpu/
 cd deliverables/ask-1plus1-cpu-gpu
 python3 run_ask.py            # 回归 + 默认问题 + 写 evidence
 python3 run_ask.py --check    # 只跑 12 题 × CPU/GPU 回归
+python3 run_ask.py --question '根号五等于几' --out evidence/sqrt5
 ```
 
 运行时会校验：
@@ -95,10 +125,12 @@ python3 run_ask.py --check    # 只跑 12 题 × CPU/GPU 回归
 
 ## 证据
 
-- CPU 与 GPU 的答案均为 `[92, 16, 15, 8, 4]` → `等于二。`
-- CPU/GPU 的 5 个 step 的 `final_hidden_bf16` 与 `logits_bf16` 全部相等。
-- 回归 `24/24`；`platforms_equal=true`，`bitwise_parity=true`。
-- 问题逐字不在 train/validation/test/frozen_sessions 中，排除答案查表。
+- 1+1：CPU 与 GPU 的答案均为 `[92, 16, 15, 8, 4]` → `等于二。`
+- 1+1：CPU/GPU 的 5 个 step 的 `final_hidden_bf16` 与 `logits_bf16` 全部相等。
+- 根号五：CPU/GPU 均为 `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]` → `我无法获知实时天气。`
+  （11 步生成；`根/号/五` 编码为 UNK，模型没有开方域）。
+- 两题回归均为 `24/24`；`platforms_equal=true`，`bitwise_parity=true`。
+- 1+1 逐字不在 train/validation/test/frozen_sessions 中，排除答案查表。
 - 证据只写到本目录，`source/` 未做任何修改。
 
 ## 边界
