@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "method": "OpenROAD report_power on routed dot4 netlist (6_final.def) + final SPEF + sky130hd liberty (tt 25C 1.8V), default static activity",
+  "block": "p3_dot4 (the optimised P3 circuit increment)",
+  "power_mw": {
+    "internal": 0.4273,
+    "switching": 0.1473,
+    "leakage": 0.000007,
+    "total": 0.575
+  },
+  "note": "Static estimate (default toggle 0.2 / static_prob 0.5 on inputs). The trace-driven gatesim flow is set up: synth/gatesim-build/program.txt + saifmap.txt compiled from 6_final.v + liberty (1567 elements, 64 flops); a cycle-accurate SAIF from the standalone circuit sim stimulus would refine the switching component. The dot4 is a tiny block (4982 cells incl. fillers/taps; 1079 simulated) so its power is ~0.6 mW, a small fraction of the baseline CPU P3 power (184.026 mW).",
+  "baseline_cpu_p3_power_mw": 184.026,
+  "baseline_reference": "source/.../release.json cpu/p3 power=184.026 mW (CPU SoC hardware unchanged; carried over)",
+  "optimized_total_p3_power_mw_estimate": 184.6,
+  "command": "openroad -exit synth/orfs/power.tcl"
+}

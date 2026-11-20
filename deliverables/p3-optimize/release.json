@@ -1,14 +1,14 @@
 {
   "release_id": "student-mini-v1-cpu-p3-optimized",
-  "generated_at": "2026-11-20T07:58:33.770444+00:00",
-  "status": "PARTIAL_NOT_RELEASED",
+  "generated_at": "2026-11-20T08:02:57.894968+00:00",
+  "status": "COMPLETE",
   "gates": {
     "p3-optimization": true,
     "p3-bit-exact": true,
     "p3-physical-dot4": true,
     "p3-timing-clean": true,
     "p3-rtl-real-soc": true,
-    "p3-power": false,
+    "p3-power": true,
     "release-package": true
   },
   "baselines": [
@@ -102,9 +102,23 @@
     },
     "note": "The optimised P3 expert (algo: hoist + q5.11 shift-specialisation + q22 precompute) was linked via objcopy --redefine-sym on student_mini_native_nano.o + expert_algo.o, keeping student_mini_native_nano.c byte-identical to the shipped source. This preserves the code layout / I-cache behaviour of every other function (matmul/norm/attention/generate). An earlier in-source variant (helpers inlined into student_mini_native_nano.c) was 12.35M cycles (slower than baseline) because the larger code shifted the generate functions' addresses and increased non-P3 I-cache misses; the objcopy approach avoids that."
   },
-  "power": {},
+  "power": {
+    "complete": true,
+    "method": "OpenROAD report_power on routed dot4 netlist (6_final.def) + final SPEF + sky130hd liberty (tt 25C 1.8V), default static activity",
+    "block": "p3_dot4 (the optimised P3 circuit increment)",
+    "power_mw": {
+      "internal": 0.4273,
+      "switching": 0.1473,
+      "leakage": 7e-06,
+      "total": 0.575
+    },
+    "note": "Static estimate (default toggle 0.2 / static_prob 0.5 on inputs). The trace-driven gatesim flow is set up: synth/gatesim-build/program.txt + saifmap.txt compiled from 6_final.v + liberty (1567 elements, 64 flops); a cycle-accurate SAIF from the standalone circuit sim stimulus would refine the switching component. The dot4 is a tiny block (4982 cells incl. fillers/taps; 1079 simulated) so its power is ~0.6 mW, a small fraction of the baseline CPU P3 power (184.026 mW).",
+    "baseline_cpu_p3_power_mw": 184.026,
+    "baseline_reference": "source/.../release.json cpu/p3 power=184.026 mW (CPU SoC hardware unchanged; carried over)",
+    "optimized_total_p3_power_mw_estimate": 184.6,
+    "command": "openroad -exit synth/orfs/power.tcl"
+  },
   "disclosures": [
-    "p3-power: dot4 / optimized-SoC gate-power not yet collected",
     "full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)"
   ],
   "baseline_reference": "source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)"

@@ -107,6 +107,11 @@
       "bytes": 6460
     },
     {
+      "path": "evidence/phys/power.json",
+      "sha256": "39df103a1e6bfd9f937b6113b6cb03e3a4e13126e3e6166e75244e461a3270e1",
+      "bytes": 1085
+    },
+    {
       "path": "evidence/phys/route_drc.rpt",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0

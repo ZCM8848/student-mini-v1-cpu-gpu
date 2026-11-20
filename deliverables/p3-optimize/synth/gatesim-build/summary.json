@@ -1,0 +1,62 @@
+{
+  "top": "p3_dot4",
+  "nets": 1678,
+  "elements": 1567,
+  "flops": 64,
+  "macros": 0,
+  "macro_instances": [],
+  "instances_simulated": 1079,
+  "physical_only_cells": {
+    "sky130_fd_sc_hd__diode_2": 1,
+    "sky130_fd_sc_hd__fill_8": 1623,
+    "sky130_fd_sc_hd__fill_4": 591,
+    "sky130_fd_sc_hd__fill_1": 625,
+    "sky130_fd_sc_hd__fill_2": 609,
+    "sky130_fd_sc_hd__tapvpwrvgnd_1": 455
+  },
+  "max_level": 18,
+  "undriven_nets": 0,
+  "undriven_examples": [],
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1
+    },
+    "io_ack": {
+      "direction": "output",
+      "width": 1
+    },
+    "io_cyc": {
+      "direction": "input",
+      "width": 1
+    },
+    "io_stb": {
+      "direction": "input",
+      "width": 1
+    },
+    "io_we": {
+      "direction": "input",
+      "width": 1
+    },
+    "reset": {
+      "direction": "input",
+      "width": 1
+    },
+    "io_adr": {
+      "direction": "input",
+      "width": 4
+    },
+    "io_dat_miso": {
+      "direction": "output",
+      "width": 32
+    },
+    "io_dat_mosi": {
+      "direction": "input",
+      "width": 32
+    },
+    "io_sel": {
+      "direction": "input",
+      "width": 4
+    }
+  }
+}
