@@ -25,8 +25,8 @@
 ## GPU
 
 - 1000 条记录全部产出；970 条数值记录与 golden 逐位/状态匹配。
-- 30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入用例；当前功能级 RTLSIM 没有总线故障注入能力，
-  设备报告 `UNSUPPORTED_BUS_INJECTION`，因此**不能算作 1000/1000 通过**，但也不是数值 FAIL。
+- 30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入用例；标准功能级 RTLSIM 轮没有启用故障注入，
+  设备报告 `UNSUPPORTED_BUS_INJECTION`，因此标准轮**不能算作 1000/1000 通过**，但也不是数值 FAIL。
 - 状态分布：`OK` 770、`NUMERIC_ERROR` 150、`BAD_DESCRIPTOR` 30、`BAD_LENGTH` 20、
   `UNSUPPORTED_BUS_INJECTION` 30。
 - RTLSIM 读数：`instrs=14,032,992 cycles=68,779,475 IPC=0.204`。

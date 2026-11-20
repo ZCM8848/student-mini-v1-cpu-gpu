@@ -144,12 +144,18 @@ deliverables/ask-1plus1-cpu-gpu/
 │       ├── session-cpu.json
 │       ├── session-gpu.json
 │       └── regression.json
-└── rtl/                       # 真实 RTL / RTLSIM 追加运行
+└── rtl/                       # 真实 RTL / RTLSIM + 1000 baseline + fault injection
     ├── README.md
     ├── image-sqrt5/           # 9-token 输入镜像与 header
     ├── rtl-src/               # VexRiscv RTL、LiteX sim.v、init 文件
-    ├── evidence/              # cpu-rtl.json / gpu-rtlsim.json / comparison.json
+    ├── evidence/              # native、1000、fault-augmented 结果与日志
+    ├── cpu-1000/              # CPU 1000-case manifest 与运行日志
+    ├── gpu-1000/              # GPU 标准 1000-case manifest 与完整 transcript
+    ├── fault-rtlsim/          # fault-capable RTLSIM shim、runtime、30 个故障日志
     ├── run_cpu_rtl.py
+    ├── run_cpu_1000.py
+    ├── assess_1000.py
+    ├── assess_fault.py
     ├── prepare_gpu_rtlsim.py
     ├── extract_cpu.py
     ├── extract_gpu.py
@@ -180,6 +186,10 @@ python3 run_ask.py --question '根号五等于几' --out evidence/sqrt5
 `根号五等于几` 的 CPU VexRiscv RTL 和 GPU Vortex RTLSIM 复现命令、依赖路径、
 `OCL_ICD_VENDORS` 注意事项见 [`rtl/README.md`](rtl/README.md)。
 
+1000 条 baseline 与 RTLSIM 总线故障注入的复现命令见
+[`rtl/README.md` 的 1000 节](rtl/README.md#1000-个-baseline-testcase) 和
+[`rtl/fault-rtlsim/README.md`](rtl/fault-rtlsim/README.md)。
+
 ## 证据
 
 ### 功能级
@@ -199,6 +209,10 @@ python3 run_ask.py --question '根号五等于几' --out evidence/sqrt5
   cycles `15,876,194`、instrs `1,604,086`、IPC `0.101`。
 - 两平台 token、BF16 hidden、256 维 logits 逐位相等；见
   [`rtl/evidence/comparison.json`](rtl/evidence/comparison.json)。
+- 1000 条 baseline：CPU 1000/1000；GPU 标准 RTLSIM 970 条数值/状态匹配 + 30 条总线故障注入
+  不支持；加入 RTLSIM 总线故障注入后 GPU 1000/1000。见
+  [`rtl/evidence/1000-results.md`](rtl/evidence/1000-results.md)、
+  [`rtl/evidence/1000-summary-fault.json`](rtl/evidence/1000-summary-fault.json)。
 - 具体 RTL 源、SHA 绑定、日志和复现命令见 [`rtl/README.md`](rtl/README.md)。
 
 最终证据文件只写到本目录，`source/` 未做任何修改。
@@ -208,6 +222,9 @@ python3 run_ask.py --question '根号五等于几' --out evidence/sqrt5
 - **功能级**证据（`evidence/`）不是 RTL/门级/物理/功耗/时序签核；它只是目标算子 ABI 的功能模型。
 - **真实 RTL**证据（`rtl/`）是 VexRiscv + LiteX SoC RTL 和 Vortex RTL RTLSIM；仍**不是**
   门级网表、物理实现、功耗或时序签核。
-- 两轮都**不是**在本机真实 CPU/GPU 上运行；主机只是仿真器宿主，未使用本机 GPU 加速。
+- GPU 1000/1000 是 **970 条标准 RTLSIM 记录 + 30 条 fault-capable RTLSIM 记录**的合并；
+  30 条 `BUS_ERROR` 由真实 `0xE0000000` 读和 RTLSIM sticky fault witness 推导，
+  不是单个 1000-case 进程，也不是物理平台故障注入。
+- 所有轮次都**不是**在本机真实 CPU/GPU 上运行；主机只是仿真器宿主，未使用本机 GPU 加速。
 - 数值语义、权重、tokenizer、LUT 和冻结 golden 均来自交付树；没有外部模型或在线服务。
 - `release.json` 的 `PARTIAL_NOT_RELEASED` 状态不变；本交付不声称完整发布包。

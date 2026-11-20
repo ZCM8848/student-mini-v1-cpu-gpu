@@ -1,8 +1,9 @@
 # 项目观察记录
 
 第一轮观察、代码与产出严格限制在 `/mnt/hotmodels/SOC` 内；`source/` 只读，未创建、修改或删除其中任何文件。
-第二轮真实 RTL/RTLSIM 使用工作包提供的 `/home/casey/nano-run/sources`、`/home/soclab` 工具链与
-RTL 源，最终证据文件仍只写入本交付目录。以下路径均相对于交付包目录 `deliverables/ask-1plus1-cpu-gpu/`。
+后续真实 RTL/RTLSIM、1000 baseline 和总线故障注入轮使用工作包提供的
+`/home/casey/nano-run/sources`、`/home/soclab` 工具链与 RTL 源，最终证据文件仍只写入本交付目录。
+以下路径均相对于交付包目录 `deliverables/ask-1plus1-cpu-gpu/`。
 
 ## 1. 交付身份与路线
 
@@ -39,6 +40,9 @@ RTL 源，最终证据文件仍只写入本交付目录。以下路径均相对�
 - 追加问题 `根号五等于几`：字符表没有 `根`、`号`、`五`，三个字都编码为 `UNK=5`；
   功能级模型的实际回答是训练域中的天气回退句，详见 `README.md` 与 `evidence/sqrt5/`。
   同一问题也已在真实 VexRiscv RTL 和 Vortex RTLSIM 上重跑，见 `rtl/README.md`。
+  1000 条 baseline 的实际结果为 CPU 1000/1000；GPU 标准 RTLSIM 970/1000 数值通过、
+  30 条故障注入不支持；加入 RTLSIM 总线故障注入后 GPU 1000/1000，证据见
+  `rtl/evidence/1000-results.md` 与 `rtl/fault-rtlsim/`。
 
 ## 4. 数值与固件合同
 
@@ -58,7 +62,7 @@ RTL 源，最终证据文件仍只写入本交付目录。以下路径均相对�
 - [`sources/build/student-mini/native-nano/.../candidate.json`](../../source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/candidate.json)
   ：`quality.ptq_exact` 给出 12 题的 token 级 golden，本实现用它作为第二重回归。
 
-## 5. RTL 资源与两轮证据
+## 5. RTL 资源与各轮证据
 
 - release 树内 [`sources/third_party/sources.lock.json`](../../source/student-mini-v1-cpu-gpu/sources/third_party/sources.lock.json)
   的 `vortex`、`vortex-toolchain-prebuilt`、`llvm-vortex`、`pocl-vortex` 等都是 `fetch=false`；
@@ -71,4 +75,10 @@ RTL 源，最终证据文件仍只写入本交付目录。以下路径均相对�
   用两套目标执行模型区分 CPU/GPU；证据在 `evidence/`。
 - 第二轮（真实 RTL）：`根号五等于几` 已在 VexRiscv + LiteX SoC RTL 和 Vortex RTL RTLSIM
   上重跑；证据、RTL 源和复现命令见 [`rtl/README.md`](rtl/README.md)。
-- 两轮都明确：主机只做仿真器宿主，不是被测 CPU/GPU；RTL 结果不是门级/物理签核。
+- 第三轮（1000 baseline）：CPU 实际 1000/1000；GPU 标准 RTLSIM 970 条数值/状态匹配 +
+  30 条故障注入不支持，0 数值 FAIL。证据在 `rtl/evidence/1000-*`。
+- 第四轮（GPU 总线故障注入）：给 RTLSIM 增加 sticky bus-fault witness；30 个
+  `P1/P2/P3-MINI-30` 逐 case 实际执行真实 `0xE0000000` 读并由设备 witness 提升为
+  `BUS_ERROR`。970 条标准记录 + 30 条故障记录合并为 GPU 1000/1000；实现与证据在
+  `rtl/fault-rtlsim/` 和 `rtl/evidence/1000-summary-fault.json`。
+- 所有轮次都明确：主机只做仿真器宿主，不是被测 CPU/GPU；RTL 结果不是门级/物理签核。

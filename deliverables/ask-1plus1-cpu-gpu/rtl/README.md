@@ -1,4 +1,4 @@
-# 真实 RTL / RTLSIM 重跑：`根号五等于几`
+# 真实 RTL / RTLSIM：根号五 + 1000 baseline
 
 本目录记录 2026-11-20 在真实 RTL 上的追加运行。问题与上一轮相同：
 
@@ -33,8 +33,8 @@
 
 - CPU：状态分布 `OK 770 / NUMERIC_ERROR 150 / BUS_ERROR 30 / BAD_DESCRIPTOR 30 / BAD_LENGTH 20`，
   全部与 golden 一致；累计 43,672,560 cycles、23,006,955 instructions。
-- GPU 标准轮：970 条数值/状态匹配；30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入，当前功能级 RTLSIM
-  没有注入能力，报告 `UNSUPPORTED_BUS_INJECTION`，不是数值 FAIL，但因此不是严格 1000/1000。
+- GPU 标准轮：970 条数值/状态匹配；30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入，标准 RTLSIM 轮
+  没有启用故障注入，报告 `UNSUPPORTED_BUS_INJECTION`，不是数值 FAIL，但因此不是严格 1000/1000。
   RTLSIM 读数：`instrs=14,032,992 cycles=68,779,475 IPC=0.204`。
 - GPU 故障注入轮：30 条故障 case 在 fault-capable RTLSIM 上逐条执行真实
   `0xE0000000` 读；shim 的 sticky `fault_o` 给出 `fault=1`，评估把 kernel 的 `status=6`
@@ -84,6 +84,12 @@
 | CPU 结果 | [`evidence/cpu-rtl.json`](evidence/cpu-rtl.json) |
 | GPU 结果 | [`evidence/gpu-rtlsim.json`](evidence/gpu-rtlsim.json) |
 | CPU/GPU 对比 | [`evidence/comparison.json`](evidence/comparison.json) |
+| 1000 CPU 结果 | [`evidence/1000-cpu.json`](evidence/1000-cpu.json) |
+| 1000 GPU 标准 RTLSIM | [`evidence/1000-gpu.json`](evidence/1000-gpu.json) |
+| 1000 GPU 故障注入 | [`evidence/1000-gpu-fault.json`](evidence/1000-gpu-fault.json) |
+| 1000 CPU+GPU 标准汇总 | [`evidence/1000-summary.json`](evidence/1000-summary.json) |
+| 1000 CPU+GPU 故障汇总 | [`evidence/1000-summary-fault.json`](evidence/1000-summary-fault.json) |
+| RTLSIM 故障注入实现 | [`fault-rtlsim/manifest.json`](fault-rtlsim/manifest.json) |
 
 完整 RTL 源和初始化文件在 [`rtl-src/`](rtl-src/)；CPU 构建日志在
 [`evidence/cpu-rtl-build.log`](evidence/cpu-rtl-build.log)，GPU 构建日志在
@@ -133,10 +139,17 @@ PATH=/home/soclab/venv/bin:$PATH /home/soclab/venv/bin/python run_cpu_1000.py \
 # GPU：1000 baseline on Vortex RTLSIM
 gpu-1000/run_gpu_1000.sh > gpu-1000/console.log 2>&1
 python3 assess_1000.py
+
+# 30 个故障 case：ordinal 列表来自 evidence/1000-gpu.json 的 unsupported
+fault-rtlsim/run_fault_rtlsim.sh <ordinal> 1 fault-rtlsim/fault-cases
+python3 assess_fault.py
 ```
 
-结果与失败/不支持项见 [`evidence/1000-results.md`](evidence/1000-results.md) 与
-[`evidence/1000-summary.json`](evidence/1000-summary.json)。
+标准 RTLSIM 结果与失败/不支持项见 [`evidence/1000-results.md`](evidence/1000-results.md)、
+[`evidence/1000-summary.json`](evidence/1000-summary.json)；故障注入版见
+[`evidence/1000-gpu-fault.json`](evidence/1000-gpu-fault.json)、
+[`evidence/1000-summary-fault.json`](evidence/1000-summary-fault.json) 和
+[`fault-rtlsim/README.md`](fault-rtlsim/README.md)。
 
 ## 边界
 
@@ -144,3 +157,6 @@ python3 assess_1000.py
 - 不是门级网表、物理、功耗或时序签核；不能替代 `release.json` 的发布门。
 - 模型回答仍是天气回退；RTL 只证明“同一 LLM 输入在目标 RTL 上产生与功能级一致的逐位输出”，
   不证明模型具有开方能力。
+- GPU 1000/1000 是 **970 条标准 RTLSIM 记录 + 30 条 fault-capable RTLSIM 记录**的合并；
+  30 条 `BUS_ERROR` 由真实 `0xE0000000` 读和 sticky fault witness 推导，不是单个
+  1000-case 进程，也不是物理平台故障注入。
