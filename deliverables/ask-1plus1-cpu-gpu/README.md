@@ -59,6 +59,20 @@ GPU：Vortex RTL RTLSIM（Verilator 5.050，1 core / 2 warps / 4 threads）
 RTL 仿真，GPU 是 `VORTEX_DRIVER=rtlsim` 的 Vortex RTL 仿真；均不是门级/物理签核。
 完整证据、RTL 源绑定和复现命令见 [`rtl/README.md`](rtl/README.md)。
 
+### 1000 个 baseline testcase（实际测试）
+
+同一工作包还实际运行了 `vectors.jsonl` 的 1000 条 baseline 测试向量，并直接从本次
+CPU/GPU transcript 解析、与测试向量比较（没有读取 `data/records/` 或以前的执行记录）：
+
+| 平台 | 实际记录 | 数值/状态匹配 | 数值 FAIL | 不支持 | 严格 1000/1000 |
+|---|---:|---:|---:|---:|---|
+| CPU（VexRiscv RTL + LiteX SoC RTL） | 1000 | **1000** | 0 | 0 | **是** |
+| GPU（Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+
+GPU 的 30 条不支持项是 `P1/P2/P3-MINI-30` 各 10 个 seed 的 DMA 总线故障注入；当前功能级 RTLSIM 没有
+注入能力，设备报告 `UNSUPPORTED_BUS_INJECTION`，不是数值失败，但因此不是严格 1000/1000。
+详细结果见 [`rtl/evidence/1000-results.md`](rtl/evidence/1000-results.md)。
+
 ## 项目观察
 
 工作区中的发布树是 `source/student-mini-v1-cpu-gpu`。项目是 `student-mini-v1` 的

@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "test_corpus": {
+    "path": "/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+    "sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "cases": 1000,
+    "note": "inputs+golden test vectors; no frozen execution records were read"
+  },
+  "cpu": {
+    "platform": "cpu",
+    "total_cases": 1000,
+    "numeric_matches": 1000,
+    "numeric_failures": 0,
+    "unsupported_bus_injection": 0,
+    "expected_error_cases": 230,
+    "status_distribution": {
+      "BAD_DESCRIPTOR": 30,
+      "BAD_LENGTH": 20,
+      "BUS_ERROR": 30,
+      "NUMERIC_ERROR": 150,
+      "OK": 770
+    },
+    "all_numeric_cases_match": true,
+    "strict_1000_pass": true,
+    "failed": [],
+    "unsupported": [],
+    "bytes_passed_to_device": null,
+    "note": "numeric_matches counts cases whose status/bits/selection/primitive match the test vector; UNSUPPORTED_BUS_INJECTION cases are not counted as numeric failures but also not as strict 1000/1000 passes.",
+    "bindings": {
+      "transcript": "evidence/1000-cpu-console.log",
+      "transcript_sha256": "accd390d206bf363dce82330476019c49420c33a445508b2d6ee6138c058ebb2",
+      "vectors": "/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+      "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+      "image": "image-sqrt5/image.bin",
+      "image_sha256": "b405a05d0d9c05d44d6e2db58256e5a5b1699a3f642a3c3b8d35442ead0f84b6",
+      "baseline_input": "/home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+      "baseline_input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "target": "VexRiscv_Full_4k RTL + LiteX SoC RTL (Verilator 5.040)"
+    },
+    "native_session": {
+      "count": 11,
+      "p1": 1,
+      "p2": 10,
+      "p3": 38,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    }
+  },
+  "gpu": {
+    "platform": "gpu",
+    "total_cases": 1000,
+    "numeric_matches": 970,
+    "numeric_failures": 0,
+    "unsupported_bus_injection": 30,
+    "expected_error_cases": 230,
+    "status_distribution": {
+      "BAD_DESCRIPTOR": 30,
+      "BAD_LENGTH": 20,
+      "NUMERIC_ERROR": 150,
+      "OK": 770,
+      "UNSUPPORTED_BUS_INJECTION": 30
+    },
+    "all_numeric_cases_match": true,
+    "strict_1000_pass": false,
+    "failed": [],
+    "unsupported": [
+      {
+        "ordinal": 290,
+        "case_id": "P1-MINI-30",
+        "seed": 1
+      },
+      {
+        "ordinal": 291,
+        "case_id": "P1-MINI-30",
+        "seed": 2
+      },
+      {
+        "ordinal": 292,
+        "case_id": "P1-MINI-30",
+        "seed": 3
+      },
+      {
+        "ordinal": 293,
+        "case_id": "P1-MINI-30",
+        "seed": 4
+      },
+      {
+        "ordinal": 294,
+        "case_id": "P1-MINI-30",
+        "seed": 5
+      },
+      {
+        "ordinal": 295,
+        "case_id": "P1-MINI-30",
+        "seed": 6
+      },
+      {
+        "ordinal": 296,
+        "case_id": "P1-MINI-30",
+        "seed": 7
+      },
+      {
+        "ordinal": 297,
+        "case_id": "P1-MINI-30",
+        "seed": 8
+      },
+      {
+        "ordinal": 298,
+        "case_id": "P1-MINI-30",
+        "seed": 9
+      },
+      {
+        "ordinal": 299,
+        "case_id": "P1-MINI-30",
+        "seed": 10
+      },
+      {
+        "ordinal": 620,
+        "case_id": "P2-MINI-30",
+        "seed": 1
+      },
+      {
+        "ordinal": 621,
+        "case_id": "P2-MINI-30",
+        "seed": 2
+      },
+      {
+        "ordinal": 622,
+        "case_id": "P2-MINI-30",
+        "seed": 3
+      },
+      {
+        "ordinal": 623,
+        "case_id": "P2-MINI-30",
+        "seed": 4
+      },
+      {
+        "ordinal": 624,
+        "case_id": "P2-MINI-30",
+        "seed": 5
+      },
+      {
+        "ordinal": 625,
+        "case_id": "P2-MINI-30",
+        "seed": 6
+      },
+      {
+        "ordinal": 626,
+        "case_id": "P2-MINI-30",
+        "seed": 7
+      },
+      {
+        "ordinal": 627,
+        "case_id": "P2-MINI-30",
+        "seed": 8
+      },
+      {
+        "ordinal": 628,
+        "case_id": "P2-MINI-30",
+        "seed": 9
+      },
+      {
+        "ordinal": 629,
+        "case_id": "P2-MINI-30",
+        "seed": 10
+      },
+      {
+        "ordinal": 950,
+        "case_id": "P3-MINI-30",
+        "seed": 1
+      },
+      {
+        "ordinal": 951,
+        "case_id": "P3-MINI-30",
+        "seed": 2
+      },
+      {
+        "ordinal": 952,
+        "case_id": "P3-MINI-30",
+        "seed": 3
+      },
+      {
+        "ordinal": 953,
+        "case_id": "P3-MINI-30",
+        "seed": 4
+      },
+      {
+        "ordinal": 954,
+        "case_id": "P3-MINI-30",
+        "seed": 5
+      },
+      {
+        "ordinal": 955,
+        "case_id": "P3-MINI-30",
+        "seed": 6
+      },
+      {
+        "ordinal": 956,
+        "case_id": "P3-MINI-30",
+        "seed": 7
+      },
+      {
+        "ordinal": 957,
+        "case_id": "P3-MINI-30",
+        "seed": 8
+      },
+      {
+        "ordinal": 958,
+        "case_id": "P3-MINI-30",
+        "seed": 9
+      },
+      {
+        "ordinal": 959,
+        "case_id": "P3-MINI-30",
+        "seed": 10
+      }
+    ],
+    "bytes_passed_to_device": null,
+    "note": "numeric_matches counts cases whose status/bits/selection/primitive match the test vector; UNSUPPORTED_BUS_INJECTION cases are not counted as numeric failures but also not as strict 1000/1000 passes.",
+    "bindings": {
+      "transcript": "gpu-1000/console.log",
+      "transcript_sha256": "c5fb70c199e755924a0c607f1faba29398553ebd1a6af71ea3a7ceb7b311c6dc",
+      "vectors": "/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+      "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+      "target": "Vortex RTLSIM (Verilator), 1 core / 2 warps / 4 threads",
+      "input_image": "/home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+      "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
+    },
+    "rtlsim_perf": {
+      "instrs": 14032992,
+      "cycles": 68779475,
+      "ipc": 0.204
+    }
+  },
+  "comparison": {
+    "cpu_numeric_matches": 1000,
+    "gpu_numeric_matches": 970,
+    "cpu_numeric_failures": 0,
+    "gpu_numeric_failures": 0,
+    "cpu_unsupported": 0,
+    "gpu_unsupported": 30,
+    "both_strict_1000": false
+  }
+}

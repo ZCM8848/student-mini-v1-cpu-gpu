@@ -1,0 +1,54 @@
+{
+  "test": "1000-case CPU RTL + native sqrt-five",
+  "target": "VexRiscv_Full_4k RTL + LiteX SoC RTL (Verilator 5.040)",
+  "source_root": "/home/casey/nano-run/sources",
+  "runner": "run_cpu_1000.py",
+  "runner_sha256": "7019037c1d53fdd39dbb7eba5c7d4b01e187fbff8d138b912f0e4342fde1da10",
+  "image": "image-sqrt5/image.bin",
+  "image_sha256": "b405a05d0d9c05d44d6e2db58256e5a5b1699a3f642a3c3b8d35442ead0f84b6",
+  "test_vectors": "../../source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+  "test_vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "console": "../evidence/1000-cpu-console.log",
+  "console_sha256": "accd390d206bf363dce82330476019c49420c33a445508b2d6ee6138c058ebb2",
+  "completion": "../evidence/1000-cpu-completion.json",
+  "completion_sha256": "6722702c7c51a8e30f05d856f3dde280f52763d44487806627824f6f7e5641f8",
+  "records": 1000,
+  "complete": true,
+  "native_session": {
+    "count": 11,
+    "p1": 1,
+    "p2": 10,
+    "p3": 38,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ]
+  },
+  "status_distribution": {
+    "OK": 770,
+    "NUMERIC_ERROR": 150,
+    "BUS_ERROR": 30,
+    "BAD_DESCRIPTOR": 30,
+    "BAD_LENGTH": 20
+  },
+  "totals": {
+    "cycles": 43672560,
+    "instructions": 23006955,
+    "ibus_bytes": 15181024,
+    "dbus_bytes": 7377630,
+    "dma_bytes": 480
+  },
+  "result": "1000/1000 numeric PASS (including 230 expected error cases); 0 numeric FAIL; 0 unsupported",
+  "note": "Actual execution; the console is parsed against vectors.jsonl; no frozen execution records are used.",
+  "baseline_input": "/home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+  "baseline_input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
+}

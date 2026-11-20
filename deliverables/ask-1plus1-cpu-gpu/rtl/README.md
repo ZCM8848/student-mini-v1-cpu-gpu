@@ -21,6 +21,27 @@
 - 模型实际给出的仍是训练域中的天气回退句；数学上 `√5 ≈ 2.2360679…`，但这不是 LLM 的输出。
   原因与上一轮相同：`根`、`号`、`五` 不在 106 字符表中，均编码为 `UNK=5`。
 
+## 1000 个 testcase 实际测试
+
+同一工作包又实际运行了 `vectors.jsonl` 的 1000 条 baseline 测试向量：
+
+| 平台 | 实际记录 | 数值/状态匹配 | 数值 FAIL | 不支持 | 严格 1000/1000 |
+|---|---:|---:|---:|---:|---|
+| CPU（VexRiscv RTL + LiteX SoC RTL） | 1000 | **1000** | 0 | 0 | **是** |
+| GPU（Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+
+- CPU：状态分布 `OK 770 / NUMERIC_ERROR 150 / BUS_ERROR 30 / BAD_DESCRIPTOR 30 / BAD_LENGTH 20`，
+  全部与 golden 一致；累计 43,672,560 cycles、23,006,955 instructions。
+- GPU：970 条数值/状态匹配；30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入，当前功能级 RTLSIM
+  没有注入能力，报告 `UNSUPPORTED_BUS_INJECTION`，不是数值 FAIL，但因此不是严格 1000/1000。
+  RTLSIM 读数：`instrs=14,032,992 cycles=68,779,475 IPC=0.204`。
+- 测试语料是 `vectors.jsonl`（输入 + golden）；解析/比较的是本次新跑出的 CPU/GPU transcript，
+  **没有读取** `data/records/`、`data/nano/sessions.json` 或以前的执行记录。
+- 详细证据：[`evidence/1000-results.md`](evidence/1000-results.md)、
+  [`evidence/1000-summary.json`](evidence/1000-summary.json)、
+  [`evidence/1000-cpu.json`](evidence/1000-cpu.json)、
+  [`evidence/1000-gpu.json`](evidence/1000-gpu.json)。
+
 ## 真实 RTL 的含义
 
 ### CPU
@@ -93,6 +114,22 @@ python3 extract_gpu.py
 GPU 运行前需要确保 `OCL_ICD_VENDORS` 指向工作包中的 `pocl.icd`；默认的
 `/home/soclab/tools/vortex-prefix/pocl/etc/OpenCL/vendors` 文件里是构建机路径，
 所以必须显式覆盖。
+
+### 1000 个 baseline testcase
+
+```bash
+cd deliverables/ask-1plus1-cpu-gpu/rtl
+# CPU：1000 baseline + native sqrt-five
+PATH=/home/soclab/venv/bin:$PATH /home/soclab/venv/bin/python run_cpu_1000.py \
+  --image-dir image-sqrt5 \
+  --baseline-input-dir /home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f
+# GPU：1000 baseline on Vortex RTLSIM
+gpu-1000/run_gpu_1000.sh > gpu-1000/console.log 2>&1
+python3 assess_1000.py
+```
+
+结果与失败/不支持项见 [`evidence/1000-results.md`](evidence/1000-results.md) 与
+[`evidence/1000-summary.json`](evidence/1000-summary.json)。
 
 ## 边界
 

@@ -1,0 +1,2 @@
+{"work": "/mnt/hotmodels/SOC/deliverables/ask-1plus1-cpu-gpu/rtl/work-cpu-1000/79f5a3a3cd969efa98640f598edd91a0c190308ba53b8554a20ffd7a487f8d70", "stage": "WAITING_FOR_SERIAL_QUEUE"}
+{"work": "/mnt/hotmodels/SOC/deliverables/ask-1plus1-cpu-gpu/rtl/work-cpu-1000/79f5a3a3cd969efa98640f598edd91a0c190308ba53b8554a20ffd7a487f8d70", "complete": true, "reason": "Actual target transcript collected; independent token/state join, quality, physical and release gates remain separate"}

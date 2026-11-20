@@ -1,0 +1,26 @@
+{
+  "test": "1000-case GPU RTLSIM",
+  "target": "Vortex RTLSIM (Verilator), 1 core / 2 warps / 4 threads / no L2",
+  "driver": "VORTEX_DRIVER=rtlsim",
+  "input": "/home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+  "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+  "test_vectors": "../../source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+  "test_vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "console": "console.log",
+  "console_sha256": "c5fb70c199e755924a0c607f1faba29398553ebd1a6af71ea3a7ceb7b311c6dc",
+  "exit": 0,
+  "records": 1000,
+  "complete": true,
+  "perf": {
+    "instrs": 14032992,
+    "cycles": 68779475,
+    "ipc": 0.204
+  },
+  "rtlsim_build": "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7",
+  "librtlsim_sha256": "ce00f1fa4cbefaa81732a6d0aeb2cb671e581f7d9e9978ca562fd95a6643c157",
+  "result": "970/1000 numeric PASS; 30 P1/P2/P3-MINI-30 (10 seeds each) bus-injection UNSUPPORTED; 0 numeric FAIL",
+  "note": "Actual execution; the console is parsed against vectors.jsonl; no frozen execution records are used.",
+  "runner": "gpu-1000/run_gpu_1000.sh",
+  "runner_sha256": "bee63a303be27d551d9dcb559594e9b8ef031cf7987a9ff87eed98347281e77f",
+  "command": "gpu-1000/run_gpu_1000.sh > gpu-1000/console.log 2>&1"
+}
