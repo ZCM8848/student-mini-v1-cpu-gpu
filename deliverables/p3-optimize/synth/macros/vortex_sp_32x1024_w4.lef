@@ -1,0 +1,146 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 1000 ;
+END UNITS
+
+MACRO vortex_sp_32x1024_w4
+  FOREIGN vortex_sp_32x1024_w4 0 0 ;
+  CLASS BLOCK ;
+  SIZE 200 BY 200 ;
+  PIN clk0
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER met3 ;
+        RECT 0 100 0.4 101 ;
+    END
+  END clk0
+  PIN clk1
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 100 200 101 ;
+    END
+  END clk1
+  PIN csb0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 110 0.4 111 ;
+    END
+  END csb0
+  PIN csb1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 110 200 111 ;
+    END
+  END csb1
+  PIN wmask0[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 120 0.4 121 ;
+    END
+  END wmask0[0]
+  PIN wmask0[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 122 0.4 123 ;
+    END
+  END wmask0[1]
+  PIN wmask0[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 124 0.4 125 ;
+    END
+  END wmask0[2]
+  PIN wmask0[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 126 0.4 127 ;
+    END
+  END wmask0[3]
+  PIN addr0[0]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 130 0.4 131 ;
+    END
+  END addr0[0]
+  PIN addr0[9]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 139 0.4 140 ;
+    END
+  END addr0[9]
+  PIN din0[0]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 0 0.4 1 ;
+    END
+  END din0[0]
+  PIN din0[31]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0 31 0.4 32 ;
+    END
+  END din0[31]
+  PIN addr1[0]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 130 200 131 ;
+    END
+  END addr1[0]
+  PIN addr1[9]
+    DIRECTION INPUT ; USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 139 200 140 ;
+    END
+  END addr1[9]
+  PIN dout1[0]
+    DIRECTION OUTPUT ; USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 150 200 151 ;
+    END
+  END dout1[0]
+  PIN dout1[31]
+    DIRECTION OUTPUT ; USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 199.6 180 200 181 ;
+    END
+  END dout1[31]
+  PIN VDD
+    DIRECTION INOUT ; USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT 0 50 200 51 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ; USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT 0 150 200 151 ;
+    END
+  END VSS
+END vortex_sp_32x1024_w4

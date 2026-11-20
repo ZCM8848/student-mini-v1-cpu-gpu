@@ -1,0 +1,18 @@
+# yosys memory_libmap RAM cell definition for the vortex_sp_32x1024_w4 hard macro.
+# 32-bit wide, 1024 words (10 addr bits), 4-bit byte mask (byte 8), 1 sync write
+# port + 1 sync read port (separate clocks, active-low chip-select).
+ram block $__VORTEX_SP_32x1024_ {
+    abits 10;
+    width 32;
+    byte 8;
+    cost 1;
+    init any;
+    port sw "W" {
+        clock posedge;
+        clken;
+    }
+    port sr "R" {
+        clock posedge;
+        clken;
+    }
+}

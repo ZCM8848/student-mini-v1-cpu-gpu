@@ -1,0 +1,13 @@
+(* blackbox *)
+module vortex_sp_32x1024_w4 (
+  input wire clk0,
+  input wire csb0,
+  input wire [3:0] wmask0,
+  input wire [9:0] addr0,
+  input wire [31:0] din0,
+  input wire clk1,
+  input wire csb1,
+  input wire [9:0] addr1,
+  output wire [31:0] dout1
+);
+endmodule
