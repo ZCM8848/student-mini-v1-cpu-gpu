@@ -19,7 +19,7 @@
 | 真实 SoC 响应时间 @100 MHz | 110.80 ms | — | **101.37 ms** |
 | 真实 SoC 输出 bit-exact | — | — | ✓ tokens 位级一致 |
 | **完整物理设计（前端+后端，对齐 baseline 步骤）** | — | — | **`6_final.{def,sdc,spef,v,gds}` + antenna 修复 + completion.json（`ROUTE_STAGE_PASS`）；route 0 DRC，布线后 STA setup +0.26 ns / hold +0.50 ns（MET）** |
-| **发布包签核** | release.json/MANIFEST/evidence-index/report.html/verify_release.py | — | ✓（6/7 门 PASS，仅 p3-power 待补） |
+| **发布包签核** | release.json/MANIFEST/evidence-index/report.html/verify_release.py | — | ✓（**7/7 门 PASS，status=COMPLETE**） |
 
 **P3 单次周期 48,745 → 12,193（↓75%）；sqrt5 响应时间 116.93 → 100.87 ms（↓13.7%）。**
 

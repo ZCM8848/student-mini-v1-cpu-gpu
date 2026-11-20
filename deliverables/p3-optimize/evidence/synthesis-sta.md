@@ -49,5 +49,11 @@ WNS = +3.09 ns (max)   TNS = 0.00 (无违例)
 
 ## 结论
 
-电路优化（dot4 计算寄存器）在 SKY130HD 100 MHz 下时序干净（WNS ≥ 0，无违例），
+电路优化（dot4 计算寄存器）在 SKY130HD 100 MHz 下**综合级**时序干净（WNS +3.09 ns，无违例），
 并在仿真中把 P3 MAC 循环加速，使 circuit 全生成比 algo 再省 ~10 万周期。
+
+> **更新**：dot4 已推进到**完整后端**（floorplan→place→CTS→route→antenna→filler→寄生提取→
+> 最终 STA），布线后含寄生 SPEF 的最差 setup slack = **+0.26 ns**（hold +0.50 ns，0 DRC，
+> 0 antenna），仍 MET、100 MHz 无违例。详见 `phys/physical-design.md` + `phys/completion.json`
+>（`PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`）。综合级 STA（本文 +3.09 ns）与布线后 STA
+>（+0.26 ns）形成完整的时序签核链。dot4 功耗见 `phys/power.json`（0.575 mW）。

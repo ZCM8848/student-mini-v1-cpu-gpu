@@ -49,7 +49,14 @@ down 循环 (j=0..15):
 P3 的 768 次 INT8 MAC 在算法优化后占比上升。加 CPU 紧耦合 **INT8 4 路点积计算寄存器**
 （`synth/p3_dot4.v`）：4 个 sext8 乘 + 加法树，1 周期组合读。权重转置为 out-major 后 4 字打包，
 整数 MAC 可结合 → 重组为 `Σ_w dot4(x_word, W_t_word)`，bit-exact。实测 P3 再降到 12,193（vs algo ↓7.6%）。
-时序：SKY130HD 100 MHz，WNS +3.09 ns（无违例）。
+时序：SKY130HD 100 MHz，综合级 WNS +3.09 ns；布线后含寄生 +0.26 ns（均无违例，见 `evidence/phys/`）。
+
+## 真实 SoC 验证（algo expert）
+
+算法优化版 expert 跑在真实 VexRiscv+LiteX SoC RTL（`evidence/real-soc/`）：
+P3 1,943,056 → 932,534 周期（↓52%），总响应时间 110.80 → 101.37 ms（↓8.5%），
+token bit-identical。objcopy 保 `student_mini_native_nano.c` 字节不变以避免代码布局回归
+（早期内联版本总周期 12.35M，因非 P3 I-cache miss 增加而更慢）。
 
 ## 不做的事（bit-exact 约束）
 

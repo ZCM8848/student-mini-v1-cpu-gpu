@@ -1,6 +1,6 @@
 {
   "release_id": "student-mini-v1-cpu-p3-optimized",
-  "generated_at": "2026-11-20T08:02:57.894968+00:00",
+  "generated_at": "2026-11-20T08:33:47.214823+00:00",
   "status": "COMPLETE",
   "gates": {
     "p3-optimization": true,

@@ -41,6 +41,10 @@ p3-optimize/
   `completion.json`），detailed_route **0 DRC 违例**，antenna 修复后 0 违例（插 1 二极管），
   布线后含寄生 STA setup +0.26 ns / hold +0.50 ns（MET）。产物在 `evidence/phys/`，
   与 baseline `physical/cpu/top/` 同流程同产物集（baseline CPU top WNS 0.065 ns / DRC 0 / antenna 0）。
+- **dot4 功耗**：post-route `report_power`（SPEF+sky130hd liberty）= **0.575 mW**
+  （internal 0.427 + switching 0.147 + leakage ~0）；CPU SoC 功耗沿用 baseline（硬件未改）。
+- **发布包签核**：`release.json`(**7/7 门 PASS, status=COMPLETE**) + `MANIFEST.sha256`(65 文件) +
+  `evidence-index.json`(30 证据) + `report.html` + `verify_release.py`（verify 0 bad）。
 - **端到端**（直接测量，同一 VexRiscv RTL，仅换 P3 固件）：`根号五等于几`
   全生成 11,692,763 → 10,087,108 周期 = **116.93 → 100.87 ms（↓13.7%）**，
   输出 token 位级一致。standalone 基线与真实 LiteX RTL 基线（11,080,339）差 5.5%。
@@ -56,4 +60,5 @@ p3-optimize/
 - 端到端为**直接测量**（同一 standalone RTL，仅 P3 固件不同，其余阶段用源树原码）；
   standalone 基线与真实 LiteX RTL 基线差 5.5%，方向一致。
 - 不涉及 route A 专用加速器。
-- 不是 sign-off 级 antenna/金属密度全检；不是功耗签核。
+- 不是 sign-off 级 antenna/金属密度全检（TritonRoute DRC 0 违例）；dot4 功耗为默认活动估计
+  （trace-driven gatesim 程序已构建于 `synth/gatesim-build/`，可后续用 SAIF 精化）。

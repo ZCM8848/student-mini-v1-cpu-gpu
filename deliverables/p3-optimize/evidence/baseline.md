@@ -21,13 +21,15 @@ SUMMARY calls=64 passed=64 total_expert_cycles=3119671 final_result=64 end_cycle
 - **平均每次**：48,745 周期（min ≈ 48,207，max ≈ 50,219）。
 - 完整日志：`../rtl/build/run-baseline.log`。
 
-## 端到端外推（基线）
+## 端到端基线
 
 基线 `根号五等于几` 真实 RTL 总周期 = **11,080,339**（来自 `../../ask-1plus1-cpu-gpu/rtl/evidence/cpu-rtl.json`，含 cache、LiteX SoC）。
 
 P3 调用数（sqrt5）= 38。基线 P3 占用 ≈ 38 × 48,745 = **1,852,310 周期**（≈ 16.7% 总响应时间）。
 
 响应时间基线 = 11,080,339 / 100 MHz = **110.80 ms**。
+
+> 注：优化版的端到端结果已由**直接测量**得到（非外推）——见 `end-to-end.md` 的"真实 SoC 直接测量"段：优化版真实 SoC 总周期 10,136,521（↓8.5%），P3 ↓52%，token bit-identical。
 
 ## 成本结构（分析）
 

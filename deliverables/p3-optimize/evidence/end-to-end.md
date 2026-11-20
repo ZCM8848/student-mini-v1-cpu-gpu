@@ -17,6 +17,24 @@ matmul、rope、attention、lm_head）均为源树 `student_mini_native_nano.c` 
 - 三变体输出 token 与 golden 位级一致（`final_result=9729` = p3_calls=38, ok=1）。
 - 日志：`full-run-baseline.log`、`full-run-algo.log`、`full-run-circuit.log`。
 
+## 真实 SoC 直接测量（VexRiscv + LiteX SoC RTL，优化版 algo expert）
+
+优化版 P3 expert（算法优化）跑在**真实 VexRiscv_Full_4k + LiteX SoC RTL**（Verilator 5.040），
+同一 SoC、同一 sqrt5 输入镜像，仅 P3 expert 不同（via `rtl/bios-opt/`：objcopy 保
+`student_mini_native_nano.c` 字节不变 + 链接 `expert_algo.o`）。详见 `real-soc/real-soc.md`。
+
+| 指标 | baseline 真实 SoC | 优化版真实 SoC | 改善 |
+|---|---:|---:|---:|
+| 总周期 | 11,080,339 | **10,136,521** | **↓8.5%（省 943,818）** |
+| P3 周期 | 1,943,056 | **932,534** | **↓52.0%（省 1,010,522）** |
+| 响应时间 @100 MHz | 110.80 ms | **101.37 ms** | **↓8.5%** |
+| tokens | [67,69,84,97,90,56,71,51,82,8,4] | 同 | **bit-identical ✓** |
+
+- 日志：`real-soc/console.log`（STUDENT_NATIVE_* UART 标记）。
+- **这是真实平台上的直接测量**（非外推）：优化版 P3 在真实 SoC 上响应时间 ↓8.5%、P3 ↓52%。
+- objcopy 保源码不变是关键：早期内联 helper 进 `student_mini_native_nano.c` 的版本因代码布局
+  改变导致非 P3 I-cache miss 增加（总周期 12.35M，反而更慢）；objcopy 方案使总周期降到 10.14M。
+
 ## 与真实 LiteX RTL 基线的一致性
 
 standalone baseline 全生成 = 11,692,763 周期；真实 VexRiscv+LiteX SoC RTL
@@ -24,9 +42,7 @@ standalone baseline 全生成 = 11,692,763 周期；真实 VexRiscv+LiteX SoC RT
 两者相差 5.5%（standalone 单周期 SRAM vs LiteX LiteDRAM/SoC 总线，差异在合理范围），
 **验证 standalone harness 忠实反映 VexRiscv 的真实时序**。
 
-因此把 circuit 的 P3 节省量外推到真实 LiteX 基线也是可信的：
-真实基线 11,080,339 − P3 节省 1,605,655 ≈ **9,474,684 周期 ≈ 94.75 ms**
-（外推下界，约 ↓14.5%）。直接测量值（13.7%）更保守、更可信。
+> 之前的"外推 ~94.75 ms"已被上面的**真实 SoC 直接测量（101.37 ms，↓8.5%）**取代。
 
 ## P3 隔离测量（64 条真实向量，同一 RTL）
 

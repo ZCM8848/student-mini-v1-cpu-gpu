@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "evidence/SUMMARY.md",
-      "sha256": "f2836bf22e23c184facf5bee0511fed57e9e0a4e02dadc5b8f8f2582cee80813",
+      "sha256": "a3d5e7b4818f75f8fcb1c4f837628dcc06fbadf132efe562d3c94e625ec10f1a",
       "bytes": 6250
     },
     {
       "path": "evidence/baseline.md",
-      "sha256": "739729e4e0520daab8d92deae18212911c8000cafdc9888a495747d1cc8338c3",
-      "bytes": 3133
+      "sha256": "313a629daf12ee93046bc7015cd74c20774f2b7a9b21d4f34cab54e402df034a",
+      "bytes": 3351
     },
     {
       "path": "evidence/dot4-sta.log",
@@ -18,8 +18,8 @@
     },
     {
       "path": "evidence/end-to-end.md",
-      "sha256": "649237ca47bde2a72ad3aca4956a35c4bf7b47428d482fd8707339feb4e677b0",
-      "bytes": 2735
+      "sha256": "1b94f39e4cc3b01815dc9b680ff186dfd5ad7ae8dcd72f5950baa5fa17b7e8d4",
+      "bytes": 3799
     },
     {
       "path": "evidence/full-run-algo.log",
@@ -148,8 +148,8 @@
     },
     {
       "path": "evidence/synthesis-sta.md",
-      "sha256": "7ef846396bc85dc5b113b7be9ea25e736595acd3bc5a1bb4b6f6cabeace157fd",
-      "bytes": 2516
+      "sha256": "8df5c6eba272db62fecadb60b3a9ae3fed0305198da8077a3ac8c540f0af27cf",
+      "bytes": 3059
     }
   ],
   "missing": [],
