@@ -1,0 +1,122 @@
+{
+  "description": "P3-optimised deliverable evidence index (SHA-bound)",
+  "files": [
+    {
+      "path": "evidence/SUMMARY.md",
+      "sha256": "b1502c3a94cb9deb8512ee4b73cc4c68c9fb77f178213fa7774f905d7a607352",
+      "bytes": 5856
+    },
+    {
+      "path": "evidence/baseline.md",
+      "sha256": "739729e4e0520daab8d92deae18212911c8000cafdc9888a495747d1cc8338c3",
+      "bytes": 3133
+    },
+    {
+      "path": "evidence/dot4-sta.log",
+      "sha256": "004ba6cbd8dbc062588720198e6271a0e1f7620d6f84eb44f52b86380a27ceae",
+      "bytes": 3269
+    },
+    {
+      "path": "evidence/end-to-end.md",
+      "sha256": "649237ca47bde2a72ad3aca4956a35c4bf7b47428d482fd8707339feb4e677b0",
+      "bytes": 2735
+    },
+    {
+      "path": "evidence/full-run-algo.log",
+      "sha256": "4383b81185aca453f58d7ef75a4a985f7d545b2d977c904a71658e8a4e595ba8",
+      "bytes": 125
+    },
+    {
+      "path": "evidence/full-run-baseline.log",
+      "sha256": "1bfb2f770778fe70b13eaec8a57e81ec278c9f3e131e73c84e2215c50d3ab6f6",
+      "bytes": 125
+    },
+    {
+      "path": "evidence/full-run-circuit.log",
+      "sha256": "9bd246d9fce192257531aa01e0c4e11ebd814dc4d0479bd248e068f3c1e92100",
+      "bytes": 125
+    },
+    {
+      "path": "evidence/p3-isolated-algo.log",
+      "sha256": "4dbbb83c7dc006857bd517b487397e720998e90cc732277fc4087cc31127fc26",
+      "bytes": 2125
+    },
+    {
+      "path": "evidence/p3-isolated-baseline.log",
+      "sha256": "625548fcbbfc1bfe9ba9ac301fe21a512b8abcc2c1f8f61180e6cc97d5525a40",
+      "bytes": 2127
+    },
+    {
+      "path": "evidence/p3-isolated-circuit.log",
+      "sha256": "d259521852475508ba6cdf817e3f4bd1a2bcdb3907cfe7e500336bfa98487766",
+      "bytes": 2125
+    },
+    {
+      "path": "evidence/p3_dot4_synth.v",
+      "sha256": "aa4d9224e62e4bcd2550168c07532477e1bbde867bc83ec078a56f5ed0b93dcf",
+      "bytes": 240326
+    },
+    {
+      "path": "evidence/phys/6_final.def",
+      "sha256": "e6ca57c403415ca5c5b6bef9f095d1808f0917acc109331ea91d21f2829c07af",
+      "bytes": 871532
+    },
+    {
+      "path": "evidence/phys/6_final.gds",
+      "sha256": "8dfce91bbd4110626de6fa73781a679612cb54e62929a5c2c24e0f1afd2cab0d",
+      "bytes": 1136002
+    },
+    {
+      "path": "evidence/phys/6_final.sdc",
+      "sha256": "37ef6de8aa41f892e2aba934e7b77f183fa96cc6fd619b60be03e9ceb0950562",
+      "bytes": 16523
+    },
+    {
+      "path": "evidence/phys/6_final.spef",
+      "sha256": "95fb921a95aca2a5b03cce18de96a91c26ea6fe48fae21fb24a9f105adfa1b2a",
+      "bytes": 1137804
+    },
+    {
+      "path": "evidence/phys/6_final.v",
+      "sha256": "c3e813798bbf8df430a501bb2b7db0aba8a6c55b5f9df135176fc191c7ddaa7a",
+      "bytes": 300023
+    },
+    {
+      "path": "evidence/phys/backend.log",
+      "sha256": "ba19570b44662ba40fc6705ee5553954cb66f26e8f0cbbf37b26707f0063daf4",
+      "bytes": 156184
+    },
+    {
+      "path": "evidence/phys/completion.json",
+      "sha256": "afc1af035ec192c3580a778bf080b36aec20471916e429ac5cc0da1437fc9ea8",
+      "bytes": 3096
+    },
+    {
+      "path": "evidence/phys/drt_antennas.log",
+      "sha256": "bad02a0f9292b3b8b2b1ede298c69ffcd8080c64755f421deb81a9e8f02e4811",
+      "bytes": 9927
+    },
+    {
+      "path": "evidence/phys/drt_antennas_post.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phys/physical-design.md",
+      "sha256": "1042a6ef15a5e82c73febc56ea617919d04cbb0ccb8dd133f15a384663780e8a",
+      "bytes": 6460
+    },
+    {
+      "path": "evidence/phys/route_drc.rpt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/synthesis-sta.md",
+      "sha256": "7ef846396bc85dc5b113b7be9ea25e736595acd3bc5a1bb4b6f6cabeace157fd",
+      "bytes": 2516
+    }
+  ],
+  "missing": [],
+  "omitted": []
+}

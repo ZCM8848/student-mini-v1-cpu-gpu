@@ -1,0 +1,62 @@
+{
+  "release_id": "student-mini-v1-cpu-p3-optimized",
+  "generated_at": "2026-11-20T06:49:09.246138+00:00",
+  "status": "PARTIAL_NOT_RELEASED",
+  "gates": {
+    "p3-optimization": true,
+    "p3-bit-exact": true,
+    "p3-physical-dot4": true,
+    "p3-timing-clean": true,
+    "p3-rtl-real-soc": false,
+    "p3-power": false,
+    "release-package": true
+  },
+  "baselines": [
+    {
+      "platform": "cpu",
+      "operator": "p3",
+      "variant": "baseline",
+      "mean_cycles_per_call": 48745,
+      "calls": 64,
+      "total_cycles": 3119671,
+      "status": "PASS-bit-exact"
+    },
+    {
+      "platform": "cpu",
+      "operator": "p3",
+      "variant": "algo",
+      "mean_cycles_per_call": 13188,
+      "calls": 64,
+      "total_cycles": 844029,
+      "reduction_pct": 73.0,
+      "status": "PASS-bit-exact"
+    },
+    {
+      "platform": "cpu",
+      "operator": "p3",
+      "variant": "circuit(algo+dot4)",
+      "mean_cycles_per_call": 12193,
+      "calls": 64,
+      "total_cycles": 780354,
+      "reduction_pct": 75.0,
+      "status": "PASS-bit-exact"
+    }
+  ],
+  "end_to_end": {
+    "question": "根号五等于几",
+    "baseline_total_cycles": 11692763,
+    "optimized_total_cycles": 10087108,
+    "baseline_ms": 116.93,
+    "optimized_ms": 100.87,
+    "reduction_pct": 13.7,
+    "tokens_bit_identical": true
+  },
+  "real_soc_rtl": {},
+  "power": {},
+  "disclosures": [
+    "p3-rtl-real-soc: optimized P3 on real LiteX SoC RTL not yet collected",
+    "p3-power: dot4 / optimized-SoC gate-power not yet collected",
+    "full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)"
+  ],
+  "baseline_reference": "source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)"
+}

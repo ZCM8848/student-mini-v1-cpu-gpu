@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>P3 Optimized Release Report</title>
+<style>body{font-family:monospace;margin:2em} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 8px}</style>
+</head><body>
+<h1>student-mini-v1 CPU P3 Optimized — Release Report</h1>
+<p>Status: <b>PARTIAL_NOT_RELEASED</b></p>
+<h2>Gates</h2><table><tr><th>gate</th><th>status</th></tr><tr><td>p3-optimization</td><td>PASS</td></tr><tr><td>p3-bit-exact</td><td>PASS</td></tr><tr><td>p3-physical-dot4</td><td>PASS</td></tr><tr><td>p3-timing-clean</td><td>PASS</td></tr><tr><td>p3-rtl-real-soc</td><td>HOLD</td></tr><tr><td>p3-power</td><td>HOLD</td></tr><tr><td>release-package</td><td>PASS</td></tr></table>
+<h2>P3 cycle results (standalone VexRiscv RTL, 64 real vectors)</h2>
+<table><tr><th>variant</th><th>cyc/call</th><th>total cyc</th><th>reduction</th><th>status</th></tr><tr><td>baseline</td><td>48745</td><td>3119671</td><td>-</td><td>PASS-bit-exact</td></tr><tr><td>algo</td><td>13188</td><td>844029</td><td>73.0</td><td>PASS-bit-exact</td></tr><tr><td>circuit(algo+dot4)</td><td>12193</td><td>780354</td><td>75.0</td><td>PASS-bit-exact</td></tr></table>
+<h2>End-to-end (根号五等于几)</h2>
+<p>baseline 11692763 cyc (116.93 ms) →
+optimized 10087108 cyc (100.87 ms),
+↓ 13.7%, tokens bit-identical=True</p>
+<h2>Disclosures</h2><ul><li>p3-rtl-real-soc: optimized P3 on real LiteX SoC RTL not yet collected</li><li>p3-power: dot4 / optimized-SoC gate-power not yet collected</li><li>full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)</li></ul>
+<p><small>source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)</small></p>
+</body></html>

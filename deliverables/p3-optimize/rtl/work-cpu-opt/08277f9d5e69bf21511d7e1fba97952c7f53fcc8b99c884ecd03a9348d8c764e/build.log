@@ -1,0 +1,471 @@
+INFO:SoC:        __   _ __      _  __  
+INFO:SoC:       / /  (_) /____ | |/_/  
+INFO:SoC:      / /__/ / __/ -_)>  <    
+INFO:SoC:     /____/_/\__/\__/_/|_|  
+INFO:SoC:  Build your hardware, easily!
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Creating SoC... (2026-11-20 14:50:46)
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:FPGA device : SIM.
+INFO:SoC:System clock: 1.000MHz.
+INFO:SoCBusHandler:Creating Bus Handler...
+INFO:SoCBusHandler:32-bit wishbone Bus, 4.0GiB Address Space.
+INFO:SoCBusHandler:Adding reserved Bus Regions...
+INFO:SoCBusHandler:Bus Handler created.
+INFO:SoCCSRHandler:Creating CSR Handler...
+INFO:SoCCSRHandler:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+INFO:SoCCSRHandler:Adding reserved CSRs...
+INFO:SoCCSRHandler:CSR Handler created.
+INFO:SoCIRQHandler:Creating IRQ Handler...
+INFO:SoCIRQHandler:IRQ Handler (up to 32 Locations).
+INFO:SoCIRQHandler:Adding reserved IRQs...
+INFO:SoCIRQHandler:IRQ Handler created.
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Initial SoC:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:32-bit wishbone Bus, 4.0GiB Address Space.
+INFO:SoC:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+INFO:SoC:IRQ Handler (up to 32 Locations).
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Controller ctrl added.
+INFO:SoC:CPU vexriscv added.
+INFO:SoC:CPU vexriscv adding IO Region 0 at 0x80000000 (Size: 0x80000000).
+INFO:SoCBusHandler:io0 Region added at Origin: 0x80000000, Size: 0x80000000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoC:CPU vexriscv overriding sram mapping from 0x01000000 to 0x10000000.
+INFO:SoC:CPU vexriscv setting reset address to 0x00000000.
+INFO:SoC:CPU vexriscv adding Bus Master(s).
+INFO:SoCBusHandler:cpu_bus0 added as Bus Master.
+INFO:SoCBusHandler:cpu_bus1 added as Bus Master.
+INFO:SoC:CPU vexriscv adding Interrupt(s).
+INFO:SoC:CPU vexriscv adding SoC components.
+INFO:SoCBusHandler:rom Region added at Origin: 0x00000000, Size: 0x00020000, Mode:  RX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:rom added as Bus Slave.
+INFO:SoC:RAM rom added Origin: 0x00000000, Size: 0x00020000, Mode:  RX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:sram Region added at Origin: 0x10000000, Size: 0x00002000, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:sram added as Bus Slave.
+INFO:SoC:RAM sram added Origin: 0x10000000, Size: 0x00002000, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCIRQHandler:uart IRQ allocated at Location 0.
+INFO:SoCIRQHandler:timer0 IRQ allocated at Location 1.
+INFO:SoCBusHandler:main_ram Region added at Origin: 0x40000000, Size: 0x10000000, Mode: RWX, Cached:  True, Linker: False.
+INFO:SoCBusHandler:main_ram added as Bus Slave.
+INFO:SoCBusHandler:uncached_dram Region added at Origin: 0xe2000000, Size: 0x02000000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:uncached_dram added as Bus Slave.
+INFO:SoCBusHandler:accelerator Region added at Origin: 0xe0000000, Size: 0x00001000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:accelerator added as Bus Slave.
+INFO:SoCIRQHandler:accelerator_irq IRQ allocated at Location 2.
+INFO:SoC:CSR Bridge csr added.
+INFO:SoCBusHandler:csr Region added at Origin: 0xf0000000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False.
+INFO:SoCBusHandler:csr added as Bus Slave.
+INFO:SoCCSRHandler:csr added as CSR Master.
+INFO:SoCBusHandler:Interconnect: InterconnectShared (2 <-> 6).
+INFO:SoCCSRHandler:accelerator_irq CSR allocated at Location 0.
+INFO:SoCCSRHandler:cpu_traffic CSR allocated at Location 1.
+INFO:SoCCSRHandler:ctrl CSR allocated at Location 2.
+INFO:SoCCSRHandler:identifier_mem CSR allocated at Location 3.
+INFO:SoCCSRHandler:sdram CSR allocated at Location 4.
+INFO:SoCCSRHandler:timer0 CSR allocated at Location 5.
+INFO:SoCCSRHandler:uart CSR allocated at Location 6.
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:Finalized SoC:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:32-bit wishbone Bus, 4.0GiB Address Space.
+IO Regions: (1)
+io0                 : Origin: 0x80000000, Size: 0x80000000, Mode:  RW, Cached: False, Linker: False
+Bus Regions: (6)
+rom                 : Origin: 0x00000000, Size: 0x00020000, Mode:  RX, Cached:  True, Linker: False
+sram                : Origin: 0x10000000, Size: 0x00002000, Mode: RWX, Cached:  True, Linker: False
+main_ram            : Origin: 0x40000000, Size: 0x10000000, Mode: RWX, Cached:  True, Linker: False
+accelerator         : Origin: 0xe0000000, Size: 0x00001000, Mode:  RW, Cached: False, Linker: False
+uncached_dram       : Origin: 0xe2000000, Size: 0x02000000, Mode:  RW, Cached: False, Linker: False
+csr                 : Origin: 0xf0000000, Size: 0x00010000, Mode:  RW, Cached: False, Linker: False
+Bus Masters: (2)
+- cpu_bus0          : rw
+- cpu_bus1          : rw
+Bus Slaves: (6)
+- rom               : r
+- sram              : rw
+- main_ram          : rw
+- uncached_dram     : rw
+- accelerator       : rw
+- csr               : rw
+INFO:SoC:32-bit CSR Bus, 32-bit Aligned, 16.0KiB Address Space, 2048B Paging, big Ordering (Up to 32 Locations).
+CSR Locations: (7)
+- accelerator_irq : 0
+- cpu_traffic     : 1
+- ctrl            : 2
+- identifier_mem  : 3
+- sdram           : 4
+- timer0          : 5
+- uart            : 6
+INFO:SoC:IRQ Handler (up to 32 Locations).
+IRQ Locations: (3)
+- uart            : 0
+- timer0          : 1
+- accelerator_irq : 2
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:SoC Hierarchy:
+INFO:SoC:--------------------------------------------------------------------------------
+INFO:SoC:
+CourseSimSoC
+├── crg (CRG)
+├── bus (SoCBusHandler)
+│    └── _interconnect (InterconnectShared)
+│         ├── arbiter (Arbiter)
+│         │    └── rr (RoundRobin)
+│         ├── decoder (Decoder)
+│         └── timeout (Timeout)
+│              └── waittimer_0 (WaitTimer) [Gen]
+├── csr (SoCCSRHandler)
+├── irq (SoCIRQHandler)
+├── ctrl (SoCController)
+├── cpu (VexRiscv)
+│    └── [BB:VexRiscv]
+├── rom (SRAM)
+├── sram (SRAM)
+├── identifier (Identifier)
+├── uart (UART)
+│    ├── ev (EventManager)
+│    │    ├── eventsourcelevel_0 (EventSourceLevel) [Gen]
+│    │    └── eventsourcelevel_1 (EventSourceLevel) [Gen]
+│    ├── phy (RS232PHYModel)
+│    ├── tx_fifo (SyncFIFO)
+│    │    └── fifo (SyncFIFOBuffered)
+│    │         └── fifo (SyncFIFO)
+│    └── rx_fifo (SyncFIFO)
+│         └── fifo (SyncFIFOBuffered)
+│              └── fifo (SyncFIFO)
+├── timer0 (Timer)
+│    └── ev (EventManager)
+│         └── eventsourceprocess_0 (EventSourceProcess) [Gen]
+├── sdrphy (SDRAMPHYModel)
+│    ├── dfiphasemodel_0 (DFIPhaseModel) [Gen]
+│    ├── bankmodel_0 (BankModel) [Gen]
+│    ├── bankmodel_1 (BankModel) [Gen]
+│    ├── bankmodel_2 (BankModel) [Gen]
+│    └── bankmodel_3 (BankModel) [Gen]
+├── sdram (LiteDRAMCore)
+│    ├── dfii (DFIInjector)
+│    │    └── pi0 (PhaseInjector)
+│    ├── controller (LiteDRAMController)
+│    │    ├── refresher (Refresher)
+│    │    │    ├── timer (RefreshTimer)
+│    │    │    ├── postponer (RefreshPostponer)
+│    │    │    ├── sequencer (RefreshSequencer)
+│    │    │    │    └── refreshexecuter_0 (RefreshExecuter) [Gen]
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_0 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_1 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_2 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    ├── bankmachine_3 (BankMachine) [Gen]
+│    │    │    ├── syncfifo_0 (SyncFIFO) [Gen]
+│    │    │    │    └── fifo (SyncFIFO)
+│    │    │    ├── buffer_0 (Buffer) [Gen]
+│    │    │    │    ├── pipe_valid (PipeValid)
+│    │    │    │    └── pipeline (Pipeline)
+│    │    │    ├── twtpcon (tXXDController)
+│    │    │    ├── trccon (tXXDController)
+│    │    │    ├── trascon (tXXDController)
+│    │    │    └── fsm (FSM)
+│    │    └── multiplexer (Multiplexer)
+│    │         ├── choose_cmd (_CommandChooser)
+│    │         │    └── roundrobin_0 (RoundRobin) [Gen]
+│    │         ├── choose_req (_CommandChooser)
+│    │         │    └── roundrobin_0 (RoundRobin) [Gen]
+│    │         ├── _steerer_0 (_Steerer) [Gen]
+│    │         ├── trrdcon (tXXDController)
+│    │         ├── tfawcon (tFAWController)
+│    │         ├── tccdcon (tXXDController)
+│    │         ├── twtrcon (tXXDController)
+│    │         └── fsm (FSM)
+│    └── crossbar (LiteDRAMCrossbar)
+│         ├── litedramnativeportconverter_0 (LiteDRAMNativePortConverter) [Gen]
+│         │    └── converter (LiteDRAMNativePortUpConverter)
+│         │         ├── syncfifo_0 (SyncFIFO) [Gen]
+│         │         ├── fsm (FSM)
+│         │         ├── syncfifo_1 (SyncFIFO) [Gen]
+│         │         │    └── fifo (SyncFIFO)
+│         │         ├── strideconverter_0 (StrideConverter) [Gen]
+│         │         │    └── converter_0 (Converter) [Gen]
+│         │         │         └── _downconverter_0 (_DownConverter) [Gen]
+│         │         ├── strideconverter_1 (StrideConverter) [Gen]
+│         │         │    └── converter_0 (Converter) [Gen]
+│         │         │         └── _upconverter_0 (_UpConverter) [Gen]
+│         │         ├── syncfifo_2 (SyncFIFO) [Gen]
+│         │         │    └── fifo (SyncFIFO)
+│         │         └── syncfifo_3 (SyncFIFO) [Gen]
+│         │              └── buffer_0 (Buffer) [Gen]
+│         │                   ├── pipe_valid (PipeValid)
+│         │                   └── pipeline (Pipeline)
+│         ├── roundrobin_0 (RoundRobin) [Gen]
+│         ├── roundrobin_1 (RoundRobin) [Gen]
+│         ├── roundrobin_2 (RoundRobin) [Gen]
+│         └── roundrobin_3 (RoundRobin) [Gen]
+├── l2_cache (Cache)
+│    └── fsm (FSM)
+├── wishbone_bridge (LiteDRAMWishbone2Native)
+│    └── fsm (FSM)
+├── uncached_dram_bridge (LiteDRAMWishbone2Native)
+│    └── fsm (FSM)
+├── cpu_traffic (CourseCpuTrafficCounters)
+├── accelerator_irq (AcceleratorIRQ)
+│    └── ev (EventManager)
+│         └── eventsourcelevel_0 (EventSourceLevel) [Gen]
+├── csr_bridge (Wishbone2CSR)
+│    └── fsm (FSM)
+├── csr_bankarray (CSRBankArray)
+│    ├── csrbank_0 (CSRBank) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    └── csrstorage_0 (CSRStorage) [Gen]
+│    ├── csrbank_1 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    └── csrstatus_2 (CSRStatus) [Gen]
+│    ├── csrbank_2 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    └── csrstatus_0 (CSRStatus) [Gen]
+│    ├── sram_0 (SRAM) [Gen]
+│    ├── csrbank_3 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstorage_4 (CSRStorage) [Gen]
+│    │    └── csrstatus_0 (CSRStatus) [Gen]
+│    ├── csrbank_4 (CSRBank) [Gen]
+│    │    ├── csrstorage_0 (CSRStorage) [Gen]
+│    │    ├── csrstorage_1 (CSRStorage) [Gen]
+│    │    ├── csrstorage_2 (CSRStorage) [Gen]
+│    │    ├── csrstorage_3 (CSRStorage) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
+│    │    ├── csrstatus_2 (CSRStatus) [Gen]
+│    │    ├── csrstorage_4 (CSRStorage) [Gen]
+│    │    ├── csrstorage_5 (CSRStorage) [Gen]
+│    │    └── csrstatus_3 (CSRStatus) [Gen]
+│    └── csrbank_5 (CSRBank) [Gen]
+│         ├── csrstatus_0 (CSRStatus) [Gen]
+│         ├── csrstatus_1 (CSRStatus) [Gen]
+│         ├── csrstatus_2 (CSRStatus) [Gen]
+│         ├── csrstatus_3 (CSRStatus) [Gen]
+│         ├── csrstorage_0 (CSRStorage) [Gen]
+│         ├── csrstatus_4 (CSRStatus) [Gen]
+│         └── csrstatus_5 (CSRStatus) [Gen]
+├── csr_interconnect (InterconnectShared)
+├── [BB:litex_wishbone_csr_bridge]
+├── [BB:accelerator_shell]
+├── [BB:litex_descriptor_engine]
+└── [BB:student_mini_native_dma_bridge]
+Legend:
+  [Gen]: Auto-generated instance name.
+  [BB:NAME]: Blackbox instance (verilog Instance).
+
+INFO:SoC:--------------------------------------------------------------------------------
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libc'
+cp /home/soclab/src/litex/litex/soc/software/libc/picolibc-minimal.h /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libc/picolibc.h
+printf "#define FORMAT_DEFAULT_%s\n" "INTEGER" >> /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libc/picolibc.h
+printf "#define __IO_DEFAULT '%s'\n" "i" >> /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libc/picolibc.h
+rm -f -r /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/include/../picolibc_src
+cp -a /home/soclab/src/pythondata-software-picolibc/pythondata_software_picolibc/data /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/include/../picolibc_src
+if [ -d "/home/soclab/src/litex/litex/soc/software/libc/riscv" ]; then \
+	cp /home/soclab/src/litex/litex/soc/software/libc/riscv/* /mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/include/../picolibc_src/libc/machine/riscv/ ;\
+fi
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_ctype_ctype_.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_errno_errno.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_string_strchr.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_string_strncpy.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_string_strncmp.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_string_strnlen.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_fgetc.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_fputc.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_fputs.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_printf.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_puts.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_strtoul.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdlib_lldiv.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_memcpy-asm.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_memmove.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_memset.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_strcmp.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_strcpy.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_machine_riscv_strlen.o
+ CC       minimal__mnt_hotmodels_SOC_deliverables_p3-optimize_rtl_work-cpu-opt_08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e_soc_software_include_.._picolibc_src_libc_stdio_vfiprintf.o
+ AR       __libc_minimal.a
+ CC       _libc_minimal.a
+ AR       _libc_minimal.a
+cp __libc_minimal.a _libc_minimal.a
+ CC       libc-minimal.a
+ AR       libc-minimal.a
+cp _libc_minimal.a libc-minimal.a
+cp libc-minimal.a libc.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libc'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libcompiler_rt'
+ CC       umodsi3.o
+ CC       udivsi3.o
+ CC       divsi3.o
+ CC       modsi3.o
+ CC       comparesf2.o
+ CC       comparedf2.o
+/home/soclab/src/pythondata-software-compiler_rt/pythondata_software_compiler_rt/data/lib/builtins/comparedf2.c:85:1: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+   85 | FNALIAS(__cmpdf2, __ledf2);
+      | ^~~~~~~
+/home/soclab/src/pythondata-software-compiler_rt/pythondata_software_compiler_rt/data/lib/builtins/comparesf2.c:85:1: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+   85 | FNALIAS(__cmpsf2, __lesf2);
+      | ^~~~~~~
+ CC       negsf2.o
+ CC       negdf2.o
+ CC       addsf3.o
+ CC       subsf3.o
+ CC       mulsf3.o
+ CC       divsf3.o
+ CC       lshrdi3.o
+ CC       muldi3.o
+ CC       divdi3.o
+ CC       ashldi3.o
+ CC       ashrdi3.o
+ CC       udivmoddi4.o
+ CC       floatsisf.o
+ CC       floatunsisf.o
+ CC       fixsfsi.o
+ CC       fixdfdi.o
+ CC       fixunssfsi.o
+ CC       fixunsdfdi.o
+ CC       adddf3.o
+ CC       subdf3.o
+ CC       muldf3.o
+ CC       divdf3.o
+ CC       floatsidf.o
+ CC       floatunsidf.o
+ CC       floatdidf.o
+ CC       fixdfsi.o
+ CC       fixunsdfsi.o
+ CC       clzsi2.o
+ CC       ctzsi2.o
+ CC       udivdi3.o
+ CC       umoddi3.o
+ CC       moddi3.o
+ CC       ucmpdi2.o
+ CC       mulsi3.o
+ AR       libcompiler_rt.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libcompiler_rt'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libbase'
+ CC       crc16.o
+ CC       crc32.o
+ CC       console.o
+ CC       format.o
+ CC       system.o
+ CC       progress.o
+ CC       memtest.o
+ CC       uart.o
+ CC       spiflash.o
+ CC       i2c.o
+ CC       isr.o
+ CC       hyperram.o
+ AR       libbase.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libbase'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libfatfs'
+ CC       ffunicode.o
+ CC       ff.o
+ AR       libfatfs.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libfatfs'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitespi'
+ CC       spiflash.o
+ CC       spiram.o
+ AR       liblitespi.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitespi'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitedram'
+ CC       sdram.o
+ CC       bist.o
+ CC       sdram_dbg.o
+ CC       sdram_spd.o
+ CC       utils.o
+ CC       accessors.o
+ AR       liblitedram.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitedram'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libliteeth'
+ CC       udp.o
+ CC       tftp.o
+ CC       mdio.o
+ AR       libliteeth.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/libliteeth'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitesdcard'
+ CC       sdcard.o
+ CC       spisdcard.o
+ AR       liblitesdcard.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitesdcard'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitesata'
+ CC       sata.o
+ AR       liblitesata.a
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/liblitesata'
+make: Entering directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/bios'
+ CC       crt0.o
+ CC       boot-helper.o
+ CC       boot.o
+ CC       helpers.o
+ CC       cmd_bios.o
+ CC       cmd_mem.o
+ CC       cmd_boot.o
+ CC       cmd_i2c.o
+ CC       cmd_spiflash.o
+ CC       cmd_litedram.o
+ CC       cmd_liteeth.o
+ CC       cmd_litesdcard.o
+ CC       cmd_litesata.o
+ CC       sim_debug.o
+ CC       main.o
+ CC       complete.o
+ CC       readline.o
+make: *** No rule to make target 'student_mini_native_session.o', needed by 'bios.elf'.  Stop.
+make: *** Waiting for unfinished jobs....
+make: Leaving directory '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/bios'
+Traceback (most recent call last):
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 155, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 53, in main
+    build_child(args.build_child.resolve(), image_dir)
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 40, in build_child
+    build_soc(output_dir=work/'soc', run=False, cpu_b0=True, control_smoke=True,
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/overlay/integration/litex/soc.py", line 1632, in build_soc
+    builder.build(sim_config=sim_config, interactive=False, run=False)
+  File "/home/soclab/src/litex/litex/soc/integration/builder.py", line 392, in build
+    return self._build(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soclab/src/litex/litex/soc/integration/builder.py", line 448, in _build
+    self._generate_rom_software(compile_bios=use_bios)
+  File "/home/soclab/src/litex/litex/soc/integration/builder.py", line 358, in _generate_rom_software
+    subprocess.check_call(["make", f"-j{cpu_count}", "-C", dst_dir, "-f", makefile])
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['make', '-j2', '-C', '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e/soc/software/bios', '-f', '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/bios-opt/Makefile']' returned non-zero exit status 2.

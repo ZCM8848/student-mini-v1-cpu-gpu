@@ -1,0 +1,12 @@
+{"work": "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/08277f9d5e69bf21511d7e1fba97952c7f53fcc8b99c884ecd03a9348d8c764e", "stage": "WAITING_FOR_SERIAL_QUEUE"}
+Traceback (most recent call last):
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 155, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 149, in main
+    print(json.dumps(dict(work=str(work), complete=result.get('target_run_complete'),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 234, in dumps
+    return cls(
+           ^^^^
+TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'

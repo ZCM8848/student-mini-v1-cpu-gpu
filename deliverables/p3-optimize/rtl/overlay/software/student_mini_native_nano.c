@@ -1,0 +1,1 @@
+/home/casey/nano-run/sources/software/student_mini_native_nano.c
