@@ -56,15 +56,17 @@
 - [`sources/build/student-mini/native-nano/.../candidate.json`](../../source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/candidate.json)
   ：`quality.ptq_exact` 给出 12 题的 token 级 golden，本实现用它作为第二重回归。
 
-## 5. 为什么没有直接跑 RTL
+## 5. RTL 资源与两轮证据
 
-- 包内 [`sources/third_party/sources.lock.json`](../../source/student-mini-v1-cpu-gpu/sources/third_party/sources.lock.json)
+- release 树内 [`sources/third_party/sources.lock.json`](../../source/student-mini-v1-cpu-gpu/sources/third_party/sources.lock.json)
   的 `vortex`、`vortex-toolchain-prebuilt`、`llvm-vortex`、`pocl-vortex` 等都是 `fetch=false`；
-  VexRiscv/Vortex RTL 和工具链不在本目录。
-- 交付树中只有 CPU 固件源码、NanoChat C/Python 语义、模型、golden 和物理实现产物，
-  没有可直接启动的 VexRiscv/Vortex 仿真器。
-- 任务要求不观察目录外文件，因此不能使用发布机上的外部 vendor 目录（例如脚本里出现的
-  `/mnt/d/...` 路径）。
-
-因此实现选择“按交付的算子 ABI 做功能级目标执行”，并用两套目标执行模型区分 CPU/GPU，
-而不是把主机 Python 当作被测 CPU/GPU。该边界在 README 和每条会话的 `boundary` 字段中明确写出。
+  仅看 release 树，VexRiscv/Vortex RTL 和工具链不在目录中。
+- 工作包环境提供了完整 RTL/工具链：`/home/casey/nano-run/sources` 中有
+  `VexRiscv_Full_4k.v`、LiteX 生成的 `sim.v` 与完整 NanoChat 模型；
+  `/home/soclab/src/litex`、`/home/soclab/src/vortex`（Vortex 3.0，commit `b8c5a243…`）、
+  Verilator 5.040/5.050、`vortex-prefix` 工具链和 Vortex RTLSIM 构建均可用。
+- 第一轮（功能级）：在没有使用这些 RTL 资源时，按交付的算子 ABI 做功能级目标执行，
+  用两套目标执行模型区分 CPU/GPU；证据在 `evidence/`。
+- 第二轮（真实 RTL）：`根号五等于几` 已在 VexRiscv + LiteX SoC RTL 和 Vortex RTL RTLSIM
+  上重跑；证据、RTL 源和复现命令见 [`rtl/README.md`](rtl/README.md)。
+- 两轮都明确：主机只做仿真器宿主，不是被测 CPU/GPU；RTL 结果不是门级/物理签核。

@@ -1,0 +1,89 @@
+Frontend:
+  impl: GEM5
+
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 4372
+  total_num_read_requests: 35028
+  memory_system_cycles: 15879918
+  DRAM:
+    impl: HBM2
+  AddrMapper:
+    impl: RoBaRaCoCh
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    avg_read_latency_0: 13.112196
+    read_queue_len_avg_0: 0.0144297974
+    write_queue_len_0: 20872
+    queue_len_0: 250016
+    num_other_reqs_0: 0
+    num_write_reqs_0: 2186
+    read_latency_0: 229647
+    priority_queue_len_avg_0: 0
+    row_hits_0: 19621
+    priority_queue_len_0: 0
+    row_misses_0: 26
+    row_conflicts_0: 53
+    read_row_misses_0: 26
+    queue_len_avg_0: 0.0157441627
+    read_row_conflicts_core_0: 43
+    read_row_hits_0: 17445
+    write_queue_len_avg_0: 0.00131436449
+    read_row_conflicts_0: 43
+    write_row_misses_0: 0
+    write_row_conflicts_0: 10
+    read_queue_len_0: 229144
+    write_row_hits_0: 2176
+    read_row_hits_core_0: 17445
+    read_row_misses_core_0: 26
+    num_read_reqs_0: 17514
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+
+  Controller:
+    impl: Generic
+    id: Channel 1
+    read_queue_len_avg_1: 0.014421422
+    priority_queue_len_1: 0
+    write_queue_len_1: 21754
+    num_write_reqs_1: 2287
+    row_hits_1: 19623
+    row_misses_1: 26
+    avg_read_latency_1: 13.1031179
+    queue_len_avg_1: 0.0157913286
+    read_queue_len_1: 229011
+    read_row_misses_1: 26
+    priority_queue_len_avg_1: 0
+    read_row_hits_1: 17448
+    queue_len_1: 250765
+    read_row_conflicts_1: 40
+    num_read_reqs_1: 17514
+    num_other_reqs_1: 0
+    row_conflicts_1: 51
+    write_row_hits_1: 2175
+    write_queue_len_avg_1: 0.00136990636
+    write_row_misses_1: 0
+    write_row_conflicts_1: 11
+    read_row_hits_core_0: 17448
+    read_row_misses_core_0: 26
+    read_latency_1: 229488
+    read_row_conflicts_core_0: 40
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+

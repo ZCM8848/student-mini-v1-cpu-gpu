@@ -39,6 +39,23 @@ GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气�
 - CPU/GPU 的 token、逐 step final hidden 和 256 维 logits 仍完全一致；12 题回归仍为 24/24。
 - 证据在 `evidence/sqrt5/`（`answer.json`、`answer.md`、`session-cpu.json`、`session-gpu.json`）。
 
+### 提问 2 的真实 RTL / RTLSIM 重跑
+
+同一问题已在真实目标 RTL 上重跑（不再使用功能级目标模型）：
+
+```text
+CPU：VexRiscv RV32IM RTL + LiteX SoC RTL（Verilator 5.040）
+     [67,69,84,97,90,56,71,51,82,8,4] -> 我无法获知实时天气。
+     cycles=11080339 instructions=7156935 p1/p2/p3=1/10/38
+GPU：Vortex RTL RTLSIM（Verilator 5.050，1 core / 2 warps / 4 threads）
+     [67,69,84,97,90,56,71,51,82,8,4] -> 我无法获知实时天气。
+     cycles=15876194 instructions=1604086 IPC=0.101
+```
+
+两平台 token、逐 step BF16 hidden 与 256 维 logits 全部逐位相同。CPU 是 VexRiscv + SoC
+RTL 仿真，GPU 是 `VORTEX_DRIVER=rtlsim` 的 Vortex RTL 仿真；均不是门级/物理签核。
+完整证据、RTL 源绑定和复现命令见 [`rtl/README.md`](rtl/README.md)。
+
 ## 项目观察
 
 工作区中的发布树是 `source/student-mini-v1-cpu-gpu`。项目是 `student-mini-v1` 的
@@ -59,10 +76,10 @@ GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气�
 
 ## 实现
 
-包内没有 VexRiscv/Vortex RTL：`sources/third_party/sources.lock.json` 中
-`vortex`、`vortex-toolchain-prebuilt` 等条目都是 `fetch=false`，且任务不允许访问目录外，
-因此无法在本目录内启动真实 RTL 仿真。本实现严格按交付包定义的 **CPU/GPU 算子 ABI**
-做功能级目标执行：
+release 树本身没有 VexRiscv/Vortex RTL：`sources/third_party/sources.lock.json` 中
+`vortex`、`vortex-toolchain-prebuilt` 等条目都是 `fetch=false`。工作包环境另外提供了完整
+RTL 与工具链，因此真实 RTL/RTLSIM 追加运行记录在 [`rtl/README.md`](rtl/README.md)。
+下面描述的是第一轮功能级实现，按交付包定义的 **CPU/GPU 算子 ABI** 做目标执行：
 
 - `nanochat/numeric.py`：逐位复现 `operator_scalar.c` 的 binary32/BF16 舍入、
   Q5.11 饱和、Q22→INT8 RNE、`numeric_luts.h` 的 exp/SiLU 表。
@@ -76,7 +93,8 @@ GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气�
   作为标量控制执行，避免浮点重结合。
 - 主机 x86 只做 Python 解释和证据落盘；不使用本机 GPU、CUDA、OpenCL、NumPy 或 SIMD。
 
-这不是 RTL/门级/物理签核结果；它的证据等级是“目标算子 ABI 的功能级执行”。
+上面的功能级实现不是 RTL/门级/物理签核结果；它的证据等级是“目标算子 ABI 的功能级执行”。
+同一问题的真实 RTL/RTLSIM 结果见 [`rtl/README.md`](rtl/README.md)。
 
 ## 目录
 
@@ -84,7 +102,7 @@ GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气�
 deliverables/ask-1plus1-cpu-gpu/
 ├── README.md
 ├── OBSERVATION.md
-├── run_ask.py                 # 入口：回归 + 提问 + 证据
+├── run_ask.py                 # 功能级入口：回归 + 提问 + 证据
 ├── nanochat/
 │   ├── checkpoint.py          # stdlib NPZ/NPY 加载与 SHA 绑定
 │   ├── numeric.py             # 位精确数值合同与 LUT
@@ -92,18 +110,28 @@ deliverables/ask-1plus1-cpu-gpu/
 │   ├── model.py               # 自回归部署循环
 │   ├── cpu_vexriscv.py        # CPU 目标模型
 │   └── gpu_vortex.py          # GPU 目标模型
-└── evidence/
-    ├── answer.json            # 1+1 结论、成员检查、逐 step 位级一致性
-    ├── answer.md              # 1+1 人类可读结论
-    ├── session-cpu.json       # 1+1 CPU 完整会话
-    ├── session-gpu.json       # 1+1 GPU 完整会话
-    ├── regression.json        # 12 题 × CPU/GPU 的 24 条回归
-    └── sqrt5/                 # 追加提问：根号五等于几
-        ├── answer.json
-        ├── answer.md
-        ├── session-cpu.json
-        ├── session-gpu.json
-        └── regression.json
+├── evidence/
+│   ├── answer.json            # 1+1 结论、成员检查、逐 step 位级一致性
+│   ├── answer.md              # 1+1 人类可读结论
+│   ├── session-cpu.json       # 1+1 CPU 完整会话
+│   ├── session-gpu.json       # 1+1 GPU 完整会话
+│   ├── regression.json        # 12 题 × CPU/GPU 的 24 条回归
+│   └── sqrt5/                 # 追加提问：根号五等于几（功能级）
+│       ├── answer.json
+│       ├── answer.md
+│       ├── session-cpu.json
+│       ├── session-gpu.json
+│       └── regression.json
+└── rtl/                       # 真实 RTL / RTLSIM 追加运行
+    ├── README.md
+    ├── image-sqrt5/           # 9-token 输入镜像与 header
+    ├── rtl-src/               # VexRiscv RTL、LiteX sim.v、init 文件
+    ├── evidence/              # cpu-rtl.json / gpu-rtlsim.json / comparison.json
+    ├── run_cpu_rtl.py
+    ├── prepare_gpu_rtlsim.py
+    ├── extract_cpu.py
+    ├── extract_gpu.py
+    └── gpu-rtlsim/            # native_nano 构建、RTLSIM 日志
 ```
 
 ## 复现

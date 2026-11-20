@@ -1,0 +1,38 @@
+{
+  "cpu": "evidence/cpu-rtl.json",
+  "gpu": "evidence/gpu-rtlsim.json",
+  "tokens_equal": true,
+  "text_equal": true,
+  "step_count_equal": true,
+  "final_hidden_bf16_equal": true,
+  "logits_bf16_equal": true,
+  "bitwise_equal": true,
+  "cpu_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "gpu_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "cpu_cycles": 11080339,
+  "gpu_cycles": 15876194
+}
