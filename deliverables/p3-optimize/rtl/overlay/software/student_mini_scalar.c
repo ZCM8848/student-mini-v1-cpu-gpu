@@ -1,1 +1,0 @@
-/home/casey/nano-run/sources/software/student_mini_scalar.c

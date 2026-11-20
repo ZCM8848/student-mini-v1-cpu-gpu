@@ -1,1 +1,0 @@
-/home/casey/nano-run/sources/integration/litex/native_nano_bios/student_mini_native_session.c

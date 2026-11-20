@@ -2,3 +2,10 @@
 rtl/build/
 synth/build/
 synth/orfs/work/
+# overlay tree: symlinks to the nano-run work-package env + generated source
+# (regenerable via tools/build_optimized_nano_source.py + setup overlay)
+rtl/overlay/
+# real-SoC run work dir
+rtl/work-cpu-opt/
+# bios-opt session.c is a symlink to nano-run
+rtl/bios-opt/student_mini_native_session.c
