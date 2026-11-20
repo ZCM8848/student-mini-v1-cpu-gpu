@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "checkpoint_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "numeric_lut_header_sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17",
+  "questions": [
+    {
+      "question": "1+1等于几",
+      "tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "text": "等于二。",
+      "p3_calls": 26,
+      "vectors_captured": 26
+    },
+    {
+      "question": "根号五等于几",
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "p3_calls": 38,
+      "vectors_captured": 38
+    }
+  ],
+  "total_vectors": 64
+}

@@ -1,0 +1,54 @@
+# P3 算子极限优化（CPU / VexRiscv RV32IM）
+
+本目录对运行在 **CPU（VexRiscv RV32IM，4 KiB I/D cache，100 MHz）** 上的 **P3 算子**
+（NanoChat MoE 专家算子 `mini_native_scalar_expert` = gate/up/SiLU/down 的 W8A8 INT8 链）
+进行算法 + 电路的极限优化，验证无时序违例，并把成果体现在问答响应时间上。
+
+`source/` 全程只读，未做任何修改；所有产物只写入本目录。
+
+## 目录
+
+```
+p3-optimize/
+├── README.md              # 本文件：目标、方法、结论
+├── analysis/              # P3 热点与可优化点分析
+├── firmware/              # 基线与优化版 P3 固件（RV32IM 裸机 C）
+├── vectors/               # 真实 P3 I/O 测试向量（从功能模型捕获）
+├── tools/                 # 向量提取器、评估脚本
+├── rtl/                   # VexRiscv RTL（基线/优化副本）+ Verilator testbench
+├── synth/                 # OpenROAD 综合 + 时序签核（SKY130HD, 100 MHz）
+├── evidence/              # 周期日志、输出比对、时序报告、端到端结果
+└── reproduce.sh           # 一键复现
+```
+
+## 结论（摘要）
+
+详见 `evidence/SUMMARY.md`。
+
+- **算法优化**（`firmware/expert_algo.c`，bit-exact）：hoist 缩放验证/计算 +
+  q5.11 特化为移位（消除 32 次 64 位除法）+ q22 参数预计算 + 循环展开。
+  P3 单次 48,745 → 13,188 周期（**↓73.0%**）。
+- **电路优化**（`synth/p3_dot4.v` + `firmware/expert_circuit.c`）：CPU 紧耦合
+  INT8 4 路点积计算寄存器（无 DMA，CPU 驱动）。P3 单次再降到 12,193 周期
+  （**vs baseline ↓75.0%**）。
+- **时序**：dot4 在 SKY130HD 100 MHz 下综合级 WNS **+3.09 ns**；布线后含寄生 STA
+  WNS **+0.26 ns**（均 MET，无违例）。
+- **完整物理设计**（前端+后端）：ORFS/yosys 综合 + OpenROAD 全后端（floorplan→PDN→
+  place→CTS→route→filler→寄生提取→STA→DEF/GDS），detailed_route **0 DRC 违例**，
+  产出 `evidence/phys/{p3_dot4.gds, .def, .spef}`。
+- **端到端**（直接测量，同一 VexRiscv RTL，仅换 P3 固件）：`根号五等于几`
+  全生成 11,692,763 → 10,087,108 周期 = **116.93 → 100.87 ms（↓13.7%）**，
+  输出 token 位级一致。standalone 基线与真实 LiteX RTL 基线（11,080,339）差 5.5%。
+
+## 边界
+
+- 周期测量在真实 VexRiscv RV32IM RTL（Verilator 5.040）上，单 hart、单周期 Wishbone SRAM；
+  p3_dot4 由 `rtl/tb.cpp` 按 `synth/p3_dot4.v` 行为精确建模（组合读 + 寄存器写）。
+- 物理设计：前端 ORFS+yosys 0.69 综合，后端自定义 OpenROAD 脚本（`synth/orfs/backend.tcl`）
+  全流程 floorplan→PDN→place→CTS→route→filler→寄生提取→STA→DEF/GDS；SKY130HD 100 MHz；
+  detailed_route 0 DRC 违例；布线后含寄生 STA setup +0.26 ns（MET）。物理对象为优化后新增的
+  dot4 电路（VexRiscv 核心沿用 source/ 已签核物理实现，未改）。
+- 端到端为**直接测量**（同一 standalone RTL，仅 P3 固件不同，其余阶段用源树原码）；
+  standalone 基线与真实 LiteX RTL 基线差 5.5%，方向一致。
+- 不涉及 route A 专用加速器。
+- 不是 sign-off 级 antenna/金属密度全检；不是功耗签核。

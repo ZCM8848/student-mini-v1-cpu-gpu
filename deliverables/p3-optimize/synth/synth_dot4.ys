@@ -1,0 +1,7 @@
+# yosys: synthesise p3_dot4.v to SKY130HD gate netlist.
+read_verilog ../synth/p3_dot4.v
+synth -flatten
+dfflibmap -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+stat
+write_verilog build/p3_dot4_synth.v

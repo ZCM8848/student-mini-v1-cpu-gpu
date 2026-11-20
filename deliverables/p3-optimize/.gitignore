@@ -1,0 +1,4 @@
+# build artifacts (regenerable via reproduce.sh / make)
+rtl/build/
+synth/build/
+synth/orfs/work/

@@ -1,0 +1,2 @@
+call idx=0 cycles=11692763 pass=0
+SUMMARY calls=1 passed=0 total_expert_cycles=11692763 final_result=9729 end_cycle=11715625
