@@ -1,9 +1,10 @@
-# 1+1等于几 — CPU / GPU 目标模型会话
+# 1+1等于几 — CPU / GPU 功能级目标模型会话
 
 - 问题：`1+1等于几`
 - 提示 token：`[1, 2, 7, 6, 7, 92, 16, 27, 3]`
 - CPU（vexriscv-rv32im-functional）：`[92, 16, 15, 8, 4]` → **等于二。**
 - GPU（vortex-simx-functional）：`[92, 16, 15, 8, 4]` → **等于二。**
+- 本问题没有真实 RTL/RTLSIM 轮；本文件仅记录功能级会话。
 - 两平台 token 一致：`True`
 - 两平台逐 step hidden/logits 位级一致：`True`
 - 冻结 12 题回归：`24/24` 通过

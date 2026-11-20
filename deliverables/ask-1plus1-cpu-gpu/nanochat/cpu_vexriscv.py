@@ -5,6 +5,9 @@ defined by ``student_mini_native_nano.c``.  It owns the INT8 weights and runs
 every operator in program order with explicit binary32 rounding and the frozen
 Q-format/LUT primitives.  It is not an RTL or gate-level simulation, and it
 does not use host SIMD, NumPy, CUDA or threads.
+
+The separate real-RTL run (VexRiscv RTL + LiteX SoC RTL, Verilator) is under
+``rtl/`` and is not produced by this module.
 """
 from __future__ import annotations
 
@@ -57,7 +60,10 @@ class VexRiscvBackend(TargetBackend):
             "cache_profile_kib": 4,
             "nominal_clock_hz": 100_000_000,
             "host_acceleration": "none (scalar Python interpreter of the target ABI)",
-            "evidence_level": "functional operator-ABI execution; not RTL/gate/physical sign-off",
+            "evidence_level": (
+                "functional operator-ABI execution; not RTL/gate/physical sign-off; "
+                "separate real-RTL/RTLSIM evidence for 根号五等于几 is under rtl/"
+            ),
         }
 
     def stats(self) -> dict[str, Any]:

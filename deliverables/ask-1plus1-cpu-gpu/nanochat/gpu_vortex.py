@@ -9,7 +9,8 @@ reassociation is introduced.  Matmuls, embedding, RoPE, attention numerator
 lanes, expert rows, residual vectors and the LM-head argmax are lane-parallel.
 
 No CUDA, OpenCL, host GPU or host SIMD is used: this is the functional device
-model, not a claim of RTL/physical execution.
+model, not a claim of RTL/physical execution.  The separate real Vortex RTL
+RTLSIM run is under ``rtl/`` and is not produced by this module.
 """
 from __future__ import annotations
 
@@ -82,7 +83,10 @@ class VortexSimXBackend(TargetBackend):
             "functional_backend": "simx",
             "performance_backend": "rtlsim (not used by this functional session)",
             "host_acceleration": "none (Python SIMT model; no CUDA/OpenCL/host GPU)",
-            "evidence_level": "functional operator-ABI execution; not RTL/gate/physical sign-off",
+            "evidence_level": (
+                "functional operator-ABI execution; not RTL/gate/physical sign-off; "
+                "separate real-RTL/RTLSIM evidence for 根号五等于几 is under rtl/"
+            ),
         }
 
     def stats(self) -> dict[str, Any]:

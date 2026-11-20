@@ -1,13 +1,15 @@
-# student-mini-v1 CPU / GPU 目标模型提问记录
+# student-mini-v1 CPU / GPU 提问与真实 RTL 重跑记录
 
-本交付用同一份 NanoChat 权重和同一套 CPU/GPU 目标模型回答了两个问题：
-`1+1等于几` 与追加的 `根号五等于几`。
+本交付用同一份 NanoChat 权重，先以 CPU/GPU **功能级目标模型**回答了两个问题：
+`1+1等于几` 与追加的 `根号五等于几`；其中 `根号五等于几` 又在
+**真实 VexRiscv RTL / Vortex RTL RTLSIM** 上重跑。两条证据链分开保存，互不冒充。
 
 ## 结论
 
-### 提问 1：1+1等于几
+### 提问 1：1+1等于几（功能级目标模型）
 
-在交付包的 **CPU（VexRiscv RV32IM）** 和 **GPU（Vortex，1 core / 2 warps / 4 threads，SimX）**
+在交付包的 **CPU（VexRiscv RV32IM 功能模型）** 和
+**GPU（Vortex，1 core / 2 warps / 4 threads，SimX 功能模型）**
 两个目标执行模型上，完整运行 student-mini-v1 NanoChat 的逐 token 自回归推理：
 
 ```text
@@ -20,10 +22,11 @@ GPU：[92, 16, 15, 8, 4] -> 等于二。
 - 交付包冻结的 12 题 × CPU/GPU 回归：**24/24 token 与文本一致**。
 - 该问题逐字不在训练集、验证集、测试集或 12 个冻结会话中；`runtime_answer_lookup=false`，
   实际执行了 5 步真实自回归生成（P1 1 次、P2 4 次、P3 26 次）。
+- 本问题**没有**真实 RTL/RTLSIM 轮；证据仅到功能级。
 
-### 提问 2：根号五等于几
+### 提问 2：根号五等于几（功能级目标模型）
 
-同一 LLM、同一 CPU/GPU 目标模型、同一检查点，追加提问 `根号五等于几`：
+同一 LLM、同一 CPU/GPU 功能级目标模型、同一检查点，追加提问 `根号五等于几`：
 
 ```text
 问题：根号五等于几
@@ -37,11 +40,11 @@ GPU：[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4] -> 我无法获知实时天气�
   **天气回退句**，不是数学答案。
 - 数学上 `√5 ≈ 2.2360679…`，但这不是该 LLM 的输出；本记录不把外部算术结论冒充为模型回答。
 - CPU/GPU 的 token、逐 step final hidden 和 256 维 logits 仍完全一致；12 题回归仍为 24/24。
-- 证据在 `evidence/sqrt5/`（`answer.json`、`answer.md`、`session-cpu.json`、`session-gpu.json`）。
+- 功能级证据在 `evidence/sqrt5/`；同一问题的真实 RTL/RTLSIM 证据在 `rtl/`。
 
 ### 提问 2 的真实 RTL / RTLSIM 重跑
 
-同一问题已在真实目标 RTL 上重跑（不再使用功能级目标模型）：
+同一问题另用真实目标 RTL 重跑（与上面的功能级会话并行保存，不互相替代）：
 
 ```text
 CPU：VexRiscv RV32IM RTL + LiteX SoC RTL（Verilator 5.040）
@@ -64,7 +67,7 @@ RTL 仿真，GPU 是 `VORTEX_DRIVER=rtlsim` 的 Vortex RTL 仿真；均不是门
 | 项目 | 交付定义 |
 |---|---|
 | CPU | VexRiscv RV32IM，单 hart，4 KiB cache profile |
-| GPU | Vortex，1 core，2 warps，4 threads，无 L2，功能后端 SimX |
+| GPU | Vortex，1 core，2 warps，4 threads，无 L2；功能后端 SimX，真实 RTL 轮使用 RTLSIM |
 | LLM | NanoChat：1 layer、hidden=16、1 head、2 路由专家（激活 1）+1 共享专家、11,344 参数、字符表 106（容量 256）、context=32、最多 12 token |
 | 冻结会话 | `data/nano/sessions.json`：12 个测试问题 × CPU/GPU |
 | 权重 | `sources/build/student-mini/native-nano/.../ptq.npz`，SHA-256 `809472c0…` |
@@ -72,7 +75,7 @@ RTL 仿真，GPU 是 `VORTEX_DRIVER=rtlsim` 的 Vortex RTL 仿真；均不是门
 | 加速器 | route A 的专用加速器，**本任务明确不涉及**，本交付不读取其 baseline/会话 |
 
 `release.json` 的总体状态是 `PARTIAL_NOT_RELEASED`（资源限制与一小时目标未过），
-这不影响本任务；本交付只回答问题，不声称完整发布包或物理签核。
+这不影响本任务；本交付只回答这两个问题，不声称完整发布包或物理签核。
 
 ## 实现
 
@@ -93,7 +96,7 @@ RTL 与工具链，因此真实 RTL/RTLSIM 追加运行记录在 [`rtl/README.md
   作为标量控制执行，避免浮点重结合。
 - 主机 x86 只做 Python 解释和证据落盘；不使用本机 GPU、CUDA、OpenCL、NumPy 或 SIMD。
 
-上面的功能级实现不是 RTL/门级/物理签核结果；它的证据等级是“目标算子 ABI 的功能级执行”。
+功能级部分不是 RTL/门级/物理签核；它的证据等级是“目标算子 ABI 的功能级执行”。
 同一问题的真实 RTL/RTLSIM 结果见 [`rtl/README.md`](rtl/README.md)。
 
 ## 目录
@@ -111,6 +114,7 @@ deliverables/ask-1plus1-cpu-gpu/
 │   ├── cpu_vexriscv.py        # CPU 目标模型
 │   └── gpu_vortex.py          # GPU 目标模型
 ├── evidence/
+│   ├── README.md              # 证据层级：功能级 vs 真实 RTL
 │   ├── answer.json            # 1+1 结论、成员检查、逐 step 位级一致性
 │   ├── answer.md              # 1+1 人类可读结论
 │   ├── session-cpu.json       # 1+1 CPU 完整会话
@@ -136,6 +140,8 @@ deliverables/ask-1plus1-cpu-gpu/
 
 ## 复现
 
+### 功能级
+
 只依赖 Python 3 标准库，无网络、无 NumPy：
 
 ```bash
@@ -151,18 +157,39 @@ python3 run_ask.py --question '根号五等于几' --out evidence/sqrt5
 - `inputs.json`、`numeric_luts.h` 的 SHA-256 写入每条会话证据；
 - `data/nano/sessions.json` 的 12 题 golden token 与文本。
 
+### 真实 RTL / RTLSIM
+
+`根号五等于几` 的 CPU VexRiscv RTL 和 GPU Vortex RTLSIM 复现命令、依赖路径、
+`OCL_ICD_VENDORS` 注意事项见 [`rtl/README.md`](rtl/README.md)。
+
 ## 证据
+
+### 功能级
 
 - 1+1：CPU 与 GPU 的答案均为 `[92, 16, 15, 8, 4]` → `等于二。`
 - 1+1：CPU/GPU 的 5 个 step 的 `final_hidden_bf16` 与 `logits_bf16` 全部相等。
 - 根号五：CPU/GPU 均为 `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]` → `我无法获知实时天气。`
   （11 步生成；`根/号/五` 编码为 UNK，模型没有开方域）。
-- 两题回归均为 `24/24`；`platforms_equal=true`，`bitwise_parity=true`。
+- 功能级两题回归均为 `24/24`；`platforms_equal=true`，`bitwise_parity=true`。
 - 1+1 逐字不在 train/validation/test/frozen_sessions 中，排除答案查表。
-- 证据只写到本目录，`source/` 未做任何修改。
+- 每条功能级 `answer.json` / `session-*.json` 都有 `rtl_evidence` 字段；根号五为
+  `available=true`，1+1 为 `available=false`，不再把两者混为一谈。
+
+### 真实 RTL / RTLSIM
+
+- 根号五：CPU VexRiscv RTL cycles `11,080,339`、instrs `7,156,935`；GPU Vortex RTLSIM
+  cycles `15,876,194`、instrs `1,604,086`、IPC `0.101`。
+- 两平台 token、BF16 hidden、256 维 logits 逐位相等；见
+  [`rtl/evidence/comparison.json`](rtl/evidence/comparison.json)。
+- 具体 RTL 源、SHA 绑定、日志和复现命令见 [`rtl/README.md`](rtl/README.md)。
+
+最终证据文件只写到本目录，`source/` 未做任何修改。
 
 ## 边界
 
-- **不是** VexRiscv/Vortex RTL、门级、物理、功耗或时序签核。
-- **不是** 在本机真实 CPU/GPU 上运行；本机只是解释器，未使用 GPU 加速。
+- **功能级**证据（`evidence/`）不是 RTL/门级/物理/功耗/时序签核；它只是目标算子 ABI 的功能模型。
+- **真实 RTL**证据（`rtl/`）是 VexRiscv + LiteX SoC RTL 和 Vortex RTL RTLSIM；仍**不是**
+  门级网表、物理实现、功耗或时序签核。
+- 两轮都**不是**在本机真实 CPU/GPU 上运行；主机只是仿真器宿主，未使用本机 GPU 加速。
 - 数值语义、权重、tokenizer、LUT 和冻结 golden 均来自交付树；没有外部模型或在线服务。
+- `release.json` 的 `PARTIAL_NOT_RELEASED` 状态不变；本交付不声称完整发布包。

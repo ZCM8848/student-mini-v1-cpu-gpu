@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-19T17:29:50.054328+00:00",
+  "generated_at": "2026-11-20T00:27:56.318254+00:00",
   "question": "根号五等于几",
   "prompt_tokens": [
     1,
@@ -114,6 +114,14 @@
       "logits_bf16": true
     }
   ],
+  "rtl_evidence": {
+    "available": true,
+    "kind": "real RTL / RTLSIM",
+    "comparison": "rtl/evidence/comparison.json",
+    "cpu": "rtl/evidence/cpu-rtl.json",
+    "gpu": "rtl/evidence/gpu-rtlsim.json",
+    "summary": "CPU VexRiscv RV32IM RTL + LiteX SoC RTL (Verilator); GPU Vortex RTL RTLSIM (1 core / 2 warps / 4 threads); both produce the same tokens and bitwise-identical hidden/logits"
+  },
   "question_membership": {
     "train": false,
     "validation": false,
@@ -123,6 +131,8 @@
   "runtime_answer_lookup": false,
   "regression": {
     "schema_version": 1,
+    "level": "functional-target-model",
+    "note": "Functional CPU/GPU target-model regression only; it is not RTL. The separate real-RTL/RTLSIM run is for `根号五等于几` under rtl/.",
     "source": "source/student-mini-v1-cpu-gpu/data/nano/sessions.json",
     "source_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
     "cases": [
@@ -779,5 +789,5 @@
     "numeric_lut_header": "source/student-mini-v1-cpu-gpu/sources/software/include/numeric_luts.h",
     "numeric_lut_header_sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17"
   },
-  "boundary": "Functional target-model execution at the delivered CPU/GPU operator ABI. No host GPU/CUDA/OpenCL is used. Not RTL/gate/physical sign-off."
+  "boundary": "Functional target-model session at the delivered CPU/GPU operator ABI. This artifact is not RTL. The same `根号五等于几` question has separate real VexRiscv RTL / Vortex RTLSIM evidence under `rtl/`; that RTL evidence is not gate-level/physical sign-off. No host GPU/CUDA/OpenCL."
 }

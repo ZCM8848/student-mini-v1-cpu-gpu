@@ -1,5 +1,7 @@
 {
   "schema_version": 1,
+  "level": "functional-target-model",
+  "note": "Functional CPU/GPU target-model regression only; it is not RTL. The separate real-RTL/RTLSIM run is for `根号五等于几` under rtl/.",
   "source": "source/student-mini-v1-cpu-gpu/data/nano/sessions.json",
   "source_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
   "cases": [

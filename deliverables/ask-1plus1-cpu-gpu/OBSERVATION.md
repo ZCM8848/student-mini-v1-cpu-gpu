@@ -1,7 +1,8 @@
 # 项目观察记录
 
-观察范围严格限制在 `/mnt/hotmodels/SOC` 内；`source/` 只读，未创建、修改或删除其中任何文件。
-以下路径均相对于交付包目录 `deliverables/ask-1plus1-cpu-gpu/`。
+第一轮观察、代码与产出严格限制在 `/mnt/hotmodels/SOC` 内；`source/` 只读，未创建、修改或删除其中任何文件。
+第二轮真实 RTL/RTLSIM 使用工作包提供的 `/home/casey/nano-run/sources`、`/home/soclab` 工具链与
+RTL 源，最终证据文件仍只写入本交付目录。以下路径均相对于交付包目录 `deliverables/ask-1plus1-cpu-gpu/`。
 
 ## 1. 交付身份与路线
 
@@ -36,7 +37,8 @@
 - 本次问题 `1+1等于几` 逐字不在 `inputs.json` 的 train/validation/test 中，也不在冻结会话中；
   因此必须真实生成，不能查表。
 - 追加问题 `根号五等于几`：字符表没有 `根`、`号`、`五`，三个字都编码为 `UNK=5`；
-  模型的实际回答是训练域中的天气回退句，详见 `README.md` 与 `evidence/sqrt5/`。
+  功能级模型的实际回答是训练域中的天气回退句，详见 `README.md` 与 `evidence/sqrt5/`。
+  同一问题也已在真实 VexRiscv RTL 和 Vortex RTLSIM 上重跑，见 `rtl/README.md`。
 
 ## 4. 数值与固件合同
 

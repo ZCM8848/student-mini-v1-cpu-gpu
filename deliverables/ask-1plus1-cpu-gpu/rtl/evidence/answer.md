@@ -7,5 +7,6 @@
 - 模型没有开方域，`根/号/五` 都编码为 UNK=5；输出是天气回退，不是 `√5` 的数学答案。
 - 完整数据：[`cpu-rtl.json`](cpu-rtl.json)、[`gpu-rtlsim.json`](gpu-rtlsim.json)、
   [`comparison.json`](comparison.json)。
+- 功能级会话在 [`../../evidence/sqrt5/`](../../evidence/sqrt5/)；本目录的 RTL 证据与它并行保存。
 
 这是 RTL 仿真证据，不是门级/物理签核。

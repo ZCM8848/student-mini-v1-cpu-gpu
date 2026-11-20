@@ -12,7 +12,7 @@
     "cache_profile_kib": 4,
     "nominal_clock_hz": 100000000,
     "host_acceleration": "none (scalar Python interpreter of the target ABI)",
-    "evidence_level": "functional operator-ABI execution; not RTL/gate/physical sign-off"
+    "evidence_level": "functional operator-ABI execution; not RTL/gate/physical sign-off; separate real-RTL/RTLSIM evidence for 根号五等于几 is under rtl/"
   },
   "question": "1+1等于几",
   "prompt_tokens": [
@@ -40,7 +40,7 @@
   "p1_calls": 1,
   "p2_calls": 4,
   "p3_calls": 26,
-  "wall_seconds_host": 0.032299,
+  "wall_seconds_host": 0.033298,
   "steps": [
     {
       "step": 0,
@@ -1633,6 +1633,10 @@
     "weight_bytes_read": 51056,
     "operator_calls": 383
   },
+  "rtl_evidence": {
+    "available": false,
+    "note": "No real-RTL/RTLSIM run for this question in this deliverable."
+  },
   "bindings": {
     "checkpoint": "source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz",
     "checkpoint_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
@@ -1642,5 +1646,5 @@
     "numeric_lut_header": "source/student-mini-v1-cpu-gpu/sources/software/include/numeric_luts.h",
     "numeric_lut_header_sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17"
   },
-  "boundary": "Functional execution on the delivered CPU/GPU operator ABI. Not RTL, gate-level, physical or power sign-off."
+  "boundary": "Functional target-model session at the delivered CPU/GPU operator ABI. This artifact is not RTL. No real-RTL/RTLSIM run was made for this question; the separate `根号五等于几` RTL run is under `rtl/`. Not gate-level/physical sign-off; no host GPU/CUDA/OpenCL."
 }

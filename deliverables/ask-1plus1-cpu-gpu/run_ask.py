@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Ask the delivered student-mini-v1 Nano LLM "1+1等于几" on CPU and GPU.
 
-The two platform models are functional target models of the delivered
-student-mini-v1 CPU (VexRiscv RV32IM) and GPU (Vortex, 1 core / 2 warps /
-4 threads, SimX).  The x86 host only runs the interpreter and writes evidence;
-it is not the platform under test and it does not use CUDA/OpenCL.
+This producer writes the **functional** target-model evidence (software models of
+the VexRiscv scalar and Vortex SIMT operator ABI).  It is not the real-RTL run;
+the real VexRiscv RTL / Vortex RTLSIM evidence for `根号五等于几` is produced by
+the separate scripts under `rtl/` and recorded in `rtl/evidence/`.
+
+The x86 host only runs the interpreters and writes evidence; it is not the
+platform under test and it does not use CUDA/OpenCL.
 
 Usage:
     python3 run_ask.py                 # regression + the requested question
@@ -43,6 +46,20 @@ SESSIONS_JSON = SOURCE / "data/nano/sessions.json"
 LUT_HEADER = SOURCE / "sources/software/include/numeric_luts.h"
 DEFAULT_QUESTION = "1+1等于几"
 PLATFORMS = ("cpu", "gpu")
+RTL_RUNS = {
+    "根号五等于几": {
+        "available": True,
+        "kind": "real RTL / RTLSIM",
+        "comparison": "rtl/evidence/comparison.json",
+        "cpu": "rtl/evidence/cpu-rtl.json",
+        "gpu": "rtl/evidence/gpu-rtlsim.json",
+        "summary": (
+            "CPU VexRiscv RV32IM RTL + LiteX SoC RTL (Verilator); "
+            "GPU Vortex RTL RTLSIM (1 core / 2 warps / 4 threads); "
+            "both produce the same tokens and bitwise-identical hidden/logits"
+        ),
+    }
+}
 
 
 def _sha(path: Path) -> str:
@@ -100,6 +117,11 @@ def run_regression(
     }
     return {
         "schema_version": 1,
+        "level": "functional-target-model",
+        "note": (
+            "Functional CPU/GPU target-model regression only; it is not RTL. "
+            "The separate real-RTL/RTLSIM run is for `根号五等于几` under rtl/."
+        ),
         "source": str(SESSIONS_JSON.relative_to(ROOT)),
         "source_sha256": _sha(SESSIONS_JSON),
         "cases": rows,
@@ -111,6 +133,32 @@ def run_regression(
             "cross_platform_token_equal": all(cross_platform.values()),
         },
     }
+
+
+def rtl_evidence(question: str) -> dict:
+    return RTL_RUNS.get(
+        question,
+        {
+            "available": False,
+            "note": "No real-RTL/RTLSIM run for this question in this deliverable.",
+        },
+    )
+
+
+def boundary_for(question: str) -> str:
+    if rtl_evidence(question).get("available"):
+        return (
+            "Functional target-model session at the delivered CPU/GPU operator ABI. "
+            "This artifact is not RTL. The same `根号五等于几` question has separate "
+            "real VexRiscv RTL / Vortex RTLSIM evidence under `rtl/`; that RTL evidence "
+            "is not gate-level/physical sign-off. No host GPU/CUDA/OpenCL."
+        )
+    return (
+        "Functional target-model session at the delivered CPU/GPU operator ABI. "
+        "This artifact is not RTL. No real-RTL/RTLSIM run was made for this question; "
+        "the separate `根号五等于几` RTL run is under `rtl/`. "
+        "Not gate-level/physical sign-off; no host GPU/CUDA/OpenCL."
+    )
 
 
 def session_payload(
@@ -140,6 +188,7 @@ def session_payload(
         "wall_seconds_host": round(result.wall_seconds, 6),
         "steps": result.to_dict()["steps"],
         "work": result.backend_stats,
+        "rtl_evidence": rtl_evidence(result.question),
         "bindings": {
             "checkpoint": str(checkpoint.path.relative_to(ROOT)),
             "checkpoint_sha256": checkpoint.sha256,
@@ -149,10 +198,7 @@ def session_payload(
             "numeric_lut_header": str(LUT_HEADER.relative_to(ROOT)),
             "numeric_lut_header_sha256": numeric.source_sha256,
         },
-        "boundary": (
-            "Functional execution on the delivered CPU/GPU operator ABI. "
-            "Not RTL, gate-level, physical or power sign-off."
-        ),
+        "boundary": boundary_for(result.question),
     }
 
 
@@ -176,7 +222,7 @@ def question_membership(question: str) -> dict[str, bool]:
 def _answer_markdown(summary: dict) -> str:
     platforms = summary["platforms"]
     lines = [
-        f"# {summary['question']} — CPU / GPU 目标模型会话",
+        f"# {summary['question']} — CPU / GPU 功能级目标模型会话",
         "",
         f"- 问题：`{summary['question']}`",
         f"- 提示 token：`{summary['prompt_tokens']}`",
@@ -185,13 +231,25 @@ def _answer_markdown(summary: dict) -> str:
         lines.append(
             f"- {name.upper()}（{data['backend']}）：`{data['tokens']}` → **{data['text']}**"
         )
+    rtl = summary.get("rtl_evidence", {})
+    if rtl.get("available"):
+        lines.append(
+            f"- 真实 RTL/RTLSIM：{rtl['summary']}；证据 {rtl['comparison']}"
+        )
+    else:
+        lines.append("- 本问题没有真实 RTL/RTLSIM 轮；本文件仅记录功能级会话。")
     lines += [
         f"- 两平台 token 一致：`{summary['platforms_equal']}`",
         f"- 两平台逐 step hidden/logits 位级一致：`{summary['bitwise_parity']}`",
         f"- 冻结 12 题回归：`{summary['regression']['summary']['passed']}/{summary['regression']['summary']['total']}` 通过",
         f"- 检查点 SHA-256：`{summary['bindings']['checkpoint_sha256']}`",
         "",
-        "说明：这是交付包所定义 CPU/GPU 算子 ABI 的功能级执行，不是 RTL/门级签核。",
+        (
+            "说明：本文件是功能级目标模型会话，不是 RTL/门级签核；"
+            "真实 RTL/RTLSIM 结果见 `rtl/README.md`（仅 `根号五等于几`）。"
+            if rtl.get("available")
+            else "说明：这是交付包所定义 CPU/GPU 算子 ABI 的功能级执行，不是 RTL/门级签核。"
+        ),
         "本机 x86 只作为解释器，未使用本机 GPU、CUDA、OpenCL 或 SIMD 加速。",
         "",
     ]
@@ -280,6 +338,7 @@ def main() -> int:
         "platforms_equal": len({tuple(results[p].tokens) for p in platforms}) == 1,
         "bitwise_parity": computed_parity,
         "bitwise_parity_by_step": parity_by_step,
+        "rtl_evidence": rtl_evidence(args.question),
         "question_membership": question_membership(args.question),
         "runtime_answer_lookup": False,
         "regression": regression,
@@ -291,10 +350,7 @@ def main() -> int:
             "numeric_lut_header": str(LUT_HEADER.relative_to(ROOT)),
             "numeric_lut_header_sha256": numeric.source_sha256,
         },
-        "boundary": (
-            "Functional target-model execution at the delivered CPU/GPU operator ABI. "
-            "No host GPU/CUDA/OpenCL is used. Not RTL/gate/physical sign-off."
-        ),
+        "boundary": boundary_for(args.question),
     }
     (out / "answer.json").write_text(
         json.dumps(summary_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

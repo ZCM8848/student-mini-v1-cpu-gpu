@@ -6,6 +6,9 @@
 根号五等于几
 ```
 
+功能级会话仍保存在 [`../evidence/sqrt5/`](../evidence/sqrt5/)；本目录的 RTL 证据与它并行保存，
+不替代、不冒充。CPU 是 VexRiscv + LiteX SoC RTL；GPU 是 Vortex RTL RTLSIM。
+
 ## 结果
 
 | 平台 | 仿真 | token | 文本 | 周期 / 指令 |
