@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "evidence/SUMMARY.md",
-      "sha256": "b1502c3a94cb9deb8512ee4b73cc4c68c9fb77f178213fa7774f905d7a607352",
-      "bytes": 5856
+      "sha256": "f2836bf22e23c184facf5bee0511fed57e9e0a4e02dadc5b8f8f2582cee80813",
+      "bytes": 6250
     },
     {
       "path": "evidence/baseline.md",
@@ -110,6 +110,36 @@
       "path": "evidence/phys/route_drc.rpt",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
+    },
+    {
+      "path": "evidence/real-soc/completion.json",
+      "sha256": "723e53a7734cd4b7e414521569b8a59e768b6d905c1847c52c67bdb573b4da0b",
+      "bytes": 46313
+    },
+    {
+      "path": "evidence/real-soc/console.log",
+      "sha256": "87b87a53899dd78eef9ee047fd29ea9837b63ca7a72a05f30573702225ac4ee2",
+      "bytes": 17747
+    },
+    {
+      "path": "evidence/real-soc/inputs.json",
+      "sha256": "6b9c19181ce08381742303e7877999bcc310bfc943672edbb256a313ed89bf1b",
+      "bytes": 45373
+    },
+    {
+      "path": "evidence/real-soc/real-soc.json",
+      "sha256": "8c966ca18f4ad10e89a29e060b290a7a7135f0439f4cde2e8c07ce34c61ce8c2",
+      "bytes": 1730
+    },
+    {
+      "path": "evidence/real-soc/real-soc.md",
+      "sha256": "53b29a3a777a8ba923f7d7f334f843b81d6ab9741a86ef43e491d561dd178d51",
+      "bytes": 3436
+    },
+    {
+      "path": "evidence/real-soc/run.log",
+      "sha256": "6574a5942a2482bdcd225a6f35f47cfcbcde35c6842ec83fd70912da6601b7e1",
+      "bytes": 1224
     },
     {
       "path": "evidence/synthesis-sta.md",

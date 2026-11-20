@@ -1,0 +1,17 @@
+{"work": "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/52c3f6d01c32e37b07f84cd07a05c24ae112919a10991172316d93bc212cbcb9", "stage": "WAITING_FOR_SERIAL_QUEUE"}
+Traceback (most recent call last):
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 155, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/run_cpu_rtl_opt.py", line 149, in main
+    print(json.dumps(dict(work=str(work), complete=result.get('target_run_complete'),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 234, in dumps
+    return cls(
+           ^^^^
+TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/hotmodels/SOC/deliverables/p3-optimize/rtl/work-cpu-opt/8a4e4fdcc5013b708f3cdd8f397295b847220af3fc271d5ff146852df7e3a471/heartbeat.json'

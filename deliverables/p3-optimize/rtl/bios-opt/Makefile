@@ -14,7 +14,7 @@ COURSE_MINI_ENTRY_OBJECTS ?= student_mini_native_session.o
 OBJECTS += $(COURSE_MINI_ENTRY_OBJECTS) student_mini_native_nano.o expert_algo.o operator_scalar.o
 bios.elf: $(COURSE_MINI_ENTRY_OBJECTS) student_mini_native_nano.o expert_algo.o operator_scalar.o
 CFLAGS += -ffp-contract=off -fno-fast-math -I$(UPSTREAM_BIOS_DIRECTORY) -I$(COURSE_NATIVE_IMAGE_DIR) -I$(COURSE_ROOT)/software/include
-BIOS_OPT_DIR := $(dir $(lastword $(MAKEFILE_LIST)))
+BIOS_OPT_DIR := $(dir $(firstword $(MAKEFILE_LIST)))
 VPATH = $(BIOS_OPT_DIR):$(COURSE_ROOT)/software:$(UPSTREAM_BIOS_DIRECTORY):$(UPSTREAM_BIOS_DIRECTORY)/cmds:$(CPU_DIRECTORY)
 
 # Override: compile the shipped source unchanged, then rename its expert so

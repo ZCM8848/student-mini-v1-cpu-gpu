@@ -33,6 +33,9 @@ p3-optimize/
   （**vs baseline ↓75.0%**）。
 - **时序**：dot4 在 SKY130HD 100 MHz 下综合级 WNS **+3.09 ns**；布线后含寄生 STA
   WNS **+0.26 ns**（均 MET，无违例）。
+- **真实 SoC RTL**（直接测量，VexRiscv+LiteX SoC RTL，仅换 P3 expert）：`根号五等于几`
+  全生成 11,080,339 → **10,136,521 周期 = 110.80 → 101.37 ms（↓8.5%）**，P3 ↓52%，
+  输出 token bit-identical。objcopy 保 `student_mini_native_nano.c` 字节不变（避免代码布局回归）。
 - **完整物理设计**（前端+后端，对齐 baseline 步骤）：ORFS/yosys 综合 + OpenROAD 全后端
   （floorplan→PDN→place→CTS→route→**antenna 修复**→filler→寄生提取→STA→`6_final.{def,sdc,spef,v}`+GDS+
   `completion.json`），detailed_route **0 DRC 违例**，antenna 修复后 0 违例（插 1 二极管），

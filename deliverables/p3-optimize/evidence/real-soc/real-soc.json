@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "platform": "cpu",
+  "question": "根号五等于几",
+  "simulation": "VexRiscv_Full_4k RTL + LiteX SoC RTL (Verilator 5.040)",
+  "firmware": "native_nano_bios with optimised P3 expert (algo) via bios-opt (objcopy keeps student_mini_native_nano.c byte-identical)",
+  "image": "delivered input-only sqrt5 image (image.bin SHA b405a05d..., unchanged)",
+  "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+  "text": "我无法获知实时天气。",
+  "tokens_bit_identical_to_baseline": true,
+  "cycles_total": 10136521,
+  "instructions": 6788596,
+  "p1_calls": 1, "p2_calls": 10, "p3_calls": 38,
+  "op_cycles": {"p1": 299451, "p2": 948504, "p3": 932534},
+  "baseline_real_soc": {
+    "cycles_total": 11080339,
+    "op_cycles": {"p1": 263465, "p2": 833210, "p3": 1943056},
+    "source": "../../ask-1plus1-cpu-gpu/rtl/evidence/cpu-rtl.json"
+  },
+  "improvement": {
+    "total_cycles_delta": -943818,
+    "total_reduction_pct": 8.5,
+    "p3_cycles_delta": -1010522,
+    "p3_reduction_pct": 52.0,
+    "response_time_ms_baseline": 110.80,
+    "response_time_ms_optimized": 101.37
+  },
+  "note": "The optimised P3 expert (algo: hoist + q5.11 shift-specialisation + q22 precompute) was linked via objcopy --redefine-sym on student_mini_native_nano.o + expert_algo.o, keeping student_mini_native_nano.c byte-identical to the shipped source. This preserves the code layout / I-cache behaviour of every other function (matmul/norm/attention/generate). An earlier in-source variant (helpers inlined into student_mini_native_nano.c) was 12.35M cycles (slower than baseline) because the larger code shifted the generate functions' addresses and increased non-P3 I-cache misses; the objcopy approach avoids that."
+}

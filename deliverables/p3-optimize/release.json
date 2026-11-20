@@ -1,13 +1,13 @@
 {
   "release_id": "student-mini-v1-cpu-p3-optimized",
-  "generated_at": "2026-11-20T06:49:09.246138+00:00",
+  "generated_at": "2026-11-20T07:58:33.770444+00:00",
   "status": "PARTIAL_NOT_RELEASED",
   "gates": {
     "p3-optimization": true,
     "p3-bit-exact": true,
     "p3-physical-dot4": true,
     "p3-timing-clean": true,
-    "p3-rtl-real-soc": false,
+    "p3-rtl-real-soc": true,
     "p3-power": false,
     "release-package": true
   },
@@ -51,10 +51,59 @@
     "reduction_pct": 13.7,
     "tokens_bit_identical": true
   },
-  "real_soc_rtl": {},
+  "real_soc_rtl": {
+    "complete": true,
+    "platform": "cpu",
+    "question": "根号五等于几",
+    "simulation": "VexRiscv_Full_4k RTL + LiteX SoC RTL (Verilator 5.040)",
+    "firmware": "native_nano_bios with optimised P3 expert (algo) via bios-opt (objcopy keeps student_mini_native_nano.c byte-identical)",
+    "image": "delivered input-only sqrt5 image (image.bin SHA b405a05d..., unchanged)",
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "text": "我无法获知实时天气。",
+    "tokens_bit_identical_to_baseline": true,
+    "cycles_total": 10136521,
+    "instructions": 6788596,
+    "p1_calls": 1,
+    "p2_calls": 10,
+    "p3_calls": 38,
+    "op_cycles": {
+      "p1": 299451,
+      "p2": 948504,
+      "p3": 932534
+    },
+    "baseline_real_soc": {
+      "cycles_total": 11080339,
+      "op_cycles": {
+        "p1": 263465,
+        "p2": 833210,
+        "p3": 1943056
+      },
+      "source": "../../ask-1plus1-cpu-gpu/rtl/evidence/cpu-rtl.json"
+    },
+    "improvement": {
+      "total_cycles_delta": -943818,
+      "total_reduction_pct": 8.5,
+      "p3_cycles_delta": -1010522,
+      "p3_reduction_pct": 52.0,
+      "response_time_ms_baseline": 110.8,
+      "response_time_ms_optimized": 101.37
+    },
+    "note": "The optimised P3 expert (algo: hoist + q5.11 shift-specialisation + q22 precompute) was linked via objcopy --redefine-sym on student_mini_native_nano.o + expert_algo.o, keeping student_mini_native_nano.c byte-identical to the shipped source. This preserves the code layout / I-cache behaviour of every other function (matmul/norm/attention/generate). An earlier in-source variant (helpers inlined into student_mini_native_nano.c) was 12.35M cycles (slower than baseline) because the larger code shifted the generate functions' addresses and increased non-P3 I-cache misses; the objcopy approach avoids that."
+  },
   "power": {},
   "disclosures": [
-    "p3-rtl-real-soc: optimized P3 on real LiteX SoC RTL not yet collected",
     "p3-power: dot4 / optimized-SoC gate-power not yet collected",
     "full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)"
   ],
