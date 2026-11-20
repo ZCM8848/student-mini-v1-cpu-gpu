@@ -67,11 +67,15 @@ CPU/GPU transcript 解析、与测试向量比较（没有读取 `data/records/`
 | 平台 | 实际记录 | 数值/状态匹配 | 数值 FAIL | 不支持 | 严格 1000/1000 |
 |---|---:|---:|---:|---:|---|
 | CPU（VexRiscv RTL + LiteX SoC RTL） | 1000 | **1000** | 0 | 0 | **是** |
-| GPU（Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+| GPU（标准 Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+| GPU（加入总线故障注入） | 1000 | **1000** | 0 | 0 | **是** |
 
-GPU 的 30 条不支持项是 `P1/P2/P3-MINI-30` 各 10 个 seed 的 DMA 总线故障注入；当前功能级 RTLSIM 没有
-注入能力，设备报告 `UNSUPPORTED_BUS_INJECTION`，不是数值失败，但因此不是严格 1000/1000。
-详细结果见 [`rtl/evidence/1000-results.md`](rtl/evidence/1000-results.md)。
+GPU 标准轮的 30 条不支持项是 `P1/P2/P3-MINI-30` 各 10 个 seed 的 DMA 总线故障注入；
+加入 RTLSIM 总线故障注入后，这 30 条在 fault-capable RTLSIM 上逐条执行真实
+`0xE0000000` 读，shim 的 sticky `fault_o` 给出 `fault=1`，评估把 kernel 的 `status=6`
+提升为 `BUS_ERROR`。970 条标准记录 + 30 条故障记录合并后 **GPU 1000/1000**，0 数值失败、
+0 不支持。详细结果见 [`rtl/evidence/1000-results.md`](rtl/evidence/1000-results.md) 与
+[`rtl/evidence/1000-gpu-fault.json`](rtl/evidence/1000-gpu-fault.json)。
 
 ## 项目观察
 

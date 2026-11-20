@@ -1,0 +1,43 @@
+CHIP info [TID 924465] [1795136829.819421374] : CHIP_PLATFORM=0
+CHIP info [TID 924465] [1795136829.819593055] : CHIP_DEVICE_TYPE=gpu
+CHIP info [TID 924465] [1795136829.819604114] : CHIP_DEVICE=0
+CHIP info [TID 924465] [1795136829.819613731] : CHIP_BE=opencl
+CHIP info [TID 924465] [1795136829.819619151] : CHIP_DUMP_SPIRV=off
+CHIP info [TID 924465] [1795136829.819623945] : CHIP_RTC_SAVE_TEMPS=off
+CHIP info [TID 924465] [1795136829.819631745] : CHIP_JIT_FLAGS_OVERRIDE=
+CHIP info [TID 924465] [1795136829.819636741] : CHIP_L0_COLLECT_EVENTS_TIMEOUT=0
+CHIP info [TID 924465] [1795136829.819646157] : CHIP_L0_EVENT_TIMEOUT=0
+CHIP info [TID 924465] [1795136829.819651135] : CHIP_SKIP_UNINIT=off
+CHIP info [TID 924465] [1795136829.819656221] : CHIP_LAZY_JIT=on
+CHIP info [TID 924465] [1795136829.819661167] : CHIP_OCL_DISABLE_QUEUE_PROFILING=off
+CHIP info [TID 924465] [1795136829.819666076] : CHIP_OCL_USE_ALLOC_STRATEGY=off
+CHIP info [TID 924465] [1795136829.819671051] : CHIP_MODULE_CACHE_DIR=/home/casey/.cache/chipStar
+CHIP info [TID 924465] [1795136829.819676952] : CHIP_DUMP_PROCESSED_SPIRV=off
+CHIP debug [TID 924465] [1795136829.820290330] : CHIPDriver Initialize
+CHIP debug [TID 924465] [1795136829.820308355] : CHIPBE=OPENCL... Initializing OpenCL Backend
+CONFIGS: num_threads=4, num_warps=2, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+CHIP info [TID 924465] [1795136829.860136782] : OpenCL Devices of type gpu with SPIR-V_1 support across all platforms:
+Platform 0: Vortex OpenGPU  is supported.
+
+CHIP warning [TID 924465] [1795136829.861097701] : The device might not support subgroup size 32, warp-size sensitive kernels might not work correctly.
+warning: overriding the module target triple with riscv32-unknown-unknown-elf [-Woverride-module]
+1 warning generated.
+CHIP info [TID 924465] [1795136830.543670350] : clProgramBuild took 0.675388 seconds
+CHIP info [TID 924465] [1795136830.543902800] : Loaded from cache, kernel compilation took 0.681337 seconds
+CHIP info [TID 924465] [1795136830.543935986] : Module compilation took 681368 microseconds
+CHIP info [TID 924465] [1795136830.543991977] : initDeviceHeap() device_heap: 0x0
+CHIP info [TID 924465] [1795136830.544013721] : initDeviceHeap() allocated init_device_heap_ptr: 0x120c0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=1 busy=0
+STUDENT_GPU ordinal=295 status=6 primitive=0 bits= selected=
+STUDENT_GPU_COMPLETE start=295 count=1
+CHIP debug [TID 924465] [1795136830.772320642] : Uninitializing CHIP...
+PERF: instrs=1803, cycles=25298, IPC=0.071

@@ -28,13 +28,20 @@
 | 平台 | 实际记录 | 数值/状态匹配 | 数值 FAIL | 不支持 | 严格 1000/1000 |
 |---|---:|---:|---:|---:|---|
 | CPU（VexRiscv RTL + LiteX SoC RTL） | 1000 | **1000** | 0 | 0 | **是** |
-| GPU（Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+| GPU（标准 Vortex RTL RTLSIM） | 1000 | **970** | 0 | 30 | 否 |
+| GPU（加入总线故障注入） | 1000 | **1000** | 0 | 0 | **是** |
 
 - CPU：状态分布 `OK 770 / NUMERIC_ERROR 150 / BUS_ERROR 30 / BAD_DESCRIPTOR 30 / BAD_LENGTH 20`，
   全部与 golden 一致；累计 43,672,560 cycles、23,006,955 instructions。
-- GPU：970 条数值/状态匹配；30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入，当前功能级 RTLSIM
+- GPU 标准轮：970 条数值/状态匹配；30 条 `P1/P2/P3-MINI-30`（各 10 个 seed）是 DMA 总线故障注入，当前功能级 RTLSIM
   没有注入能力，报告 `UNSUPPORTED_BUS_INJECTION`，不是数值 FAIL，但因此不是严格 1000/1000。
   RTLSIM 读数：`instrs=14,032,992 cycles=68,779,475 IPC=0.204`。
+- GPU 故障注入轮：30 条故障 case 在 fault-capable RTLSIM 上逐条执行真实
+  `0xE0000000` 读；shim 的 sticky `fault_o` 给出 `fault=1`，评估把 kernel 的 `status=6`
+  提升为 `BUS_ERROR`。970 条标准记录 + 30 条故障记录合并后 **GPU 1000/1000**，
+  0 数值失败、0 不支持。证据：[`evidence/1000-gpu-fault.json`](evidence/1000-gpu-fault.json)、
+  [`evidence/1000-summary-fault.json`](evidence/1000-summary-fault.json)、
+  [`fault-rtlsim/`](fault-rtlsim/)。
 - 测试语料是 `vectors.jsonl`（输入 + golden）；解析/比较的是本次新跑出的 CPU/GPU transcript，
   **没有读取** `data/records/`、`data/nano/sessions.json` 或以前的执行记录。
 - 详细证据：[`evidence/1000-results.md`](evidence/1000-results.md)、

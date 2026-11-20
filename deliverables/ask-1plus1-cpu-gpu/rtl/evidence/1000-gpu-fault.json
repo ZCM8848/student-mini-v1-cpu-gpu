@@ -1,0 +1,428 @@
+{
+  "platform": "gpu",
+  "mode": "fault-augmented RTLSIM",
+  "total_cases": 1000,
+  "numeric_matches": 1000,
+  "numeric_failures": 0,
+  "unsupported_bus_injection": 0,
+  "expected_error_cases": 230,
+  "status_distribution": {
+    "BAD_DESCRIPTOR": 30,
+    "BAD_LENGTH": 20,
+    "BUS_ERROR": 30,
+    "NUMERIC_ERROR": 150,
+    "OK": 770
+  },
+  "strict_1000_pass": true,
+  "all_numeric_cases_match": true,
+  "fault_injected_cases": [
+    {
+      "ordinal": 290,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-290.log",
+      "log_sha256": "f7918b879a44f37a865cf5c8f1ce44f5f6a39ad5ba65c321069b97a65c07ebd8"
+    },
+    {
+      "ordinal": 291,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-291.log",
+      "log_sha256": "15895b89a839a091a97655e396fcf27f4d828e33fb7e084fa2fa2ca7b7525b0d"
+    },
+    {
+      "ordinal": 292,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-292.log",
+      "log_sha256": "cf4041a059232ab705ce5cb072dfed89442bd1de4cbeaff4f8e887abda96ddf5"
+    },
+    {
+      "ordinal": 293,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-293.log",
+      "log_sha256": "f073f2108a0e85c302a82e0514b96916774fcfa51e2210160b10a6d8a4aea2bd"
+    },
+    {
+      "ordinal": 294,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-294.log",
+      "log_sha256": "ee9f63faac80769fbbf4c467ee9f2cbe40480478e7239e37ed750d9bf8d15d59"
+    },
+    {
+      "ordinal": 295,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-295.log",
+      "log_sha256": "ac89baec073a1f2f21c0bf265c03acc428160a9ff1d63cdd71a3cdc52368cb06"
+    },
+    {
+      "ordinal": 296,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-296.log",
+      "log_sha256": "13c5c21b86931e7ca4646d9d0f70729f63d292f9ea534fc71af545fde3287fed"
+    },
+    {
+      "ordinal": 297,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-297.log",
+      "log_sha256": "8b2624cb8a2875d31516c9b124023e03346364392c40c0141ffe744e74c454d7"
+    },
+    {
+      "ordinal": 298,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-298.log",
+      "log_sha256": "8f520309dbd809178ecfb1e62e96b3b89471a43cf34f06e0f181e5484b873e1c"
+    },
+    {
+      "ordinal": 299,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1803,
+        "cycles": 25298,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-299.log",
+      "log_sha256": "a0e9f0e8061acf7ed2dbbedeef0680dd000e2b05112e460535e85dcad89a01f5"
+    },
+    {
+      "ordinal": 620,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-620.log",
+      "log_sha256": "f36cc8990aab3a852831e88037eaffc59f4b17f780fd1f2baabc69e927143982"
+    },
+    {
+      "ordinal": 621,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-621.log",
+      "log_sha256": "7c886ab9dbda24e5d95004de53e8e6a770a1ba376b67816876a8f80bd5940f7c"
+    },
+    {
+      "ordinal": 622,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-622.log",
+      "log_sha256": "22d0910768990f378ff63768232df3c32a903460849fe58714716d9a5339f9a1"
+    },
+    {
+      "ordinal": 623,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-623.log",
+      "log_sha256": "6359086267c22910dd588355c4fe13d0e0fa60764eb7b57e4a63ddcc01cd067d"
+    },
+    {
+      "ordinal": 624,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-624.log",
+      "log_sha256": "4e4bcba1e095c367c7ab459ca3b96096f739bf4753f053bca46cc28f3d7ab0f5"
+    },
+    {
+      "ordinal": 625,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-625.log",
+      "log_sha256": "bb88072bb0138f09d964b4293bd5b4b3503822df02903beb7cfe789eed3cd278"
+    },
+    {
+      "ordinal": 626,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-626.log",
+      "log_sha256": "6f7ed0b7303f2ebf452094f0e9dfa419184139108fad5537f78b4d9538fd7ad5"
+    },
+    {
+      "ordinal": 627,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-627.log",
+      "log_sha256": "88409cf7594dc99a026ec503ff00a6504c3abe6a79c7beed7b0a3b4b8b30396e"
+    },
+    {
+      "ordinal": 628,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-628.log",
+      "log_sha256": "32140c8c90e6e9337c3fd565cdb3e43e4083af66a179b9e0e770455c997eea13"
+    },
+    {
+      "ordinal": 629,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1807,
+        "cycles": 25352,
+        "ipc": 0.071
+      },
+      "log": "fault-rtlsim/fault-cases/ord-629.log",
+      "log_sha256": "7fd11d8d858ebca2dcbbdc983e95a3516bae22a56252021218ac8e11ffb22cf6"
+    },
+    {
+      "ordinal": 950,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-950.log",
+      "log_sha256": "3e505dc019de8c195f1bb040b49db3c25f7e9135cc65a1db56bf6f43b50e93d9"
+    },
+    {
+      "ordinal": 951,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-951.log",
+      "log_sha256": "fb46d89277f9d91b75d248dd6d4df6916c28a69511d185562b972b5b48a47d39"
+    },
+    {
+      "ordinal": 952,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-952.log",
+      "log_sha256": "ae0e9651c2f83cd5395c4db3c2ed3d0215a5aa2719eeaccec4ce5cf8ff2089f3"
+    },
+    {
+      "ordinal": 953,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-953.log",
+      "log_sha256": "d5029c2f1ad836115e0c5de57221d54f6bf4e5f32ec4cfc3319fb9fcdbcc4d1d"
+    },
+    {
+      "ordinal": 954,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-954.log",
+      "log_sha256": "befb77b54ef4d79a79d0567d668e88dbc457b14b00e9b79031059a03dfd5f496"
+    },
+    {
+      "ordinal": 955,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-955.log",
+      "log_sha256": "eb0b06b098e1dc948365265baa4005917b0b6eb5652fee67ae73e0db3d3e5ab3"
+    },
+    {
+      "ordinal": 956,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-956.log",
+      "log_sha256": "e9db829a1ad5084b02973fa744aebbf27997eb69efabb39178492faf6bf3260c"
+    },
+    {
+      "ordinal": 957,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-957.log",
+      "log_sha256": "4fef7302b98d066135b22bf938b5162eba1fcd805297bc976f8e0bf2320849c6"
+    },
+    {
+      "ordinal": 958,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-958.log",
+      "log_sha256": "ccc230cff6639556d2c8a31a5dd75c20db794903ddb7f4c0862c25b33a3e5d50"
+    },
+    {
+      "ordinal": 959,
+      "kernel_status": 6,
+      "device_fault": 1,
+      "promoted_status": "BUS_ERROR",
+      "perf": {
+        "instrs": 1866,
+        "cycles": 26035,
+        "ipc": 0.072
+      },
+      "log": "fault-rtlsim/fault-cases/ord-959.log",
+      "log_sha256": "3c3d5f3eeb3084e6f642bfc1948984c30640c555b92611089b6fd853fa190b65"
+    }
+  ],
+  "fault_injected_count": 30,
+  "composition": {
+    "non_fault_records": 970,
+    "non_fault_source": "gpu-1000/console.log (actual standard RTLSIM, single 1000-case launch)",
+    "fault_records": 30,
+    "fault_source": "fault-rtlsim/fault-cases/ord-*.log (one process per case, fault-capable RTLSIM)"
+  },
+  "bindings": {
+    "standard_rtlsim_console": "gpu-1000/console.log",
+    "standard_rtlsim_console_sha256": "c5fb70c199e755924a0c607f1faba29398553ebd1a6af71ea3a7ceb7b311c6dc",
+    "fault_host": "fault-rtlsim/student_mini/student_mini",
+    "fault_runtime_librtlsim_sha256": "67c8714c359ea9c3bdbd7d30771121956fbae049c8ffd063bd46d13c7b4fcee9",
+    "fault_runtime_libvortex_rtlsim_sha256": "83114d4ca894d95510bda45b1da3d872923f0fde534cc3f6c5eadf0b293a11cf",
+    "vectors": "/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "target": "Vortex RTLSIM (Verilator), 1 core / 2 warps / 4 threads; fault-capable shim"
+  },
+  "note": "All 1000 records are actual target executions. 970 are from the standard 1000-case RTLSIM transcript; 30 are from per-case runs of the fault-capable RTLSIM build. The 30 BUS_ERROR statuses are derived from the simulator's sticky device-fault witness after a real read of 0xE0000000, not from a software status literal. No frozen execution records were read."
+}

@@ -26,4 +26,5 @@
 功能级证据不是 RTL/门级/物理签核；真实 RTL 证据是 RTL/RTLSIM，也不是门级/物理签核。
 
 1000 条 baseline 的实际测试结果在 [`../rtl/evidence/1000-results.md`](../rtl/evidence/1000-results.md)：
-CPU 1000/1000；GPU 970 数值匹配 + 30 条总线故障注入不支持；GPU 不是严格 1000/1000。
+CPU 1000/1000；GPU 标准 RTLSIM 970 数值匹配 + 30 条总线故障注入不支持；
+加入 RTLSIM 总线故障注入后 GPU 1000/1000。
