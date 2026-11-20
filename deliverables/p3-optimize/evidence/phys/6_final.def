@@ -97,6 +97,7 @@ NONDEFAULTRULES 1 ;
     ;
 END NONDEFAULTRULES
 COMPONENTS 4982 ;
+    - ANTENNA_1 sky130_fd_sc_hd__diode_2 + PLACED ( 94300 76160 ) N ;
     - FILLER_0_0 sky130_fd_sc_hd__fill_8 + SOURCE DIST + PLACED ( 4140 5440 ) N ;
     - FILLER_0_107 sky130_fd_sc_hd__fill_8 + SOURCE DIST + PLACED ( 53360 5440 ) N ;
     - FILLER_0_115 sky130_fd_sc_hd__fill_4 + SOURCE DIST + PLACED ( 57040 5440 ) N ;
@@ -1024,8 +1025,7 @@ COMPONENTS 4982 ;
     - FILLER_26_149 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 72680 76160 ) N ;
     - FILLER_26_183 sky130_fd_sc_hd__fill_8 + SOURCE DIST + PLACED ( 88320 76160 ) N ;
     - FILLER_26_191 sky130_fd_sc_hd__fill_4 + SOURCE DIST + PLACED ( 92000 76160 ) N ;
-    - FILLER_26_195 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 93840 76160 ) N ;
-    - FILLER_26_197 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 94760 76160 ) N ;
+    - FILLER_26_195 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 93840 76160 ) N ;
     - FILLER_26_203 sky130_fd_sc_hd__fill_4 + SOURCE DIST + PLACED ( 97520 76160 ) N ;
     - FILLER_26_207 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 99360 76160 ) N ;
     - FILLER_26_209 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 100280 76160 ) N ;
@@ -10092,21 +10092,20 @@ NETS 1542 ;
       NEW met1 ( 60490 128350 ) ( * 127330 ) ( 60950 * ) ( * 126650 ) L1M1_PR_MR ;
     - op_a\[24\] ( op_a\[24\]$_SDFFE_PP0P_ Q ) ( _1817_ A ) ( _1808_ A ) ( _1799_ A ) ( _1773_ A ) ( _1764_ A ) ( _1751_ A )
       ( _1742_ A ) ( _1733_ A ) ( _1394_ A ) + USE SIGNAL
-      + ROUTED li1 ( 177330 57630 ) L1M1_PR_MR ( 168590 * ) M1M2_PR ( * 55250 ) M1M2_PR ( 173190 * )
+      + ROUTED li1 ( 177330 59330 ) L1M1_PR_MR ( 168590 * ) M1M2_PR ( * 55250 ) M1M2_PR ( 173190 * )
      ( * 55590 ) L1M1_PR_MR
-      NEW met2 ( 168590 57630 ) ( * 77350 ) M1M2_PR ( 167210 * ) M1M2_PR ( * 75310 ) M1M2_PR
+      NEW met2 ( 168590 59330 ) ( * 77350 ) M1M2_PR ( 167210 * ) M1M2_PR ( * 75310 ) M1M2_PR
      ( 154330 * ) ( * 74970 ) L1M1_PR_MR
       NEW met1 ( 168590 77350 ) ( 169050 * ) L1M1_PR_MR
-      NEW li1 ( 153870 74630 ) L1M1_PR_MR ( 151110 * ) M1M2_PR ( * 69870 ) M1M2_PR ( 146510 * )
-     ( * 69530 ) ( 136390 * ) ( * 69190 ) ( 135470 * ) ( * 69530 ) ( 133170 * ) ( * 69190 ) ( 129030 * )
-     M1M2_PR ( * 66810 ) M1M2_PR ( 120290 * ) M1M2_PR ( * 65790 ) ( * 64090 ) M1M2_PR
+      NEW li1 ( 153870 74630 ) L1M1_PR_MR ( * 73950 ) ( 146050 * ) M1M2_PR ( * 70210 ) M1M2_PR
+     ( 134090 * ) ( * 69870 ) ( 129030 * ) M1M2_PR ( * 66810 ) M1M2_PR ( 117070 * ) ( 110630 * )
+     M1M2_PR ( * 69190 ) M1M2_PR ( 95450 * ) M1M2_PR ( * 74970 ) M1M2_PR ( 94070 * )
      L1M1_PR_MR
-      NEW met2 ( 120290 65790 ) M1M2_PR ( 112930 * ) M1M2_PR ( * 66810 ) M1M2_PR ( 110630 * )
-     M1M2_PR ( * 69190 ) M1M2_PR ( 94070 * ) M1M2_PR ( * 74970 ) M1M2_PR L1M1_PR_MR
-      NEW met2 ( 94070 74970 ) ( * 77350 ) M1M2_PR ( 95450 * ) L1M1_PR_MR
+      NEW met2 ( 95450 74970 ) ( * 77350 ) M1M2_PR L1M1_PR_MR
       NEW met1 ( 110630 66810 ) L1M1_PR_MR
+      NEW met1 ( 117070 66810 ) M1M2_PR ( * 63750 ) M1M2_PR ( 119830 * ) L1M1_PR_MR
       NEW met1 ( 129030 66810 ) L1M1_PR_MR
-      NEW met1 ( 146510 69530 ) L1M1_PR_MR ;
+      NEW met1 ( 146050 70210 ) ( * 69530 ) L1M1_PR_MR ;
     - op_a\[25\] ( op_a\[25\]$_SDFFE_PP0P_ Q ) ( _1818_ A ) ( _1809_ A ) ( _1800_ A ) ( _1774_ A ) ( _1765_ A ) ( _1752_ A )
       ( _1743_ A ) ( _1734_ A ) ( _1397_ A ) + USE SIGNAL
       + ROUTED li1 ( 175950 65790 ) L1M1_PR_MR ( 172270 * ) M1M2_PR ( * 64090 ) M1M2_PR ( 172730 * )
@@ -10700,21 +10699,22 @@ NETS 1542 ;
       NEW met2 ( 136850 24990 ) ( * 28390 ) M1M2_PR ( 133630 * ) L1M1_PR_MR
       NEW met2 ( 144210 24990 ) ( * 26010 ) M1M2_PR L1M1_PR_MR
       NEW met1 ( 169050 22270 ) M1M2_PR ( * 20570 ) M1M2_PR L1M1_PR_MR ;
-    - op_b\[30\] ( op_b\[30\]$_SDFFE_PP0P_ Q ) ( _1750_ B ) ( _1749_ B ) ( _1747_ B ) ( _1746_ B ) ( _1745_ B ) ( _1744_ B )
-      ( _1743_ B ) ( _1742_ B ) ( _1524_ A ) + USE SIGNAL
+    - op_b\[30\] ( ANTENNA_1 DIODE ) ( op_b\[30\]$_SDFFE_PP0P_ Q ) ( _1750_ B ) ( _1749_ B ) ( _1747_ B ) ( _1746_ B ) ( _1745_ B )
+      ( _1744_ B ) ( _1743_ B ) ( _1742_ B ) ( _1524_ A ) + USE SIGNAL
       + ROUTED li1 ( 186070 117470 ) L1M1_PR_MR M1M2_PR ( * 115430 ) M1M2_PR ( 182850 * ) M1M2_PR
-     ( * 96220 ) ( 181930 * ) ( * 93500 ) ( 182390 * ) ( * 88740 ) ( 182850 * ) ( * 78370 ) M1M2_PR
-     ( 174110 * ) ( * 76670 ) ( 107870 * ) ( * 77350 ) ( 96370 * ) ( 95910 * ) M1M2_PR ( * 75310 )
-     M1M2_PR ( 91310 * ) ( 90390 * ) M1M2_PR ( * 72930 ) M1M2_PR ( 89470 * ) ( * 72250 )
-     ( 79350 * ) ( * 71910 ) M1M2_PR ( * 69190 ) M1M2_PR ( 66470 * ) ( 54050 * ) ( 46230 * )
-     M1M2_PR ( * 73100 ) ( 45770 * ) ( * 74630 ) M1M2_PR ( 42090 * ) ( * 74970 ) ( 33810 * )
-     M1M2_PR ( * 69530 ) M1M2_PR ( 33350 * ) L1M1_PR_MR
+     ( * 96220 ) ( 181930 * ) ( * 93670 ) ( 182390 * ) ( * 78370 ) M1M2_PR ( 174110 * ) ( * 76670 )
+     ( 107870 * ) ( * 77350 ) ( 96370 * ) ( * 77010 ) ( 94990 * ) ( 91770 * ) M1M2_PR ( * 74970 )
+     M1M2_PR ( 91310 * ) L1M1_PR_MR
+      NEW met2 ( 91770 74970 ) ( 92230 * ) ( * 72930 ) M1M2_PR ( 89470 * ) ( * 72590 ) ( 79350 * )
+     ( * 71910 ) M1M2_PR ( * 69190 ) M1M2_PR ( 66470 * ) ( 54050 * ) ( 46230 * ) M1M2_PR
+     ( * 72930 ) ( 45770 * ) ( * 74630 ) M1M2_PR ( 42090 * ) ( * 74970 ) ( 33810 * ) M1M2_PR
+     ( * 69530 ) M1M2_PR ( 33350 * ) L1M1_PR_MR
       NEW met2 ( 33810 74970 ) ( * 77350 ) M1M2_PR L1M1_PR_MR
       NEW met1 ( 42090 74970 ) L1M1_PR_MR
       NEW met1 ( 54050 69190 ) ( * 69530 ) L1M1_PR_MR
       NEW met1 ( 66470 69190 ) ( * 69530 ) L1M1_PR_MR
       NEW met1 ( 79350 71910 ) L1M1_PR_MR
-      NEW met1 ( 91310 75310 ) ( * 74970 ) L1M1_PR_MR
+      NEW met1 ( 94990 77010 ) L1M1_PR_MR
       NEW met1 ( 96370 77350 ) L1M1_PR_MR
       NEW met1 ( 182850 115430 ) L1M1_PR_MR ;
     - op_b\[31\] ( op_b\[31\]$_SDFFE_PP0P_ Q ) ( _2271_ CIN ) ( _1741_ B_N ) ( _1740_ B_N ) ( _1739_ B_N ) ( _1738_ B_N ) ( _1736_ B_N )

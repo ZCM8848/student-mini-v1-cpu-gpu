@@ -46,12 +46,12 @@ make -C $FLOW synth DESIGN_CONFIG=$PWD/synth/orfs/config.mk WORK_HOME=$WH \
     YOSYS_EXE=$YE OPENROAD_EXE=$OR -j1 2>&1 | tail -3
 # back-end: floorplan -> PDN -> place -> CTS -> route -> filler -> RCX -> STA -> DEF
 $OR -exit $PWD/synth/orfs/backend.tcl 2>&1 | tee $WH/backend.log | grep -E "DRT-0199|wns|tns|Design area|BACKEND_DONE" | tail -6
-# GDS via klayout def2stream
-klayout -zz -rd design_name=p3_dot4 -rd in_def=$WH/p3_dot4.def \
+# GDS via klayout def2stream (from 6_final.def produced by backend.tcl)
+klayout -zz -rd design_name=p3_dot4 -rd in_def=$WH/6_final.def \
     -rd in_files="$FLOW/platforms/sky130hd/gds/sky130_fd_sc_hd.gds" \
-    -rd config_file= -rd seal_file= -rd out_file=$WH/p3_dot4.gds \
+    -rd config_file= -rd seal_file= -rd out_file=$WH/6_final.gds \
     -rd tech_file=$FLOW/platforms/sky130hd/sky130hd.lyt -rd layer_map= \
     -rm $FLOW/util/def2stream.py 2>&1 | tail -3
-ls -la $WH/p3_dot4.{def,spef,gds}
+ls -la $WH/6_final.{def,sdc,spef,v,gds} $WH/completion.json
 
 echo "==> done. See evidence/SUMMARY.md and evidence/phys/physical-design.md"

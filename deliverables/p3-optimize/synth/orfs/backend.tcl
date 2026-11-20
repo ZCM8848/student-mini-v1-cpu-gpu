@@ -43,36 +43,35 @@ if {[catch {global_route -congestion_iterations 200 -congestion_report_file $out
 set_thread_count 2
 detailed_route -output_drc $out/route_drc.rpt
 
-# ---- fill ----
-filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
-
 # ---- antenna step (matches baseline explicit antenna rounds + report) ----
-# detailed_route already produced 0 DRC (incl. antenna); run the explicit
-# check_antennas report + repair loop the baseline runs post-DRT.
+# Run BEFORE filler so diode insertion has room (ORFS order: route -> antenna
+# repair -> filler). detailed_route already produced 0 DRC incl. antenna.
 check_antennas -report_file $out/drt_antennas.log
 set ant_vios [check_antennas]
 set ant_diodes 0
 if {$ant_vios > 0} {
   set ant_diodes [repair_antennas]
+  detailed_route -output_drc $out/route_drc.rpt
   check_antennas -report_file $out/drt_antennas_post.log
+  set ant_vios [check_antennas]
 }
 puts "ANTENNA_VIOLATIONS=$ant_vios DIODES=$ant_diodes"
 
+# ---- fill ----
+filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+
 # ---- extract parasitics + final STA ----
 extract_parasitics -ext_model_file $plat/rcx_patterns.rules -lef_res $plat/lef/sky130_fd_sc_hd.tlef
-write_spef $out/p3_dot4.spef
+write_spef $out/6_final.spef
 
 report_checks -path_delay min_max -format full -fields {slew cap input nets fanout} -endpoint_count 20
 report_wns
 report_tns
 report_design_area
 
-# ---- final outputs ----
-write_def $out/p3_dot4.def
-# GDS via OpenROAD (uses platform GDS cells)
-set klayout_gds $plat/gds/sky130_fd_sc_hd.gds
-if {[file exists $klayout_gds]} {
-  # write_gds needs the GDS stream of the std cells; fall back to DEF if unavailable
-  catch {write_gds -gds_refs $klayout_gds -merge $out/p3_dot4.gds $out/p3_dot4.def}
-}
+# ---- final outputs (match baseline 6_final.{def,sdc,spef,v} set) ----
+write_sdc -no_timestamp $out/6_final.sdc
+write_verilog $out/6_final.v
+write_def $out/6_final.def
+# GDS via klayout def2stream (OpenROAD has no write_gds); produced in reproduce.sh
 puts "BACKEND_DONE"

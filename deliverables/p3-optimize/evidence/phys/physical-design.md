@@ -44,15 +44,46 @@ GDS 由 klayout 0.30 `util/def2stream.py` 从 DEF+LEF+GDS 合并产出。
 | 关键路径 | op_b[24] 寄存器 → Q → 点积加法树（fa_1/ha_1 链）→ io_dat_miso 输出，~6 ns |
 | 总线长 | 34776 µm（met1 14984 / met2 17657 / met3 2134） |
 
-## 产出（`evidence/phys/`）
+## 产出（`evidence/phys/`，命名与 baseline `physical/cpu/top/` 的 `6_final.*` 对齐）
 
 | 文件 | 大小 | 内容 |
 |---|---:|---|
-| `p3_dot4.gds` | 1.13 MB | GDSII 版图（含 sky130 标准单元几何，"All LEF cells have matching GDS cells"） |
-| `p3_dot4.def` | 871 KB | 版图 DEF（4982 components, 78 pins, 1542 nets + 2 special nets） |
-| `p3_dot4.spef` | 1.14 MB | 寄生参数 SPEF（用于最终 STA） |
+| `6_final.gds` | 1.13 MB | GDSII 版图（klayout def2stream 合并 sky130 标准单元几何） |
+| `6_final.def` | 871 KB | 版图 DEF（4982 components, 78 pins, 1542 nets + 2 special nets） |
+| `6_final.spef` | 1.14 MB | 寄生参数 SPEF（布线后，用于最终 STA） |
+| `6_final.v` | 300 KB | 布线后门级网表（含 filler + antenna 二极管） |
+| `6_final.sdc` | 16 KB | 布线后 SDC |
 | `route_drc.rpt` | 0 B | detailed_route DRC 报告（空 = 0 违例） |
-| `backend.log` | 147 KB | 完整后端日志（floorplan→route→STA 全程） |
+| `drt_antennas.log` / `drt_antennas_post.log` | 9.9K / 0 | antenna 检查报告（修复后 0 违例，插 1 二极管） |
+| `completion.json` | 3 KB | `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS` + route_metrics（WNS/DRC/antenna/hold） |
+| `backend.log` | 156 KB | 完整后端日志 |
+
+## 与 baseline 物理设计步骤对齐
+
+baseline CPU top（`source/.../physical/cpu/top/completion.json`）做到的步骤 = ORFS `finish`
+全流程（synth→floorplan→place→CTS→route→**antenna 修复轮**→`6_final.{def,sdc,spef,v}` +
+`completion.json`，`PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，WNS 0.065 ns，DRC 0，antenna 0）。
+
+本优化版 dot4 做到**同一步骤**（同流程、同产物集、同指标格式）：
+
+| 步骤/产物 | baseline CPU top | 优化版 dot4 |
+|---|---|---|
+| 前端综合 | ORFS yosys | ORFS yosys 0.69 ✓ |
+| floorplan+PDN+place+CTS | ✓ | ✓ |
+| detailed_route | 0 DRC | 0 DRC ✓ |
+| antenna 修复轮 | 5 轮（二极管+jumper） | check_antennas+repair_antennas（1 二极管，0 残留）✓ |
+| `6_final.def` | ✓ (28 MB) | ✓ (871 KB) |
+| `6_final.sdc` | ✓ | ✓ |
+| `6_final.spef` | ✓ (35 MB) | ✓ (1.14 MB) |
+| `6_final.v`（门级网表） | ✓ | ✓ |
+| GDS | ✓ | ✓（klayout def2stream） |
+| `completion.json`（route_metrics） | ✓（WNS 0.065/DRC 0/antenna 0） | ✓（WNS 0.26/DRC 0/antenna 0/hold 0.50） |
+| status | `ROUTE_STAGE_PASS` | `ROUTE_STAGE_PASS` ✓ |
+
+差异仅在规模：baseline CPU top = 270,293 标准单元 + 37 宏（完整 SoC，24 mm² die）；
+优化版 dot4 = 4,982 标准单元 + 0 宏（新增加速电路块，38% util）。**流程步骤与产物集一致**。
+baseline CPU top 的物理实现沿用 `source/`（SPEC gate `cpu-physical=PASS`）未改；优化版只把
+**新增的 dot4 电路**做到 baseline 同等物理步骤。
 
 ## 时序签核
 
@@ -61,14 +92,14 @@ GDS 由 klayout 0.30 `util/def2stream.py` 从 DEF+LEF+GDS 合并产出。
 Startpoint: op_b[24]$_SDFFE_PP0P_ (flop, clk)
 Endpoint:   io_dat_miso[*] (output, clk)   Path Type: max
   ... 点积加法树（fa_1/ha_1 链） ...
-  data arrival time  = 6.0 ns   (clock network delay 0.53 + 数据路径 ~5.5)
-  data required time = 10.0 ns  (10 ns period − 2 ns input delay − 2 ns output delay)
+  data arrival time  = 6.0 ns
+  data required time = 10.0 ns
   slack (MET)        = +0.26 ns
-WNS = +0.26 ns (max)   TNS = 0.00   → 无时序违例
+WNS = +0.26 ns (max)   hold WNS = +0.50 ns   TNS = 0.00   → 无时序违例
 ```
 
-与综合级 STA（`evidence/dot4-sta.log`，slack +3.09 ns）相比，布线后含寄生寄生最差
-slack 收紧到 +0.26 ns —— 仍 MET，100 MHz 无违例。
+与综合级 STA（`evidence/dot4-sta.log`，slack +3.09 ns）相比，布线后含寄生最差 slack 收紧到
++0.26 ns —— 仍 MET，100 MHz 无违例（与 baseline CPU top 的 +0.065 ns 同量级、同结论）。
 
 ## 边界
 

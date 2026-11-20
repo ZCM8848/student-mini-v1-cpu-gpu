@@ -15,7 +15,7 @@
 | **响应时间改善** | — | ↓12.8% | **↓13.7%** |
 | 输出 bit-exact（tokens/hidden/logits） | — | ✓ 64/64 + 全生成 | ✓ 64/64 + 全生成 |
 | dot4 时序（SKY130HD 100 MHz） | — | — | WNS +3.09 ns，**无违例** |
-| **完整物理设计（前端+后端）** | — | — | **GDS+DEF+SPEF，route 0 DRC 违例，布线后 STA slack +0.26 ns（MET）** |
+| **完整物理设计（前端+后端，对齐 baseline 步骤）** | — | — | **`6_final.{def,sdc,spef,v,gds}` + antenna 修复 + completion.json（`ROUTE_STAGE_PASS`）；route 0 DRC，布线后 STA setup +0.26 ns / hold +0.50 ns（MET）** |
 
 **P3 单次周期 48,745 → 12,193（↓75%）；sqrt5 响应时间 116.93 → 100.87 ms（↓13.7%）。**
 

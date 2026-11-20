@@ -1,0 +1,71 @@
+{
+  "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+  "platform": "cpu",
+  "design": "p3_dot4",
+  "variant": "p3-dot4-physical-optimized",
+  "clock_period_ns": 10,
+  "drt_batch_size": 1,
+  "threads": 2,
+  "formal_baseline": false,
+  "physical_evidence_complete": true,
+  "flow": [
+    "synth (ORFS yosys 0.69, sky130hd liberty)",
+    "floorplan (util 35%, core_space 4)",
+    "pdn (met1 follow-pin + met4/met5 stripe)",
+    "tapcell (525 sky130_fd_sc_hd__tapvpwrvgnd_1)",
+    "place_pins (met3/met2, 78 IO)",
+    "global_placement (density 0.6) + detailed_placement",
+    "cts (root_buf clkbuf_1, 2-level buffer)",
+    "global_route (full-capacity layer_adjustment 0, 200 congestion iters)",
+    "detailed_route (DRT-0199 = 0 violations)",
+    "antenna repair (check_antennas -> repair_antennas -> re-route; 1 diode inserted)",
+    "filler_placement (fill_1/2/4/8)",
+    "extract_parasitics (rcx_patterns.rules) -> 6_final.spef",
+    "final STA (with parasitics)",
+    "write 6_final.{sdc,v,def,spef} + klayout GDS"
+  ],
+  "finish_metrics": {
+    "finish__design__instance__count__stdcell": 4982,
+    "finish__design__instance__count__macros": 0,
+    "finish__design__core__area_um2": 34543.13,
+    "finish__design__die__area_um2": 44289.04,
+    "finish__design__area_um2": 13034.0,
+    "finish__design__utilization": 0.38
+  },
+  "route_metrics": {
+    "clock_period_ns": 10,
+    "wns_ns": 0.26,
+    "drc": 0,
+    "antenna_nets": 0,
+    "antenna_pins": 0,
+    "antenna_diodes_inserted": 1,
+    "hold_wns_ns": 0.50
+  },
+  "sta_summary": {
+    "worst_setup_slack_ns": 0.26,
+    "worst_hold_slack_ns": 0.50,
+    "wns_max": 0.0,
+    "tns_max": 0.0,
+    "critical_path": "op_b[24] flop -> Q -> dot4 adder tree (fa_1/ha_1 chain) -> io_dat_miso output",
+    "met": true
+  },
+  "artifacts": {
+    "6_final.def": "results/sky130hd/p3_dot4/base/6_final.def",
+    "6_final.sdc": "results/sky130hd/p3_dot4/base/6_final.sdc",
+    "6_final.spef": "results/sky130hd/p3_dot4/base/6_final.spef",
+    "6_final.v": "results/sky130hd/p3_dot4/base/6_final.v",
+    "6_final.gds": "results/sky130hd/p3_dot4/base/6_final.gds",
+    "route_drc.rpt": "results/sky130hd/p3_dot4/base/route_drc.rpt",
+    "drt_antennas.log": "results/sky130hd/p3_dot4/base/drt_antennas.log",
+    "drt_antennas_post.log": "results/sky130hd/p3_dot4/base/drt_antennas_post.log",
+    "backend.log": "results/sky130hd/p3_dot4/base/backend.log"
+  },
+  "baseline_comparison": {
+    "baseline_cpu_top_status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+    "baseline_cpu_top_wns_ns": 0.0648086,
+    "baseline_cpu_top_drc": 0,
+    "baseline_cpu_top_antenna": 0,
+    "baseline_flow": "ORFS finish (synth+floorplan+place+CTS+route+antenna rounds+6_final)",
+    "note": "Same flow step as baseline CPU top physical; this completes the optimized P3 circuit (p3_dot4) to the baseline physical-design step. The baseline CPU top (270k cells + 37 macros, full SoC) is reused unchanged from source/ (SPEC gate cpu-physical=PASS); the optimized version's physical increment is the dot4 block, taken through the same ORFS finish-level flow with antenna repair."
+  }
+}

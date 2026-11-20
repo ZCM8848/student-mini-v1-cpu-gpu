@@ -33,9 +33,11 @@ p3-optimize/
   （**vs baseline ↓75.0%**）。
 - **时序**：dot4 在 SKY130HD 100 MHz 下综合级 WNS **+3.09 ns**；布线后含寄生 STA
   WNS **+0.26 ns**（均 MET，无违例）。
-- **完整物理设计**（前端+后端）：ORFS/yosys 综合 + OpenROAD 全后端（floorplan→PDN→
-  place→CTS→route→filler→寄生提取→STA→DEF/GDS），detailed_route **0 DRC 违例**，
-  产出 `evidence/phys/{p3_dot4.gds, .def, .spef}`。
+- **完整物理设计**（前端+后端，对齐 baseline 步骤）：ORFS/yosys 综合 + OpenROAD 全后端
+  （floorplan→PDN→place→CTS→route→**antenna 修复**→filler→寄生提取→STA→`6_final.{def,sdc,spef,v}`+GDS+
+  `completion.json`），detailed_route **0 DRC 违例**，antenna 修复后 0 违例（插 1 二极管），
+  布线后含寄生 STA setup +0.26 ns / hold +0.50 ns（MET）。产物在 `evidence/phys/`，
+  与 baseline `physical/cpu/top/` 同流程同产物集（baseline CPU top WNS 0.065 ns / DRC 0 / antenna 0）。
 - **端到端**（直接测量，同一 VexRiscv RTL，仅换 P3 固件）：`根号五等于几`
   全生成 11,692,763 → 10,087,108 周期 = **116.93 → 100.87 ms（↓13.7%）**，
   输出 token 位级一致。standalone 基线与真实 LiteX RTL 基线（11,080,339）差 5.5%。
