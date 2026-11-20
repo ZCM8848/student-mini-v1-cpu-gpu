@@ -1,0 +1,129 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0227] LEF file: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lef, created 1 library cells
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_WR_EN not found.
+[WARNING ORD-2011] LEF master vortex_sp_32x1024_w4 has no liberty cell.
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 437 rows of 2587 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1210.410 1210.410 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 1200.140 1199.520 ) um
+[INFO IFP-0102] Core area:                      1414505.373 um^2
+[INFO IFP-0103] Total instances area:            566832.118 um^2
+[INFO IFP-0104] Effective utilization:                0.401
+[INFO IFP-0105] Number of instances:                  25526
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[WARNING TAP-0032] Macro cpu/IBusCachedPlugin_cache/banks_0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/IBusCachedPlugin_cache/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/RegFilePlugin_regFile.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/RegFilePlugin_regFile.1.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol1.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol2.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol3.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[INFO TAP-0005] Inserted 18877 tapcells.
+[WARNING PPL-0015] Macro cpu/IBusCachedPlugin_cache/banks_0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/IBusCachedPlugin_cache/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/RegFilePlugin_regFile.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/RegFilePlugin_regFile.1.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol1.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol2.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol3.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 4400
+[INFO PPL-0002] Number of I/O             210
+[INFO PPL-0003] Number of I/O w/sink      209
+[INFO PPL-0004] Number of I/O w/o sink    1
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 137481.16 um.
+Error: chip_backend.tcl, 37 invalid command name "place_cell"

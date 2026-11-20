@@ -26,15 +26,12 @@ module p3_dot4 (
   reg [31:0] op_a, op_b;
 
   // sign-extend an 8-bit lane to 32-bit
-  function automatic signed [31:0] sext8 (input [7:0] b);
-    sext8 = {{24{b[7]}}, b};
-  endfunction
-
-  // 4-way INT8 dot product (signed) -> 32-bit
-  wire signed [15:0] p0 = sext8(op_a[7:0])   * sext8(op_b[7:0]);
-  wire signed [15:0] p1 = sext8(op_a[15:8])  * sext8(op_b[15:8]);
-  wire signed [15:0] p2 = sext8(op_a[23:16]) * sext8(op_b[23:16]);
-  wire signed [15:0] p3 = sext8(op_a[31:24]) * sext8(op_b[31:24]);
+  // 4-way INT8 dot product (signed) -> 32-bit (sext8 inlined to avoid yosys
+  // $func$ escaped wire names that OpenROAD's read_verilog rejects)
+  wire signed [15:0] p0 = $signed({{24{op_a[7]}},  op_a[7:0]})   * $signed({{24{op_b[7]}},  op_b[7:0]});
+  wire signed [15:0] p1 = $signed({{24{op_a[15]}}, op_a[15:8]})  * $signed({{24{op_b[15]}}, op_b[15:8]});
+  wire signed [15:0] p2 = $signed({{24{op_a[23]}}, op_a[23:16]}) * $signed({{24{op_b[23]}}, op_b[23:16]});
+  wire signed [15:0] p3 = $signed({{24{op_a[31]}}, op_a[31:24]}) * $signed({{24{op_b[31]}}, op_b[31:24]});
   wire signed [31:0] dot = p0 + p1 + p2 + p3;
 
   assign io_ack = io_cyc & io_stb;

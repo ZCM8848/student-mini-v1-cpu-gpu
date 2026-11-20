@@ -1,0 +1,699 @@
+
+19. Executing CHECK pass (checking for obvious problems).
+Checking module \$__VORTEX_SP_32x1024_...
+Warning: Wire \$__VORTEX_SP_32x1024_.$abc$78492$not$/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/vortex_sp_techmap.v:17$4697_Y is used but has no driver.
+Warning: Wire \$__VORTEX_SP_32x1024_.$abc$78492$not$/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/vortex_sp_techmap.v:18$4698_Y is used but has no driver.
+Checking module InstructionCache...
+Warning: Cell InstructionCache.ways_0_tags.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell InstructionCache.banks_0.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Wire InstructionCache.\io_cpu_prefetch_haltIt is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [31] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [30] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [29] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [28] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [27] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [26] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [25] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [24] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [23] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [22] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [21] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [20] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [19] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [18] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [17] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [16] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [15] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [14] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [13] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [12] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [11] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [10] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [9] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [8] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [7] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [6] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [5] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [4] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [3] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [2] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [1] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_fetch_data [0] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [31] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [30] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [29] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [28] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [27] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [26] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [25] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [24] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [23] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [22] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [21] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [20] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [19] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [18] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [17] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [16] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [15] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [14] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [13] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [12] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [11] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [10] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [9] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [8] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [7] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [6] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [5] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [4] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [3] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [2] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [1] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_physicalAddress [0] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [31] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [30] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [29] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [28] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [27] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [26] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [25] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [24] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [23] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [22] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [21] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [20] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [19] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [18] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [17] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [16] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [15] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [14] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [13] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [12] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [11] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [10] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [9] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [8] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [7] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [6] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [5] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [4] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [3] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [2] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [1] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_data [0] is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_cacheMiss is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_error is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_mmuRefilling is used but has no driver.
+Warning: Wire InstructionCache.\io_cpu_decode_mmuException is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_valid is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [31] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [30] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [29] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [28] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [27] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [26] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [25] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [24] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [23] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [22] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [21] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [20] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [19] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [18] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [17] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [16] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [15] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [14] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [13] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [12] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [11] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [10] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [9] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [8] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [7] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [6] is used but has no driver.
+Warning: Wire InstructionCache.\io_mem_cmd_payload_address [5] is used but has no driver.
+Warning: Wire InstructionCache.$auto$hilomap.cc:47:hilomap_worker$78493 is used but has no driver.
+Warning: Wire InstructionCache.$auto$hilomap.cc:39:hilomap_worker$78495 is used but has no driver.
+Checking module DataCache...
+Warning: Cell DataCache.ways_0_data_symbol3.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell DataCache.ways_0_data_symbol2.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell DataCache.ways_0_data_symbol1.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell DataCache.ways_0_data_symbol0.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell DataCache.ways_0_tags.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Wire DataCache.\io_cpu_execute_haltIt is used but has no driver.
+Warning: Wire DataCache.\io_cpu_execute_refilling is used but has no driver.
+Warning: Wire DataCache.\io_cpu_memory_isWrite is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_haltIt is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_isWrite is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [31] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [30] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [29] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [28] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [27] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [26] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [25] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [24] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [23] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [22] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [21] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [20] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [19] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [18] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [17] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [16] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [15] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [14] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [13] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [12] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [11] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [10] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [9] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [8] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [7] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [6] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [5] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [4] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [3] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [2] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [1] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_data [0] is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_mmuException is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_unalignedAccess is used but has no driver.
+Warning: Wire DataCache.\io_cpu_writeBack_accessError is used but has no driver.
+Warning: Wire DataCache.\io_cpu_redo is used but has no driver.
+Warning: Wire DataCache.\io_cpu_flush_ready is used but has no driver.
+Warning: Wire DataCache.$auto$hilomap.cc:47:hilomap_worker$78497 is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_valid is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_wr is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_uncached is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [31] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [30] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [29] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [28] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [27] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [26] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [25] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [24] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [23] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [22] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [21] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [20] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [19] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [18] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [17] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [16] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [15] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [14] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [13] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [12] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [11] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [10] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [9] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [8] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [7] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [6] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [5] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [4] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [3] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [2] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [1] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_address [0] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_mask [3] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_mask [2] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_mask [1] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_mask [0] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_size [2] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_size [1] is used but has no driver.
+Warning: Wire DataCache.\io_mem_cmd_payload_size [0] is used but has no driver.
+Warning: Wire DataCache.$auto$hilomap.cc:39:hilomap_worker$78499 is used but has no driver.
+Checking module VexRiscv...
+Warning: Cell VexRiscv.RegFilePlugin_regFile.0.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Cell VexRiscv.RegFilePlugin_regFile.1.0 has unknown internal type $__VORTEX_SP_32x1024_.
+Warning: Wire VexRiscv.\iBusWishbone_CYC is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_ADR [2] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_ADR [1] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_ADR [0] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_CTI [0] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_CYC is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_WE is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [29] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [28] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [27] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [26] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [25] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [24] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [23] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [22] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [21] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [20] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [19] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [18] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [17] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [16] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [15] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [14] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [13] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [12] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [11] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [10] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [9] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [8] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [7] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [6] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [5] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [4] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [3] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [2] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [1] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_ADR [0] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [31] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [30] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [29] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [28] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [27] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [26] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [25] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [24] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [23] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [22] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [21] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [20] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [19] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [18] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [17] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [16] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [15] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [14] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [13] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [12] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [11] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [10] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [9] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [8] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [7] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [6] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [5] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [4] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [3] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [2] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [1] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MOSI [0] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_SEL [3] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_SEL [2] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_SEL [1] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_SEL [0] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_CTI [1] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_CTI [0] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_flush is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_cpu_prefetch_isValid is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[31] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[30] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[29] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[28] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[27] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[26] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[25] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[24] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[23] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[22] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[21] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[20] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[19] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[18] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[17] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[16] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[15] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[14] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[13] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[12] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[11] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[10] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[9] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[8] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[7] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[6] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[5] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[4] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[3] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_output_payload[2] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_cpu_fetch_isValid is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[30] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[29] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[28] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[27] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[26] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[25] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[24] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[23] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[22] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[21] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[20] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[19] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[18] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[17] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[16] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[15] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[14] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[13] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[12] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[11] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[10] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[9] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[8] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[7] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[6] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[5] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[4] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[3] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[2] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[1] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[0] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_pcReg[31] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_cpu_decode_isValid is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_cpu_decode_isStuck is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[31] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[30] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[29] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[28] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[27] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[26] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[25] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[24] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[23] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[22] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[21] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[20] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[19] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[18] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[17] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[16] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[15] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[14] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[13] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[12] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[11] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[10] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[9] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[8] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[7] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[6] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[5] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[4] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[3] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_decodeExceptionPort_payload_badAddr[2] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_fetchPc_redo_payload[1] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_predictionJumpInterface_payload[0] is used but has no driver.
+Warning: Wire VexRiscv.\IBusCachedPlugin_cache_io_cpu_fill_valid is used but has no driver.
+Warning: Wire VexRiscv.\iBus_cmd_ready is used but has no driver.
+Warning: Wire VexRiscv.\_zz_iBus_rsp_valid is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[31] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[30] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[29] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[28] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[27] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[26] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[25] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[24] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[23] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[22] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[21] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[20] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[19] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[18] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[17] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[16] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[15] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[14] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[13] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[12] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[11] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[10] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[9] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[8] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[7] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[6] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[5] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[4] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[3] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[2] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[1] is used but has no driver.
+Warning: Wire VexRiscv.\iBusWishbone_DAT_MISO_regNext[0] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_isValid is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[31] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[30] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[29] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[28] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[27] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[26] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[25] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[24] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[23] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[22] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[21] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[20] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[19] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[18] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[17] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[16] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[15] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[14] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[13] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[12] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[11] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[10] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[9] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[8] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[7] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[6] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[5] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[4] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[3] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[2] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[1] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_execute_address[0] is used but has no driver.
+Warning: Wire VexRiscv.\decode_to_execute_MEMORY_WR is used but has no driver.
+Warning: Wire VexRiscv.\CsrPlugin_selfException_payload_badAddr[13] is used but has no driver.
+Warning: Wire VexRiscv.\CsrPlugin_selfException_payload_badAddr[12] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_isValid is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_isStuck is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[30] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[29] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[28] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[27] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[26] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[25] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[24] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[23] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[22] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[21] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[20] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[19] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[18] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[17] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[16] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[15] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[14] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[13] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[12] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[11] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[10] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[9] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[8] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[7] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[6] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[5] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[4] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[3] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[2] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[1] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[0] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_mmuBus_cmd_0_virtualAddress[31] is used but has no driver.
+Warning: Wire VexRiscv.$auto$hilomap.cc:39:hilomap_worker$78501 is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_isValid is used but has no driver.
+Warning: Wire VexRiscv.\memory_arbitration_isStuckByOthers is used but has no driver.
+Warning: Wire VexRiscv.\lastStageIsFiring is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[31] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[30] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[29] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[28] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[27] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[26] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[25] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[24] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[23] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[22] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[21] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[20] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[19] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[18] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[17] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[16] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[15] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[14] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[13] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[12] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[11] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[10] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[9] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[8] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[7] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[6] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[5] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[4] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[3] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[2] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[1] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_writeBack_storeData[0] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[31] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[30] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[29] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[28] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[27] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[26] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[25] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[24] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[23] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[22] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[21] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[20] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[19] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[18] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[17] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[16] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[15] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[14] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[13] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[12] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[11] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[10] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[9] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[8] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[7] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[6] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[5] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[4] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[3] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[2] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[1] is used but has no driver.
+Warning: Wire VexRiscv.\DBusCachedPlugin_exceptionBus_payload_badAddr[0] is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_flush_valid is used but has no driver.
+Warning: Wire VexRiscv.\dataCache_1_io_cpu_flush_payload_singleLine is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[11] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[10] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[9] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[8] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[7] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[6] is used but has no driver.
+Warning: Wire VexRiscv.\execute_RS1[5] is used but has no driver.
+Warning: Wire VexRiscv.\toplevel_dataCache_1_io_mem_cmd_rValidN is used but has no driver.
+Warning: Wire VexRiscv.\_zz_dBus_rsp_valid is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[31] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[30] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[29] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[28] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[27] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[26] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[25] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[24] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[23] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[22] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[21] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[20] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[19] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[18] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[17] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[16] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[15] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[14] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[13] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[12] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[11] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[10] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[9] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[8] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[7] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[6] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[5] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[4] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[3] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[2] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[1] is used but has no driver.
+Warning: Wire VexRiscv.\dBusWishbone_DAT_MISO_regNext[0] is used but has no driver.
+Warning: Wire VexRiscv.$auto$hilomap.cc:47:hilomap_worker$78503 is used but has no driver.
+Checking module p3_dot4...
+Warning: Wire p3_dot4.\io_ack is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [31] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [30] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [29] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [28] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [27] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [26] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [25] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [24] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [23] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [22] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [21] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [20] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [19] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [18] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [17] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [16] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [15] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [14] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [13] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [12] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [11] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [10] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [9] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [8] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [7] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [6] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [5] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [4] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [3] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [2] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [1] is used but has no driver.
+Warning: Wire p3_dot4.\io_dat_miso [0] is used but has no driver.
+Checking module chip_top...
+Warning: Wire chip_top.\dBus_CYC is used but has no driver.
+Warning: Wire chip_top.\dBus_STB is used but has no driver.
+Warning: Wire chip_top.$auto$hilomap.cc:47:hilomap_worker$78507 is used but has no driver.
+Warning: Wire chip_top.\v_dACK is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[31] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[30] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[29] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[28] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[27] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[26] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[25] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[24] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[23] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[22] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[21] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[20] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[19] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[18] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[17] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[16] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[15] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[14] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[13] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[12] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[11] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[10] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[9] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[8] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[7] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[6] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[5] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[4] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[3] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[2] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[1] is used but has no driver.
+Warning: Wire chip_top.\v_dDAT_MISO[0] is used but has no driver.
+Warning: Wire chip_top.\v_dERR is used but has no driver.
+Warning: Wire chip_top.\dot4_sel is used but has no driver.
+Found and reported 690 problems.
