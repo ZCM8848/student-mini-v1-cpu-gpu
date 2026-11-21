@@ -17,7 +17,7 @@ module vortex_sp_32x1024_w4 (
   wire read_active = ~csb1;
   wire [32:0] dout_full;
 
-  output_vortex_sp sram (
+  output_vortex_sp storage (
     .clk0(write_active ? clk0 : clk1),
     .csb0(write_active ? csb0 : csb1),
     .web0(~write_active),           // 0=write, 1=read
