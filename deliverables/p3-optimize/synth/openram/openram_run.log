@@ -1,0 +1,54 @@
+WARNING: file globals.py: line 168: Failed to find coverage installation. This can be installed with pip3 install coverage
+ERROR: file sram_config.py: line 146: Invalid number of cols including rbl(s): 257. Total cols must be divisible by 2
+|==============================================================================|
+|=========                      OpenRAM v1.2.49                       =========|
+|=========                                                            =========|
+|=========               VLSI Design and Automation Lab               =========|
+|=========        Computer Science and Engineering Department         =========|
+|=========            University of California Santa Cruz             =========|
+|=========                                                            =========|
+|=========          Usage help: openram-user-group@ucsc.edu           =========|
+|=========        Development help: openram-dev-group@ucsc.edu        =========|
+|=========                See LICENSE for license info                =========|
+|==============================================================================|
+** Start: 11/21/2026 09:34:46
+Technology: sky130
+Total size: 32768 bits
+Word size: 32
+Words: 1024
+Banks: 1
+Write size: 8
+RW ports: 1
+R-only ports: 0
+W-only ports: 0
+DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+Only generating nominal corner timing.
+Words per row: None
+Output files are: 
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lvs
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.sp
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.v
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lib
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.py
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.html
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.log
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lef
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.gds
+Traceback (most recent call last):
+  File "/home/soclab/src/OpenRAM/sram_compiler.py", line 73, in <module>
+    s = sram()
+        ^^^^^^
+  File "/home/soclab/src/OpenRAM/compiler/sram.py", line 27, in __init__
+    sram_config = config(word_size=OPTS.word_size,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soclab/src/OpenRAM/compiler/sram_config.py", line 51, in __init__
+    self.compute_sizes()
+  File "/home/soclab/src/OpenRAM/compiler/sram_config.py", line 102, in compute_sizes
+    self.recompute_sizes()
+  File "/home/soclab/src/OpenRAM/compiler/sram_config.py", line 146, in recompute_sizes
+    debug.error("Invalid number of cols including rbl(s): {}. Total cols must be divisible by {}".format(self.num_cols + num_ports + self.num_spare_cols, self.array_col_multiple), -1)
+  File "/home/soclab/src/OpenRAM/compiler/debug.py", line 48, in error
+    assert return_value == 0
+           ^^^^^^^^^^^^^^^^^
+AssertionError

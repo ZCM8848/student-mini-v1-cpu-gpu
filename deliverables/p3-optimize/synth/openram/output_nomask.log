@@ -1,0 +1,38 @@
+[2026-11-21 09:35:33.049156] WARNING: file globals.py: line 168: Failed to find coverage installation. This can be installed with pip3 install coverage
+
+[2026-11-21 09:35:34.071050] |==============================================================================|
+[2026-11-21 09:35:34.071139] |=========                      OpenRAM v1.2.49                       =========|
+[2026-11-21 09:35:34.071178] |=========                                                            =========|
+[2026-11-21 09:35:34.071214] |=========               VLSI Design and Automation Lab               =========|
+[2026-11-21 09:35:34.071243] |=========        Computer Science and Engineering Department         =========|
+[2026-11-21 09:35:34.071269] |=========            University of California Santa Cruz             =========|
+[2026-11-21 09:35:34.071293] |=========                                                            =========|
+[2026-11-21 09:35:34.071322] |=========          Usage help: openram-user-group@ucsc.edu           =========|
+[2026-11-21 09:35:34.071347] |=========        Development help: openram-dev-group@ucsc.edu        =========|
+[2026-11-21 09:35:34.071372] |=========                See LICENSE for license info                =========|
+[2026-11-21 09:35:34.071397] |==============================================================================|
+[2026-11-21 09:35:34.071429] ** Start: 11/21/2026 09:35:34
+[2026-11-21 09:35:34.071475] Technology: sky130
+[2026-11-21 09:35:34.071503] Total size: 32768 bits
+[2026-11-21 09:35:34.071530] Word size: 32
+Words: 1024
+Banks: 1
+[2026-11-21 09:35:34.071556] RW ports: 1
+R-only ports: 0
+W-only ports: 0
+[2026-11-21 09:35:34.071582] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+[2026-11-21 09:35:34.071606] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+[2026-11-21 09:35:34.071631] Only generating nominal corner timing.
+[2026-11-21 09:35:34.071657] Words per row: None
+[2026-11-21 09:35:34.071688] Output files are: 
+[2026-11-21 09:35:34.071714] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.lvs
+[2026-11-21 09:35:34.071745] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.sp
+[2026-11-21 09:35:34.071778] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.v
+[2026-11-21 09:35:34.071803] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.lib
+[2026-11-21 09:35:34.071827] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.py
+[2026-11-21 09:35:34.071854] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.html
+[2026-11-21 09:35:34.071879] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.log
+[2026-11-21 09:35:34.071903] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.lef
+[2026-11-21 09:35:34.071927] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_nomask.gds
+[2026-11-21 09:35:34.081879] ERROR: file sram_config.py: line 146: Invalid number of cols including rbl(s): 257. Total cols must be divisible by 2
+
