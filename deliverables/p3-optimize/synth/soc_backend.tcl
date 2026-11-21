@@ -40,54 +40,53 @@ create_clock -name clk -period 10.0 [get_ports sys_clk]
 set_input_delay  2.0 -clock clk [get_ports -filter "direction==input"]
 set_output_delay 2.0 -clock clk [get_ports -filter "direction==output"]
 
-# ---------------- floorplan ----------------
-initialize_floorplan -die_area {0 0 3700 2550} -core_area {50 50 3650 2500} -site unithd
+# ---------------- floorplan (mirrors the release-package baseline) ----------------
+initialize_floorplan -die_area {0 0 5200 4600} -core_area {20 20 5180 4580} -site unithd
 source $plat/make_tracks.tcl
 
-# ---------------- manual macro grid placement ----------------
-# SRAM 12 = 2 cols x 6 rows (808.845 x 351.29 each)
+# ---------------- macro placement: baseline release coordinates ----------------
+# bottom row R0 (SoC memories), top row MX (CPU memories, pins face middle),
+# ROM banks 5x5 grid in the central band. Same die/grid as the frozen baseline.
 proc snap5 {v} { return [expr {int(round(double($v) / 5.0)) * 5}] }
-set sram_x {150 1000}
-set sram_y {150 530 910 1290 1670 2050}
-set sram_insts {}
-foreach inst [$block getInsts] {
-    if {[[$inst getMaster] getName] eq "output_vortex_sp"} { lappend sram_insts $inst }
+set macro_place {
+    {sram_0_0.storage 185.37 469.76 R0}
+    {sram_0_1.storage 1029.93 469.76 R0}
+    {data_mem_quad0.storage 1874.49 469.76 R0}
+    {data_mem_quad1.storage 2734.69 469.76 R0}
+    {data_mem_quad2.storage 3579.25 469.76 R0}
+    {data_mem_quad3.storage 4423.81 469.76 R0}
+    {VexRiscv.IBusCachedPlugin_cache.banks_0.storage 185.37 3519.56 MX}
+    {VexRiscv.IBusCachedPlugin_cache.ways_0_tags.storage 1029.93 3519.56 MX}
+    {VexRiscv.RegFilePlugin_regFile_0.storage 1874.49 3519.56 MX}
+    {VexRiscv.RegFilePlugin_regFile_1.storage 2734.69 3519.56 MX}
+    {VexRiscv.dataCache_1.ways_0_data_merged.storage 3579.25 3519.56 MX}
+    {VexRiscv.dataCache_1.ways_0_tags.storage 4423.81 3519.56 MX}
 }
-set sram_insts [lsort -command {apply {{a b} { expr {[$a getName] > [$b getName]} }}} $sram_insts]
-set idx 0
-foreach inst $sram_insts {
-    set col [expr {$idx / 6}] ; set row [expr {$idx % 6}]
-    set x [snap5 [lindex $sram_x $col]] ; set y [snap5 [lindex $sram_y $row]]
-    $inst setOrigin $x $y
-    $inst setOrientation N
+set rom_x {400 790 1180 1570 1960}
+set rom_y {1481 1871 2261 2651 3041}
+for {set i 0} {$i < 25} {incr i} {
+    lappend macro_place [list bank_[format %02d $i] \
+        [lindex $rom_x [expr {$i % 5}]] [lindex $rom_y [expr {$i / 5}]] R0]
+}
+set placed 0
+foreach spec $macro_place {
+    lassign $spec name x y orient
+    set inst [$block findInst $name]
+    if {$inst eq "NULL" || $inst eq ""} { error "FATAL: macro instance $name not found" }
+    $inst setOrigin [snap5 $x] [snap5 $y]
+    $inst setOrient $orient
     $inst setPlacementStatus FIRM
-    incr idx
+    incr placed
 }
-# ROM 25 = 5 cols x 5 rows (300 x 300 each)
-set rom_x {1950 2280 2610 2940 3270}
-set rom_y {150 480 810 1140 1470}
-set rom_insts {}
-foreach inst [$block getInsts] {
-    if {[string match "student_mini_cpu_rom_bank_*" [[$inst getMaster] getName]]} { lappend rom_insts $inst }
-}
-set rom_insts [lsort -command {apply {{a b} { expr {[$a getName] > [$b getName]} }}} $rom_insts]
-set idx 0
-foreach inst $rom_insts {
-    set col [expr {$idx / 5}] ; set row [expr {$idx % 5}]
-    set x [snap5 [lindex $rom_x $col]] ; set y [snap5 [lindex $rom_y $row]]
-    $inst setOrigin $x $y
-    $inst setOrientation N
-    $inst setPlacementStatus FIRM
-    incr idx
-}
-puts "MACRO_GRID_DONE sram=[llength $sram_insts] rom=[llength $rom_insts]"
+puts "MACRO_GRID_DONE placed=$placed (expect 37)"
+if {$placed != 37} { error "FATAL: placed $placed of 37 macros" }
 
 source $plat/pdn.tcl
 tapcell -distance 14 -tapcell_master sky130_fd_sc_hd__tapvpwrvgnd_1
 place_pins -hor_layers met3 -ver_layers met2
 
 # ---------------- placement ----------------
-global_placement -density 0.35
+global_placement -density 0.30
 detailed_placement
 check_placement -verbose
 
@@ -97,13 +96,17 @@ clock_tree_synthesis -root_buf sky130_fd_sc_hd__clkbuf_1 \
     -buf_list sky130_fd_sc_hd__clkbuf_1 -sink_clustering_enable
 set_propagated_clock [all_clocks]
 detailed_placement
+# Buffer high-fanout nets (2779/2652/1025-terminal nets congest global routing)
+estimate_parasitics -placement
+repair_design -max_wire_length 400
+detailed_placement
 repair_timing -hold -hold_margin 0.05
 detailed_placement
 
 # ---------------- routing ----------------
 set_global_routing_layer_adjustment met1-met5 0.0
 set_routing_layers -signal met1-met5 -clock met1-met5
-global_route -congestion_iterations 100
+global_route -congestion_iterations 100 -congestion_report_file $out/soc_congestion.rpt
 detailed_route -output_drc $out/soc_route_drc.rpt \
     -droute_end_iter default -verbose 1
 
