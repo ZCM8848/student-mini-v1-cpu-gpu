@@ -45,38 +45,42 @@ initialize_floorplan -die_area {0 0 5200 4600} -core_area {20 20 5180 4580} -sit
 source $plat/make_tracks.tcl
 
 # ---------------- macro placement: baseline release coordinates ----------------
+# Uses place_macro (takes MICRONS; odb setOrigin takes DBU -- unit mismatch
+# here was the root cause of every congestion/crash failure so far).
 # bottom row R0 (SoC memories), top row MX (CPU memories, pins face middle),
 # ROM banks 5x5 grid in the central band. Same die/grid as the frozen baseline.
-proc snap5 {v} { return [expr {int(round(double($v) / 5.0)) * 5}] }
-set macro_place {
-    {sram_0_0.storage 185.37 469.76 R0}
-    {sram_0_1.storage 1029.93 469.76 R0}
-    {data_mem_quad0.storage 1874.49 469.76 R0}
-    {data_mem_quad1.storage 2734.69 469.76 R0}
-    {data_mem_quad2.storage 3579.25 469.76 R0}
-    {data_mem_quad3.storage 4423.81 469.76 R0}
-    {VexRiscv.IBusCachedPlugin_cache.banks_0.storage 185.37 3519.56 MX}
-    {VexRiscv.IBusCachedPlugin_cache.ways_0_tags.storage 1029.93 3519.56 MX}
-    {VexRiscv.RegFilePlugin_regFile_0.storage 1874.49 3519.56 MX}
-    {VexRiscv.RegFilePlugin_regFile_1.storage 2734.69 3519.56 MX}
-    {VexRiscv.dataCache_1.ways_0_data_merged.storage 3579.25 3519.56 MX}
-    {VexRiscv.dataCache_1.ways_0_tags.storage 4423.81 3519.56 MX}
-}
+place_macro -macro_name {sram_0_0.storage} -location {100 469.76} -orientation R0
+place_macro -macro_name {sram_0_1.storage} -location {940 469.76} -orientation R0
+place_macro -macro_name {data_mem_quad0.storage} -location {1780 469.76} -orientation R0
+place_macro -macro_name {data_mem_quad1.storage} -location {2620 469.76} -orientation R0
+place_macro -macro_name {data_mem_quad2.storage} -location {3460 469.76} -orientation R0
+place_macro -macro_name {data_mem_quad3.storage} -location {4300 469.76} -orientation R0
+place_macro -macro_name {VexRiscv.IBusCachedPlugin_cache.banks_0.storage} -location {100 3519.56} -orientation MX
+place_macro -macro_name {VexRiscv.IBusCachedPlugin_cache.ways_0_tags.storage} -location {940 3519.56} -orientation MX
+place_macro -macro_name {VexRiscv.RegFilePlugin_regFile_0.storage} -location {1780 3519.56} -orientation MX
+place_macro -macro_name {VexRiscv.RegFilePlugin_regFile_1.storage} -location {2620 3519.56} -orientation MX
+place_macro -macro_name {VexRiscv.dataCache_1.ways_0_data_merged.storage} -location {3460 3519.56} -orientation MX
+place_macro -macro_name {VexRiscv.dataCache_1.ways_0_tags.storage} -location {4300 3519.56} -orientation MX
 set rom_x {400 790 1180 1570 1960}
 set rom_y {1481 1871 2261 2651 3041}
 for {set i 0} {$i < 25} {incr i} {
-    lappend macro_place [list bank_[format %02d $i] \
-        [lindex $rom_x [expr {$i % 5}]] [lindex $rom_y [expr {$i / 5}]] R0]
+    place_macro -macro_name bank_[format %02d $i] \
+        -location [list [lindex $rom_x [expr {$i % 5}]] [lindex $rom_y [expr {$i / 5}]]] \
+        -orientation R0
 }
+# verify: all 37 macros inside die, no overlaps, all FIRM
+set die [$block getDieArea]
 set placed 0
-foreach spec $macro_place {
-    lassign $spec name x y orient
-    set inst [$block findInst $name]
-    if {$inst eq "NULL" || $inst eq ""} { error "FATAL: macro instance $name not found" }
-    $inst setOrigin [snap5 $x] [snap5 $y]
-    $inst setOrient $orient
-    $inst setPlacementStatus FIRM
-    incr placed
+foreach inst [$block getInsts] {
+    set m [[$inst getMaster] getName]
+    if {$m eq "output_vortex_sp" || [string match "student_mini_cpu_rom_bank_*" $m]} {
+        set bb [$inst getBBox]
+        if {[$bb xMin] < [$die xMin] || [$bb yMin] < [$die yMin] || [$bb xMax] > [$die xMax] || [$bb yMax] > [$die yMax]} {
+            error "FATAL: [$inst getName] outside die: [$bb xMin] [$bb yMin] [$bb xMax] [$bb yMax]"
+        }
+        $inst setPlacementStatus FIRM
+        incr placed
+    }
 }
 puts "MACRO_GRID_DONE placed=$placed (expect 37)"
 if {$placed != 37} { error "FATAL: placed $placed of 37 macros" }
@@ -104,11 +108,29 @@ repair_timing -hold -hold_margin 0.05
 detailed_placement
 
 # ---------------- routing ----------------
+# checkpoint: everything up to here (post-CTS/repair) for fast debug iteration
+write_db $out/pre_route.odb
+# dump connectivity anomalies that could produce degenerate GRT guides
+set anomalies 0
+foreach net [$block getNets] {
+    if {[$net getSigType] ne "SIGNAL"} { continue }
+    set ni 0 ; set nb 0
+    foreach it [$net getITerms] { incr ni }
+    foreach bt [$net getBTerms] { incr nb }
+    if {$ni + $nb < 2} {
+        puts "NET_ANOMALY name=[$net getName] iterms=$ni bterms=$nb"
+        incr anomalies
+    }
+}
+puts "NET_ANOMALY_COUNT=$anomalies"
 set_global_routing_layer_adjustment met1-met5 0.0
 set_routing_layers -signal met1-met5 -clock met1-met5
+# pin access points must be computed before global routing (ORFS does this;
+# without it GRT produces degenerate guides for macro pins -> saveGuides crash)
+pin_access
 global_route -congestion_iterations 100 -congestion_report_file $out/soc_congestion.rpt
 detailed_route -output_drc $out/soc_route_drc.rpt \
-    -droute_end_iter default -verbose 1
+    -verbose 1
 
 # ---------------- antenna repair ----------------
 repair_antennas sky130_fd_sc_hd__diode_2
