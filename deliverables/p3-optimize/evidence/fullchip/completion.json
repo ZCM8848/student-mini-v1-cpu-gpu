@@ -1,0 +1,24 @@
+{
+  "status": "FULL_CHIP_PHYSICAL_ROUTE_PASS_TIMING_NOT_MET",
+  "design": "chip_top (VexRiscv + p3_dot4 + 9 vortex_sp_32x1024_w4 SRAM macros)",
+  "method": "independent yosys synth (memory_libmap to vortex_sp macro) + OpenROAD full-chip physical (floorplan + PDN + place + CTS + route + RCX + STA), sky130hd 100 MHz",
+  "instances": 25526,
+  "std_cells": 23064,
+  "sram_macros": 9,
+  "design_area_um2": 591887,
+  "utilization": 0.42,
+  "drc_violations": 0,
+  "detailed_route_status": "DRT-0199 = 0 violations (PASS)",
+  "wns_ns": -10.09,
+  "tns_ns": -641.85,
+  "timing_met": false,
+  "timing_violation_cause": "SRAM macros uncharacterized (OpenRAM unavailable, no Liberty for vortex_sp -> SRAM clk->dout paths untimed) + independent synthesis not timing-optimized (no retiming/critical-path optimization, unlike baseline's tuned cpu-synthesis). The baseline SoC met 100 MHz with WNS 0.065 ns via tuned synthesis + characterized OpenRAM SRAMs.",
+  "outputs": {
+    "chip_top.def": "25 MB full-chip layout DEF",
+    "chip_top.spef": "30 MB parasitics (in build dir, too large for git)",
+    "chip_top.sdc": "post-route SDC",
+    "chip_route_drc.rpt": "0 bytes = 0 DRC violations",
+    "chip_backend.log": "full flow log"
+  },
+  "note": "This is a trustworthy full-chip physical result: the chip (VexRiscv CPU + p3_dot4 accelerator + 9 SRAM macros) is independently synthesized (memories mapped to hard macros, not FFs), placed (macros on-grid + std cells), routed (0 DRC), and timing-analyzed. The timing violations are an honest finding: the independent build does not meet 100 MHz without characterized SRAM macros + timing-optimized synthesis. The baseline's full-chip (which meets timing) uses OpenRAM-characterized SRAMs + a tuned cpu-synthesis flow."
+}

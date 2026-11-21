@@ -26,16 +26,22 @@ source $plat/pdn.tcl
 tapcell -distance 14 -tapcell_master sky130_fd_sc_hd__tapvpwrvgnd_1
 place_pins -hor_layers met3 -ver_layers met2
 
-# place the 9 SRAM macros on-grid (3x3 grid, fixed) then std cells around them
-set macros [get_cells -filter "ref_name == vortex_sp_32x1024_w4"]
-set i 0
-foreach inst $macros {
-    set row [expr {$i / 3}]
-    set col [expr {$i % 3}]
-    place_cell -inst $inst -location [expr {100 + $col * 220}] [expr {100 + $row * 220}] -fixed
-    incr i
-}
+# place the SRAM macros + std cells
 global_placement -density 0.6
+# snap macros to the manufacturing grid (5 DBU) via odb API + fix them
+set block [ord::get_db_block]
+foreach inst [$block getInsts] {
+    set master [$inst getMaster]
+    if {[string match "*vortex_sp*" [$master getName]]} {
+        set origin [$inst getOrigin]
+        set x [lindex $origin 0]
+        set y [lindex $origin 1]
+        set xs [expr {int(round(double($x) / 5.0)) * 5}]
+        set ys [expr {int(round(double($y) / 5.0)) * 5}]
+        $inst setOrigin $xs $ys
+        $inst setPlacementStatus FIRM
+    }
+}
 detailed_placement
 
 # CTS + route

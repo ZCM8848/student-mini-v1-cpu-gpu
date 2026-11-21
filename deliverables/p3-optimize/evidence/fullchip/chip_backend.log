@@ -1,0 +1,1281 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0227] LEF file: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lef, created 1 library cells
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4203, instance \ways_0_data_symbol0.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4214, instance \ways_0_data_symbol1.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4225, instance \ways_0_data_symbol2.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4236, instance \ways_0_data_symbol3.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 4247, instance \ways_0_tags.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6903, instance \banks_0.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 6914, instance \ways_0_tags.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137019, instance \RegFilePlugin_regFile.0.0  port PORT_W_WR_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_R_RD_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_ADDR not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_CLK not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_CLK_EN not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_WR_DATA not found.
+[WARNING STA-0201] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/chip_top_synth.v line 137030, instance \RegFilePlugin_regFile.1.0  port PORT_W_WR_EN not found.
+[WARNING ORD-2011] LEF master vortex_sp_32x1024_w4 has no liberty cell.
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 437 rows of 2587 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1210.410 1210.410 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 1200.140 1199.520 ) um
+[INFO IFP-0102] Core area:                      1414505.373 um^2
+[INFO IFP-0103] Total instances area:            566832.118 um^2
+[INFO IFP-0104] Effective utilization:                0.401
+[INFO IFP-0105] Number of instances:                  25526
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[WARNING TAP-0032] Macro cpu/IBusCachedPlugin_cache/banks_0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/IBusCachedPlugin_cache/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/RegFilePlugin_regFile.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/RegFilePlugin_regFile.1.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol1.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol2.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_data_symbol3.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING TAP-0032] Macro cpu/dataCache_1/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[INFO TAP-0005] Inserted 18877 tapcells.
+[WARNING PPL-0015] Macro cpu/IBusCachedPlugin_cache/banks_0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/IBusCachedPlugin_cache/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/RegFilePlugin_regFile.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/RegFilePlugin_regFile.1.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol0.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol1.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol2.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_data_symbol3.0.0/_TECHMAP_REPLACE_ is not placed.
+[WARNING PPL-0015] Macro cpu/dataCache_1/ways_0_tags.0.0/_TECHMAP_REPLACE_ is not placed.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 4400
+[INFO PPL-0002] Number of I/O             210
+[INFO PPL-0003] Number of I/O w/sink      209
+[INFO PPL-0004] Number of I/O w/o sink    1
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 137481.16 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: ( 10.120 10.880 ) ( 1200.140 1199.520 ) um
+[INFO GPL-0016] Core area:                  1414505.373 um^2
+[INFO GPL-0036] Movable instances area:     566832.118 um^2
+[INFO GPL-0037] Total instances area:       590451.021 um^2
+[INFO GPL-0035] Pin density area adjust:     31882.778 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:             44403
+[INFO GPL-0007] Movable instances:               25526
+[INFO GPL-0008] Fixed instances:                 18877
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  25969
+[INFO GPL-0011] Number of pins:                  82390
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 1210.410 1210.410 ) um
+[INFO GPL-0013] Placement BBox: ( 10.120 10.880 ) ( 1200.140 1199.520 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                1414505.373 um^2
+[INFO GPL-0017] Fixed instances area:        23618.902 um^2
+[INFO GPL-0018] Movable instances area:     598714.896 um^2
+[INFO GPL-0019] Utilization:                    43.046 %
+[INFO GPL-0020] Standard cells area:        273814.896 um^2
+[INFO GPL-0021] Large instances area:       324900.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 25526	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.03030500 HPWL: 369937705
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.02667348 HPWL: 356894490
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00978543 HPWL: 325847651
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.01077300 HPWL: 318545843
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.01017954 HPWL: 310856143
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.01175459 HPWL: 305056037
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00879481 HPWL: 297711615
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00979850 HPWL: 291599129
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00759746 HPWL: 284648223
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00649909 HPWL: 279195165
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00543654 HPWL: 272112190
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00242237 HPWL: 268746806
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00199945 HPWL: 263274465
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00240549 HPWL: 263410804
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00240549 HPWL: 263260670
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00240549 HPWL: 263417558
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00240549 HPWL: 263315035
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00240549 HPWL: 263429534
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00240549 HPWL: 263284866
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00240549 HPWL: 263445672
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:     23.455 um^2
+[INFO GPL-0025] Ideal bin area:                 39.092 um^2
+[INFO GPL-0026] Ideal bin count:                 36184
+[INFO GPL-0027] Total bin area:             1414505.373 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       9.297 *  9.286 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9468 |  5.030204e+04 |   +0.00% |  3.10e-17 |      
+       10 |   0.9442 |  5.647280e+04 |  +12.27% |  5.05e-17 |      
+       20 |   0.9432 |  6.024511e+04 |   +6.68% |  8.22e-17 |      
+       30 |   0.9423 |  6.188716e+04 |   +2.73% |  1.34e-16 |      
+       40 |   0.9415 |  6.316771e+04 |   +2.07% |  2.18e-16 |      
+       50 |   0.9410 |  6.433727e+04 |   +1.85% |  3.55e-16 |      
+       60 |   0.9408 |  6.558957e+04 |   +1.95% |  5.79e-16 |      
+       70 |   0.9406 |  6.690230e+04 |   +2.00% |  9.42e-16 |      
+       80 |   0.9403 |  6.818678e+04 |   +1.92% |  1.53e-15 |      
+       90 |   0.9398 |  6.934700e+04 |   +1.70% |  2.50e-15 |      
+      100 |   0.9387 |  7.024887e+04 |   +1.30% |  4.07e-15 |      
+      110 |   0.9386 |  7.096774e+04 |   +1.02% |  6.63e-15 |      
+      120 |   0.9372 |  7.147885e+04 |   +0.72% |  1.08e-14 |      
+      130 |   0.9410 |  7.182753e+04 |   +0.49% |  1.76e-14 |      
+      140 |   0.9412 |  7.217873e+04 |   +0.49% |  2.87e-14 |      
+      150 |   0.9387 |  7.248073e+04 |   +0.42% |  4.67e-14 |      
+      160 |   0.9379 |  7.293447e+04 |   +0.63% |  7.60e-14 |      
+      170 |   0.9333 |  7.374977e+04 |   +1.12% |  1.24e-13 |      
+      180 |   0.9103 |  7.524162e+04 |   +2.02% |  2.02e-13 |      
+      190 |   0.8067 |  7.635546e+04 |   +1.48% |  3.28e-13 |      
+      200 |   0.6943 |  7.605768e+04 |   -0.39% |  5.35e-13 |      
+      210 |   0.6567 |  7.702388e+04 |   +1.27% |  8.71e-13 |      
+      220 |   0.6187 |  7.958675e+04 |   +3.33% |  1.42e-12 |      
+      230 |   0.5976 |  8.293542e+04 |   +4.21% |  2.31e-12 |      
+      240 |   0.5929 |  8.895153e+04 |   +7.25% |  3.76e-12 |      
+      250 |   0.5897 |  9.869051e+04 |  +10.95% |  6.12e-12 |      
+      260 |   0.5759 |  1.137624e+05 |  +15.27% |  9.95e-12 |      
+      270 |   0.5639 |  1.368881e+05 |  +20.33% |  1.62e-11 |      
+      280 |   0.5505 |  1.672910e+05 |  +22.21% |  2.63e-11 |      
+      290 |   0.5346 |  2.064915e+05 |  +23.43% |  4.26e-11 |      
+      300 |   0.5152 |  2.536155e+05 |  +22.82% |  6.90e-11 |      
+      310 |   0.4922 |  2.958528e+05 |  +16.65% |  1.12e-10 |      
+      320 |   0.4659 |  3.311473e+05 |  +11.93% |  1.82e-10 |      
+      330 |   0.4375 |  3.665881e+05 |  +10.70% |  2.95e-10 |      
+      340 |   0.4101 |  4.215387e+05 |  +14.99% |  4.77e-10 |      
+      350 |   0.3823 |  5.005965e+05 |  +18.75% |  7.71e-10 |      
+      360 |   0.3493 |  5.337126e+05 |   +6.62% |  1.25e-09 |      
+      370 |   0.3143 |  5.334332e+05 |   -0.05% |  1.86e-09 |      
+      380 |   0.2916 |  5.345461e+05 |   +0.21% |  2.74e-09 |      
+      390 |   0.2702 |  5.356992e+05 |   +0.22% |  4.03e-09 |      
+      400 |   0.2361 |  5.483671e+05 |   +2.36% |  5.93e-09 |      
+      410 |   0.2096 |  5.314200e+05 |   -3.09% |  8.74e-09 |      
+      420 |   0.1919 |  5.206060e+05 |   -2.03% |  1.29e-08 |      
+      430 |   0.1643 |  5.188709e+05 |   -0.33% |  1.90e-08 |      
+      440 |   0.1462 |  5.116177e+05 |   -1.40% |  2.79e-08 |      
+      450 |   0.1313 |  5.063270e+05 |   -1.03% |  4.12e-08 |      
+      460 |   0.1136 |  5.016606e+05 |   -0.92% |  6.06e-08 |      
+      470 |   0.0998 |  4.970226e+05 |   -0.92% |  8.93e-08 |      
+      470 |   0.0998 |  4.970226e+05 |          |  9.28e-08 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 470
+[INFO GPL-1002] Placed Cell Area            468754.9067
+[INFO GPL-1003] Available Free Area         1390886.4704
+[INFO GPL-1004] Minimum Feasible Density        0.3400 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.3745
+[INFO GPL-1008]     - For 80% usage of free space: 0.4213
+[INFO GPL-1009]     - For 50% usage of free space: 0.6740
+[INFO GPL-1014] Final placement area: 468754.91 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 497235.56
+[INFO DPL-0006] Core area: 1414505.37 um^2
+[INFO DPL-0007] Movable instances area: 206832.12 um^2
+[INFO DPL-0008] Fixed instances area within core: 379985.90 um^2
+[INFO DPL-0009] Utilization: 41.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 44394 cells
+[INFO DPL-0393]   height 74 row(s): 9 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |      17237 |      4199 |     12720
+        1 |        320 |       100 |       220
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.57s
+Placement Analysis
+---------------------------------
+total displacement      79146.1 u
+average displacement        1.8 u
+max displacement          100.6 u
+original HPWL          497235.6 u
+legalized HPWL         548946.2 u
+delta HPWL                   10 %
+
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_1.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_1.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_1
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_1.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1750 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 4 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1750.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0023]  Original sink region: [(313525, 17620), (868285, 722220)].
+[INFO CTS-0024]  Normalized sink region: [(23.0533, 1.29559), (63.8445, 53.1044)].
+[INFO CTS-0025]     Width:  40.7912.
+[INFO CTS-0026]     Height: 51.8088.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 875
+    Sub-region size: 40.7912 X 25.9044
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 438
+    Sub-region size: 20.3956 X 25.9044
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 219
+    Sub-region size: 20.3956 X 12.9522
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 110
+    Sub-region size: 10.1978 X 12.9522
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 55
+    Sub-region size: 10.1978 X 6.4761
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 6
+    Direction: Horizontal
+    Sinks per sub-region: 28
+    Sub-region size: 5.0989 X 6.4761
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 7
+    Direction: Vertical
+    Sinks per sub-region: 14
+    Sub-region size: 5.0989 X 3.2381
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 1750.
+[INFO CTS-0018]     Created 197 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 197 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 5:1, 6:4, 7:5, 8:13, 9:9, 10:8, 11:6, 12:7, 13:16, 14:11, 15:7, 16:9, 17:5, 18:6, 19:5, 20:2, 21:2, 22:5, 23:1, 24:2, 25:1, 27:1, 28:1, 29:1..
+[INFO CTS-0017]     Max level of the clock tree: 7.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1810
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 818.08 um
+[INFO CTS-0102]  Path depth 4 - 4
+[INFO CTS-0207]  Dummy loads inserted 60
+[INFO CTS-0500] Runtime: 1.25s
+[INFO DPL-0006] Core area: 1414505.37 um^2
+[INFO DPL-0007] Movable instances area: 208268.50 um^2
+[INFO DPL-0008] Fixed instances area within core: 379985.90 um^2
+[INFO DPL-0009] Utilization: 41.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 44651 cells
+[INFO DPL-0393]   height 74 row(s): 9 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        463 |       121 |       333
+        1 |         12 |         4 |         8
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.33s
+Placement Analysis
+---------------------------------
+total displacement        959.0 u
+average displacement        0.0 u
+max displacement           14.1 u
+original HPWL          564084.3 u
+legalized HPWL         564389.8 u
+delta HPWL                    0 %
+
+[WARNING GRT-0281] Net iBus_DAT_MOSI has a large fanout of 2015 terminals.
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     442
+Number of vias:       25
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+[WARNING DRT-0120] Large net iBus_DAT_MOSI has 2015 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net cpu/_04414_ has 372 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net cpu/_04556_ has 339 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net cpu/_04602_ has 101 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net cpu/_04610_ has 132 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net cpu/_05214_ has 338 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net dot4/_4065_ has 678 pins which may impact routing performance. Consider optimization.
+
+Design:                   chip_top
+Die area:                 ( 0 0 ) ( 1210410 1210410 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     44660
+Number of terminals:      210
+Number of snets:          2
+Number of nets:           26166
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 174.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 843781.
+[INFO DRT-0033] mcon shape region query size = 385788.
+[INFO DRT-0033] met1 shape region query size = 109914.
+[INFO DRT-0033] via shape region query size = 0.
+[INFO DRT-0033] met2 shape region query size = 264.
+[INFO DRT-0033] via2 shape region query size = 0.
+[INFO DRT-0033] met3 shape region query size = 90.
+[INFO DRT-0033] via3 shape region query size = 0.
+[INFO DRT-0033] met4 shape region query size = 18.
+[INFO DRT-0033] via4 shape region query size = 0.
+[INFO DRT-0033] met5 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0078]   Complete 1534 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 165 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0084]   Complete 15901 groups.
+#scanned instances     = 44660
+#unique  instances     = 174
+#stdCellGenAp          = 5044
+#stdCellValidPlanarAp  = 14
+#stdCellValidViaAp     = 4120
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 82490
+#instTermValidViaApCnt = 0
+#macroGenAp            = 615
+#macroValidPlanarAp    = 609
+#macroValidViaAp       = 516
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:05:47, elapsed time = 00:05:47, memory = 646.45 (MB), peak = 661.45 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+
+[INFO DRT-0157] Number of guides:     167240
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 175 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 175 STEP 6900 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 64046.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 52077.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 23842.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 295.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 113.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:01, memory = 704.48 (MB), peak = 702.46 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 88001 vertical wires in 4 frboxes and 52372 horizontal wires in 4 frboxes.
+[INFO DRT-0186] Done with 8505 vertical wires in 4 frboxes and 17033 horizontal wires in 4 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:08, elapsed time = 00:00:08, memory = 902.18 (MB), peak = 900.46 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 902.24 (MB), peak = 900.46 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:40, memory = 1000.64 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:03:04, memory = 1464.25 (MB).
+    Completing 30% with 4602 violations.
+    elapsed time = 00:03:05, memory = 1475.16 (MB).
+    Completing 40% with 4602 violations.
+    elapsed time = 00:04:41, memory = 1475.20 (MB).
+    Completing 50% with 4602 violations.
+    elapsed time = 00:05:43, memory = 1480.03 (MB).
+    Completing 60% with 8507 violations.
+    elapsed time = 00:06:12, memory = 1480.91 (MB).
+    Completing 70% with 8507 violations.
+    elapsed time = 00:08:52, memory = 1535.32 (MB).
+    Completing 80% with 13079 violations.
+    elapsed time = 00:08:56, memory = 1544.88 (MB).
+    Completing 90% with 13079 violations.
+    elapsed time = 00:11:26, memory = 1544.88 (MB).
+    Completing 100% with 17233 violations.
+    elapsed time = 00:12:08, memory = 1579.46 (MB).
+[INFO DRT-0199]   Number of violations = 18692.
+Viol/Layer         li1   mcon   met1    via   met2   met3
+Cut Spacing          0     55      0      0      0      0
+Metal Spacing        0      0   2608      0    351      9
+Min Hole             0      0     15      0      0      0
+Recheck             19      0   1032      0    400      8
+Short                0      3  12753      2   1437      0
+[INFO DRT-0267] cpu time = 00:12:09, elapsed time = 00:12:10, memory = 1579.58 (MB), peak = 1580.95 (MB)
+Total wire length = 724020 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 357891 um.
+Total wire length on LAYER met2 = 333624 um.
+Total wire length on LAYER met3 = 15506 um.
+Total wire length on LAYER met4 = 16999 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 166305.
+Up-via summary (total 166305):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     83030
+           met1     80227
+           met2      2696
+           met3       352
+           met4         0
+-------------------------
+               166305
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 18692 violations.
+    elapsed time = 00:00:48, memory = 1579.58 (MB).
+    Completing 20% with 18692 violations.
+    elapsed time = 00:03:14, memory = 1582.46 (MB).
+    Completing 30% with 17472 violations.
+    elapsed time = 00:03:19, memory = 1582.46 (MB).
+    Completing 40% with 17472 violations.
+    elapsed time = 00:05:33, memory = 1605.47 (MB).
+    Completing 50% with 17472 violations.
+    elapsed time = 00:05:58, memory = 1605.47 (MB).
+    Completing 60% with 15777 violations.
+    elapsed time = 00:06:45, memory = 1605.47 (MB).
+    Completing 70% with 15777 violations.
+    elapsed time = 00:08:46, memory = 1605.47 (MB).
+    Completing 80% with 14090 violations.
+    elapsed time = 00:08:55, memory = 1605.47 (MB).
+    Completing 90% with 14090 violations.
+    elapsed time = 00:11:16, memory = 1605.47 (MB).
+    Completing 100% with 12764 violations.
+    elapsed time = 00:11:49, memory = 1605.47 (MB).
+[INFO DRT-0199]   Number of violations = 12764.
+Viol/Layer        mcon   met1   met2   met3
+Cut Spacing         78      0      0      0
+Metal Spacing        0   1840    173      1
+Min Hole             0      1      0      0
+Short                0   9965    703      3
+[INFO DRT-0267] cpu time = 00:11:51, elapsed time = 00:11:51, memory = 1605.47 (MB), peak = 1657.39 (MB)
+Total wire length = 718492 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 352911 um.
+Total wire length on LAYER met2 = 331421 um.
+Total wire length on LAYER met3 = 17170 um.
+Total wire length on LAYER met4 = 16988 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 165250.
+Up-via summary (total 165250):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82966
+           met1     79223
+           met2      2740
+           met3       321
+           met4         0
+-------------------------
+               165250
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 12764 violations.
+    elapsed time = 00:00:31, memory = 1605.47 (MB).
+    Completing 20% with 12764 violations.
+    elapsed time = 00:02:38, memory = 1605.47 (MB).
+    Completing 30% with 12415 violations.
+    elapsed time = 00:02:42, memory = 1605.47 (MB).
+    Completing 40% with 12415 violations.
+    elapsed time = 00:05:03, memory = 1605.57 (MB).
+    Completing 50% with 12415 violations.
+    elapsed time = 00:05:45, memory = 1614.56 (MB).
+    Completing 60% with 12289 violations.
+    elapsed time = 00:06:20, memory = 1614.56 (MB).
+    Completing 70% with 12289 violations.
+    elapsed time = 00:08:26, memory = 1631.80 (MB).
+    Completing 80% with 11789 violations.
+    elapsed time = 00:08:33, memory = 1631.80 (MB).
+    Completing 90% with 11789 violations.
+    elapsed time = 00:10:47, memory = 1631.80 (MB).
+    Completing 100% with 11567 violations.
+    elapsed time = 00:11:28, memory = 1631.80 (MB).
+[INFO DRT-0199]   Number of violations = 11567.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing         68      0      0      0      0
+Metal Spacing        0   1640    116      1      0
+Min Hole             0      3      0      0      0
+Short                0   9112    622      1      4
+[INFO DRT-0267] cpu time = 00:11:30, elapsed time = 00:11:30, memory = 1631.80 (MB), peak = 1657.39 (MB)
+Total wire length = 716760 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 351761 um.
+Total wire length on LAYER met2 = 330580 um.
+Total wire length on LAYER met3 = 17307 um.
+Total wire length on LAYER met4 = 17110 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 164719.
+Up-via summary (total 164719):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82973
+           met1     78676
+           met2      2743
+           met3       327
+           met4         0
+-------------------------
+               164719
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 11567 violations.
+    elapsed time = 00:00:33, memory = 1631.80 (MB).
+    Completing 20% with 11567 violations.
+    elapsed time = 00:03:22, memory = 1631.80 (MB).
+    Completing 30% with 8648 violations.
+    elapsed time = 00:03:22, memory = 1631.80 (MB).
+    Completing 40% with 8648 violations.
+    elapsed time = 00:05:12, memory = 1631.80 (MB).
+    Completing 50% with 8648 violations.
+    elapsed time = 00:06:34, memory = 1631.80 (MB).
+    Completing 60% with 6761 violations.
+    elapsed time = 00:06:54, memory = 1631.80 (MB).
+    Completing 70% with 6761 violations.
+    elapsed time = 00:10:03, memory = 1619.38 (MB).
+    Completing 80% with 4035 violations.
+    elapsed time = 00:10:09, memory = 1619.38 (MB).
+    Completing 90% with 4035 violations.
+    elapsed time = 00:12:05, memory = 1632.25 (MB).
+    Completing 100% with 2019 violations.
+    elapsed time = 00:12:43, memory = 1632.25 (MB).
+[INFO DRT-0199]   Number of violations = 2019.
+Viol/Layer        mcon   met1    via   met2   met3
+Cut Spacing          4      0      1      0      0
+Metal Spacing        0    582      0    112     16
+Min Hole             0      1      0      0      0
+Short                0   1205      0     98      0
+[INFO DRT-0267] cpu time = 00:12:45, elapsed time = 00:12:45, memory = 1632.25 (MB), peak = 1657.39 (MB)
+Total wire length = 716186 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 322414 um.
+Total wire length on LAYER met2 = 329884 um.
+Total wire length on LAYER met3 = 44401 um.
+Total wire length on LAYER met4 = 19486 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170446.
+Up-via summary (total 170446):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82977
+           met1     80596
+           met2      6301
+           met3       572
+           met4         0
+-------------------------
+               170446
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 2019 violations.
+    elapsed time = 00:00:06, memory = 1632.25 (MB).
+    Completing 20% with 2019 violations.
+    elapsed time = 00:00:40, memory = 1633.06 (MB).
+    Completing 30% with 1518 violations.
+    elapsed time = 00:00:41, memory = 1633.06 (MB).
+    Completing 40% with 1518 violations.
+    elapsed time = 00:01:20, memory = 1633.06 (MB).
+    Completing 50% with 1518 violations.
+    elapsed time = 00:01:28, memory = 1633.06 (MB).
+    Completing 60% with 1145 violations.
+    elapsed time = 00:01:34, memory = 1633.06 (MB).
+    Completing 70% with 1145 violations.
+    elapsed time = 00:02:45, memory = 1633.07 (MB).
+    Completing 80% with 749 violations.
+    elapsed time = 00:02:45, memory = 1633.07 (MB).
+    Completing 90% with 749 violations.
+    elapsed time = 00:03:34, memory = 1634.07 (MB).
+    Completing 100% with 426 violations.
+    elapsed time = 00:03:37, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 426.
+Viol/Layer        mcon   met1   met2   met3
+Cut Spacing          2      0      0      0
+Metal Spacing        0    133     21      2
+Short                0    255     13      0
+[INFO DRT-0267] cpu time = 00:03:39, elapsed time = 00:03:39, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716228 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320674 um.
+Total wire length on LAYER met2 = 329655 um.
+Total wire length on LAYER met3 = 46189 um.
+Total wire length on LAYER met4 = 19709 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170633.
+Up-via summary (total 170633):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80613
+           met2      6464
+           met3       580
+           met4         0
+-------------------------
+               170633
+
+
+[INFO DRT-0195] Start 5th optimization iteration.
+    Completing 10% with 426 violations.
+    elapsed time = 00:00:01, memory = 1634.07 (MB).
+    Completing 20% with 426 violations.
+    elapsed time = 00:00:25, memory = 1634.07 (MB).
+    Completing 30% with 371 violations.
+    elapsed time = 00:00:25, memory = 1634.07 (MB).
+    Completing 40% with 371 violations.
+    elapsed time = 00:00:36, memory = 1634.07 (MB).
+    Completing 50% with 371 violations.
+    elapsed time = 00:00:37, memory = 1634.07 (MB).
+    Completing 60% with 334 violations.
+    elapsed time = 00:00:38, memory = 1634.07 (MB).
+    Completing 70% with 334 violations.
+    elapsed time = 00:00:58, memory = 1634.07 (MB).
+    Completing 80% with 267 violations.
+    elapsed time = 00:00:58, memory = 1634.07 (MB).
+    Completing 90% with 267 violations.
+    elapsed time = 00:01:24, memory = 1634.07 (MB).
+    Completing 100% with 118 violations.
+    elapsed time = 00:01:24, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 118.
+Viol/Layer        mcon   met1   met2
+Cut Spacing          1      0      0
+Metal Spacing        0     28      7
+Short                0     79      3
+[INFO DRT-0267] cpu time = 00:01:24, elapsed time = 00:01:25, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716223 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320442 um.
+Total wire length on LAYER met2 = 329574 um.
+Total wire length on LAYER met3 = 46397 um.
+Total wire length on LAYER met4 = 19807 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170705.
+Up-via summary (total 170705):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80642
+           met2      6500
+           met3       587
+           met4         0
+-------------------------
+               170705
+
+
+[INFO DRT-0195] Start 6th optimization iteration.
+    Completing 10% with 118 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 20% with 118 violations.
+    elapsed time = 00:00:24, memory = 1634.07 (MB).
+    Completing 30% with 112 violations.
+    elapsed time = 00:00:24, memory = 1634.07 (MB).
+    Completing 40% with 112 violations.
+    elapsed time = 00:00:39, memory = 1634.07 (MB).
+    Completing 50% with 112 violations.
+    elapsed time = 00:00:39, memory = 1634.07 (MB).
+    Completing 60% with 108 violations.
+    elapsed time = 00:00:39, memory = 1634.07 (MB).
+    Completing 70% with 108 violations.
+    elapsed time = 00:00:42, memory = 1634.07 (MB).
+    Completing 80% with 85 violations.
+    elapsed time = 00:00:42, memory = 1634.07 (MB).
+    Completing 90% with 85 violations.
+    elapsed time = 00:00:45, memory = 1634.07 (MB).
+    Completing 100% with 71 violations.
+    elapsed time = 00:00:45, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 71.
+Viol/Layer        met1   met2
+Metal Spacing       12      3
+Short               53      3
+[INFO DRT-0267] cpu time = 00:00:45, elapsed time = 00:00:45, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716217 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320400 um.
+Total wire length on LAYER met2 = 329521 um.
+Total wire length on LAYER met3 = 46431 um.
+Total wire length on LAYER met4 = 19863 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170698.
+Up-via summary (total 170698):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80636
+           met2      6497
+           met3       589
+           met4         0
+-------------------------
+               170698
+
+
+[INFO DRT-0195] Start 7th guides tiles iteration.
+    Completing 10% with 71 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 30% with 71 violations.
+    elapsed time = 00:00:01, memory = 1634.07 (MB).
+    Completing 50% with 71 violations.
+    elapsed time = 00:00:02, memory = 1634.07 (MB).
+    Completing 60% with 50 violations.
+    elapsed time = 00:00:05, memory = 1634.07 (MB).
+    Completing 80% with 50 violations.
+    elapsed time = 00:00:10, memory = 1634.07 (MB).
+    Completing 100% with 50 violations.
+    elapsed time = 00:00:21, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 50.
+Viol/Layer        met1   met2
+Metal Spacing       11      3
+Short               35      1
+[INFO DRT-0267] cpu time = 00:00:21, elapsed time = 00:00:21, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716216 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320391 um.
+Total wire length on LAYER met2 = 329521 um.
+Total wire length on LAYER met3 = 46441 um.
+Total wire length on LAYER met4 = 19863 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170706.
+Up-via summary (total 170706):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80642
+           met2      6498
+           met3       590
+           met4         0
+-------------------------
+               170706
+
+
+[INFO DRT-0195] Start 8th guides tiles iteration.
+    Completing 20% with 50 violations.
+    elapsed time = 00:00:03, memory = 1634.07 (MB).
+    Completing 40% with 50 violations.
+    elapsed time = 00:00:05, memory = 1634.07 (MB).
+    Completing 60% with 50 violations.
+    elapsed time = 00:00:05, memory = 1634.07 (MB).
+    Completing 80% with 36 violations.
+    elapsed time = 00:00:14, memory = 1634.07 (MB).
+    Completing 100% with 36 violations.
+    elapsed time = 00:00:14, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 36.
+Viol/Layer        met1   met2
+Metal Spacing        1      3
+Short               31      1
+[INFO DRT-0267] cpu time = 00:00:14, elapsed time = 00:00:14, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716222 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320392 um.
+Total wire length on LAYER met2 = 329524 um.
+Total wire length on LAYER met3 = 46447 um.
+Total wire length on LAYER met4 = 19858 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170703.
+Up-via summary (total 170703):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80640
+           met2      6499
+           met3       588
+           met4         0
+-------------------------
+               170703
+
+
+[INFO DRT-0195] Start 9th guides tiles iteration.
+    Completing 20% with 36 violations.
+    elapsed time = 00:00:03, memory = 1634.07 (MB).
+    Completing 50% with 36 violations.
+    elapsed time = 00:00:03, memory = 1634.07 (MB).
+    Completing 70% with 36 violations.
+    elapsed time = 00:00:10, memory = 1634.07 (MB).
+    Completing 100% with 36 violations.
+    elapsed time = 00:00:10, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 36.
+Viol/Layer        met1   met2
+Metal Spacing        1      3
+Short               31      1
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:10, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716222 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320392 um.
+Total wire length on LAYER met2 = 329524 um.
+Total wire length on LAYER met3 = 46446 um.
+Total wire length on LAYER met4 = 19858 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170701.
+Up-via summary (total 170701):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80638
+           met2      6499
+           met3       588
+           met4         0
+-------------------------
+               170701
+
+
+[INFO DRT-0195] Start 10th guides tiles iteration.
+    Completing 20% with 36 violations.
+    elapsed time = 00:00:03, memory = 1634.07 (MB).
+    Completing 50% with 36 violations.
+    elapsed time = 00:00:04, memory = 1634.07 (MB).
+    Completing 70% with 23 violations.
+    elapsed time = 00:00:05, memory = 1634.07 (MB).
+    Completing 100% with 20 violations.
+    elapsed time = 00:00:05, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 20.
+Viol/Layer        met1
+Metal Spacing       12
+Short                8
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:05, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716255 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320379 um.
+Total wire length on LAYER met2 = 329515 um.
+Total wire length on LAYER met3 = 46471 um.
+Total wire length on LAYER met4 = 19889 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170723.
+Up-via summary (total 170723):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80639
+           met2      6512
+           met3       596
+           met4         0
+-------------------------
+               170723
+
+
+[INFO DRT-0195] Start 11th guides tiles iteration.
+    Completing 20% with 20 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 50% with 20 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 70% with 3 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 100% with 3 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 3.
+Viol/Layer        met1
+Metal Spacing        1
+Short                2
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716256 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320377 um.
+Total wire length on LAYER met2 = 329493 um.
+Total wire length on LAYER met3 = 46474 um.
+Total wire length on LAYER met4 = 19911 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170726.
+Up-via summary (total 170726):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80639
+           met2      6511
+           met3       600
+           met4         0
+-------------------------
+               170726
+
+
+[INFO DRT-0195] Start 12th guides tiles iteration.
+    Completing 30% with 3 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 60% with 3 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+    Completing 100% with 3 violations.
+    elapsed time = 00:00:00, memory = 1634.07 (MB).
+[INFO DRT-0199]   Number of violations = 3.
+Viol/Layer        met1
+Metal Spacing        1
+Short                2
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1634.07 (MB), peak = 1657.39 (MB)
+Total wire length = 716256 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320377 um.
+Total wire length on LAYER met2 = 329493 um.
+Total wire length on LAYER met3 = 46474 um.
+Total wire length on LAYER met4 = 19911 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170726.
+Up-via summary (total 170726):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80639
+           met2      6511
+           met3       600
+           met4         0
+-------------------------
+               170726
+
+
+[INFO DRT-0195] Start 13th stubborn tiles iteration.
+    Completing 10% with 3 violations.
+    elapsed time = 00:00:09, memory = 1634.07 (MB).
+    Completing 20% with 3 violations.
+    elapsed time = 00:00:25, memory = 1634.07 (MB).
+    Completing 30% with 3 violations.
+    elapsed time = 00:00:38, memory = 1634.07 (MB).
+    Completing 40% with 3 violations.
+    elapsed time = 00:00:51, memory = 1634.07 (MB).
+    Completing 50% with 3 violations.
+    elapsed time = 00:01:07, memory = 1634.07 (MB).
+    Completing 60% with 3 violations.
+    elapsed time = 00:01:27, memory = 1800.32 (MB).
+    Completing 70% with 3 violations.
+    elapsed time = 00:01:45, memory = 1970.73 (MB).
+    Completing 80% with 3 violations.
+    elapsed time = 00:02:08, memory = 2116.07 (MB).
+    Completing 90% with 3 violations.
+    elapsed time = 00:02:20, memory = 2271.12 (MB).
+    Completing 100% with 1 violations.
+    elapsed time = 00:02:39, memory = 2453.33 (MB).
+[INFO DRT-0199]   Number of violations = 1.
+Viol/Layer        met1
+Short                1
+[INFO DRT-0267] cpu time = 00:02:39, elapsed time = 00:02:39, memory = 2453.52 (MB), peak = 2485.34 (MB)
+Total wire length = 716259 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320376 um.
+Total wire length on LAYER met2 = 329493 um.
+Total wire length on LAYER met3 = 46478 um.
+Total wire length on LAYER met4 = 19911 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170727.
+Up-via summary (total 170727):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80640
+           met2      6511
+           met3       600
+           met4         0
+-------------------------
+               170727
+
+
+[INFO DRT-0195] Start 14th guides tiles iteration.
+    Completing 100% with 1 violations.
+    elapsed time = 00:00:00, memory = 2453.52 (MB).
+[INFO DRT-0199]   Number of violations = 1.
+Viol/Layer        met1
+Short                1
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2453.54 (MB), peak = 2485.34 (MB)
+Total wire length = 716259 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320376 um.
+Total wire length on LAYER met2 = 329493 um.
+Total wire length on LAYER met3 = 46478 um.
+Total wire length on LAYER met4 = 19911 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170727.
+Up-via summary (total 170727):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80640
+           met2      6511
+           met3       600
+           met4         0
+-------------------------
+               170727
+
+
+[INFO DRT-0195] Start 15th guides tiles iteration.
+    Completing 100% with 1 violations.
+    elapsed time = 00:00:00, memory = 2453.54 (MB).
+[INFO DRT-0199]   Number of violations = 1.
+Viol/Layer        met1
+Short                1
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2453.54 (MB), peak = 2485.34 (MB)
+Total wire length = 716259 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320376 um.
+Total wire length on LAYER met2 = 329493 um.
+Total wire length on LAYER met3 = 46478 um.
+Total wire length on LAYER met4 = 19911 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170727.
+Up-via summary (total 170727):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80640
+           met2      6511
+           met3       600
+           met4         0
+-------------------------
+               170727
+
+
+[INFO DRT-0195] Start 16th stubborn tiles iteration.
+    Completing 10% with 1 violations.
+    elapsed time = 00:00:07, memory = 2453.56 (MB).
+    Completing 20% with 1 violations.
+    elapsed time = 00:00:13, memory = 2453.56 (MB).
+    Completing 30% with 1 violations.
+    elapsed time = 00:00:17, memory = 2453.56 (MB).
+    Completing 40% with 1 violations.
+    elapsed time = 00:00:20, memory = 2453.61 (MB).
+    Completing 50% with 1 violations.
+    elapsed time = 00:00:26, memory = 2453.62 (MB).
+    Completing 60% with 1 violations.
+    elapsed time = 00:00:31, memory = 2453.62 (MB).
+    Completing 70% with 1 violations.
+    elapsed time = 00:00:51, memory = 2453.63 (MB).
+    Completing 80% with 1 violations.
+    elapsed time = 00:01:23, memory = 2453.63 (MB).
+    Completing 90% with 1 violations.
+    elapsed time = 00:01:28, memory = 2453.63 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:01:33, memory = 2453.65 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:01:33, elapsed time = 00:01:33, memory = 2453.65 (MB), peak = 2485.34 (MB)
+Total wire length = 716258 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320371 um.
+Total wire length on LAYER met2 = 329458 um.
+Total wire length on LAYER met3 = 46479 um.
+Total wire length on LAYER met4 = 19950 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170730.
+Up-via summary (total 170730):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80639
+           met2      6513
+           met3       602
+           met4         0
+-------------------------
+               170730
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 716258 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 320371 um.
+Total wire length on LAYER met2 = 329458 um.
+Total wire length on LAYER met3 = 46479 um.
+Total wire length on LAYER met4 = 19950 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 170730.
+Up-via summary (total 170730):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1     82976
+           met1     80639
+           met2      6513
+           met3       602
+           met4         0
+-------------------------
+               170730
+
+
+[INFO DRT-0267] cpu time = 00:59:13, elapsed time = 00:59:15, memory = 2453.71 (MB), peak = 2485.34 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 3914.80s
+[INFO DPL-0001] Placed 115871 filler instances.
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0434] Defined process_corner MinMax0 with ext_model_index 0 (using extRulesFile defaults)
+[INFO RCX-0436] RC segment generation chip_top (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 90461 rc segments
+[INFO RCX-0439] Coupling Cap extraction chip_top ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 33% of 171707 wires extracted
+[INFO RCX-0442] 51% of 171707 wires extracted
+[INFO RCX-0442] 68% of 171707 wires extracted
+[INFO RCX-0442] 100% of 171707 wires extracted
+[INFO RCX-0045] Extract 26166 nets, 116006 rsegs, 116006 caps, 257227 ccs
+[INFO RCX-0443] 26166 nets finished
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+cpu/_26931_/Q (sky130_fd_sc_hd__dfxtp_1) cpu/_25146_/D (sky130_fd_sc_hd__dfxtp_1)    0.20
+cpu/_20530_/Q (sky130_fd_sc_hd__dfxtp_1) cpu/_28898_/D (sky130_fd_sc_hd__dfxtp_1)  -10.09
+
+wns max -10.09
+tns max -641.85
+Design area 591887 um^2 42% utilization.
+CHIP_TOP_BACKEND_DONE
