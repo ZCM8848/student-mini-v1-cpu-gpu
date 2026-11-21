@@ -1,38 +1,64 @@
-[2026-11-21 09:37:23.347403] WARNING: file globals.py: line 168: Failed to find coverage installation. This can be installed with pip3 install coverage
+[2026-11-21 09:49:32.616436] WARNING: file globals.py: line 168: Failed to find coverage installation. This can be installed with pip3 install coverage
 
-[2026-11-21 09:37:24.361634] |==============================================================================|
-[2026-11-21 09:37:24.361723] |=========                      OpenRAM v1.2.49                       =========|
-[2026-11-21 09:37:24.361777] |=========                                                            =========|
-[2026-11-21 09:37:24.361808] |=========               VLSI Design and Automation Lab               =========|
-[2026-11-21 09:37:24.361836] |=========        Computer Science and Engineering Department         =========|
-[2026-11-21 09:37:24.361863] |=========            University of California Santa Cruz             =========|
-[2026-11-21 09:37:24.361888] |=========                                                            =========|
-[2026-11-21 09:37:24.361912] |=========          Usage help: openram-user-group@ucsc.edu           =========|
-[2026-11-21 09:37:24.361937] |=========        Development help: openram-dev-group@ucsc.edu        =========|
-[2026-11-21 09:37:24.361962] |=========                See LICENSE for license info                =========|
-[2026-11-21 09:37:24.361986] |==============================================================================|
-[2026-11-21 09:37:24.362019] ** Start: 11/21/2026 09:37:24
-[2026-11-21 09:37:24.362051] Technology: sky130
-[2026-11-21 09:37:24.362077] Total size: 32768 bits
-[2026-11-21 09:37:24.362103] Word size: 32
+[2026-11-21 09:49:33.623653] |==============================================================================|
+[2026-11-21 09:49:33.623740] |=========                      OpenRAM v1.2.49                       =========|
+[2026-11-21 09:49:33.623776] |=========                                                            =========|
+[2026-11-21 09:49:33.623803] |=========               VLSI Design and Automation Lab               =========|
+[2026-11-21 09:49:33.623828] |=========        Computer Science and Engineering Department         =========|
+[2026-11-21 09:49:33.623853] |=========            University of California Santa Cruz             =========|
+[2026-11-21 09:49:33.623876] |=========                                                            =========|
+[2026-11-21 09:49:33.623899] |=========          Usage help: openram-user-group@ucsc.edu           =========|
+[2026-11-21 09:49:33.623922] |=========        Development help: openram-dev-group@ucsc.edu        =========|
+[2026-11-21 09:49:33.623945] |=========                See LICENSE for license info                =========|
+[2026-11-21 09:49:33.623967] |==============================================================================|
+[2026-11-21 09:49:33.623999] ** Start: 11/21/2026 09:49:33
+[2026-11-21 09:49:33.624027] Technology: sky130
+[2026-11-21 09:49:33.624060] Total size: 32768 bits
+[2026-11-21 09:49:33.624085] Word size: 32
 Words: 1024
 Banks: 1
-[2026-11-21 09:37:24.362131] Write size: 8
-[2026-11-21 09:37:24.362157] RW ports: 1
+[2026-11-21 09:49:33.624109] Write size: 8
+[2026-11-21 09:49:33.624132] RW ports: 1
 R-only ports: 0
 W-only ports: 0
-[2026-11-21 09:37:24.362182] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
-[2026-11-21 09:37:24.362214] DRC/LVS/PEX is disabled (check_lvsdrc=True to enable).
-[2026-11-21 09:37:24.362240] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
-[2026-11-21 09:37:24.362264] Only generating nominal corner timing.
-[2026-11-21 09:37:24.362289] Words per row: None
-[2026-11-21 09:37:24.362325] Output files are: 
-[2026-11-21 09:37:24.362353] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lvs
-[2026-11-21 09:37:24.362378] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.sp
-[2026-11-21 09:37:24.362403] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.v
-[2026-11-21 09:37:24.362430] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lib
-[2026-11-21 09:37:24.362455] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.py
-[2026-11-21 09:37:24.362481] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.html
-[2026-11-21 09:37:24.362504] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.log
-[2026-11-21 09:37:24.362528] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lef
-[2026-11-21 09:37:24.362551] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.gds
+[2026-11-21 09:49:33.624156] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+[2026-11-21 09:49:33.624179] DRC/LVS/PEX is disabled (check_lvsdrc=True to enable).
+[2026-11-21 09:49:33.624201] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+[2026-11-21 09:49:33.624232] Only generating nominal corner timing.
+[2026-11-21 09:49:33.624273] Words per row: None
+[2026-11-21 09:49:33.624309] Output files are: 
+[2026-11-21 09:49:33.624336] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lvs
+[2026-11-21 09:49:33.624360] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.sp
+[2026-11-21 09:49:33.624384] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.v
+[2026-11-21 09:49:33.624408] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lib
+[2026-11-21 09:49:33.624431] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.py
+[2026-11-21 09:49:33.624454] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.html
+[2026-11-21 09:49:33.624477] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.log
+[2026-11-21 09:49:33.624500] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lef
+[2026-11-21 09:49:33.624527] /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.gds
+[2026-11-21 10:37:40.721563] ** Submodules: 2887.1 seconds
+[2026-11-21 10:37:40.760226] ** Placement: 0.0 seconds
+[2026-11-21 11:50:35.184373] ** Routing: 4374.4 seconds
+[2026-11-21 11:50:35.241618] ** Verification: 0.0 seconds
+[2026-11-21 11:50:35.241728] ** SRAM creation: 7261.6 seconds
+[2026-11-21 11:50:35.241791] SP: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.sp
+[2026-11-21 11:50:35.894262] ** Spice writing: 0.7 seconds
+[2026-11-21 11:50:35.894345] DELAY: Writing stimulus...
+[2026-11-21 11:50:38.587292] ** DELAY: 2.7 seconds
+[2026-11-21 11:50:39.159195] GDS: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.gds
+[2026-11-21 11:50:41.527833] ** GDS: 2.4 seconds
+[2026-11-21 11:50:41.527929] LEF: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lef
+[2026-11-21 11:50:41.542830] ** LEF: 0.0 seconds
+[2026-11-21 11:50:41.542897] LVS: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.lvs.sp
+[2026-11-21 11:50:42.117686] ** LVS writing: 0.6 seconds
+[2026-11-21 11:50:42.117787] LIB: Characterizing... 
+[2026-11-21 11:50:47.898590] WARNING: file lib.py: line 778: Failed to retrieve git id
+
+[2026-11-21 11:50:47.899372] ** Characterization: 5.8 seconds
+[2026-11-21 11:50:47.899508] Config: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.py
+[2026-11-21 11:50:47.899551] ** Config: 0.0 seconds
+[2026-11-21 11:50:47.900374] Datasheet: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.html
+[2026-11-21 11:50:47.901600] ** Datasheet: 0.0 seconds
+[2026-11-21 11:50:47.901654] Verilog: Writing to /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/./output_vortex_sp.v
+[2026-11-21 11:50:47.901795] ** Verilog: 0.0 seconds
+[2026-11-21 11:50:47.906733] ** End: 7274.3 seconds
