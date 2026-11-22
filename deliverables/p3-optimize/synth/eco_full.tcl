@@ -3,7 +3,9 @@ set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
 set out  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build
 
+set_thread_count 64
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+set_thread_count 64
 read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
     read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib

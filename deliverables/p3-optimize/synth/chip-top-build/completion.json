@@ -20,7 +20,8 @@
     "tns_ns": -42620.94,
     "drc_violations": 0,
     "antenna_violations": 189774,
-    "note": "DRC=0 on first-pass DRT; antenna unrepairable (OpenROAD ECO reroute crashes); timing -7.11 post-route (ORFS multi-stage repair improved from -24 to -7.11)"
+    "note": "DRC=0 on first-pass DRT; antenna unrepairable (OpenROAD ECO reroute crashes); timing -7.11 post-route (ORFS multi-stage repair improved from -24 to -7.11)",
+    "gds_cells": 12224
   },
   "tools": {
     "yosys": "0.69+117",
@@ -140,6 +141,11 @@
       "path": "/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.sdc",
       "sha256": "5366ab695fe071f7de6ff3a15a51fcbdc48f523a63e2da1bf312b83a3f5ed5e4",
       "bytes": 2851
+    },
+    "6_final.gds": {
+      "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.gds",
+      "sha256": "a6813f0a6af814af273ae680f12e7ce50deb5f433cffc5b5bf6f4a52f5afcacd",
+      "bytes": 568910486
     }
   },
   "limitations": [
