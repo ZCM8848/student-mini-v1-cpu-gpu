@@ -22,7 +22,6 @@ module vortex_sp_32x1024_w4 (
     .csb0(write_active ? csb0 : csb1),
     .web0(~write_active),           // 0=write, 1=read
     .wmask0(write_active ? wmask0 : 4'b0000),
-    .spare_wen0(1'b0),
     .addr0(write_active ? {1'b0, addr0} : {1'b0, addr1}),
     .din0(write_active ? {1'b0, din0} : 33'b0),
     .dout0(dout_full)

@@ -1,6 +1,6 @@
 (* blackbox *)
-module output_vortex_sp (input wire clk0, input wire csb0, input wire web0,
-  input wire [3:0] wmask0, input wire spare_wen0, input wire [10:0] addr0,
+(* blackbox *) module output_vortex_sp (input wire clk0, input wire csb0, input wire web0,
+  input wire [3:0] wmask0, input wire [10:0] addr0,
   input wire [32:0] din0, output wire [32:0] dout0);
 endmodule
 (* blackbox *) module student_mini_cpu_rom_bank_00 (input wire sys_clk, input wire [8:0] address, output wire [31:0] data); endmodule
