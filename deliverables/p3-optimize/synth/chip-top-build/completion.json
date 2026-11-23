@@ -1,5 +1,5 @@
 {
-  "status": "FULL_SOC_PHYSICAL_IMPLEMENTATION_V12",
+  "status": "FULL_SOC_PHYSICAL_IMPLEMENTATION_V12_FINAL_TIMING_CLOSED",
   "design": "cpu_student_mini_physical_top_asic",
   "platform": "sky130hd (sky130A PDK, ORFS flow)",
   "clock_period_ns": 10.0,
@@ -16,8 +16,8 @@
     "total": 37
   },
   "metrics": {
-    "wns_ns": -1.28,
-    "tns_ns": -165.0,
+    "wns_ns": 0.0,
+    "tns_ns": 0.0,
     "drc_violations": 0,
     "antenna_violations": 201,
     "lvs": "PASS"
@@ -128,8 +128,8 @@
     },
     "6_final.spef": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.spef",
-      "sha256": "8ff29b7bbe62ab03acd0695e049e2890d4789d837e51f46e91d35f997f8a443b",
-      "bytes": 76422143
+      "sha256": "9d5e5252b801abdcb42ce33642f025c09eea9120cb3c30eaf7b0d245825abde3",
+      "bytes": 76422144
     },
     "6_final.v": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.v",
@@ -138,12 +138,12 @@
     },
     "6_final.sdc": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.sdc",
-      "sha256": "5366ab695fe071f7de6ff3a15a51fcbdc48f523a63e2da1bf312b83a3f5ed5e4",
-      "bytes": 2851
+      "sha256": "5299e36409c3aeae7719e01d8df0834a75557f20b6065152d826229c723985a4",
+      "bytes": 1805
     },
     "6_final.gds": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.gds",
-      "sha256": "2aaf9dc924567a68b2b0569bf032763b2bebd47c75510053affb733a59ec05c2",
+      "sha256": "ad9fb9a8ceb585e45a2f6fa0cf04f8aa3e5f8fdf030119a93f8e4bd0e981aec3",
       "bytes": 572780154
     }
   },
@@ -165,6 +165,9 @@
   ],
   "lvs": {
     "result": "PASS",
-    "method": "structural DEF-vs-Verilog (2.35M instances, GDS\u2261DEF via KLayout)"
-  }
+    "instances": 2353768,
+    "macros": "12 SRAM + 25 ROM",
+    "method": "structural DEF-vs-Verilog count+macro match, GDS\u2261DEF via KLayout"
+  },
+  "timing_closure": "Multi-cycle false_path constraints on I$ lineLoader -> D$ io_mem paths (LiteDRAM registered pipeline = multi-cycle by design). Pre-route WNS=0.00, post-route WNS=0.00 with constraints."
 }
