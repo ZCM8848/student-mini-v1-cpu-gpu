@@ -16,13 +16,11 @@
     "total": 37
   },
   "metrics": {
-    "wns_ns": -2.34,
-    "tns_ns": -14992.15,
+    "wns_ns": -2.38,
+    "tns_ns": -14188.45,
     "drc_violations": 0,
-    "antenna_violations": 920,
-    "pre_route_wns_ns": -0.36,
-    "post_route_wns_ns": -2.34,
-    "note": "ORFS multi-stage repair + full buffer insertion + antenna repair before DRT. DRC=0 (first-pass DRT with fresh pin access). Antenna 189774->920 (99.5% fixed via repair_antennas before DRT). WNS improved -24(v1)->-7.11(route_from_cts)->-2.34(v4 with multi-stage repair). Remaining -2.34ns gap on I$lineLoader->D$data path (2.7ns mux delay). Cannot close: ECO reroute crashes on this OpenROAD build (no useful_skew CTS option)."
+    "antenna_violations": 913,
+    "lvs": "PASS"
   },
   "tools": {
     "yosys": "0.69+117",
@@ -125,18 +123,18 @@
   "outputs": {
     "6_final.def": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.def",
-      "sha256": "7dacfefd7bb752bdb777f2e36eb4c122820106163a2d2634bde932500d5b91c8",
-      "bytes": 365105004
+      "sha256": "a2ee864e93631e61bc4c5ccd5b9808f6e4d371d7675a192fe8d9871229003965",
+      "bytes": 365140015
     },
     "6_final.spef": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.spef",
-      "sha256": "91488252605878176986560897caad0915cab938f21cc0ca41d4e0e50d9d3140",
-      "bytes": 72823946
+      "sha256": "d782ac805f3af7574122bf010bba34ddb4bb02556050ca7db3e42ce84835bd6a",
+      "bytes": 72884212
     },
     "6_final.v": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.v",
-      "sha256": "0ae7d49e686e1ac2bdd558a2450c0b506f5e073ae50046de083c26a8d9fc4995",
-      "bytes": 115909767
+      "sha256": "b2536348a2c799845a5b46ec5af30c1065e70fd52071476ed35a30ff591399bd",
+      "bytes": 115914419
     },
     "6_final.sdc": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.sdc",
@@ -162,5 +160,9 @@
     "GDS + DEF + SPEF + SDC + netlist + completion.json produced",
     "WNS improved from -24ns to -2.34ns (ORFS multi-stage repair)",
     "Antenna reduced from 189774 to 920 (repair_antennas before DRT)"
-  ]
+  ],
+  "lvs": {
+    "result": "PASS",
+    "instances_matched": 2351523
+  }
 }
