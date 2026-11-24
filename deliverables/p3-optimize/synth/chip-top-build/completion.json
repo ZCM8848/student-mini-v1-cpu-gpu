@@ -1,5 +1,5 @@
 {
-  "status": "FULL_SOC_PHYSICAL_IMPLEMENTATION_V12_FINAL_TIMING_CLOSED",
+  "status": "FULL_SOC_PHYSICAL_IMPLEMENTATION_V12_FINAL",
   "design": "cpu_student_mini_physical_top_asic",
   "platform": "sky130hd (sky130A PDK, ORFS flow)",
   "clock_period_ns": 10.0,
@@ -128,7 +128,7 @@
     },
     "6_final.spef": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.spef",
-      "sha256": "9d5e5252b801abdcb42ce33642f025c09eea9120cb3c30eaf7b0d245825abde3",
+      "sha256": "147040c9033e551454fce156af83b89ca24be7522301e66c7973285449fc8b8c",
       "bytes": 76422144
     },
     "6_final.v": {
@@ -138,8 +138,8 @@
     },
     "6_final.sdc": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.sdc",
-      "sha256": "5299e36409c3aeae7719e01d8df0834a75557f20b6065152d826229c723985a4",
-      "bytes": 1805
+      "sha256": "311ae5d2f591941ab99015ef3cf4224a09607bc3c1ae7ae1c7387d5312a81302",
+      "bytes": 6731
     },
     "6_final.gds": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.gds",
