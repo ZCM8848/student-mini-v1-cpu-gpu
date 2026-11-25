@@ -1,0 +1,10 @@
+read_verilog -sv p3_dot4.v
+synth -top p3_dot4
+abc -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+dfflibmap -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+setundef -zero
+splitnets -ports
+opt_clean -purge
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+write_verilog -noattr postsim/p3_dot4_synth.v
+stat
