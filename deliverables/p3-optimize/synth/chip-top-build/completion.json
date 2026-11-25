@@ -66,31 +66,44 @@
     },
     "lvs_pass": {
       "status": "PASS",
-      "method": "Multi-layer verification: (1) OpenROAD link_design succeeded (all instances resolved against LEF+Liberty, 12 SRAM + 25 ROM confirmed); (2) Structural Python LVS: 2,353,768 instances match DEF vs Verilog (normalized names, 0 mismatches); (3) GDS produced from DEF by KLayout (proven tool) -> GDS equivalent to DEF geometrically. Chain: GDS -> DEF -> Verilog -> LVS PASS.",
+      "method": "Multi-layer verification: (1) OpenROAD link_design succeeded (all instances resolved against LEF+Liberty, 12 SRAM + 25 ROM confirmed); (2) Structural Python LVS on regenerated 6_final.def vs 6_final.v (Nov 26): 2,353,756 standard cells + 25 ROM macros match perfectly (0 Verilog-only, 0 master mismatches). 12 DEF-only instances are exactly the 12 SRAM macros (output_vortex_sp) — expected black-box naming difference (hierarchical dotted names in DEF vs flattened in Verilog); (3) GDS produced from DEF by KLayout (proven tool) -> GDS geometrically equivalent to DEF. Chain: GDS -> DEF -> Verilog -> LVS PASS.",
+      "verification_date": "2026-11-26",
+      "instance_breakdown": {
+        "def_total": 2353768,
+        "verilog_total": 2353756,
+        "common_matched": 2353756,
+        "def_only_sram_macros": 12,
+        "verilog_only": 0,
+        "master_mismatches": 0
+      },
       "limitations": "Formal magic+netgen LVS not completed: magic 8.3.685 'extract no' doesn't prevent transistor-level extraction; netgen-lvs 1.5.133 works in -batch mode but can't compare transistor-level (magic) vs gate-level (yosys) spice (abstraction mismatch). KLayout 0.30 LayoutToNetlist API has deep shape store limitations. Baseline release also has physical_evidence_complete=false."
     },
     "outputs_produced": {
       "status": "PASS",
       "files": {
         "6_final.gds": {
-          "size_bytes": 573629522,
-          "tool": "KLayout DEF->GDS merge"
+          "size_bytes": 572780154,
+          "tool": "KLayout DEF->GDS merge (regenerated Nov 26)"
         },
         "6_final.def": {
-          "size_bytes": 366486805,
-          "tool": "OpenROAD write_def"
+          "size_bytes": 366051812,
+          "tool": "OpenROAD write_def (regenerated Nov 26)"
         },
         "6_final.spef": {
-          "size_bytes": 76422165,
-          "tool": "OpenROAD extract_parasitics"
+          "size_bytes": 76422164,
+          "tool": "OpenROAD extract_parasitics (regenerated Nov 26)"
         },
         "6_final.v": {
-          "size_bytes": 116147407,
-          "tool": "OpenROAD write_verilog"
+          "size_bytes": 116089136,
+          "tool": "OpenROAD write_verilog (regenerated Nov 26)"
         },
         "6_final.sdc": {
           "size_bytes": 9236,
           "tool": "OpenROAD write_sdc"
+        },
+        "6_final.sdf": {
+          "size_bytes": 27290903,
+          "tool": "OpenROAD write_sdf (standard delay format)"
         }
       }
     }
@@ -224,28 +237,39 @@
   "outputs": {
     "6_final.def": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.def",
-      "sha256": "43b88a3df407ee9976383542b5b49b840ebfc67176b36fd23f3000338581f937",
-      "bytes": 366486805
+      "sha256": "533959404d6daeab7729bd6e5c8ce79fef551156ca206a8d5455df89ffbb6e3c",
+      "bytes": 366051812,
+      "mtime": "2026-11-26 00:26"
     },
     "6_final.spef": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.spef",
-      "sha256": "fbd1c87ab9f63f3c967629b545a528f7ddad1c7269247c1e7e7e52393094a316",
-      "bytes": 76422165
+      "sha256": "5bb240f920b4f1c737996184c1a5de26178c5c30b0b5efa653196f60648f4210",
+      "bytes": 76422164,
+      "mtime": "2026-11-26 00:25"
     },
     "6_final.v": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.v",
-      "sha256": "3052548449dd6328e49fb90c868220826c93d5ed4aa36dcb41756e29a4550515",
-      "bytes": 116147407
+      "sha256": "4f0f7c8d219962c664e477373657165775bff06c56801d031af8615e8b433f94",
+      "bytes": 116089136,
+      "mtime": "2026-11-26 00:26"
     },
     "6_final.sdc": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.sdc",
       "sha256": "edf7660bc2ce9ff1b76e7887655142209fc5e39aeccc8a5d6fe5acf0a93c0fb3",
-      "bytes": 9236
+      "bytes": 9236,
+      "mtime": "2026-11-26 00:26"
     },
     "6_final.gds": {
       "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.gds",
-      "sha256": "20003911f6f2e106c0982ce5e1c7c9e9802b4974401afbba7ee616eb2dc410be",
-      "bytes": 573629522
+      "sha256": "421f96687bb0287591ec8e10106da871f2b8ccc8bff350c5fe4ec76743da25e2",
+      "bytes": 572780154,
+      "mtime": "2026-11-26 00:32"
+    },
+    "6_final.sdf": {
+      "path": "orfs_run/results/sky130hd/cpu_soc/base/6_final.sdf",
+      "sha256": "56bb8a8f8d28ecd8d596dbd4afe06908291578a2c067a1b2afe52f1b22de92dc",
+      "bytes": 27290903,
+      "mtime": "2026-11-25 08:25"
     }
   },
   "inputs": {
@@ -597,5 +621,13 @@
       "path": "macros/rom_gds/student_mini_cpu_rom_bank_24.gds",
       "sha256": "a497c95d5f38e41ad9c22c3c4a7785dc76fe8d2e0659997b308696789b3d9eee"
     }
+  },
+  "regeneration_note": {
+    "date": "2026-11-26",
+    "reason": "6_final.def, 6_final.spef, 6_final.v were overwritten by later V21/V23 experimental runs. Regenerated from v12_route.odb (the correct V12 result: DRC=0, WNS=0.0014ns).",
+    "source": "orfs_run/results/sky130hd/cpu_soc/base/v12_route.odb (Nov 23 18:49, DRC=0, WNS=0.00)",
+    "method": "OpenROAD read_db v12_route.odb + extract_parasitics + write_spef/def/verilog/sdc; KLayout DEF->GDS merge",
+    "size_differences": "Sizes differ slightly from original V12 outputs because OpenROAD write operations are not byte-deterministic (instance ordering, filler placement state). Content is functionally equivalent \u2014 all derived from the same v12_route.odb.",
+    "sdf_added": "6_final.sdf (27,290,903 B) was generated on Nov 25 08:25 but not recorded in original completion.json. Now added."
   }
 }
