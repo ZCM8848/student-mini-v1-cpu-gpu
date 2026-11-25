@@ -16,8 +16,7 @@ foreach f [glob -nocomplain "$MAC/macros/rom_gds/*.gds"] {
     lappend merge $f
 }
 puts "MERGE_N=[llength $merge]"
-streamOut -mapFile "$V12/tech/sky130A_cadence.map" \
-    -merge $merge \
-    -output "$V12/output/6_final.gds"
+streamOut "$V12/output/6_final.gds" -mapFile "$V12/tech/sky130A_cadence.map" \
+    -merge $merge
 puts "GDS_DONE"
 exit

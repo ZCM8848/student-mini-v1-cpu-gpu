@@ -1,0 +1,19 @@
+Begin Summary ...
+  Cells       : 0
+  SameNet     : 128
+  Wiring      : 0
+  Antenna     : 8872
+  Short       : 35
+  Overlap     : 0
+End Summary
+
+  Total Violations : 9035 Viols.
+
+COUNTS
+    35  ^SHORT:
+   128  ^SPACING:
+     0  ^NSMETAL:
+  8872  ^ANTENNA: Special
+     0  ^ANTENNA: Regular
+     0  ^ANTENNA: Pin
+     0  ^OVERLAP:

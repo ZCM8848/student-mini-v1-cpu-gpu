@@ -10,6 +10,7 @@ file mkdir "$V12/reports/timing_signoff"
 
 restoreDesign "$V12/work/pnr2.enc.dat" cpu_student_mini_physical_top_asic
 source "$PROJ/deliverables/p3-optimize/synth/innovus/v12/scripts/v12_multicycle.tcl"
+catch {globalNetConnect VDD -type pgpin -pin KAPWR -inst *}
 
 setExtractRCMode -engine postRoute -effortLevel low
 extractRC
@@ -25,9 +26,9 @@ report_timing -max_paths 20 -early > "$V12/reports/signoff.hold.paths.rpt"
 verifyGeometry -noOverlap -antenna -error 100000 \
     -report "$V12/reports/signoff_drc.rpt"
 puts "DRC_DONE"
-reportArea > "$V12/reports/signoff.area.rpt"
+catch {report_area > "$V12/reports/signoff.area.rpt"}
 
-defOut -floorplan -netlist -routing -physical "$V12/output/6_final.def"
+defOut "$V12/output/6_final.def" -floorplan -netlist -routing
 puts "DEF_DONE"
 saveNetlist -includePowerGround "$V12/output/6_final.v"
 puts "NETLIST_DONE"

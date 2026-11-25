@@ -1,0 +1,10 @@
+Begin Summary ...
+  Cells       : 0
+  SameNet     : 0
+  Wiring      : 0
+  Antenna     : 9012
+  Short       : 0
+  Overlap     : 0
+End Summary
+
+  Total Violations : 9012 Viols.
