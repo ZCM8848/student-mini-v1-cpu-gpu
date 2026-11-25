@@ -5,7 +5,7 @@ if {[info exists ::env(PROJ)]} {
     set PROJ "/home/stu3/Desktop/student-mini-v1-cpu-gpu"
 }
 set V12 "$PROJ/build/v12-rebuild"
-restoreDesign "$V12/work/pnr.enc.dat" cpu_student_mini_physical_top_asic
+restoreDesign "$V12/work/pnr2.enc.dat" cpu_student_mini_physical_top_asic
 
 foreach n {VDD GND} {
     set p [get_pins -of_objects [get_nets $n]]

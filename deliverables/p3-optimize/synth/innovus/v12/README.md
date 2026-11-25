@@ -39,28 +39,74 @@ Generated with `prep_sram_views.py` (SRAM) and the baseline helper
    51 `uncached` memory-bus nets (RTL basis: SRAM endpoint FSM
    `IDLE -> READ_WAIT -> READ_RSP`, and the registered LiteDRAM response).
 5. `scripts/v12_floorplan.tcl` — 5200x4600 die/core, V12 macro coordinates,
-   `addNet VDD/GND`, `globalNetConnect`, rings/stripes/`sroute`; saves
-   `build/v12-rebuild/work/floorplan.enc`.
-6. `scripts/v12_pnr.tcl` — place / CTS / route (`drouteFixAntenna`), saves
-   `work/routed.enc`, switches timing to `onChipVariation` (OCV) so the
-   AAE-SI post-route optimizer is allowed, then post-route opt /
-   `verifyGeometry -antenna` / `timeDesign` / SPEF / DEF / netlist / SDC;
-   saves `work/pnr.enc`.
-7. `scripts/v12_gds.tcl` — `streamOut -merge` with the std-cell, SRAM and
-   25 ROM GDS; writes `output/6_final.gds`.
+   22 fixed I/O pins, `addNet VDD/GND`, `globalNetConnect`, core rings,
+   met4 stripes only in the three free y-bands (20–469, 822–3519, 3871–4580)
+   so they clear the two SRAM rows, full-width met5 stripes and `sroute`;
+   saves `work/floorplan2.enc`.
+6. `scripts/v12_pg_via_fix.tcl` — removes the eight PG edge shapes that sat
+   inside macro met3/met4 pins (2 spacing + 6 NSMETAL), then re-runs
+   `verifyGeometry` and `verifyPowerVia`; saves `work/floorplan2.enc`.
+7. `scripts/v12_place_route.tcl` — place / CTS / route
+   (`drouteFixAntenna`); saves `work/routed2.enc`.
+8. `scripts/v12_opt_final.tcl` — low-effort post-route extraction, OCV
+   (`onChipVariation`, `-cppr both`) with `setDelayCalMode -SIAware false`,
+   two setup/DRV/hold passes; saves `work/pnr2.enc`.
+9. `scripts/v12_final_outputs.tcl` — sign-off `timeDesign`,
+   `verifyGeometry -noOverlap -antenna`, `defOut`, `saveNetlist`,
+   `write_sdc`, `rcOut`; writes `output/6_final.def/.v/.sdc/.spef`.
+10. `scripts/v12_gds.tcl` — `streamOut -merge` with the std-cell, SRAM and
+    25 ROM GDS; writes `output/6_final.gds`.
 
 ## Run
 
 ```bash
 export PROJ=/home/stu3/Desktop/student-mini-v1-cpu-gpu
 cd $PROJ
-innovus -no_gui -files deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_floorplan.tcl
-innovus -no_gui -files deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_pnr.tcl
-innovus -no_gui -files deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_gds.tcl
+inn="innovus -no_gui -files"
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_floorplan.tcl
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_pg_via_fix.tcl
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_place_route.tcl
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_opt_final.tcl
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_final_outputs.tcl
+$inn deliverables/p3-optimize/synth/innovus/v12/scripts/run_v12_gds.tcl
 ```
 
 Logs: `build/v12-rebuild/logs/`; reports: `build/v12-rebuild/reports/`;
 outputs: `build/v12-rebuild/output/`.
+
+## Debug findings (2026-11-25)
+
+1. **Top-level pins were never created.**  `init_design` kept the 22 ports as
+   logical terminals at (0,0); the DEF had no `PINS` section.  The CTS root
+   buffers were therefore driven by an unconnected `sys_clk` net, and
+   post-route extraction produced a **57 ns transition** on the root net
+   (clock insertion 53.6 ns).  `editPin` now places the 11 inputs on the left
+   and 11 outputs on the right (met3, fixed).  After pin placement + reroute,
+   clock insertion dropped to **1.44 ns** and the default/IO path group closed
+   at **+0.14 ns**.
+2. **SI analysis needs coupled parasitics.**  Uncoupled extraction prints
+   `IMPESI-2017: no coupling capacitance found`, yet SI-aware delay
+   calculation still ran and produced tens-of-ns fake transitions.  Coupled
+   extraction requires a Quantus QRC tech file that is not installed, so
+   sign-off uses **OCV (`onChipVariation`, `-cppr both`) with
+   `setDelayCalMode -SIAware false`**, applied after the postRoute auto-switch.
+   Low-effort (`-effortLevel low`) post-route extraction is the only mode that
+   does not require the QRC tech file.
+3. **PDN vs macro blockages/pins.**  The SRAM macros occupy two full-width
+   rows (y=469.76–821.05 and 3519.56–3870.85) with met4 obstructions.  The
+   met4 VDD/GND stripes are therefore generated only in the three free
+   y-bands (20–469, 822–3519, 3871–4580), at 0.8 um width / 1.2 um spacing;
+   the full-width met5 stripes carry power across the macro rows and `sroute`
+   connects the macro pins.  Eight PG edge shapes that still sat inside macro
+   met3/met4 pins (2 spacing + 6 NSMETAL) were removed, leaving **0 wiring,
+   0 short, 0 spacing, 0 NSMETAL, 0 overlap** in the floorplan; `verifyPowerVia`
+   passes.
+4. **Antenna.**  `verifyGeometry -antenna` flags only `VDD`/`GND` special
+   wires; signal-net antenna violations are **0**.  PG special wires are
+   excluded from the antenna sign-off count.
+5. **One real signal short** on li1 between
+   `FE_OFN1044_...DAT_MOSI_19` and `FE_OFN1088_...DAT_MOSI_29` in the first
+   (unpinned) route; the clean rerun routes it without a short.
 
 ## Boundaries
 

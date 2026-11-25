@@ -8,7 +8,7 @@ set V12 "$PROJ/build/v12-rebuild"
 set PDK  "$PROJ/pdk/sky130A/libs.ref/sky130_fd_sc_hd"
 set MAC  "$PROJ/deliverables/p3-optimize/synth"
 
-restoreDesign "$V12/work/pnr.enc.dat" cpu_student_mini_physical_top_asic
+restoreDesign "$V12/work/pnr2.enc.dat" cpu_student_mini_physical_top_asic
 set merge [list \
     "$PDK/gds/sky130_fd_sc_hd.gds" \
     "$V12/tech/output_vortex_sp.gds" ]
