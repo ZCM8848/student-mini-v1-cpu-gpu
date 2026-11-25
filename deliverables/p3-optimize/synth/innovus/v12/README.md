@@ -5,6 +5,11 @@ with 0 routing DRC / 0 antenna / non-negative setup+hold.  This is a **new
 equivalent implementation**; it is not byte-identical to the original V12
 OpenROAD layout (whose DEF/GDS/ODB were not preserved in the repository).
 
+> **Review branch:** `review/v12-p3-innovus`.  See the repository-root
+> [`README_REVIEW.md`](../../../../../README_REVIEW.md) for the tech stack,
+> P3 optimisation scope, current status and improvement backlog.
+> **Do not commit to `main`.**
+
 ## Inputs (`input/`)
 
 | file | origin | SHA-256 / notes |
@@ -107,6 +112,17 @@ outputs: `build/v12-rebuild/output/`.
 5. **One real signal short** on li1 between
    `FE_OFN1044_...DAT_MOSI_19` and `FE_OFN1088_...DAT_MOSI_29` in the first
    (unpinned) route; the clean rerun routes it without a short.
+
+## Review status (branch `review/v12-p3-innovus`)
+
+- Timing: setup **+0.001 ns** / hold **+0.208 ns**, TNS 0.
+- Routing DRC: **0 wiring / 0 NSMETAL / 0 overlap / 0 PG spacing**.
+- Remaining Innovus markers: **35 via-vs-SRAM pin-feed OBS** + **128 same-net
+  via spacings** at the SRAM bottom-edge pins (abstract-view artifact, not a
+  net-to-net short).  Signal antenna is **0**; the 8,872 antenna markers are
+  VDD/GND special wires.
+- Priority improvement items (strict 0 DRC, VCS SDF, SI, KAPWR) are tracked in
+  the repository-root [`README_REVIEW.md`](../../../../../README_REVIEW.md) §5.
 
 ## Boundaries
 

@@ -6,3 +6,9 @@ __pycache__/
 *~
 orfs_run/results/
 *.gds
+
+# Local-only mirrors of the server build workspace (not part of git)
+/build/
+/pdk/
+*.powervia.rpt
+*.powervia.rpt.old
