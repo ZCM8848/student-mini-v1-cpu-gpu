@@ -80,8 +80,70 @@ def vortex_env():
         HIP_CLANG_PATH=str(VORTEX_TOOLS / 'llvm-vortex/bin'),
         MAKEFLAGS='-j2',
         THREADS='2',
+        # Use the bank DRAM model (avoids Ramulator runtime dependency).
+        VORTEX_DRAM_MODEL='bank',
+        # POCL discovery: point at our corrected ICD file.
+        OCL_ICD_VENDORS='/tmp/opencode/ocl-vendors',
+        # POCL Vortex device configuration.
+        POCL_IGNORE_CL_STD='1',
+        POCL_VORTEX_XLEN='32',
+        LLVM_PREFIX=str(VORTEX_TOOLS / 'llvm-vortex'),
+        POCL_PATH_LLVM_SPIRV=str(VORTEX_TOOLS / 'llvm-vortex/bin/llvm-spirv'),
+        VORTEX_CP_POLL_TIMEOUT_S='600',
     )
     env['PATH'] = str(VORTEX_TOOLS / 'verilator/bin') + ':' + env.get('PATH', '')
+
+    # Ensure the OCL ICD file points to the correct POCL library.
+    ocl_dir = Path('/tmp/opencode/ocl-vendors')
+    ocl_dir.mkdir(parents=True, exist_ok=True)
+    (ocl_dir / 'pocl.icd').write_text(
+        str(VORTEX_TOOLS / 'pocl/lib/libpocl.so.2') + '\n')
+
+    # Library path: stub (for old Ramulator symbols) + real ramulator (for YAML)
+    # + pre-built RTLSIM runtime + all toolchain libs.
+    rt_lib = str(WORK_DIR / 'kernel/vortex-build/sw/runtime')
+    ram_dir = str(VORTEX_SOURCE / 'third_party/ramulator')
+    ram_ext = str(VORTEX_SOURCE / 'third_party/ramulator_ext')
+    env['LD_LIBRARY_PATH'] = ':'.join([
+        '/usr/lib/x86_64-linux-gnu',
+        str(VORTEX_TOOLS / 'chipstar/lib'),
+        str(VORTEX_TOOLS / 'pocl/lib'),
+        rt_lib,
+        str(VORTEX_TOOLS / 'llvm-vortex/lib'),
+        ram_dir,
+        ram_ext,
+        env.get('LD_LIBRARY_PATH', ''),
+    ])
+    # Pre-load the Ramulator stub library so its symbols are globally visible
+    # to the pre-built librtlsim.so (which expects the old Ramulator API).
+    stub = Path(rt_lib) / 'libramulator_stub.so'
+    if stub.is_file():
+        env['LD_PRELOAD'] = str(stub)
+
+    # POCL Vortex toolchain flags.
+    vxbin = f'OBJCOPY={VORTEX_TOOLS}/llvm-vortex/bin/llvm-objcopy {VORTEX_SOURCE}/sw/kernel/scripts/vxbin.py'
+    env['POCL_VORTEX_BINTOOL'] = vxbin
+    env['POCL_VORTEX_CFLAGS'] = (
+        f'--target=riscv32-unknown-elf -O3 -mcmodel=medany '
+        f'--sysroot={VORTEX_TOOLS}/riscv32-gnu-toolchain/riscv32-unknown-elf '
+        f'--gcc-toolchain={VORTEX_TOOLS}/riscv32-gnu-toolchain '
+        f'-fno-rtti -fno-exceptions -nostartfiles -nostdlib '
+        f'-fdata-sections -ffunction-sections '
+        f'-I{VORTEX_SOURCE}/sw -I{VORTEX_SOURCE}/hw '
+        f'-I{VORTEX_SOURCE}/sw/kernel/include '
+        f'-DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -D__VORTEX__ '
+        f'-Xclang -target-feature -Xclang +xvortex '
+        f'-Xclang -target-feature -Xclang +zicond '
+        f'-mllvm -disable-loop-idiom-all '
+        f'-march=rv32imaf -mabi=ilp32f')
+    env['POCL_VORTEX_LDFLAGS'] = (
+        f'-fuse-ld=lld -Wl,-z,norelro '
+        f'-Wl,-Bstatic,--gc-sections,'
+        f'-T{VORTEX_SOURCE}/sw/kernel/scripts/link32.ld,'
+        f'--defsym=STARTUP_ADDR=0x80000000 '
+        f'{WORK_DIR}/kernel/kernel_compat/libvortex2.a '
+        f'-L{VORTEX_TOOLS}/libc32/lib -lm -lc '
+        f'{VORTEX_TOOLS}/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a')
     return env
 
 
@@ -202,7 +264,7 @@ def phase_build():
         ('rtlsim-runtime', [
             'make', '-j2', '-C', str(vortex_build / 'sw/runtime/rtlsim'),
             f'DESTDIR={vortex_build}/sw/runtime',
-            f'CONFIGS={VORTEX_CONFIGS}', 'THREADS=2',
+            f'CONFIGS={VORTEX_CONFIGS} -DVORTEX_NO_RAMULATOR', 'THREADS=2',
         ], kernel_dir, 7200),
     ]
 
