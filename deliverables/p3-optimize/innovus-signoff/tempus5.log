@@ -1,0 +1,152 @@
+
+Cadence Tempus(TM) Timing Signoff Solution.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.10-p003_1, built Fri May 14 14:57:30 PDT 2021
+Options:	-no_gui -files deliverables/p3-optimize/synth/innovus/run_tempus.tcl 
+Date:		Wed Nov 25 14:24:50 2026
+Host:		vm002 (x86_64 w/Linux 3.10.0-1127.el7.x86_64) (1core*112cpus*AMD EPYC 7H12 64-Core Processor 512KB)
+OS:		CentOS Linux release 7.8.2003 (Core)
+
+License:
+		tpsxl	Tempus Timing Signoff Solution XL	21.1	checkout succeeded
+		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_2347_JAfgJC'.
+#@ Processing -files option
+Sourcing tcl/tk file 'deliverables/p3-optimize/synth/innovus/run_tempus.tcl' ...
+Scheduling netlist file(s) '/home/stu3/Desktop/student-mini-v1-cpu-gpu/build/innovus/baseline/6_final.v' to be loaded when the set_top_module command is issued
+ETS_Emulate_MMMC_DEBUG: Emulation failed due to no usable libraries were defined.
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib' ...
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82158)
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82292)
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82426)
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82703)
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82837)
+**ERROR: (TECHLIB-702):	No pg_pin with name 'VNB' has been read in the cell 'sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'. The attribute 'related_bias_pin' specified for the pg_pin 'VPWR' is being ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib, Line 82971)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_6'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_4'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_3'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_12'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
+Read 428 cells in library 'sky130_fd_sc_hd__tt_025C_1v80' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lib' ...
+Invalid character detected on line 19!
+Expected "(" or ":". Found "B"**ERROR: (TECHLIB-9155):	Syntax error/unsupported construct 'Unexpected characters found' (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lib, Line 19)
+**ERROR: (TECHLIB-281):	Attempt to read .lib library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lib' failed (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/vortex_sp_32x1024_w4.lib)
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_17_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_17_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_17'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_17_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_17' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_00_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_00_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_00'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_00_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_00' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_18_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_18_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_18'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_18_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_18' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_01_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_01_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_01'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_01_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_01' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_19_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_19_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_19'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_19_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_19' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_02_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_02_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_02'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_02_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_02' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_22_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_22_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_22'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_22_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_22' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_03_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_03_typ.lib, Line 10)
+**WARN: (TECHLIB-302):	No function defined for cell 'student_mini_cpu_rom_bank_03'. The cell will only be used for analysis. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_03_typ.lib)
+Read 1 cells in library 'student_mini_cpu_rom_bank_03' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_23_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_23_typ.lib, Line 10)
+Message <TECHLIB-302> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 1 cells in library 'student_mini_cpu_rom_bank_23' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_04_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_04_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_04' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_24_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_24_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_24' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_05_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_05_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_05' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_06_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_06_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_06' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_07_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_07_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_07' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_08_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_08_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_08' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_09_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_09_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_09' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_10_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_10_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_10' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_11_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_11_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_11' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_12_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_12_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_12' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_13_typ.lib' ...
+**ERROR: (TECHLIB-1204):	Illegal value '1v' defined for attribute 'voltage_unit'. The attribute will be ignored. (File /home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_13_typ.lib, Line 10)
+Read 1 cells in library 'student_mini_cpu_rom_bank_13' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_14_typ.lib' ...
+Message <TECHLIB-1204> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 1 cells in library 'student_mini_cpu_rom_bank_14' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_15_typ.lib' ...
+Read 1 cells in library 'student_mini_cpu_rom_bank_15' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_16_typ.lib' ...
+Read 1 cells in library 'student_mini_cpu_rom_bank_16' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_20_typ.lib' ...
+Read 1 cells in library 'student_mini_cpu_rom_bank_20' 
+Reading libs_tt timing library '/home/stu3/Desktop/student-mini-v1-cpu-gpu/deliverables/p3-optimize/synth/macros/rom_banks/student_mini_cpu_rom_bank_21_typ.lib' ...
+Read 1 cells in library 'student_mini_cpu_rom_bank_21' 
+*** End library_loading (cpu=0.01min, real=0.02min, mem=7.4M, fe_cpu=0.38min, fe_real=0.23min, fe_mem=618.9M) ***
+#% Begin Load netlist data ... (date=11/25 14:25:04, mem=554.0M)
+*** Begin netlist parsing (mem=618.9M) ***
+Reading verilog netlist '/home/stu3/Desktop/student-mini-v1-cpu-gpu/build/innovus/baseline/6_final.v'
+Module vortex_sp_32x1024_w4 is not defined and will be treated as an empty module.
+
+*** Memory Usage v#1 (Current mem = 798.961M, initial mem = 289.031M) ***
+*** End netlist parsing (cpu=0:00:00.4, real=0:00:00.0, mem=799.0M) ***
+#% End Load netlist data ... (date=11/25 14:25:04, total cpu=0:00:00.6, real=0:00:00.0, peak res=698.0M, current mem=687.7M)
+**WARN: (IMPDB-2504):	Unable to find netlist cell in the design data of the library or LEF. The 'vortex_sp_32x1024_w4' cell is instantiated in the Verilog netlist, but not defined in the library or design data.  Its pin directions might be derived incorrectly. Include the cell definition or its pin information in the library or design data and reload the design to avoid potential issues.
+**ERROR: (UI-49):	Undefined cells in the design are not allowed, exiting.  Review the log file for undefined cell warning messages.  Provide the cell definitions or set load_netlist_ignore_undefined_cell to true and re-run.
+FATAL: 
+
+*** Memory Usage v#1 (Current mem = 788.961M, initial mem = 289.031M) ***
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+ERROR     UI-49                1  Undefined cells in the design are not al...
+WARNING   IMPDB-2504           1  Unable to find netlist cell in the desig...
+ERROR     TECHLIB-281          1  Attempt to read .lib library '%s' failed 
+WARNING   TECHLIB-302         37  No function defined for cell '%s'. The c...
+ERROR     TECHLIB-702          6  No pg_pin with name '%s' has been read i...
+ERROR     TECHLIB-1204        25  Illegal value '%s' defined for attribute...
+ERROR     TECHLIB-9155         1  Syntax error/unsupported construct '%s'  
+*** Message Summary: 38 warning(s), 34 error(s)
+
+--- Ending "Tempus Timing Signoff Solution" (totcpu=0:00:23.6, real=0:00:14.0, mem=789.0M) ---
+
