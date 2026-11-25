@@ -20,7 +20,7 @@ export PLACE_DENSITY = 0.30
 export PLACE_PINS_ARGS = -min_distance 4 -min_distance_in_tracks
 
 # Macro placement (baseline coordinates, adjusted x for wider OpenRAM macro)
-export MACRO_PLACEMENT_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/macro-placement.tcl
+export MACRO_PLACEMENT_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/macro-placement-v2.tcl
 export MACRO_PLACE_HALO = 35 35
 
 # Macro LEFs + Liberty + GDS (12 SRAM + 25 ROM = 37 macros)
