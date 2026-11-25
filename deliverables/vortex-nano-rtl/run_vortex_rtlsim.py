@@ -142,9 +142,43 @@ def phase_prepare():
     return manifests, sessions
 
 
+def build_third_party(vortex_source):
+    """Build Vortex third_party dependencies (softfloat, ramulator, cocogfx).
+
+    These are git submodules that must be present and built before the
+    RTLSIM runtime can compile (dram_sim.cpp needs ramulator's base/base.h).
+    """
+    third_party = vortex_source / 'third_party'
+    if not (third_party / 'ramulator/src/ramulator/base/base.h').is_file():
+        raise ValueError(
+            'ramulator submodule not populated. Download submodules first:\n'
+            '  cd <vortex_source>/third_party && git submodule update --init')
+    # Check if already built.
+    if (third_party / 'ramulator/libramulator.so').is_file() and \
+       (third_party / 'softfloat/build/Linux-x86_64-GCC/softfloat.a').is_file():
+        return 'cached'
+    env = dict(os.environ)
+    code = run_command(
+        ['make', '-j2', 'all'],
+        WORK_DIR / 'third_party.log',
+        cwd=third_party, timeout=600, env=env,
+    )
+    if code != 0:
+        raise RuntimeError(f'third_party build failed (exit {code})')
+    return 'built'
+
+
 def phase_build():
     """Phase 2: Configure Vortex, compile kernel, build RTLSIM runtime."""
     print('=== Phase 2: Build ===', flush=True)
+
+    # Build third_party dependencies first.
+    try:
+        status = build_third_party(VORTEX_SOURCE)
+        print(f'  [third_party] {status}', flush=True)
+    except Exception as e:
+        print(f'  [third_party] WARNING: {e}', flush=True)
+
     kernel_dir = WORK_DIR / 'kernel'
     vortex_build = kernel_dir / 'vortex-build'
     vortex_build.mkdir(parents=True, exist_ok=True)
