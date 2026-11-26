@@ -1,0 +1,166 @@
+{
+  "magic": 1330528598,
+  "version": 1,
+  "size_bytes": 11904,
+  "prompt_tokens": [
+    1,
+    2,
+    18,
+    51,
+    51,
+    82,
+    63,
+    14,
+    80,
+    111,
+    3
+  ],
+  "prompt_count": 11,
+  "question": "今天天气怎么样？",
+  "segments": {
+    "weight.attention_ckv": {
+      "offset": 64,
+      "size": 128
+    },
+    "weight.attention_index_k": {
+      "offset": 192,
+      "size": 128
+    },
+    "weight.attention_index_q": {
+      "offset": 320,
+      "size": 128
+    },
+    "weight.attention_kpe": {
+      "offset": 448,
+      "size": 64
+    },
+    "weight.attention_norm": {
+      "offset": 512,
+      "size": 16
+    },
+    "weight.attention_out": {
+      "offset": 576,
+      "size": 128
+    },
+    "weight.attention_q_nope": {
+      "offset": 704,
+      "size": 128
+    },
+    "weight.attention_q_pe": {
+      "offset": 832,
+      "size": 64
+    },
+    "weight.down": {
+      "offset": 896,
+      "size": 512
+    },
+    "weight.embedding": {
+      "offset": 1408,
+      "size": 4096
+    },
+    "weight.final_norm": {
+      "offset": 5504,
+      "size": 16
+    },
+    "weight.gate": {
+      "offset": 5568,
+      "size": 512
+    },
+    "weight.lm_head": {
+      "offset": 6080,
+      "size": 4096
+    },
+    "weight.moe_norm": {
+      "offset": 10176,
+      "size": 16
+    },
+    "weight.router": {
+      "offset": 10240,
+      "size": 32
+    },
+    "weight.shared_down": {
+      "offset": 10304,
+      "size": 256
+    },
+    "weight.shared_gate": {
+      "offset": 10560,
+      "size": 256
+    },
+    "weight.shared_up": {
+      "offset": 10816,
+      "size": 256
+    },
+    "weight.up": {
+      "offset": 11072,
+      "size": 512
+    },
+    "scales.fp32": {
+      "offset": 11584,
+      "size": 76
+    },
+    "prompt.tokens.u32": {
+      "offset": 11712,
+      "size": 128
+    },
+    "generated.tokens.u32": {
+      "offset": 11840,
+      "size": 48
+    },
+    "kv_cache": {
+      "offset": 11904,
+      "size": 0
+    },
+    "operator_scratch": {
+      "offset": 11904,
+      "size": 0
+    }
+  },
+  "weight_order": [
+    "attention_ckv",
+    "attention_index_k",
+    "attention_index_q",
+    "attention_kpe",
+    "attention_norm",
+    "attention_out",
+    "attention_q_nope",
+    "attention_q_pe",
+    "down",
+    "embedding",
+    "final_norm",
+    "gate",
+    "lm_head",
+    "moe_norm",
+    "router",
+    "shared_down",
+    "shared_gate",
+    "shared_up",
+    "up"
+  ],
+  "weight_offsets": [
+    64,
+    192,
+    320,
+    448,
+    512,
+    576,
+    704,
+    832,
+    896,
+    1408,
+    5504,
+    5568,
+    6080,
+    10176,
+    10240,
+    10304,
+    10560,
+    10816,
+    11072
+  ],
+  "scales_offset": 11584,
+  "prompt_offset": 11712,
+  "generated_offset": 11840,
+  "kv_cache_offset": 11904,
+  "scratch_offset": 11904,
+  "contains_expected_tokens": false
+}
