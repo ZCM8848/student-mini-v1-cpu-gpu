@@ -44,7 +44,7 @@ VORTEX_SOURCE = Path('/tmp/opencode/vortex-master')
 VORTEX_TOOLS = Path('/mnt/d/open-soc-ai-labs-vortex-tools')
 
 # Vortex configuration (matches SPEC.json: 1 core / 2 warps / 4 threads / FPU=STD).
-VORTEX_CONFIGS = '-DVX_CFG_NUM_CORES=1 -DVX_CFG_NUM_WARPS=2 -DVX_CFG_NUM_THREADS=4 -DVX_CFG_FPU_TYPE=STD'
+VORTEX_CONFIGS = '-DVX_CFG_NUM_CORES=1 -DVX_CFG_NUM_WARPS=2 -DVX_CFG_NUM_THREADS=4 -DVX_CFG_FPU_TYPE=STD -DVX_CFG_LMEM_LOG_SIZE=16'
 
 # Output structure.
 WORK_DIR = HERE / 'build'
@@ -84,6 +84,8 @@ def vortex_env():
         VORTEX_DRAM_MODEL='bank',
         # POCL discovery: point at our corrected ICD file.
         OCL_ICD_VENDORS='/tmp/opencode/ocl-vendors',
+        # Increase POCL memory limit (default is too small for NanoChat weights).
+        POCL_MEMORY_LIMIT='1',
         # POCL Vortex device configuration.
         POCL_IGNORE_CL_STD='1',
         POCL_VORTEX_XLEN='32',
@@ -124,13 +126,15 @@ def vortex_env():
     vxbin = f'OBJCOPY={VORTEX_TOOLS}/llvm-vortex/bin/llvm-objcopy {VORTEX_SOURCE}/sw/kernel/scripts/vxbin.py'
     env['POCL_VORTEX_BINTOOL'] = vxbin
     env['POCL_VORTEX_CFLAGS'] = (
-        f'--target=riscv32-unknown-elf -O3 -mcmodel=medany '
+        f'--target=riscv32-unknown-elf -O0 -fno-inline -mcmodel=medany '
         f'--sysroot={VORTEX_TOOLS}/riscv32-gnu-toolchain/riscv32-unknown-elf '
         f'--gcc-toolchain={VORTEX_TOOLS}/riscv32-gnu-toolchain '
         f'-fno-rtti -fno-exceptions -nostartfiles -nostdlib '
         f'-fdata-sections -ffunction-sections '
         f'-I{VORTEX_SOURCE}/sw -I{VORTEX_SOURCE}/hw '
         f'-I{VORTEX_SOURCE}/sw/kernel/include '
+        f'-I{WORK_DIR}/kernel/vortex-build/sw '  # generated VX_types.h, VX_config.h
+        f'-I{WORK_DIR}/kernel/vortex-build/hw '  # generated VX_types.vh, VX_config.vh
         f'-DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -D__VORTEX__ '
         f'-Xclang -target-feature -Xclang +xvortex '
         f'-Xclang -target-feature -Xclang +zicond '
@@ -267,6 +271,9 @@ def phase_build():
             f'CONFIGS={VORTEX_CONFIGS} -DVORTEX_NO_RAMULATOR', 'THREADS=2',
         ], kernel_dir, 7200),
     ]
+
+    # Ensure the output directory exists (Verilator won't create it).
+    (vortex_build / 'sw/runtime').mkdir(parents=True, exist_ok=True)
 
     # Ensure common.h exists (make clean removes it, but it's our file).
     common_h = kernel_dir / 'common.h'

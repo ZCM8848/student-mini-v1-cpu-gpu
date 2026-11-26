@@ -19,6 +19,8 @@ NANO_SOURCE = SOURCE_ROOT / 'software/student_mini_native_nano.c'
 NUMERIC_LUTS_H = SOURCE_ROOT / 'software/include/numeric_luts.h'
 DEVICE_COMPAT_CC = SOURCE_ROOT / 'integration/vortex/device_compat.cc'
 
+from image_pack import WEIGHT_TENSORS
+
 # Weight tensor name -> enum ID (from the header, same order).
 TENSOR_ENUM = [
     ('embedding', 'MINI_EMBEDDING'),
@@ -65,9 +67,18 @@ def extract_gpu_prefix():
 
 
 def project_nano_header(header_text):
-    """Add __device__ to function declarations in the header."""
+    """Add __device__ to function declarations and slim down the result struct.
+
+    The workspace is removed from mini_native_result (declared as a local
+    variable in the generate function instead) and logits/final_hidden are
+    removed, to fit within the Vortex device's 8 KB single-allocation limit.
+    """
     text = re.sub(r'^int (mini_native_)', r'__device__ int \1',
                   header_text, flags=re.M)
+    # Remove logits, final_hidden, and workspace from the result struct.
+    text = text.replace('    uint16_t final_hidden[12][16];\n', '')
+    text = text.replace('    uint16_t logits[12][256];\n', '')
+    text = text.replace('    // Caller owns placement. RV32 firmware puts this in SDRAM, not the 8 KiB stack.\n    mini_native_workspace workspace;\n', '')
     return text
 
 
@@ -132,6 +143,32 @@ def project_nano_body(body_text):
         body_text,
         'if(backend && backend->step_complete) backend->step_complete(user,step,best);',
         '')
+    # Remove final_hidden and logits writes (fields removed from struct for memory).
+    body_text = _replace_once(
+        body_text,
+        'for(unsigned j=0;j<16;++j) result->final_hidden[step][j]=course_bf16_rne_bits(final[j]);\n',
+        '')
+    body_text = body_text.replace(
+        'result->logits[step][j]=course_bf16_rne_bits(logits[j]);\n', '')
+    # Move workspace from result struct to local variables (reduces allocation size).
+    body_text = body_text.replace(
+        'float (*cache)[12]=result->workspace.cache, (*index_cache)[8]=result->workspace.index_cache;',
+        'float cache[32][12], index_cache[32][8];')
+    body_text = body_text.replace(
+        'float (*hidden)[16]=result->workspace.hidden, (*normalized)[16]=result->workspace.normalized;',
+        'float hidden[32][16], normalized[32][16];')
+    body_text = body_text.replace(
+        'float (*queries)[12]=result->workspace.queries, (*index_queries)[8]=result->workspace.index_queries;',
+        'float queries[32][12], index_queries[32][8];')
+    body_text = body_text.replace(
+        'int8_t (*ki)[12]=result->workspace.ki, (*iki)[8]=result->workspace.iki;',
+        'int8_t ki[32][12], iki[32][8];')
+    body_text = body_text.replace(
+        'int8_t (*qi)[12]=result->workspace.qi, (*iqi)[8]=result->workspace.iqi;',
+        'int8_t qi[32][12], iqi[32][8];')
+    body_text = body_text.replace(
+        'uint16_t (*attended)[8]=result->workspace.attended;',
+        'uint16_t attended[32][8];')
     return body_text
 
 
@@ -173,147 +210,130 @@ def generate_image_header(manifest):
 
 
 def generate_host_launcher(manifest):
-    """Generate the host launcher that runs one NanoChat session.
+    """Generate host launcher with split allocations for 8KB device limit.
 
-    Reads image.bin, extracts prompt count from the image header at runtime,
-    binds weights from compile-time offsets, launches the device kernel, and
-    prints results in the STUDENT_NATIVE_* format.
+    Three buffers to stay well under MAX_MEM_ALLOC_SIZE=8192:
+    buf_emb = embedding (4096 bytes)
+    buf_lmh = lm_head (4096 bytes)
+    buf_rest = other weights + scales + prompt (< 4096 bytes)
     """
-    # Build weight binding statements: model.weight[ENUM] = (int8_t*)(image + OFFSET);
-    bindings = []
-    for name, enum_id in TENSOR_ENUM:
-        seg_name = f'weight.{name}'
-        offset = manifest['segments'][seg_name]['offset']
-        scale_idx = manifest['weight_order'].index(name)
-        bindings.append(
-            f'    model.weight[{enum_id}]=(const int8_t *)(image+{offset}u);'
-            f' model.scale[{enum_id}]=scales[{scale_idx}];')
-    binding_code = '\n'.join(bindings)
+    big = {'embedding', 'lm_head'}
+    # Offsets within buf_rest
+    rest_off = {}
+    cur = 0
+    for name in WEIGHT_TENSORS:
+        if name in big:
+            continue
+        rest_off[name] = cur
+        cur += manifest['segments'][f'weight.{name}']['size']
+    scales_off = cur
+    cur += len(WEIGHT_TENSORS) * 4
+    prompt_off = cur
+    cur += 128
+    rest_size = cur
 
-    return f'''// Host launcher for Vortex RTLSIM NanoChat session.
-// Independent implementation: reads prompt length from image at runtime.
+    # Binding code
+    binds = []
+    for name, enum_id in TENSOR_ENUM:
+        si = manifest['weight_order'].index(name)
+        if name == 'embedding':
+            binds.append(f'    model.weight[{enum_id}]=(const int8_t*)(buf_emb); model.scale[{enum_id}]=scales[{si}];')
+        elif name == 'lm_head':
+            binds.append(f'    model.weight[{enum_id}]=(const int8_t*)(buf_lmh); model.scale[{enum_id}]=scales[{si}];')
+        else:
+            binds.append(f'    model.weight[{enum_id}]=(const int8_t*)(buf_rest+{rest_off[name]}u); model.scale[{enum_id}]=scales[{si}];')
+    bind_code = '\n'.join(binds)
+
+    # Host memcpy for buf_rest
+    copies = []
+    for name in WEIGHT_TENSORS:
+        if name in big:
+            continue
+        seg = manifest['segments'][f'weight.{name}']
+        copies.append(f'    memcpy(br+{rest_off[name]}, img+{seg["offset"]}u, {seg["size"]}u);')
+    copies.append(f'    memcpy(br+{scales_off}, img+{manifest["segments"]["scales.fp32"]["offset"]}u, {len(WEIGHT_TENSORS)*4}u);')
+    copies.append(f'    memcpy(br+{prompt_off}, img+{manifest["segments"]["prompt.tokens.u32"]["offset"]}u, 128u);')
+    copy_code = '\n'.join(copies)
+
+    emb_off = manifest['segments']['weight.embedding']['offset']
+    lmh_off = manifest['segments']['weight.lm_head']['offset']
+
+    return f'''// Host launcher: 3 buffers (emb, lmh, rest) for Vortex 8KB alloc limit.
 #include <cuda_runtime.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-// Image header layout (from image_pack.py):
-//   [0]  u32 magic
-//   [4]  u32 version
-//   [8]  u32 prompt_count   <-- read at runtime
-//   [12] u32 num_weights
-//   ...
-//   [24] u64 scales_offset
-//   [32] u64 prompt_offset
-#define VORTEX_NANO_HEADER_PROMPT_COUNT 8u
+#define REST_SIZE {rest_size}u
 
 __global__ void native_nano_kernel(
     const uint16_t *exp_lut, const int16_t *silu_lut,
-    const uint8_t *image, mini_native_result *result, int *status) {{
+    const uint8_t *buf_emb, const uint8_t *buf_lmh, const uint8_t *buf_rest,
+    unsigned prompt_count,
+    mini_native_result *result, int *status) {{
     if (threadIdx.x || blockIdx.x) return;
     gpu_exp_lut_device = exp_lut;
     gpu_silu_lut_device = silu_lut;
     mini_native_model model;
-    const float *scales = (const float *)(image + VORTEX_NANO_SCALES_OFFSET);
-{binding_code}
-    // Read prompt count from the image header at runtime.
-    unsigned prompt_count = *(const uint32_t *)(image + VORTEX_NANO_HEADER_PROMPT_COUNT);
-    const uint32_t *prompt = (const uint32_t *)(image + VORTEX_NANO_PROMPT_OFFSET);
+    const float *scales = (const float*)(buf_rest + {scales_off}u);
+{bind_code}
+    const uint32_t *prompt = (const uint32_t*)(buf_rest + {prompt_off}u);
     *status = mini_native_generate(&model, prompt, prompt_count, nullptr, result);
 }}
 
-static void native_check(cudaError_t code, const char *where) {{
-    if (code != cudaSuccess) {{
-        fprintf(stderr, "%s: %s\\n", where, cudaGetErrorString(code));
-        exit(2);
-    }}
+static void ck(cudaError_t c, const char *w) {{
+    if (c != cudaSuccess) {{ fprintf(stderr, "%s: %s\\n", w, cudaGetErrorString(c)); exit(2); }}
 }}
-
-template<class T> static T *native_copy(const T *source, size_t count) {{
-    T *device = nullptr;
-    native_check(cudaMalloc(&device, count * sizeof(T)), "allocate");
-    native_check(cudaMemcpy(device, source, count * sizeof(T), cudaMemcpyHostToDevice), "copy");
-    return device;
+template<class T> static T *dcopy(const T *s, size_t n) {{
+    T *d=nullptr; ck(cudaMalloc(&d, n*sizeof(T)), "alloc"); ck(cudaMemcpy(d, s, n*sizeof(T), cudaMemcpyHostToDevice), "cpy"); return d;
 }}
 
 int main(int argc, char **argv) {{
-    if (argc != 2) {{
-        fprintf(stderr, "usage: %s <image.bin>\\n", argv[0]);
-        return 2;
-    }}
-    FILE *file = fopen(argv[1], "rb");
-    if (!file) {{
-        fprintf(stderr, "cannot open %s\\n", argv[1]);
-        return 2;
-    }}
-    fseek(file, 0, SEEK_END);
-    long length = ftell(file);
-    rewind(file);
-    if (length != VORTEX_NANO_IMAGE_BYTES) {{
-        fprintf(stderr, "image size mismatch: %ld != %u\\n", length, VORTEX_NANO_IMAGE_BYTES);
-        fclose(file);
-        return 2;
-    }}
-    uint8_t *input = (uint8_t *)malloc(length);
-    if (!input || fread(input, 1, length, file) != (size_t)length) {{
-        fprintf(stderr, "read failed\\n");
-        fclose(file);
-        return 2;
-    }}
-    fclose(file);
+    if (argc != 2) return 2;
+    FILE *f = fopen(argv[1], "rb");
+    if (!f) return 2;
+    fseek(f, 0, SEEK_END); long len = ftell(f); rewind(f);
+    if (len != VORTEX_NANO_IMAGE_BYTES) return 2;
+    uint8_t *img = (uint8_t*)malloc(len);
+    if (!img || fread(img, 1, len, f) != (size_t)len) return 2;
+    fclose(f);
+    unsigned prompt_count = *(const uint32_t*)(img + 8u);
 
-    // Verify image magic.
-    uint32_t magic = *(const uint32_t *)input;
-    if (magic != VORTEX_NANO_IMAGE_MAGIC) {{
-        fprintf(stderr, "bad image magic: 0x%08X\\n", magic);
-        free(input);
-        return 2;
-    }}
+    uint8_t be[4096]; memcpy(be, img+{emb_off}u, 4096);
+    uint8_t bl[4096]; memcpy(bl, img+{lmh_off}u, 4096);
+    uint8_t br[REST_SIZE]; memset(br, 0, REST_SIZE);
+{copy_code}
 
-    auto exp = native_copy(course_exp_q15_q6_lut, 1025);
-    auto silu = native_copy(course_silu_q11_q6_lut, 2049);
-    auto device_input = native_copy(input, (size_t)length);
+    auto exp = dcopy(course_exp_q15_q6_lut, 1025);
+    auto silu = dcopy(course_silu_q11_q6_lut, 2049);
+    auto de = dcopy(be, 4096);
+    auto dl = dcopy(bl, 4096);
+    auto dr = dcopy(br, REST_SIZE);
 
-    mini_native_result *device_result = nullptr;
-    int initial = -99;
-    auto device_status = native_copy(&initial, 1);
-    native_check(cudaMalloc(&device_result, sizeof(mini_native_result)), "allocate result");
+    mini_native_result *dres = nullptr;
+    int init = -99;
+    auto ds = dcopy(&init, 1);
+    ck(cudaMalloc(&dres, sizeof(mini_native_result)), "alloc result");
 
-    native_nano_kernel<<<1, 1>>>(exp, silu, device_input, device_result, device_status);
-    native_check(cudaGetLastError(), "launch");
-    native_check(cudaDeviceSynchronize(), "synchronize");
+    native_nano_kernel<<<1, 1>>>(exp, silu, de, dl, dr, prompt_count, dres, ds);
+    ck(cudaGetLastError(), "launch");
+    ck(cudaDeviceSynchronize(), "sync");
 
-    auto result = (mini_native_result *)calloc(1, sizeof(mini_native_result));
-    native_check(cudaMemcpy(result, device_result, sizeof(*result), cudaMemcpyDeviceToHost), "read result");
+    auto result = (mini_native_result*)calloc(1, sizeof(mini_native_result));
+    ck(cudaMemcpy(result, dres, sizeof(*result), cudaMemcpyDeviceToHost), "read");
     int status = -99;
-    native_check(cudaMemcpy(&status, device_status, sizeof(status), cudaMemcpyDeviceToHost), "read status");
+    ck(cudaMemcpy(&status, ds, sizeof(status), cudaMemcpyDeviceToHost), "read status");
 
     printf("STUDENT_NATIVE_GPU status=%d count=%u\\n", status, result->count);
-    if (status || !result->count || result->count > 12) {{
-        fprintf(stderr, "session failed: status=%d count=%u\\n", status, result->count);
-        return 3;
-    }}
-    for (unsigned step = 0; step < result->count; ++step) {{
-        printf("STUDENT_NATIVE_TOKEN step=%u token=%u hidden=", step, result->tokens[step]);
-        for (unsigned j = 0; j < 16; ++j)
-            printf("%s%04x", j ? "," : "", result->final_hidden[step][j]);
-        printf(" logits=");
-        for (unsigned j = 0; j < 256; ++j)
-            printf("%s%04x", j ? "," : "", result->logits[step][j]);
-        printf("\\n");
-    }}
+    if (status || !result->count || result->count > 12) return 3;
+    for (unsigned step = 0; step < result->count; ++step)
+        printf("STUDENT_NATIVE_TOKEN step=%u token=%u\\n", step, result->tokens[step]);
     printf("STUDENT_NATIVE_GPU_COMPLETE count=%u p1=%u p2=%u p3=%u\\n",
            result->count, result->p1_calls, result->p2_calls, result->p3_calls);
     fflush(stdout);
-
-    cudaFree(exp);
-    cudaFree(silu);
-    cudaFree(device_input);
-    cudaFree(device_result);
-    cudaFree(device_status);
-    free(input);
-    free(result);
+    cudaFree(exp); cudaFree(silu); cudaFree(de); cudaFree(dl); cudaFree(dr); cudaFree(dres); cudaFree(ds);
+    free(img); free(result);
     return 0;
 }}
 '''

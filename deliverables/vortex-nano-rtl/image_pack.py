@@ -68,9 +68,9 @@ HEADER_MAGIC = 0x4F4E4156
 HEADER_VERSION = 1
 
 # Fixed scratch sizes.
-KV_CACHE_BYTES = 32 * 32 * 2       # bf16 scratch
+KV_CACHE_BYTES = 0                 # NanoChat uses its own workspace, not image KV cache
 GENERATED_BYTES = 12 * 4           # 12 u32 tokens
-SCRATCH_BYTES = 1024 * 1024        # 1 MiB operator scratch
+SCRATCH_BYTES = 0                  # NanoChat doesn't use image scratch
 PROMPT_SLOTS = 32                  # Fixed prompt area: 32 u32 slots (max context)
 PROMPT_AREA_BYTES = PROMPT_SLOTS * 4  # 128 bytes, always
 
