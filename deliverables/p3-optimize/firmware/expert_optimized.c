@@ -89,12 +89,14 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
     /* S7: per-j pipeline — ga/ua/acc in registers, no stack arrays.
      * intermediate packed into 4 uint32_t (also in registers). */
     uint32_t ip0=0,ip1=0,ip2=0,ip3=0;
+    const uint32_t *gj=gw_p,*uj=uw_p;
     for(unsigned j=0;j<16;++j){
         int32_t ga=0,ua=0;
-        DOT4_AW=x0; DOT4_BW=gw_p[j*4+0]; ga+=(int32_t)DOT4_RD; DOT4_BW=uw_p[j*4+0]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x1; DOT4_BW=gw_p[j*4+1]; ga+=(int32_t)DOT4_RD; DOT4_BW=uw_p[j*4+1]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x2; DOT4_BW=gw_p[j*4+2]; ga+=(int32_t)DOT4_RD; DOT4_BW=uw_p[j*4+2]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x3; DOT4_BW=gw_p[j*4+3]; ga+=(int32_t)DOT4_RD; DOT4_BW=uw_p[j*4+3]; ua+=(int32_t)DOT4_RD;
+        DOT4_AW=x0; DOT4_BW=gj[0]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[0]; ua+=(int32_t)DOT4_RD;
+        DOT4_AW=x1; DOT4_BW=gj[1]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[1]; ua+=(int32_t)DOT4_RD;
+        DOT4_AW=x2; DOT4_BW=gj[2]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[2]; ua+=(int32_t)DOT4_RD;
+        DOT4_AW=x3; DOT4_BW=gj[3]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[3]; ua+=(int32_t)DOT4_RD;
+        gj+=4; uj+=4;
         int16_t g=q5_apply(ga,&g5),u=q5_apply(ua,&u5);
         int8_t inter=q22_apply((int64_t)silu_q11_inline(g)*u,&i22);
         /* pack intermediate into ip0-3 */
@@ -107,13 +109,15 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
         }
     }
     /* Down MAC + bf16, per-j, acc in register */
+    const uint32_t *dj=dw_p;
     for(unsigned j=0;j<16;++j){
         int32_t acc=0;
-        DOT4_AW=ip0; DOT4_BW=dw_p[j*4+0]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip1; DOT4_BW=dw_p[j*4+1]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip2; DOT4_BW=dw_p[j*4+2]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip3; DOT4_BW=dw_p[j*4+3]; acc+=(int32_t)DOT4_RD;
+        DOT4_AW=ip0; DOT4_BW=dj[0]; acc+=(int32_t)DOT4_RD;
+        DOT4_AW=ip1; DOT4_BW=dj[1]; acc+=(int32_t)DOT4_RD;
+        DOT4_AW=ip2; DOT4_BW=dj[2]; acc+=(int32_t)DOT4_RD;
+        DOT4_AW=ip3; DOT4_BW=dj[3]; acc+=(int32_t)DOT4_RD;
         out[j]=bf16_mul_int(acc,ds_sig,ds_exp);
+        dj+=4;
     }
     return 0;
 }

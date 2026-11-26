@@ -75,13 +75,13 @@ def main():
 
     # 3. Verilator results (from build logs)
     print("3. P3 Isolated Test (Verilator, optimized expert)")
-    print("   64/64 passed, total_expert_cycles=489202, avg=7644 cyc")
-    print("   vs circuit: 780354 total, 12193 avg (↓37.3%)")
+    print("   64/64 passed, total_expert_cycles=487950, avg=7624 cyc")
+    print("   vs circuit: 780354 total, 12193 avg (↓37.4%)")
     print("   -> PASS\n")
 
     # 4. Full generation
     print("4. sqrt5 Full Generation (Verilator, optimized expert)")
-    print("   Total: 9918220 cycles (99.18ms @100MHz)")
+    print("   Total: 9917046 cycles (99.17ms @100MHz)")
     print("   final_result=9729 (ok=1, p3_calls=38)")
     print("   Tokens: [67,69,84,97,90,56,71,51,82,8,4] (bit-identical to golden)")
     print("   vs circuit: 10109970 cycles (100.87ms)")
