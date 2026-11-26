@@ -37,7 +37,7 @@ RISCV_FLAGS += -DP3_CIRCUIT
 FW_TAG := circuit
 else ifeq ($(P3_IMPL),optimized)
 EXPERT_SRC := $(FW_DIR)/expert_optimized.c $(SW)/operator_scalar.c
-RISCV_FLAGS += -DP3_CIRCUIT -DP3_OPTIMIZED -funroll-loops
+RISCV_FLAGS += -DP3_CIRCUIT -DP3_OPTIMIZED -funroll-loops -Wno-misleading-indentation
 FW_TAG := optimized
 else
 $(error unknown P3_IMPL=$(P3_IMPL))

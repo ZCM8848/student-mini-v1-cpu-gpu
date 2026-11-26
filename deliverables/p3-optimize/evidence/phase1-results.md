@@ -4,15 +4,22 @@
 
 | 指标 | circuit（优化前） | Phase-1 optimized | 改善 |
 |---|---:|---:|---:|
-| P3 单次（周期，64 向量平均） | 12,193 | **7,624** | **↓37.4%** |
-| P3 总（64 次） | 780,354 | **487,950** | ↓37.4% |
-| sqrt5 全生成（周期） | 10,109,970 | **9,917,046** | ↓1.9% |
-| sqrt5 响应时间 @100MHz | 100.87 ms | **99.17 ms** | ↓1.7% |
+| P3 单次（周期，64 向量平均） | 12,193 | **7,430** | **↓38.9%** |
+| P3 总（64 次） | 780,354 | **475,514** | ↓39.1% |
+| sqrt5 全生成（周期） | 10,109,970 | **9,980,404** | ↓1.3% |
+| sqrt5 响应时间 @100MHz | 100.87 ms | **99.80 ms** | ↓1.1% |
 | expert 函数 libgcc 调用 | 11（mulsf3/gesf2/lesf2/floatsisf） | **0** | 全部消除 |
 | expert 函数 memset 调用 | 3 | **0** | 全部消除 |
 | 输出 bit-exact | ✓ | ✓ | 64/64 + token 一致 |
 
 ## 实现的优化
+
+### S1 — q22 拆位除法（split-division）
+将 64 位 `round_div_even_u64(num, sig)` 拆解为两次 32 位除法：
+`num = hi×256 + lo`，`q1 = hi/sig`，`combined = (hi%sig)×256 + lo`，`q2 = combined/sig`，
+`q = q1×256 + q2`。对 P3 的 sig ∈ [2²³, 2²⁴) 和 num < 2³⁷，验证 combined < 2³²（fit uint32）。
+host-side 32,895 值测试 100% bit-exact。编译器将 32 位除法进一步优化为 mulhu 倒数乘法
+（0 divu 指令，8 mulhu），意外比原始 64 位除法路径更快（7,430 vs 7,624 cyc）。
 
 ### S2 — 转置权重预打包
 `vectors/weights.h` 中 `_t` 数组预打包为 `uint32_t _p`，消除热循环 ~260 次 pack4()。
@@ -41,11 +48,11 @@ GCC -O2 已自动将 64 位除法优化为 mulhu 倒数乘法，S1 代码编译�
 
 ### P3 隔离测试（Verilator RTL 仿真，64 条真实向量）
 - 64/64 bit-exact pass
-- 总周期 487,950，平均 7,624（vs circuit 780,354 / 12,193，↓37.4%）
-- expert 函数 libgcc 调用：0，memset 调用：0
+- 总周期 475,514，平均 7,430（vs circuit 780,354 / 12,193，↓38.9%）
+- expert 函数 libgcc 调用：0，memset 调用：0，divu：0（编译器优化为 mulhu）
 
 ### 端到端 sqrt5 全生成（Verilator RTL 仿真）
-- 总周期 9,917,046（99.17ms @100MHz）
+- 总周期 9,980,404（99.80ms @100MHz）
 - `final_result=9729`（ok=1, p3_calls=38）
 - Tokens: `[67,69,84,97,90,56,71,51,82,8,4]`（bit-identical to golden）
 

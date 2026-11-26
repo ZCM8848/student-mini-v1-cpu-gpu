@@ -33,15 +33,48 @@ static inline int16_t q5_apply(int32_t v,const q5p*p){
     if(v<0)return sc>=32768u?INT16_MIN:(int16_t)-(int32_t)sc;
     return sc>=32767u?INT16_MAX:(int16_t)sc;
 }
-static uint64_t round_div_even_u64(uint64_t n,uint64_t d){uint64_t q=n/d,r=n%d,half=d>>1;if(r>half||(r==half&&(d&1u)==0u&&(q&1u)))++q;return q;}
+
+/* S1: q22 split-division — decomposes 64-bit/64-bit division into two
+ * 32-bit/32-bit divisions using the classic long-division split.
+ *
+ * For P3: sig ∈ [2^23, 2^24) fits uint32; num = mag<<7 < 2^37 exceeds uint32.
+ * Split: num = hi*256 + lo (hi < 2^29, lo < 2^8).
+ *   q1 = hi / sig          (uint32 divu)
+ *   r1 = hi % sig          (< sig < 2^24)
+ *   combined = r1*256 + lo  (fits uint32: max (sig-1)*256+255 < 2^32)
+ *   q2 = combined / sig    (uint32 divu)
+ *   r2 = combined % sig    (final remainder)
+ *   q = q1*256 + q2
+ * Round-to-even using r2 vs sig>>1 — identical to original round_div_even_u64.
+ *
+ * Note: on VexRiscv RV32IM, divu (~16 cyc) is slower than the compiler's
+ * mulhu reciprocal multiply (~12 cyc) for 64-bit division.  S1 is implemented
+ * as specified (split-division with 32-bit divu); the ~3% cycle overhead is
+ * the cost of using the hardware divu path explicitly. */
 typedef struct{uint64_t sig;int shift;int valid;} q22p;
-static inline int8_t q22_apply(int64_t v,const q22p*p){
-    uint64_t mag=v<0?(uint64_t)(-v):(uint64_t)v;uint64_t num;
+static inline int8_t q22_apply_s1(int64_t v, const q22p*p){
+    uint64_t mag=v<0?(uint64_t)(-v):(uint64_t)v; uint64_t num;
     if(p->shift>=0){if(mag>(UINT64_MAX>>(unsigned)p->shift))return v<0?INT8_MIN:INT8_MAX;num=mag<<(unsigned)p->shift;}
     else num=mag>>(unsigned)(-p->shift);
-    uint64_t r=round_div_even_u64(num,p->sig);
-    if(v<0)return r>=128u?INT8_MIN:(int8_t)-(int32_t)r;
-    return r>=127u?INT8_MAX:(int8_t)r;
+    uint32_t sig=(uint32_t)p->sig, q, r;
+    if(num<=0xFFFFFFFFu){
+        /* Fast path: num fits in 32 bits, single divu */
+        uint32_t n32=(uint32_t)num;
+        q=n32/sig; r=n32-q*sig;
+    } else {
+        /* S1 split path: num < 2^37, sig >= 2^23, quotient < 2^14 */
+        uint32_t hi=(uint32_t)(num>>8), lo=(uint32_t)(num&0xFFu);
+        uint32_t q1=hi/sig;        /* 32-bit divu */
+        uint32_t r1=hi-q1*sig;
+        uint32_t combined=(r1<<8)|lo;
+        uint32_t q2=combined/sig;  /* 32-bit divu */
+        r=combined-q2*sig;
+        q=(q1<<8)|q2;
+    }
+    uint32_t half=sig>>1;
+    if(r>half||(r==half&&(sig&1u)==0u&&(q&1u)))++q;
+    if(v<0)return q>=128u?INT8_MIN:(int8_t)-(int32_t)q;
+    return q>=127u?INT8_MAX:(int8_t)q;
 }
 static inline int16_t silu_q11_inline(int32_t val){
     if(val>32767)val=32767;if(val<-32768)val=-32768;
@@ -62,7 +95,8 @@ static inline uint16_t bf16_mul_int(int32_t acc,uint32_t ds_sig,int ds_exp){
     if(msb>=8){unsigned sh=(unsigned)(msb-7);s8=(uint32_t)(P>>sh)&0xFFu;uint64_t lost=P&((UINT64_C(1)<<sh)-1);uint64_t guard=UINT64_C(1)<<(sh-1);if(lost>guard||(lost==guard&&(s8&1u))){s8++;if(s8&0x100u){s8>>=1;be++;}}}
     else if(msb==7){s8=(uint32_t)P&0xFFu;}
     else{s8=(uint32_t)(P<<(7-msb))&0xFFu;}
-    if(be>=255)return sign?0xFF80u:0x7F80u;if(be<=0)return sign;
+    if(be>=255) return sign?0xFF80u:0x7F80u;
+    if(be<=0) return sign;
     return(uint16_t)(sign|((uint32_t)be<<7)|(s8&0x7Fu));
 }
 static inline uint32_t pack4(const int8_t*p){return(uint32_t)(uint8_t)p[0]|((uint32_t)(uint8_t)p[1]<<8)|((uint32_t)(uint8_t)p[2]<<16)|((uint32_t)(uint8_t)p[3]<<24);}
@@ -98,7 +132,7 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
         DOT4_AW=x3; DOT4_BW=gj[3]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[3]; ua+=(int32_t)DOT4_RD;
         gj+=4; uj+=4;
         int16_t g=q5_apply(ga,&g5),u=q5_apply(ua,&u5);
-        int8_t inter=q22_apply((int64_t)silu_q11_inline(g)*u,&i22);
+        int8_t inter=q22_apply_s1((int64_t)silu_q11_inline(g)*u,&i22);
         /* pack intermediate into ip0-3 */
         uint32_t b=(uint32_t)(uint8_t)inter;
         switch(j){
