@@ -1,3 +1,32 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:fe2200db7b64c3dc2af18f78f9e9bf8bb7e844001d5adff290735b9f47d1d607
-size 733
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design internal header
+// See Vrtlsim_shim.h for the primary calling header
+
+#ifndef VERILATED_VRTLSIM_SHIM___024UNIT_H_
+#define VERILATED_VRTLSIM_SHIM___024UNIT_H_  // guard
+
+#include "verilated.h"
+
+
+class Vrtlsim_shim__Syms;
+
+class alignas(VL_CACHE_LINE_BYTES) Vrtlsim_shim___024unit final {
+  public:
+
+    // INTERNAL VARIABLES
+    Vrtlsim_shim__Syms* vlSymsp;
+    const char* vlNamep;
+
+    // CONSTRUCTORS
+    Vrtlsim_shim___024unit();
+    ~Vrtlsim_shim___024unit();
+    void ctor(Vrtlsim_shim__Syms* symsp, const char* namep);
+    void dtor();
+    VL_UNCOPYABLE(Vrtlsim_shim___024unit);
+
+    // INTERNAL METHODS
+    void __Vconfigure(bool first);
+};
+
+
+#endif  // guard

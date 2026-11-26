@@ -1,3 +1,28 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4fbbfc6135d1cb6dc2dac55f5b785a71eac56362e288e4558a15193072959ed3
-size 812
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Precompiled header
+//
+// Internal details; most user sources do not need this header,
+// unless using verilator public meta comments.
+// Suggest use Vrtlsim_shim.h instead.
+
+#ifndef VERILATED_VRTLSIM_SHIM__PCH_H_
+#define VERILATED_VRTLSIM_SHIM__PCH_H_  // guard
+
+// GCC and Clang only will precompile headers (PCH) for the first header.
+// So, make sure this is the one and only PCH.
+// If multiple module's includes are needed, use individual includes.
+#ifdef VL_PCH_INCLUDED
+# error "Including multiple precompiled header files"
+#endif
+#define VL_PCH_INCLUDED
+
+
+#include "verilated.h"
+#include "verilated_dpi.h"
+
+#include "Vrtlsim_shim__Syms.h"
+#include "Vrtlsim_shim.h"
+
+// Additional include files added using '--compiler-include'
+
+#endif  // guard

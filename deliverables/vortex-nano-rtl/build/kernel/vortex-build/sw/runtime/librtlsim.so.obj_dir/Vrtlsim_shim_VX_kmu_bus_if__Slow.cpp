@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ff5be34e83e4f194f10b029c3c052585d3f653353a088c40fd64263a376f7a32
-size 891
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design implementation internals
+// See Vrtlsim_shim.h for the primary calling header
+
+#include "Vrtlsim_shim__pch.h"
+
+void Vrtlsim_shim_VX_kmu_bus_if___ctor_var_reset(Vrtlsim_shim_VX_kmu_bus_if* vlSelf);
+
+Vrtlsim_shim_VX_kmu_bus_if::Vrtlsim_shim_VX_kmu_bus_if() = default;
+Vrtlsim_shim_VX_kmu_bus_if::~Vrtlsim_shim_VX_kmu_bus_if() = default;
+
+void Vrtlsim_shim_VX_kmu_bus_if::ctor(Vrtlsim_shim__Syms* symsp, const char* namep) {
+    vlSymsp = symsp;
+    vlNamep = strdup(Verilated::catName(vlSymsp->name(), namep));
+    // Reset structure values
+    Vrtlsim_shim_VX_kmu_bus_if___ctor_var_reset(this);
+}
+
+void Vrtlsim_shim_VX_kmu_bus_if::__Vconfigure(bool first) {
+    (void)first;  // Prevent unused variable warning
+}
+
+void Vrtlsim_shim_VX_kmu_bus_if::dtor() {
+    VL_DO_DANGLING(std::free(const_cast<char*>(vlNamep)), vlNamep);
+}

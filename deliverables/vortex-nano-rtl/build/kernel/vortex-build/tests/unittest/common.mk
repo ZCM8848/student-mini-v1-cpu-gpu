@@ -1,3 +1,28 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a14cf9b21e3a11d40a165a2daff188d19bda3e80b8c2b2e03a54649c2d0355e4
-size 479
+
+ROOT_DIR := $(realpath ../../..)
+
+CXXFLAGS += -std=c++17 -Wall -Wextra -pedantic -Wfatal-errors
+CXXFLAGS += -I$(ROOT_DIR)/sw -I$(ROOT_DIR)/hw -I$(SW_COMMON_DIR)
+CXXFLAGS += $(CONFIGS)
+
+# Debugging
+ifdef DEBUG
+	CXXFLAGS += -g -O0
+else
+	CXXFLAGS += -O2 -DNDEBUG
+endif
+
+all: $(PROJECT)
+
+$(PROJECT): $(SRCS)
+	$(CXX) $(CXXFLAGS) $^ $(LDFLAGS) -o $@
+
+run: $(PROJECT)
+	./$(PROJECT)
+
+clean:
+	rm -rf $(PROJECT) *.o *.log .depend
+
+ifneq ($(MAKECMDGOALS),clean)
+    -include .depend
+endif

@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:27c3e0fd4712098f7789580ff1e0bbcfb9e7d8428c5eed4aec655c3face9bfed
-size 306
+# tests/raytracing/common.mk — forwards to the canonical
+# tests/regression/common.mk so the RTU tests share the same
+# build/run rules. Lets us reorganise tests/raytracing/ later
+# without copy-pasting common.mk per group.
+include $(realpath $(dir $(lastword $(MAKEFILE_LIST))))/../regression/common.mk
