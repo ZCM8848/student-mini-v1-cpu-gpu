@@ -6,9 +6,15 @@
 #include "numeric_luts.h"
 #include "../vectors/weights.h"
 #define DOT4_BASE 0xF0001000u
-#define DOT4_AW   (*(volatile uint32_t*)(DOT4_BASE + 0x00))
-#define DOT4_BW   (*(volatile uint32_t*)(DOT4_BASE + 0x04))
-#define DOT4_RD   (*(volatile uint32_t*)(DOT4_BASE + 0x00))
+#define DOT4_A0   (*(volatile uint32_t*)(DOT4_BASE + 0x00))
+#define DOT4_A1   (*(volatile uint32_t*)(DOT4_BASE + 0x04))
+#define DOT4_A2   (*(volatile uint32_t*)(DOT4_BASE + 0x08))
+#define DOT4_A3   (*(volatile uint32_t*)(DOT4_BASE + 0x0C))
+#define DOT4_B    (*(volatile uint32_t*)(DOT4_BASE + 0x10))
+#define DOT4_R0   (*(volatile uint32_t*)(DOT4_BASE + 0x10))
+#define DOT4_R1   (*(volatile uint32_t*)(DOT4_BASE + 0x14))
+#define DOT4_R2   (*(volatile uint32_t*)(DOT4_BASE + 0x18))
+#define DOT4_R3   (*(volatile uint32_t*)(DOT4_BASE + 0x1C))
 #define F32_1P_NEG6 0x3C800000u
 static uint32_t f32_bits(float v){ union{float f;uint32_t u;}b; b.f=v; return b.u; }
 typedef struct { uint32_t sig; int exp; } fprod;
@@ -118,18 +124,18 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
     const uint32_t *gw_p=(expert==2?p3_shared_gate_w_t_p:p3_gate_w_t_p)+(expert==2?0:expert*64);
     const uint32_t *uw_p=(expert==2?p3_shared_up_w_t_p:p3_up_w_t_p)+(expert==2?0:expert*64);
     const uint32_t *dw_p=(expert==2?p3_shared_down_w_t_p:p3_down_w_t_p)+(expert==2?0:expert*64);
-    /* S7: pre-pack x once (eliminates pack4 in hot loop) */
+    /* S7: pre-pack x once, preload into 4 A registers (eliminates per-iteration AW writes). */
     uint32_t x0=pack4(&x[0]),x1=pack4(&x[4]),x2=pack4(&x[8]),x3=pack4(&x[12]);
-    /* S7: per-j pipeline — ga/ua/acc in registers, no stack arrays.
-     * intermediate packed into 4 uint32_t (also in registers). */
+    DOT4_A0=x0; DOT4_A1=x1; DOT4_A2=x2; DOT4_A3=x3;
+    /* per-j pipeline — ga/ua/acc in registers, no stack arrays. */
     uint32_t ip0=0,ip1=0,ip2=0,ip3=0;
     const uint32_t *gj=gw_p,*uj=uw_p;
     for(unsigned j=0;j<16;++j){
         int32_t ga=0,ua=0;
-        DOT4_AW=x0; DOT4_BW=gj[0]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[0]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x1; DOT4_BW=gj[1]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[1]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x2; DOT4_BW=gj[2]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[2]; ua+=(int32_t)DOT4_RD;
-        DOT4_AW=x3; DOT4_BW=gj[3]; ga+=(int32_t)DOT4_RD; DOT4_BW=uj[3]; ua+=(int32_t)DOT4_RD;
+        DOT4_B=gj[0]; ga+=(int32_t)DOT4_R0; DOT4_B=uj[0]; ua+=(int32_t)DOT4_R0;
+        DOT4_B=gj[1]; ga+=(int32_t)DOT4_R1; DOT4_B=uj[1]; ua+=(int32_t)DOT4_R1;
+        DOT4_B=gj[2]; ga+=(int32_t)DOT4_R2; DOT4_B=uj[2]; ua+=(int32_t)DOT4_R2;
+        DOT4_B=gj[3]; ga+=(int32_t)DOT4_R3; DOT4_B=uj[3]; ua+=(int32_t)DOT4_R3;
         gj+=4; uj+=4;
         int16_t g=q5_apply(ga,&g5),u=q5_apply(ua,&u5);
         int8_t inter=q22_apply_s1((int64_t)silu_q11_inline(g)*u,&i22);
@@ -142,14 +148,15 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
             case 12: ip3=b; break; case 13: ip3|=b<<8; break; case 14: ip3|=b<<16; break; case 15: ip3|=b<<24; break;
         }
     }
-    /* Down MAC + bf16, per-j, acc in register */
+    /* Down MAC + bf16: reload A0-A3 with intermediate, per-j, acc in register */
+    DOT4_A0=ip0; DOT4_A1=ip1; DOT4_A2=ip2; DOT4_A3=ip3;
     const uint32_t *dj=dw_p;
     for(unsigned j=0;j<16;++j){
         int32_t acc=0;
-        DOT4_AW=ip0; DOT4_BW=dj[0]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip1; DOT4_BW=dj[1]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip2; DOT4_BW=dj[2]; acc+=(int32_t)DOT4_RD;
-        DOT4_AW=ip3; DOT4_BW=dj[3]; acc+=(int32_t)DOT4_RD;
+        DOT4_B=dj[0]; acc+=(int32_t)DOT4_R0;
+        DOT4_B=dj[1]; acc+=(int32_t)DOT4_R1;
+        DOT4_B=dj[2]; acc+=(int32_t)DOT4_R2;
+        DOT4_B=dj[3]; acc+=(int32_t)DOT4_R3;
         out[j]=bf16_mul_int(acc,ds_sig,ds_exp);
         dj+=4;
     }

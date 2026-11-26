@@ -55,9 +55,10 @@ int main(int argc, char **argv) {
     dut->timerInterrupt = 0;
     dut->softwareInterrupt = 0;
     dut->externalInterruptArray = 0;
-    // p3_dot4 compute register (C++ model of synth/p3_dot4.v: combinational
-    // read of a latched 4-way INT8 dot product, registered writes).
-    uint32_t dot4_a = 0, dot4_b = 0;
+    // p3_dot4 v2: 4 A registers + 1 B register.
+    // Writes: 0x00=A0, 0x04=A1, 0x08=A2, 0x0C=A3, 0x10=B
+    // Reads: 0x10=dot4(A0,B), 0x14=dot4(A1,B), 0x18=dot4(A2,B), 0x1C=dot4(A3,B)
+    uint32_t dot4_a[4] = {0,0,0,0}, dot4_b = 0;
     auto sext8 = [](uint32_t w, int i) -> int32_t {
         int8_t b = (int8_t)((w >> (8*i)) & 0xff);
         return (int32_t)b;
@@ -106,18 +107,29 @@ int main(int argc, char **argv) {
         uint32_t dadr = dut->dBusWishbone_ADR;
         uint32_t dcyc = dut->dBusWishbone_CYC && dut->dBusWishbone_STB;
         bool dwrite_now = dcyc && dut->dBusWishbone_WE;
-        bool dot4_hit = dcyc && dadr >= DOT4_BASE_WORD && dadr <= DOT4_BASE_WORD + 3;
+        bool dot4_hit = dcyc && dadr >= DOT4_BASE_WORD && dadr <= DOT4_BASE_WORD + 7;
         if (dot4_hit) {
-            // p3_dot4 compute register (C++ model of synth/p3_dot4.v):
-            // combinational read (returns dot4 of latched a,b), registered writes.
+            // p3_dot4 v2: 4 A registers, 1 B register.
+            // Writes: off 0x00=A0, 0x04=A1, 0x08=A2, 0x0C=A3, 0x10=B
+            // Reads: off 0x10=dot4(A0,B), 0x14=dot4(A1,B), 0x18=dot4(A2,B), 0x1C=dot4(A3,B)
+            uint32_t off = (dadr - DOT4_BASE_WORD) << 2;
             dut->dBusWishbone_ACK = 1;
-            dut->dBusWishbone_DAT_MISO = (uint32_t)dot4_compute(dot4_a, dot4_b);
             dut->dBusWishbone_ERR = 0;
-            // writes latch at posedge (apply now; the posedge eval follows)
             if (dut->dBusWishbone_WE) {
-                uint32_t off = (dadr - DOT4_BASE_WORD) << 2;
-                if (off == 0x00) dot4_a = dut->dBusWishbone_DAT_MOSI;
-                else if (off == 0x04) dot4_b = dut->dBusWishbone_DAT_MOSI;
+                // Write: latch register
+                uint32_t val = dut->dBusWishbone_DAT_MOSI;
+                switch (off) {
+                    case 0x00: dot4_a[0] = val; break;
+                    case 0x04: dot4_a[1] = val; break;
+                    case 0x08: dot4_a[2] = val; break;
+                    case 0x0C: dot4_a[3] = val; break;
+                    case 0x10: dot4_b = val; break;
+                }
+                dut->dBusWishbone_DAT_MISO = 0;
+            } else {
+                // Read: return dot4 result selected by address
+                int sel = (off >> 2) & 3; // off 0x10→sel=0, 0x14→1, 0x18→2, 0x1C→3
+                dut->dBusWishbone_DAT_MISO = (uint32_t)dot4_compute(dot4_a[sel], dot4_b);
             }
         } else {
             if (dcyc && dadr >= IO_BASE_WORD) {
