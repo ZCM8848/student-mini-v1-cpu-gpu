@@ -68,7 +68,7 @@ $(FW_BIN): $(FW_DIR)/main.c $(FW_DIR)/start.S $(FW_DIR)/p3.ld $(EXPERT_SRC) $(VE
 
 $(SIM): tb.cpp $(RTL_FILE)
 	@mkdir -p $(BUILD)
-	$(VERILATOR) --cc --exe --build -O3 --top-module VexRiscv \
+	$(VERILATOR) --cc --exe --build -O2 --top-module VexRiscv \
 	    -Wno-WIDTH -Wno-UNOPTFLAT -Wno-DECLFILENAME -Wno-MULTIDRIVEN \
 	    --x-initial 0 --x-assign 0 \
 	    -CFLAGS "-O2 -I$(BUILD) -I$(BUILD)/vobj-$(FW_TAG)" -Mdir $(BUILD)/vobj-$(FW_TAG) \

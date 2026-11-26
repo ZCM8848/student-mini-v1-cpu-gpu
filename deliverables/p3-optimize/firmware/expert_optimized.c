@@ -90,13 +90,25 @@ static inline int16_t silu_q11_inline(int32_t val){
     if(idx>1024)idx=1024;if(idx<-1024)idx=-1024;
     return course_silu_q11_q6_lut[idx+1024];
 }
+/* S3: bf16 inline fixed-point multiply with lookup-table MSB find. */
+static const uint8_t msb8_lut[256] = {
+    0,0,1,1,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,
+    5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+    6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+    6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+    7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+    7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+    7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+    7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+};
 static inline uint16_t bf16_mul_int(int32_t acc,uint32_t ds_sig,int ds_exp){
     if(acc==0)return 0;uint32_t sign=(acc<0)?0x8000u:0u;
     uint32_t mag=(acc<0)?(uint32_t)(-(int32_t)acc):(uint32_t)acc;
     uint64_t P=(uint64_t)mag*(uint64_t)ds_sig;int msb;
     uint32_t hi32=(uint32_t)(P>>32),lo32=(uint32_t)P;
-    if(hi32){msb=32;if(hi32>=0x100u){msb+=8;hi32>>=8;}if(hi32>=0x10u){msb+=4;hi32>>=4;}if(hi32>=0x4u){msb+=2;hi32>>=2;}if(hi32>=0x2u)msb+=1;}
-    else{msb=0;if(lo32>=0x10000u){msb+=16;lo32>>=16;}if(lo32>=0x100u){msb+=8;lo32>>=8;}if(lo32>=0x10u){msb+=4;lo32>>=4;}if(lo32>=0x4u){msb+=2;lo32>>=2;}if(lo32>=0x2u)msb+=1;}
+    if(hi32) msb=32+msb8_lut[hi32>>8?hi32>>8:hi32]+(hi32>>8?8:0);
+    else msb=msb8_lut[lo32>>24?lo32>>24:(lo32>>16?lo32>>16:(lo32>>8?lo32>>8:lo32))]
+         +(lo32>>24?24:(lo32>>16?16:(lo32>>8?8:0)));
     int be=msb+ds_exp-23;uint32_t s8;
     if(msb>=8){unsigned sh=(unsigned)(msb-7);s8=(uint32_t)(P>>sh)&0xFFu;uint64_t lost=P&((UINT64_C(1)<<sh)-1);uint64_t guard=UINT64_C(1)<<(sh-1);if(lost>guard||(lost==guard&&(s8&1u))){s8++;if(s8&0x100u){s8>>=1;be++;}}}
     else if(msb==7){s8=(uint32_t)P&0xFFu;}
@@ -127,32 +139,29 @@ int mini_native_scalar_expert(void *user,unsigned expert,const int8_t *x,
     /* S7: pre-pack x once, preload into 4 A registers (eliminates per-iteration AW writes). */
     uint32_t x0=pack4(&x[0]),x1=pack4(&x[4]),x2=pack4(&x[8]),x3=pack4(&x[12]);
     DOT4_A0=x0; DOT4_A1=x1; DOT4_A2=x2; DOT4_A3=x3;
-    /* per-j pipeline — ga/ua/acc in registers, no stack arrays. */
-    uint32_t ip0=0,ip1=0,ip2=0,ip3=0;
+    /* per-j pipeline — ga/ua in registers, intermediate on stack (small, cached). */
+    int8_t intermediate[16];
     const uint32_t *gj=gw_p,*uj=uw_p;
     for(unsigned j=0;j<16;++j){
-        DOT4_B0=gj[0]; DOT4_B1=gj[1]; DOT4_B2=gj[2]; DOT4_B3=gj[3];
+        /* Batch cached loads before uncached stores — reduces pipeline stalls */
+        uint32_t gw0=gj[0],gw1=gj[1],gw2=gj[2],gw3=gj[3];
+        DOT4_B0=gw0; DOT4_B1=gw1; DOT4_B2=gw2; DOT4_B3=gw3;
         int32_t ga=(int32_t)DOT4_R16;
-        DOT4_B0=uj[0]; DOT4_B1=uj[1]; DOT4_B2=uj[2]; DOT4_B3=uj[3];
+        uint32_t uw0=uj[0],uw1=uj[1],uw2=uj[2],uw3=uj[3];
+        DOT4_B0=uw0; DOT4_B1=uw1; DOT4_B2=uw2; DOT4_B3=uw3;
         int32_t ua=(int32_t)DOT4_R16;
         gj+=4; uj+=4;
         int16_t g=q5_apply(ga,&g5),u=q5_apply(ua,&u5);
-        int8_t inter=q22_apply_s1((int64_t)silu_q11_inline(g)*u,&i22);
-        /* pack intermediate into ip0-3 */
-        uint32_t b=(uint32_t)(uint8_t)inter;
-        switch(j){
-            case 0: ip0=b; break; case 1: ip0|=b<<8; break; case 2: ip0|=b<<16; break; case 3: ip0|=b<<24; break;
-            case 4: ip1=b; break; case 5: ip1|=b<<8; break; case 6: ip1|=b<<16; break; case 7: ip1|=b<<24; break;
-            case 8: ip2=b; break; case 9: ip2|=b<<8; break; case 10: ip2|=b<<16; break; case 11: ip2|=b<<24; break;
-            case 12: ip3=b; break; case 13: ip3|=b<<8; break; case 14: ip3|=b<<16; break; case 15: ip3|=b<<24; break;
-        }
+        intermediate[j]=q22_apply_s1((int64_t)silu_q11_inline(g)*u,&i22);
     }
-    /* Down MAC + bf16: reload A0-A3 with intermediate, per-j, acc in register */
-    DOT4_A0=ip0; DOT4_A1=ip1; DOT4_A2=ip2; DOT4_A3=ip3;
+    /* Down MAC + bf16: preload A0-A3 with packed intermediate, per-j, acc in register */
+    DOT4_A0=pack4(&intermediate[0]); DOT4_A1=pack4(&intermediate[4]);
+    DOT4_A2=pack4(&intermediate[8]); DOT4_A3=pack4(&intermediate[12]);
     const uint32_t *dj=dw_p;
     for(unsigned j=0;j<16;++j){
         int32_t acc=0;
-        DOT4_B0=dj[0]; DOT4_B1=dj[1]; DOT4_B2=dj[2]; DOT4_B3=dj[3];
+        uint32_t dw0=dj[0],dw1=dj[1],dw2=dj[2],dw3=dj[3];
+        DOT4_B0=dw0; DOT4_B1=dw1; DOT4_B2=dw2; DOT4_B3=dw3;
         acc=(int32_t)DOT4_R16;
         out[j]=bf16_mul_int(acc,ds_sig,ds_exp);
         dj+=4;
