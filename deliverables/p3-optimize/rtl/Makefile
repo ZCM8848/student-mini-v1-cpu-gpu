@@ -35,6 +35,10 @@ else ifeq ($(P3_IMPL),circuit)
 EXPERT_SRC := $(FW_DIR)/expert_circuit.c $(SW)/operator_scalar.c
 RISCV_FLAGS += -DP3_CIRCUIT
 FW_TAG := circuit
+else ifeq ($(P3_IMPL),optimized)
+EXPERT_SRC := $(FW_DIR)/expert_optimized.c $(SW)/operator_scalar.c
+RISCV_FLAGS += -DP3_CIRCUIT -DP3_OPTIMIZED -funroll-loops
+FW_TAG := optimized
 else
 $(error unknown P3_IMPL=$(P3_IMPL))
 endif
@@ -98,6 +102,8 @@ ifeq ($(P3_IMPL),circuit)
 FULL_EXPERT := $(FW_DIR)/expert_circuit.c
 else ifeq ($(P3_IMPL),algo)
 FULL_EXPERT := $(FW_DIR)/expert_algo.c
+else ifeq ($(P3_IMPL),optimized)
+FULL_EXPERT := $(FW_DIR)/expert_optimized.c
 else
 FULL_EXPERT := $(FW_DIR)/expert_baseline.c
 endif
