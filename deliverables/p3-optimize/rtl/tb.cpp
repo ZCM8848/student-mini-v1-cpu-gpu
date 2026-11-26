@@ -55,10 +55,10 @@ int main(int argc, char **argv) {
     dut->timerInterrupt = 0;
     dut->softwareInterrupt = 0;
     dut->externalInterruptArray = 0;
-    // p3_dot4 v2: 4 A registers + 1 B register.
-    // Writes: 0x00=A0, 0x04=A1, 0x08=A2, 0x0C=A3, 0x10=B
-    // Reads: 0x10=dot4(A0,B), 0x14=dot4(A1,B), 0x18=dot4(A2,B), 0x1C=dot4(A3,B)
-    uint32_t dot4_a[4] = {0,0,0,0}, dot4_b = 0;
+    // p3_dot4 v3: 4 A + 4 B registers, dot16 result.
+    // Writes: 0x00=A0, 0x04=A1, 0x08=A2, 0x0C=A3, 0x10=B0, 0x14=B1, 0x18=B2, 0x1C=B3
+    // Reads: any → dot16 = Σ dot4(A[i], B[i])
+    uint32_t dot4_a[4] = {0,0,0,0}, dot4_b[4] = {0,0,0,0};
     auto sext8 = [](uint32_t w, int i) -> int32_t {
         int8_t b = (int8_t)((w >> (8*i)) & 0xff);
         return (int32_t)b;
@@ -66,6 +66,10 @@ int main(int argc, char **argv) {
     auto dot4_compute = [&](uint32_t a, uint32_t b) -> int32_t {
         return sext8(a,0)*sext8(b,0) + sext8(a,1)*sext8(b,1)
              + sext8(a,2)*sext8(b,2) + sext8(a,3)*sext8(b,3);
+    };
+    auto dot16_compute = [&]() -> int32_t {
+        return dot4_compute(dot4_a[0], dot4_b[0]) + dot4_compute(dot4_a[1], dot4_b[1])
+             + dot4_compute(dot4_a[2], dot4_b[2]) + dot4_compute(dot4_a[3], dot4_b[3]);
     };
 
     auto word = [&](uint32_t adr) -> uint32_t { return adr < MEM_WORDS ? mem.words[adr] : 0; };
@@ -107,29 +111,20 @@ int main(int argc, char **argv) {
         uint32_t dadr = dut->dBusWishbone_ADR;
         uint32_t dcyc = dut->dBusWishbone_CYC && dut->dBusWishbone_STB;
         bool dwrite_now = dcyc && dut->dBusWishbone_WE;
-        bool dot4_hit = dcyc && dadr >= DOT4_BASE_WORD && dadr <= DOT4_BASE_WORD + 7;
+        bool dot4_hit = dcyc && dadr >= DOT4_BASE_WORD && dadr <= DOT4_BASE_WORD + 8;
         if (dot4_hit) {
-            // p3_dot4 v2: 4 A registers, 1 B register.
-            // Writes: off 0x00=A0, 0x04=A1, 0x08=A2, 0x0C=A3, 0x10=B
-            // Reads: off 0x10=dot4(A0,B), 0x14=dot4(A1,B), 0x18=dot4(A2,B), 0x1C=dot4(A3,B)
+            // p3_dot4 v3: 4 A + 4 B registers, dot16 result.
             uint32_t off = (dadr - DOT4_BASE_WORD) << 2;
             dut->dBusWishbone_ACK = 1;
             dut->dBusWishbone_ERR = 0;
             if (dut->dBusWishbone_WE) {
-                // Write: latch register
                 uint32_t val = dut->dBusWishbone_DAT_MOSI;
-                switch (off) {
-                    case 0x00: dot4_a[0] = val; break;
-                    case 0x04: dot4_a[1] = val; break;
-                    case 0x08: dot4_a[2] = val; break;
-                    case 0x0C: dot4_a[3] = val; break;
-                    case 0x10: dot4_b = val; break;
-                }
+                uint32_t idx = (off >> 2) & 7;
+                if (idx < 4) dot4_a[idx] = val;
+                else dot4_b[idx - 4] = val;
                 dut->dBusWishbone_DAT_MISO = 0;
             } else {
-                // Read: return dot4 result selected by address
-                int sel = (off >> 2) & 3; // off 0x10→sel=0, 0x14→1, 0x18→2, 0x1C→3
-                dut->dBusWishbone_DAT_MISO = (uint32_t)dot4_compute(dot4_a[sel], dot4_b);
+                dut->dBusWishbone_DAT_MISO = (uint32_t)dot16_compute();
             }
         } else {
             if (dcyc && dadr >= IO_BASE_WORD) {
