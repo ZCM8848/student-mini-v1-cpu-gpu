@@ -1,0 +1,11 @@
+# Build artifacts (large, regenerable from source)
+build/kernel/vortex-build/sw/runtime/librtlsim.so.obj_dir/
+build/kernel/vortex-build/sw/runtime/*.so
+build/kernel/vortex-build/sw/kernel/libvortex2.a
+build/kernel/vortex-build/sw/kernel/*.dump
+build/kernel/*.so
+build/kernel/*.a
+build/kernel/kernel_compat/
+build/kernel/native_nano
+build/images/*/image.bin
+__pycache__/
