@@ -75,10 +75,9 @@ def project_nano_header(header_text):
     """
     text = re.sub(r'^int (mini_native_)', r'__device__ int \1',
                   header_text, flags=re.M)
-    # Remove logits, final_hidden, and workspace from the result struct.
+    # Remove logits and final_hidden fields (reduces struct size).
     text = text.replace('    uint16_t final_hidden[12][16];\n', '')
     text = text.replace('    uint16_t logits[12][256];\n', '')
-    text = text.replace('    // Caller owns placement. RV32 firmware puts this in SDRAM, not the 8 KiB stack.\n    mini_native_workspace workspace;\n', '')
     return text
 
 
@@ -93,10 +92,12 @@ def project_nano_body(body_text):
     """
     # Remove all include lines.
     body_text = re.sub(r'^#include .*\n', '', body_text, flags=re.M)
-    # Add __device__ to static functions.
-    body_text = re.sub(r'^static ', '__device__ static ', body_text, flags=re.M)
-    # Add __device__ to public function definitions.
-    body_text = re.sub(r'^int (mini_native_)', r'__device__ int \1',
+    # Add __device__ to static functions. Use noinline to prevent the compiler
+    # from inlining everything into one giant function (which crashes the
+    # greedy register allocator at -O2/-O3 and may cause ipdom stack issues).
+    body_text = re.sub(r'^static ', '__device__ __attribute__((noinline)) static ', body_text, flags=re.M)
+    # Add __device__ + noinline to public function definitions.
+    body_text = re.sub(r'^int (mini_native_)', r'__device__ __attribute__((noinline)) int \1',
                        body_text, flags=re.M)
     # Fix the signed-magnitude idiom for SPIR-V (i64 version).
     body_text = _replace_once(
@@ -143,32 +144,14 @@ def project_nano_body(body_text):
         body_text,
         'if(backend && backend->step_complete) backend->step_complete(user,step,best);',
         '')
-    # Remove final_hidden and logits writes (fields removed from struct for memory).
+    # Remove logits and final_hidden (fields removed from struct for memory).
     body_text = _replace_once(
         body_text,
         'for(unsigned j=0;j<16;++j) result->final_hidden[step][j]=course_bf16_rne_bits(final[j]);\n',
         '')
     body_text = body_text.replace(
         'result->logits[step][j]=course_bf16_rne_bits(logits[j]);\n', '')
-    # Move workspace from result struct to local variables (reduces allocation size).
-    body_text = body_text.replace(
-        'float (*cache)[12]=result->workspace.cache, (*index_cache)[8]=result->workspace.index_cache;',
-        'float cache[32][12], index_cache[32][8];')
-    body_text = body_text.replace(
-        'float (*hidden)[16]=result->workspace.hidden, (*normalized)[16]=result->workspace.normalized;',
-        'float hidden[32][16], normalized[32][16];')
-    body_text = body_text.replace(
-        'float (*queries)[12]=result->workspace.queries, (*index_queries)[8]=result->workspace.index_queries;',
-        'float queries[32][12], index_queries[32][8];')
-    body_text = body_text.replace(
-        'int8_t (*ki)[12]=result->workspace.ki, (*iki)[8]=result->workspace.iki;',
-        'int8_t ki[32][12], iki[32][8];')
-    body_text = body_text.replace(
-        'int8_t (*qi)[12]=result->workspace.qi, (*iqi)[8]=result->workspace.iqi;',
-        'int8_t qi[32][12], iqi[32][8];')
-    body_text = body_text.replace(
-        'uint16_t (*attended)[8]=result->workspace.attended;',
-        'uint16_t attended[32][8];')
+    # Keep workspace in result struct (global memory) to avoid stack overflow.
     return body_text
 
 

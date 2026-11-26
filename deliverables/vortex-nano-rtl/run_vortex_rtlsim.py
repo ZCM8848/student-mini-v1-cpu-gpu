@@ -40,7 +40,7 @@ CANDIDATE_DIR = NANO_NPZ.parent
 SESSIONS_JSON = SOURCE_ROOT / 'data/nano/sessions.json'
 
 # Vortex paths.
-VORTEX_SOURCE = Path('/tmp/opencode/vortex-master')
+VORTEX_SOURCE = Path('/tmp/opencode/vortex-b8c5a243')
 VORTEX_TOOLS = Path('/mnt/d/open-soc-ai-labs-vortex-tools')
 
 # Vortex configuration (matches SPEC.json: 1 core / 2 warps / 4 threads / FPU=STD).
@@ -271,6 +271,16 @@ def phase_build():
             f'CONFIGS={VORTEX_CONFIGS} -DVORTEX_NO_RAMULATOR', 'THREADS=2',
         ], kernel_dir, 7200),
     ]
+
+    # Patch VX_config.vh to force 64KB LMEM (matches original machine config).
+    vh = vortex_build / 'hw' / 'VX_config.vh'
+    if vh.is_file():
+        text = vh.read_text()
+        if 'VX_CFG_LMEM_LOG_SIZE `__CLOG2' in text:
+            text = text.replace(
+                '`define VX_CFG_LMEM_LOG_SIZE `__CLOG2(`__MAX(16384, ((`VX_CFG_LMEM_NUM_BANKS) * (2048))))',
+                '`define VX_CFG_LMEM_LOG_SIZE 16')
+            vh.write_text(text)
 
     # Ensure the output directory exists (Verilator won't create it).
     (vortex_build / 'sw/runtime').mkdir(parents=True, exist_ok=True)
