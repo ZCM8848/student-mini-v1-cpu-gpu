@@ -1,0 +1,4 @@
+deliverables/p3-optimize/synth/innovus/v12/output/6_final.def filter=lfs diff=lfs merge=lfs -text
+deliverables/p3-optimize/synth/innovus/v12/output/6_final.v filter=lfs diff=lfs merge=lfs -text
+deliverables/p3-optimize/synth/innovus/v12/output/6_final.spef filter=lfs diff=lfs merge=lfs -text
+deliverables/p3-optimize/synth/innovus/v12/output/6_final.gds filter=lfs diff=lfs merge=lfs -text

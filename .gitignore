@@ -12,3 +12,6 @@ orfs_run/results/
 /pdk/
 *.powervia.rpt
 *.powervia.rpt.old
+
+# Final V12 GDS is stored in Git LFS (re-include over *.gds)
+!deliverables/p3-optimize/synth/innovus/v12/output/6_final.gds
