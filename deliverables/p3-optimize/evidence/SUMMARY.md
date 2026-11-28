@@ -23,7 +23,45 @@
 
 **P3 单次周期 48,745 → 12,193（↓75%）；sqrt5 响应时间 116.93 → 100.87 ms（↓13.7%）。**
 
-## 优化内容
+## Phase-1 极限优化（`firmware/expert_optimized.c` + `synth/p3_dot4.v` + VexRiscv RTL）
+
+在 circuit 基础上进一步实施软件 + 硬件 + VexRiscv RTL 极限优化，P3 单次周期再降至 **5,898**。
+
+| 指标 | circuit（优化前） | Phase-1 optimized | 改善 |
+|---|---:|---:|---:|
+| P3 单次（周期，64 向量平均） | 12,193 | **5,898** | **↓51.6%** |
+| P3 总（64 次） | 780,354 | **377,509** | ↓51.6% |
+| sqrt5 全生成（周期） | 10,109,970 | **9,860,274** | ↓2.5% |
+| sqrt5 响应时间 @100 MHz | 100.87 ms | **98.60 ms** | ↓2.3% |
+| vs baseline (48,745) | — | — | **↓87.9%** |
+| 输出 bit-exact | ✓ | ✓ | 64/64 + token 一致 |
+
+### 软件 + 硬件 + RTL 优化内容
+
+| 优化 | 类型 | 描述 |
+|---|---|---|
+| S1 q22 拆位除法 | 软件 | num=hi×256+lo, 两次 uint32 除法；编译器优化为 mulhu |
+| S2 权重预打包 | 软件 | uint32 _p 数组，消除 ~260 次 pack4() |
+| S3 bf16 定点乘 | 软件 | 整数乘+MSB LUT(256-entry)+round-to-even |
+| S4 整数缩放乘 | 软件 | f32_mul_decompose，消除全部 libgcc 调用 |
+| S5 内联 silu | 软件 | 消除 16 次函数调用 |
+| S7 per-j 管线 | 软件 | 零栈数组、零 memset |
+| 批量加载 | 软件 | 4 cached lw 后 4 uncached sw |
+| **dot16 硬件** | **硬件** | 4A+4B 寄存器, 16 乘法器, 事务 512→248 |
+| **m2mPipe 绕过** | **VexRiscv RTL** | 绕过 DataCachePlugin m2mPipe 寄存器级, load 8.20→7.20 cyc |
+
+### 微基准测试（`firmware/bench_main.c`）
+
+| 操作 | cyc/次 | 说明 |
+|---|---:|---|
+| uncached store | 4.21 | 100 次连续 |
+| uncached load | 7.20 | 100 次连续（m2mPipe 绕过后） |
+| dot16 (4sw+1lw) | 11.98 | 50 次，raw bus |
+| cached load | 7.88 | 100 次 SRAM |
+
+详见 `evidence/phase1-results.md`。
+
+## 优化内容（circuit 基线）
 
 ### 算法（`firmware/expert_algo.c`，bit-exact）
 1. **hoist 缩放验证**：`contract_scale` 在基线里每次调用重复 3 次浮点比较（×48），

@@ -31,6 +31,13 @@ p3-optimize/
 - **电路优化**（`synth/p3_dot4.v` + `firmware/expert_circuit.c`）：CPU 紧耦合
   INT8 4 路点积计算寄存器（无 DMA，CPU 驱动）。P3 单次再降到 12,193 周期
   （**vs baseline ↓75.0%**）。
+- **Phase-1 极限优化**（`firmware/expert_optimized.c` + `synth/p3_dot4.v` 升级为 dot16 +
+  `rtl/VexRiscv_Full_4k.v` m2mPipe 绕过）：S1 q22 拆位除法 + S2 权重预打包 + S3 bf16 定点乘 +
+  S4 整数缩放乘 + S5 内联 silu + S7 per-j 管线 + 批量加载 + MSB LUT +
+  dot16 硬件（4A+4B, 16 乘法器, 事务 512→248）+ VexRiscv m2mPipe 寄存器级绕过（load 8.20→7.20 cyc）。
+  P3 单次再降到 **5,898 周期（vs baseline ↓87.9%, vs circuit ↓51.6%）**。
+  sqrt5 响应时间 100.87 → **98.60 ms（↓2.3%）**。
+  详见 `evidence/phase1-results.md`。
 - **时序**：dot4 在 SKY130HD 100 MHz 下综合级 WNS **+3.09 ns**；布线后含寄生 STA
   WNS **+0.26 ns**（均 MET，无违例）。
 - **真实 SoC RTL**（直接测量，VexRiscv+LiteX SoC RTL，仅换 P3 expert）：`根号五等于几`
