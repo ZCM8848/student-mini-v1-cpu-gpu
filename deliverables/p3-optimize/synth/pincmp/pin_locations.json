@@ -1,0 +1,3239 @@
+{
+  "die_um": [
+    0.0,
+    0.0,
+    5200.0,
+    4600.0
+  ],
+  "core_um": null,
+  "signal_pins": [
+    {
+      "name": "asic_reset_i",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2902.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_act_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3813.63,
+      "y": 4599.757,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[0]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2878.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[10]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2762.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[11]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2763.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[12]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2872.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[1]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2841.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[2]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2854.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[3]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2891.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[4]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2827.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[5]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2889.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[6]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2874.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[7]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2809.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[8]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2817.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_address[9]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2800.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_bank[0]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2831.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_bank[1]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2877.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_cas_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2851.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_cke",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2764.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_cs_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2793.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_odt",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2771.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_ras_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2845.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[0]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2604.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[100]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2654.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[101]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2665.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[102]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2674.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[103]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2691.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[104]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2670.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[105]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2689.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[106]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2690.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[107]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2671.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[108]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2692.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[109]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2693.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[10]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2591.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[110]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2672.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[111]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2701.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[112]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2703.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[113]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2702.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[114]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2676.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[115]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2704.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[116]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2705.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[117]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2678.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[118]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2673.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[119]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2650.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[11]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2598.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[120]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2649.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[121]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2614.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[122]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2615.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[123]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2644.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[124]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2621.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[125]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2641.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[126]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2616.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[127]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2612.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[12]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2599.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[13]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2595.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[14]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2597.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[15]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2594.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[16]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2592.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[17]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2582.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[18]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2596.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[19]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2593.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[1]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2587.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[20]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2600.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[21]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2601.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[22]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2601.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[23]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2605.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[24]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2603.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[25]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2602.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[26]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2606.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[27]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2608.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[28]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2607.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[29]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2610.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[2]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2583.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[30]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2609.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[31]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2613.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[32]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2617.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[33]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2619.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[34]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2618.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[35]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2624.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[36]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2647.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[37]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2627.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[38]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2642.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[39]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2670.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[3]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2584.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[40]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2643.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[41]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2682.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[42]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2666.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[43]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2663.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[44]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2680.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[45]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2669.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[46]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2685.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[47]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2659.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[48]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2682.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[49]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2668.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[4]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2586.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[50]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2579.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[51]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2658.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[52]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2684.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[53]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2653.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[54]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2628.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[55]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2659.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[56]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2611.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[57]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2630.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[58]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2631.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[59]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2636.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[5]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2590.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[60]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2638.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[61]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2634.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[62]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2635.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[63]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2633.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[64]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2639.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[65]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2645.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[66]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2647.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[67]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2651.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[68]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2655.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[69]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2662.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[6]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2585.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[70]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2675.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[71]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2688.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[72]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2646.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[73]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2657.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[74]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2677.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[75]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2648.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[76]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2687.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[77]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2686.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[78]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2693.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[79]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2679.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[7]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2589.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[80]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2667.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[81]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2581.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[82]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2664.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[83]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2683.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[84]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2681.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[85]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2660.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[86]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2661.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[87]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2625.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[88]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2656.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[89]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2626.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[8]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2590.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[90]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2622.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[91]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2623.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[92]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2613.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[93]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2629.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[94]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2632.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[95]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2637.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[96]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2620.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[97]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2624.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[98]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2636.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[99]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2652.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata[9]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2588.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata_en",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2812.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_rddata_valid",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2640.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_reset_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2785.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_we_n",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2834.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[0]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2738.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[100]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2855.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[101]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2849.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[102]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2770.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[103]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2784.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[104]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2794.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[105]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2796.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[106]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2795.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[107]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2779.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[108]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2791.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[109]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2782.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[10]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2861.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[110]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2788.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[111]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2801.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[112]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2786.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[113]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2781.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[114]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2780.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[115]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2773.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[116]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2772.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[117]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2785.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[118]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2769.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[119]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2765.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[11]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2895.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[120]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2787.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[121]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2790.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[122]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2869.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[123]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2867.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[124]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2873.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[125]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2894.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[126]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2892.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[127]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2885.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[12]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2883.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[13]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2828.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[14]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2837.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[15]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2830.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[16]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2823.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[17]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2901.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[18]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2839.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[19]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2890.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[1]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2821.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[20]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2840.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[21]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2846.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[22]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2811.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[23]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2802.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[24]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2774.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[25]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2776.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[26]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2777.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[27]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2778.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[28]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2774.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[29]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2766.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[2]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2844.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[30]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2767.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[31]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2768.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[32]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2822.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[33]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2842.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[34]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2789.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[35]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2813.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[36]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2896.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[37]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2775.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[38]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2783.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[39]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2804.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[3]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2854.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[40]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2815.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[41]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2803.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[42]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2824.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[43]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2820.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[44]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2848.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[45]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2797.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[46]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2900.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[47]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2866.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[48]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2829.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[49]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2806.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[4]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2859.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[50]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2762.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[51]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2792.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[52]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2820.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[53]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2807.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[54]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2843.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[55]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2799.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[56]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2818.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[57]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2805.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[58]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2826.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[59]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2808.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[5]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2847.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[60]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2888.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[61]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2814.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[62]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2808.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[63]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2871.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[64]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2810.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[65]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2816.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[66]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2898.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[67]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2797.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[68]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2899.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[69]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2879.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[6]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2833.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[70]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2897.31,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[71]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2798.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[72]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2858.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[73]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2882.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[74]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2860.51,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[75]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2866.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[76]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2852.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[77]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2884.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[78]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2825.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[79]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2835.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[7]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2853.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[80]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2900.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[81]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2838.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[82]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2876.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[83]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2843.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[84]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2831.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[85]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2864.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[86]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2865.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[87]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2893.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[88]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2889.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[89]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2832.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[8]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2886.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[90]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2887.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[91]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2856.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[92]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2875.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[93]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2868.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[94]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2880.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[95]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2870.63,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[96]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2850.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[97]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2863.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[98]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2862.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[99]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2857.75,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata[9]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2836.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_en",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2819.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[0]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3040.83,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[10]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3033.47,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[11]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3032.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[12]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3024.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[13]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3005.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[14]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3027.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[15]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2983.79,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[1]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3039.91,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[2]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3045.43,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[3]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3046.35,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[4]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3047.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[5]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3050.03,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[6]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3050.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[7]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3049.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[8]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3048.19,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[9]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3042.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[0]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2118.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[1]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2173.27,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[2]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2154.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[3]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2158.55,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[4]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2118.99,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[5]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2131.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[6]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2137.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_data[7]",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2117.15,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_ready",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2578.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_sink_valid",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2486.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[0]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3220.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[1]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3103.39,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[2]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3112.59,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[3]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3234.95,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[4]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3168.71,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[5]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3197.23,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[6]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3235.87,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_data[7]",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3233.11,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_ready",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2877.07,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "serial_source_valid",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 2881.67,
+      "y": 0.242,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "sim_trace",
+      "direction": "OUTPUT",
+      "use": "SIGNAL",
+      "layer": "met2",
+      "x": 3887.23,
+      "y": 4599.757,
+      "w": 0.14,
+      "h": 0.485
+    },
+    {
+      "name": "sys_clk",
+      "direction": "INPUT",
+      "use": "SIGNAL",
+      "layer": "met3",
+      "x": 5199.6,
+      "y": 545.7,
+      "w": 0.8,
+      "h": 0.3
+    }
+  ],
+  "power_pins": [
+    {
+      "name": "VDD",
+      "direction": "INOUT",
+      "use": "POWER",
+      "layer": null,
+      "x": null,
+      "y": null
+    },
+    {
+      "name": "VSS",
+      "direction": "INOUT",
+      "use": "GROUND",
+      "layer": null,
+      "x": null,
+      "y": null
+    }
+  ]
+}

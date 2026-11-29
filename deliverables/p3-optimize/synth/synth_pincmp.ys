@@ -1,0 +1,41 @@
+# Pin-compatible full-SoC synthesis: baseline 321-pin pinout + dot4 on dBus.
+# Mirrors synth_soc.ys but reads soc_macro_pincmp.v (DFI exposed as ports,
+# asic_reset_i added, bankmodel rddata drive removed).
+read_verilog -sv pincmp/soc_macro_pincmp.v
+read_verilog -sv VexRiscv_macro.v
+read_verilog -sv p3_dot4.v
+read_verilog -sv macros/vortex_sp_wrapper.v
+read_verilog bb_macros.v
+read_verilog -sv macros/shared_rtl/accelerator_shell.sv
+read_verilog -sv macros/shared_rtl/litex_descriptor_engine.sv
+read_verilog -sv macros/shared_rtl/litex_wishbone_csr_bridge.sv
+read_verilog -sv macros/shared_rtl/litex_native_dma_bridge.sv
+read_verilog -sv macros/shared_rtl/course_csr.sv
+
+hierarchy -check -top cpu_student_mini_physical_top_asic
+proc
+opt
+flatten
+opt
+memory
+opt -full
+techmap
+opt
+
+# sky130hd mapping (same liberty as chip-top-build)
+dfflibmap -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+setundef -zero
+splitnets -ports
+opt_clean -purge
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+
+# strip formal/debug constructs that OpenROAD Verilog reader cannot parse
+delete /t:\$print/
+delete /t:\$assert/
+delete /w:*\$/t:\$/
+opt_clean -purge
+
+tee -o pincmp/build/synth_check.txt check
+stat
+write_verilog -nohex -nodec pincmp/build/soc_pincmp_mapped.v

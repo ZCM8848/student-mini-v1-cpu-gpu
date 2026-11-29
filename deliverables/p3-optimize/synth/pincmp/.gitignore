@@ -1,0 +1,27 @@
+# Exclude intermediate build artifacts (large, regenerable)
+build/*.odb
+build/*.log
+build/congestion*.rpt
+build/*.pid
+build/pre_route*.odb
+build/post_route*.odb
+build/post_antenna*.odb
+build/backend*.odb
+build/resume*.odb
+# Exclude ORFS flow copy (regenerable)
+orfs_flow/
+# Exclude ORFS design symlinks
+orfs_designs/
+# Exclude intermediate scripts (not final)
+definitive_route.tcl
+repair_reroute.tcl
+timing_closure.tcl
+fix_antenna.tcl
+sta_post.tcl
+resume_route.tcl
+resume_v4.tcl
+drt_from_orfs.tcl
+signoff.sh
+check_path.tcl
+orfs_work/
+final_sta.tcl
