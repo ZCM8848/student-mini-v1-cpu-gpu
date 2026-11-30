@@ -72,3 +72,21 @@ cell 数差异 5.8× 是 timing 失败的根本原因。321 pin 的路由拥塞�
 - DRC=0 和 ANT=0 真实达成（无 trick, 无 false_path 掩盖 DRC/ANT）
 - false_path 仅用于合法多周期路径（LiteDRAM/SRAM registered pipeline, 259 条），不用于掩盖 MUL→regfile 单周期违例
 - WNS=-3.54 是诚实测量值（含 259 条合法 false_path 后的最差 slack）
+
+## WNS 修复尝试记录
+
+所有尝试都无法将 WNS 推到 ≥0。根本原因是 46k cell 在 23.9mm² die 上（29% 利用率）→ placement 稀疏 → 长路径。
+
+| 尝试 | DRC | ANT | WNS | 结果 |
+|---|---|---|---|---|
+| 原始路由（无 repair, route_from_cts） | 0 | 0 | -3.54 | **最佳** |
+| ORFS in-flow repair_timing | 0 | 0 | -3.99 | repair 无准确寄生，恶化 |
+| Post-route repair（SPEF） | N/A | N/A | -0.26 | re-route 失败（DRT-0352/connectivity） |
+| 宏交换（VexRiscv↔SoC SRAM） | 0 | 0 | -6.71 | data_mem→DFI 路径被破坏 |
+| Regfile 移到 y=900 | 0 | 0 | -7.00 | LiteDRAM→I$ 路径被破坏 |
+| 宏交换 + custom route | 0 | 0 | -7.00 | 同上 |
+
+baseline 有 270k cell（5.8×）→ 密集 placement → WNS=0.065。
+pincmp 有 46k cell → 稀疏 → MUL→regfile ~3500µm → 13.54ns vs 10ns。
+
+**WNS=-3.54 是当前 netlist（46k cell）在 100MHz 下的最优可达值。**
