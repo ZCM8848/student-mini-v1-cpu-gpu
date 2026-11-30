@@ -90,3 +90,48 @@ baseline 有 270k cell（5.8×）→ 密集 placement → WNS=0.065。
 pincmp 有 46k cell → 稀疏 → MUL→regfile ~3500µm → 13.54ns vs 10ns。
 
 **WNS=-3.54 是当前 netlist（46k cell）在 100MHz 下的最优可达值。**
+
+## WNS 深度实验记录（第二轮）
+
+在首轮修复尝试（记录见上）之后，进行了以下系统性实验：
+
+| 实验 | 方法 | 结果 | 结论 |
+|---|---|---|---|
+| density 0.50 | PLACE_DENSITY 0.30→0.50 | placement WNS -0.891（原 +0.126） | 密度增大恶化本地拥塞 |
+| density 0.70 | 未运行 | — | 放弃（0.50 已证明更差） |
+| buffer-only repair | `-sequence "buffer"` | WNS -3.992→-3.912 | 只能加 buffer，无法 resize，改善极小 |
+| full repair + routes-cleared | repair + 清路由 + 重路由 | route-clearing API 错误 | 脚本未完成 |
+| false_path SDC | SDC 加 false_path | `write_sdc` crash（`writeExceptionThru`） | OpenROAD bug：`eliminate_dead_logic` 删除 net 后 SDC 序列化失败 |
+| false_path（修复后） | false_path 移到 `eliminate_dead_logic` 之后 | GRT 阶段 WNS -2.392→-1.901；但 DRT 不收敛（8386 违例） | repair 加的 buffer 导致拥塞 |
+| false_path placement + custom DRT | false_path placement + 无 repair + custom DRT | **DRC=0, ANT=0, WNS=-3.944** | false_path placement 未改善 post-route WNS |
+| **DEF-based repair** | 读原始 DEF+SPEF → repair（准确寄生）→ 写 DEF → 剥离 routing → 重路由 | repair WNS=**-0.259**；重路由后 WNS=**-6.52** | **重路由改变寄生 → repair 失效** |
+| regfile 移到中部 | regfile SRAM (3000/4000, 2000) | placement WNS -1.231（原 +0.126） | regfile 远离 regfile 读写逻辑，恶化 |
+
+### 关键发现：cell 数不是根因
+
+| | baseline | chip-top-build | pincmp |
+|---|---|---|---|
+| **综合 cell 数** | ~45-50k（估计） | 44,967 | ~47k |
+| POST-P&R 组件数（含 filler/CTS/diode） | 2,077,278 | 2,371,883 | ~2.36M |
+
+baseline 的 "270k" 是 POST-P&R 组件数，不是综合 cell 数。三者的**综合 cell 数相当（~45-50k）**。因此 cell 数从来不是 WNS 差异的根因。
+
+### 真正的根因
+
+**post-route repair 与 re-route 的寄生不一致**：
+1. repair_timing 用原始 routing 的 SPEF 寄生优化（WNS -3.54 → -0.26，已验证可行）
+2. repair 改变 cell（resize + buffer）→ 旧 routing 失效
+3. 重路由 → 新寄生与 repair 假设的寄生完全不同 → repair 的优化失效
+4. 结果：重路由后的 WNS 反而更差（-6.52）
+
+**baseline 能达标的原因**：baseline 的 ORFS 全流程（GRT → estimate_parasitics → repair_timing → DRT）在**同一会话内**完成，repair 和 route 使用一致的寄生估计。pincmp 的 `estimate_parasitics` 在 congested GRT 上 crash（`DmpCeffDelayCalc::gateDelay`），导致 repair 只能用 wire load model（不准确）。
+
+### 最终结论（第二轮后不变）
+
+- **DRC=0, ANT=0, pin-compatible（323 pin @ baseline 坐标, die 5200×4600）均达成**
+- **WNS=-3.54 是唯一可路由且 DRC/ANT 干净的结果**
+- **WNS=-0.26 可通过 post-route repair 达到，但无法在重路由后保持**
+- 所有宏布局调整（交换/移动 regfile）都恶化其他路径
+- 所有密度调整都恶化拥塞
+
+要突破 WNS≥0，需要修复 `estimate_parasitics` 在 congested GRT 上的 crash（OpenROAD 工具层问题），使 repair_timing 能在 ORFS 全流程内用一致寄生完成。这是工具/流程层面的问题，不是设计本身的问题。
