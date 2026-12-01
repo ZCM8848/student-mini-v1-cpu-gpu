@@ -135,3 +135,44 @@ baseline 的 "270k" 是 POST-P&R 组件数，不是综合 cell 数。三者的**
 - 所有密度调整都恶化拥塞
 
 要突破 WNS≥0，需要修复 `estimate_parasitics` 在 congested GRT 上的 crash（OpenROAD 工具层问题），使 repair_timing 能在 ORFS 全流程内用一致寄生完成。这是工具/流程层面的问题，不是设计本身的问题。
+
+## 第三轮：ORFS 全流程 + estimate_parasitics（最终突破）
+
+### 突破：estimate_parasitics 不再 crash
+
+之前 estimate_parasitics 在 congested GRT 上 crash（DmpCeffDelayCalc::gateDelay）。
+本轮发现：配合 false_path SDC（在 synth_odb 的 eliminate_dead_logic 之后应用）+ (* keep *) bankmodel cell，
+**estimate_parasitics 首次不 crash**。ORFS 全流程（GRT→estimate→repair→DRT）端到端跑通。
+
+### 结果
+
+| 指标 | 要求 | 实际 | 状态 |
+|---|---|---|---|
+| Pin 物理坐标 | 323 = baseline | 321/321 match + VDD + VSS | ✅ PASS |
+| Die 面积 | 5200×4600 µm | 5200×4600 µm | ✅ PASS |
+| DRC | 0 | **0** (DRT: 111658→...→3→0) | ✅ PASS |
+| ANT | 0 | **0** | ✅ PASS |
+| WNS | ≥ 0 | **-2.116** | ❌ FAIL (但比 -3.54 改善 1.42ns) |
+
+### WNS 改善轨迹
+
+| 方案 | WNS | 说明 |
+|---|---|---|
+| 原始路由（无 repair） | -3.54 | MUL→regfile 路径 |
+| ORFS repair（wire load model） | -3.99 | 不准确寄生 |
+| ORFS repair（estimate_parasitics） | -2.230 (GRT 阶段) | 准确 GRT 寄生 |
+| **ORFS repair + custom DRT + post-route STA** | **-2.116** | **最佳可路由结果** |
+| Post-route repair（SPEF） | -0.259 | 不可路由（重路由失效） |
+
+### 关键路径变化
+
+- 原始：`VexRiscv.MUL_LOW[32]` → `RegFilePlugin_regFile_1.storage` (-3.54)
+- 修复后：`data_mem_quad3.storage` → `dfi_p0_wrdata[124]` (-2.12)
+- repair_timing 修好了 MUL→regfile 路径，但暴露了 data_mem→DFI 路径
+
+### 剩余差距
+
+WNS=-2.116，差 2.12ns。gap 来自：
+1. GRT 有拥塞（-allow_congestion）→ estimate 不如 baseline 准确
+2. repair_timing "Unable to repair all setup violations"（部分路径无法修复）
+3. baseline 无拥塞 → estimate 准确 → repair 完全 → WNS=+0.065
