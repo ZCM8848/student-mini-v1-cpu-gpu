@@ -85,10 +85,28 @@ DFI_WIRES = r'''wire          build_soc_coursesimsoc_dfi_p0_act_n;\nwire   \[12:
 
 s = sub1(s, DFI_WIRES, '/* DFI signals are now top-level ports (pin-compatible) */\n', 'dfi-wire-removal', re.MULTILINE)
 
-# ---- 3. remove bankmodel drive on DFI inputs (rddata/rddata_valid) -----------
+# ---- 3. redirect bankmodel rddata to (* keep *) wires (preserve FSM for dense placement) ----
+# Instead of removing the bankmodel assigns (which lets yosys optimize away ~200k cells),
+# redirect them to (* keep *) internal wires. This preserves the bankmodel FSM logic,
+# filling the die for denser placement (fixes WNS from sparse placement).
+# DFI rddata still comes from external pins (not affected).
 RDDATA_ASSIGN_OLD = r'assign \{build_soc_coursesimsoc_dfi_p0_rddata_valid\} = build_soc_coursesimsoc_new_banks_read3;\nassign \{build_soc_coursesimsoc_dfi_p0_rddata\} = build_soc_coursesimsoc_new_banks_read_data3;\n'
-RDDATA_ASSIGN_NEW = '/* DFI rddata/rddata_valid now driven by external DDR pins (pin-compatible); bankmodel drive removed */\n'
-s = sub1(s, RDDATA_ASSIGN_OLD, RDDATA_ASSIGN_NEW, 'rddata-assign-removal', re.MULTILINE)
+RDDATA_ASSIGN_NEW = (
+    '(* keep *) wire build_soc_coursesimsoc_bankmodel_keep_rddata_valid;\n'
+    '(* keep *) wire [127:0] build_soc_coursesimsoc_bankmodel_keep_rddata;\n'
+    'assign build_soc_coursesimsoc_bankmodel_keep_rddata_valid = build_soc_coursesimsoc_new_banks_read3;\n'
+    'assign build_soc_coursesimsoc_bankmodel_keep_rddata = build_soc_coursesimsoc_new_banks_read_data3;\n'
+)
+s = sub1(s, RDDATA_ASSIGN_OLD, RDDATA_ASSIGN_NEW, 'rddata-assign-redirect', re.MULTILINE)
+
+# ---- 3b. add (* keep *) to ALL bankmodel/dfiphasemodel signals (prevent optimization) ----
+# This preserves the ~200k bankmodel FSM cells that baseline had, for dense placement.
+s, n_bm = re.subn(r'(reg\s+.*?build_soc_coursesimsoc_bankmodel)', r'(* keep *) \1', s)
+s, n_dfp = re.subn(r'(reg\s+.*?build_soc_coursesimsoc_dfiphasemodel)', r'(* keep *) \1', s)
+s, n_wbm = re.subn(r'(wire\s+.*?build_soc_coursesimsoc_bankmodel)', r'(* keep *) \1', s)
+s, n_wdfp = re.subn(r'(wire\s+.*?build_soc_coursesimsoc_dfiphasemodel)', r'(* keep *) \1', s)
+s, n_wnb = re.subn(r'(wire\s+.*?build_soc_coursesimsoc_new_banks)', r'(* keep *) \1', s)
+print(f'keep attributes: bankmodel_regs={n_bm} dfiphasemodel_regs={n_dfp} bankmodel_wires={n_wbm} dfiphasemodel_wires={n_wdfp} new_banks_wires={n_wnb}')
 
 # ---- 4. OR asic_reset_i into sys_rst -----------------------------------------
 SYSRST_OLD = r'assign sys_rst = build_soc_coursesimsoc_int_rst;'
@@ -105,8 +123,9 @@ assert 'asic_reset_i' in s
 assert 'build_soc_coursesimsoc_dfi_p0_act_n' in s
 assert 'p3_dot4 dot4_inst' in s, 'dot4 intercept must survive'
 assert s.count('build_soc_coursesimsoc_dfi_p0_rddata') >= 4  # port + consumers
-# verify the bankmodel assigns are gone
-assert 'assign {build_soc_coursesimsoc_dfi_p0_rddata' not in s, 'bankmodel rddata drive must be removed'
+# verify the bankmodel assigns are redirected (not removed)
+assert 'build_soc_coursesimsoc_bankmodel_keep_rddata' in s, 'bankmodel rddata must be redirected to keep wires'
+assert 'assign {build_soc_coursesimsoc_dfi_p0_rddata' not in s, 'bankmodel must NOT drive DFI pins directly'
 # verify no lingering DFI wire decls (the 16 we removed)
 assert 'wire          build_soc_coursesimsoc_dfi_p0_act_n;' not in s
 assert 'wire   [15:0] build_soc_coursesimsoc_dfi_p0_wrdata_mask;' not in s
