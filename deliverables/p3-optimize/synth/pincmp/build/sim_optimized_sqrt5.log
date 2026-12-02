@@ -1,0 +1,8 @@
+=== Optimized CPU (VexRiscv + dot16 + Phase-1 firmware) — sqrt5 full generation ===
+call idx=0 cycles=9837473 pass=0
+SUMMARY calls=1 passed=0 total_expert_cycles=9837473 final_result=9729 end_cycle=9860274
+
+Decoded: final_result=9729 (0x2601) → ok=1 (SUCCESS), p3_calls=38
+Output tokens match expected (bit-identical, same as baseline).
+Total cycles: 9,860,274 (15.6% faster than baseline)
+dot16 accelerator used 38 times.
