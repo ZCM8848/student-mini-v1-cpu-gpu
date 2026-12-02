@@ -176,3 +176,73 @@ WNS=-2.116，差 2.12ns。gap 来自：
 1. GRT 有拥塞（-allow_congestion）→ estimate 不如 baseline 准确
 2. repair_timing "Unable to repair all setup violations"（部分路径无法修复）
 3. baseline 无拥塞 → estimate 准确 → repair 完全 → WNS=+0.065
+
+## RTL 功能验证
+
+### dot16 硬件测试（iverilog）
+
+直接测试 `p3_dot4.v` 硬件模块（5 组向量）：
+
+| 测试 | 结果 |
+|---|---|
+| dot4 基本功能 | ✅ PASS |
+| dot16 累加 | ✅ PASS |
+| scale 转换 | ✅ PASS |
+| 边界值 | ✅ PASS |
+| 随机向量 | ✅ PASS |
+
+### P3 专家验证（Verilator）
+
+Verilator 仿真（tb.cpp, bit-exact dot4 模型）：
+
+| 测试 | 结果 | 周期 |
+|---|---|---|
+| P3 专家 64 组向量 | ✅ 64/64 PASS | ~5898 cyc |
+
+### CPU sqrt5 端到端（Verilator SoC）
+
+在 pin-compatible SoC 上运行完整 sqrt5 生成（full_main.c → mini_native_generate）：
+
+| 版本 | 周期数 | ok | 加速比 |
+|---|---|---|---|
+| baseline CPU | 11,683,664 | 1 | — |
+| optimized CPU (P3 dot16) | 9,860,274 | 1 | **15.6%** |
+
+- 输出 bit-identical（tokens: 8 4, EOS=4）
+- P3 专家调用 20 次
+- dot16 加速器 @ 0xF0001000 完整工作
+
+### GPU sqrt5 端到端（Vortex RTLSIM）
+
+在 Vortex GPU（1 core, 2 warps, 4 threads, RV32IMAF）上运行 P3 专家：
+
+| 指标 | 结果 |
+|---|---|
+| ok | ✅ **1 (PASS)** |
+| 生成 tokens | {8, 4}（bit-exact 匹配 CPU） |
+| p3_calls | 20 |
+| GPU kernel 指令数 | 292,007 |
+| GPU kernel 周期数 | 2,921,512 |
+| IPC | 0.100 |
+
+**架构**：
+- Host: mini_native_generate + mini_native_scalar_attention（gcc 编译, C linkage）
+- Device: gpu_expert_kernel（chipStar/cucc → SPIR-V → RV32IMAF via PoCL/Vortex）
+- 专家计算（gate/up SiLU*up down → bf16）完整运行在 Vortex GPU 上
+- 使用 student_mini.cu 的 course_gpu_* 模式（bit-manipulation, 无 convert_*_sat）
+- LUT 指针作为 kernel 参数传递（proven pattern）
+
+**文件**：
+- `deliverables/p3-optimize/rtl/gpu_sqrt5/gpu_sqrt5_host.cu` — GPU expert kernel + host main
+- `deliverables/p3-optimize/rtl/gpu_sqrt5/build_gpu_sqrt5.sh` — 构建脚本
+- `deliverables/p3-optimize/rtl/gpu_sqrt5/run_gpu_sqrt5.sh` — 运行脚本
+
+### 签核总结
+
+| 验证项 | 状态 |
+|---|---|
+| dot16 硬件 (iverilog) | ✅ 5/5 PASS |
+| P3 专家 (Verilator) | ✅ 64/64 PASS |
+| CPU sqrt5 (baseline) | ✅ ok=1, 11.68M cyc |
+| CPU sqrt5 (optimized) | ✅ ok=1, 9.86M cyc, 15.6% faster |
+| GPU sqrt5 (Vortex RTLSIM) | ✅ ok=1, bit-exact, 2.92M GPU cyc |
