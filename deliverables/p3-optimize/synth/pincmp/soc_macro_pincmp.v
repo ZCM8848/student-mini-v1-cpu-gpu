@@ -2001,12 +2001,12 @@ assign builder_shared_we = builder_rhs_self5;
 assign builder_shared_cti = builder_rhs_self6;
 assign builder_shared_bte = builder_rhs_self7;
 assign build_soc_coursesimsoc_ibus_dat_r = builder_shared_dat_r;
-wire dot4_sel = build_soc_coursesimsoc_dbus_cyc & build_soc_coursesimsoc_dbus_stb & (build_soc_coursesimsoc_dbus_adr[29:4] == 26'h3C00040); wire [31:0] dot4_rdata; wire dot4_ack; p3_dot4 dot4_inst(.clk(sys_clk_1), .reset(~build_soc_coursesimsoc_int_rst), .io_cyc(dot4_sel), .io_stb(dot4_sel), .io_we(build_soc_coursesimsoc_dbus_we), .io_adr({2'h0, build_soc_coursesimsoc_dbus_adr[3:0]}), .io_dat_mosi(build_soc_coursesimsoc_dbus_dat_w), .io_sel(build_soc_coursesimsoc_dbus_sel), .io_ack(dot4_ack), .io_dat_miso(dot4_rdata)); assign build_soc_coursesimsoc_dbus_dat_r = dot4_sel ? dot4_rdata : builder_shared_dat_r;
+wire dot4_sel = build_soc_coursesimsoc_dbus_cyc & build_soc_coursesimsoc_dbus_stb & (build_soc_coursesimsoc_dbus_adr[29:4] == 26'h3C00040); wire [31:0] dot4_rdata; wire dot4_ack; p3_dot4 dot4_inst(.clk(sys_clk_1), .reset((sys_rst | build_soc_coursesimsoc_reset)), .io_cyc(dot4_sel), .io_stb(dot4_sel), .io_we(build_soc_coursesimsoc_dbus_we), .io_adr({1'b0, build_soc_coursesimsoc_dbus_adr[3:0]}), .io_dat_mosi(build_soc_coursesimsoc_dbus_dat_w), .io_sel(build_soc_coursesimsoc_dbus_sel), .io_ack(dot4_ack), .io_dat_miso(dot4_rdata)); assign build_soc_coursesimsoc_dbus_dat_r = dot4_sel ? dot4_rdata : builder_shared_dat_r;
 assign build_soc_coursesimsoc_ibus_ack = (builder_shared_ack & (builder_grant == 1'd0));
 assign build_soc_coursesimsoc_dbus_ack = dot4_sel ? dot4_ack : (builder_shared_ack & (builder_grant == 1'd1));
 assign build_soc_coursesimsoc_ibus_err = (builder_shared_err & (builder_grant == 1'd0));
 assign build_soc_coursesimsoc_dbus_err = dot4_sel ? 1'b0 : (builder_shared_err & (builder_grant == 1'd1));
-assign builder_request = {build_soc_coursesimsoc_dbus_cyc, build_soc_coursesimsoc_ibus_cyc};
+assign builder_request = {(build_soc_coursesimsoc_dbus_cyc & (~dot4_sel)), build_soc_coursesimsoc_ibus_cyc};
 always @(*) begin
     builder_slave_sel <= 6'd0;
     builder_slave_sel[0] <= (builder_shared_adr[29:15] == 1'd0);
@@ -7541,7 +7541,7 @@ always @(*) begin
             builder_rhs_self3 <= build_soc_coursesimsoc_ibus_cyc;
         end
         default: begin
-            builder_rhs_self3 <= build_soc_coursesimsoc_dbus_cyc;
+            builder_rhs_self3 <= (build_soc_coursesimsoc_dbus_cyc & (~dot4_sel));
         end
     endcase
 end
@@ -7552,7 +7552,7 @@ always @(*) begin
             builder_rhs_self4 <= build_soc_coursesimsoc_ibus_stb;
         end
         default: begin
-            builder_rhs_self4 <= build_soc_coursesimsoc_dbus_stb;
+            builder_rhs_self4 <= (build_soc_coursesimsoc_dbus_stb & (~dot4_sel));
         end
     endcase
 end

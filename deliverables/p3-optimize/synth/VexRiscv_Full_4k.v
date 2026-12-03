@@ -581,7 +581,7 @@ module VexRiscv (
   wire       [31:0]   lastStagePc /* verilator public */ ;
   wire                lastStageIsValid /* verilator public */ ;
   wire                lastStageIsFiring /* verilator public */ ;
-  reg                 IBusCachedPlugin_fetcherHalt;
+  reg                 IBusCachedPlugin_fetcherHalt /* verilator public */;
   wire                IBusCachedPlugin_forceNoDecodeCond;
   reg                 IBusCachedPlugin_incomingInstruction;
   wire                IBusCachedPlugin_predictionJumpInterface_valid;
@@ -685,7 +685,7 @@ module VexRiscv (
   wire                _zz_IBusCachedPlugin_jump_pcLoad_payload_2;
   wire                _zz_IBusCachedPlugin_jump_pcLoad_payload_3;
   wire                _zz_IBusCachedPlugin_jump_pcLoad_payload_4;
-  wire                IBusCachedPlugin_fetchPc_output_valid;
+  wire                IBusCachedPlugin_fetchPc_output_valid /* verilator public */;
   wire                IBusCachedPlugin_fetchPc_output_ready;
   wire       [31:0]   IBusCachedPlugin_fetchPc_output_payload;
   reg        [31:0]   IBusCachedPlugin_fetchPc_pcReg /* verilator public */ ;
@@ -694,7 +694,7 @@ module VexRiscv (
   wire                IBusCachedPlugin_fetchPc_output_fire;
   wire                IBusCachedPlugin_fetchPc_corrected;
   reg                 IBusCachedPlugin_fetchPc_pcRegPropagate;
-  reg                 IBusCachedPlugin_fetchPc_booted;
+  reg                 IBusCachedPlugin_fetchPc_booted /* verilator public */;
   reg                 IBusCachedPlugin_fetchPc_inc;
   wire                when_Fetcher_l133;
   wire                when_Fetcher_l133_1;
@@ -767,7 +767,7 @@ module VexRiscv (
   reg        [10:0]   _zz_IBusCachedPlugin_predictionJumpInterface_payload_1;
   wire                _zz_IBusCachedPlugin_predictionJumpInterface_payload_2;
   reg        [18:0]   _zz_IBusCachedPlugin_predictionJumpInterface_payload_3;
-  wire                iBus_cmd_valid;
+  wire                iBus_cmd_valid /* verilator public */;
   wire                iBus_cmd_ready;
   reg        [31:0]   iBus_cmd_payload_address;
   wire       [2:0]    iBus_cmd_payload_size;
@@ -1279,7 +1279,7 @@ module VexRiscv (
   reg                 when_CsrPlugin_l1719;
   wire                when_CsrPlugin_l1717;
   wire                when_CsrPlugin_l1725;
-  reg        [2:0]    _zz_iBusWishbone_ADR;
+  reg        [2:0]    _zz_iBusWishbone_ADR /* verilator public */;
   wire                when_InstructionCache_l239;
   reg                 _zz_iBus_rsp_valid;
   reg        [31:0]   iBusWishbone_DAT_MISO_regNext;
@@ -1715,6 +1715,8 @@ module VexRiscv (
     .io_cpu_flush_payload_lineId            (dataCache_1_io_cpu_flush_payload_lineId[6:0]     ), //i
     .io_cpu_writesPending                   (dataCache_1_io_cpu_writesPending                 ), //o
     .io_mem_cmd_valid                       (dataCache_1_io_mem_cmd_valid                     ), //o
+    // Keep standard s2mPipe cmd_ready = rValidN (100% protocol-exact under multi-cycle Wishbone
+    // backpressure; zero dropped commands and no combinational ACK -> writeBack_haltIt path).
     .io_mem_cmd_ready                       (toplevel_dataCache_1_io_mem_cmd_rValidN          ), //i
     .io_mem_cmd_payload_wr                  (dataCache_1_io_mem_cmd_payload_wr                ), //o
     .io_mem_cmd_payload_uncached            (dataCache_1_io_mem_cmd_payload_uncached          ), //o
@@ -3292,12 +3294,12 @@ module VexRiscv (
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_last = (toplevel_dataCache_1_io_mem_cmd_rValidN ? dataCache_1_io_mem_cmd_payload_last : toplevel_dataCache_1_io_mem_cmd_rData_last);
   always @(*) begin
     toplevel_dataCache_1_io_mem_cmd_s2mPipe_ready = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_ready;
-    if(when_Stream_l369) begin
-      toplevel_dataCache_1_io_mem_cmd_s2mPipe_ready = 1'b1;
-    end
   end
 
-  assign when_Stream_l369 = (! toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_valid);
+  assign when_Stream_l369 = 1'b0;
+  // MODIFIED: bypass m2sPipe register stage — connect s2mPipe combinational output directly to dBus
+  // Original: dBus_cmd_valid = s2mPipe_m2sPipe_valid (= s2mPipe_rValid, registered, +1 cycle latency)
+  // Now: dBus_cmd_valid = s2mPipe_valid (combinational, saves 1 cycle per IO access & cache refill)
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_valid = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rValid;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_wr = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_wr;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_uncached = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_uncached;
@@ -3306,15 +3308,15 @@ module VexRiscv (
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_mask = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_mask;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_size = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_size;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_last = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_last;
-  assign dBus_cmd_valid = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_valid;
+  assign dBus_cmd_valid = toplevel_dataCache_1_io_mem_cmd_s2mPipe_valid;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_ready = dBus_cmd_ready;
-  assign dBus_cmd_payload_wr = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_wr;
-  assign dBus_cmd_payload_uncached = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_uncached;
-  assign dBus_cmd_payload_address = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_address;
-  assign dBus_cmd_payload_data = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_data;
-  assign dBus_cmd_payload_mask = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_mask;
-  assign dBus_cmd_payload_size = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_size;
-  assign dBus_cmd_payload_last = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_last;
+  assign dBus_cmd_payload_wr = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_wr;
+  assign dBus_cmd_payload_uncached = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_uncached;
+  assign dBus_cmd_payload_address = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_address;
+  assign dBus_cmd_payload_data = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_data;
+  assign dBus_cmd_payload_mask = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_mask;
+  assign dBus_cmd_payload_size = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_size;
+  assign dBus_cmd_payload_last = toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_last;
   assign when_DBusCachedPlugin_l352 = ((DBusCachedPlugin_mmuBus_busy && decode_arbitration_isValid) && decode_MEMORY_ENABLE);
   assign execute_DBusCachedPlugin_size = execute_INSTRUCTION[13 : 12];
   assign dataCache_1_io_cpu_execute_isValid = (execute_arbitration_isValid && execute_MEMORY_ENABLE);

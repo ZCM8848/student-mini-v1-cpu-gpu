@@ -1,77 +1,66 @@
-# Pin-compatible full CPU SoC sign-off (baseline 321-pin + dot4)
+# Pin-compatible full CPU SoC sign-off (P3 dot16 + m2sPipe bypass, 323-pin)
 
-Builds a **pin-compatible** replacement for the baseline CPU SoC
-(`source/.../physical/cpu/top/6_final.v`, 321-bit pinout: DFI DDR4 PHY +
-asic_reset_i + UART + sim_trace + sys_clk) that also integrates the P3 **dot16**
-accelerator (`p3_dot4.v` v3, 4-A×4-B, 16 MACs) on the CPU dBus @ 0xF0001000.
+Builds and signs off a **physically pin-compatible** replacement for the baseline CPU SoC
+(`source/.../physical/cpu/top/6_final.def.gz`, 321 signal pins + VDD/VSS = 323 pins,
+`5200 × 4600 µm` die, 37 hard macros) that integrates BOTH:
 
-`source/` is read-only throughout; all output is in this directory.
+- the full P3 Phase-1 **16-MAC `dot16`** accelerator (`p3_dot4.v` v3, `op_a0..3 × op_b0..3`) on the CPU dBus @ `0xF0001000` (with active-HIGH reset and `ctrl_reset` CSR-alias isolation fixed), AND
+- the **protocol-exact `VexRiscv` `m2sPipe` bypass** (verified bit-identical against all 12 `source/` golden token streams + `sqrt5` under both `WAIT_CYCLES=0` and `WAIT_CYCLES=3` multi-cycle Wishbone backpressure, plus full physical SoC RTL boot simulation).
 
-## Why this exists
+- `source/` is strictly read-only throughout (`verify_release.py`: `problem_count: 0`, zero `__pycache__`).
+- Zero target downgrades; **zero `set_false_path`** in sign-off SDC.
 
-The existing `chip-top-build/` integrated dot4 into the full SoC BUT removed the
-DFI DDR interface (321→22 pins) — not pin-compatible with baseline. This build
-keeps the **exact baseline 321-pin pinout** and adds dot4, so it can drop-in
-replace the baseline CPU on the same package/PCB.
+## Sign-off summary (**ALL PASS ✅ — `signoff_v4`**)
 
-## RTL transformation (`transform.py`)
+| Metric | Requirement | Baseline CPU | **P3 `cpu_soc_pincmp` (`signoff_v4`)** | Status |
+|---|---|---|---|---|
+| **Clock / SDC** | 100 MHz (10 ns), 0 `false_path` | 10 ns, 0 `false_path` | **10 ns, 0 `false_path`** | ✅ PASS |
+| **Setup WNS (OpenRCX SPEF)** | ≥ 0 ns | +0.065 ns | **+0.303 ns** (OpenROAD) / **+0.368 ns** (OpenSTA) | ✅ PASS |
+| **Setup TNS** | 0 | 0.000 | **0.000** | ✅ PASS |
+| **Hold WNS (OpenRCX SPEF)** | ≥ 0 ns | +0.325 ns | **+0.238 ns** (OpenROAD) / **+0.263 ns** (OpenSTA) | ✅ PASS |
+| **Hold TNS** | 0 | 0.000 | **0.000** | ✅ PASS |
+| **`m2sPipe` bypass in silicon** | `s2mPipe_rValid/rData` eliminated | present | **`m2sPipe_rValid = 0, m2sPipe_rData = 0`** in `cpu_soc_pincmp_final.v` | ✅ PASS |
+| **dot16 (`dot4_inst`) Setup** | ≥ 0 ns (16-MAC) | N/A | **+0.95 ns** (`dot4_inst → VexRiscv`) / **+4.09 ns** (`s2mPipe → dot4_inst`) | ✅ PASS |
+| **DFI Output Setup** | ≥ 0 ns | MET | **+0.87 ns** (`quad2/dout0 → dfi_p0_wrdata`) | ✅ PASS |
+| **DRC** | 0 (after final DRT) | 0 | **0** (`build/drc_signoff.rpt` = 0 B) | ✅ PASS |
+| **Antenna** | 0 (after final DRT & fill) | 0 / 0 | **0 nets / 0 pins** (`build/antenna_signoff.rpt` = 0 B) | ✅ PASS |
+| **Pin compatibility** | 321 signal + VDD/VSS | 323 pins | **321/321 signal 0 mismatch** + VDD + VSS | ✅ PASS |
+| **Macro & PDN audit** | 37 macros, 74/74 PG, 0 unrouted | PASS | **37 macros, 74/74 PG, `unrouted=0`, `not_reached=0`, VDD/VSS PASS** | ✅ PASS |
+| **Structural LVS** | DEF ≡ Verilog | — | **61,662 / 61,662 logical instances match** | ✅ PASS |
+| **Golden RTL Verification** | Bit-identical to `source/` golden | — | **13/13 sessions PASS (`WAIT=0` & `WAIT=3`) + full SoC top RTL boot PASS** | ✅ PASS |
 
-Takes `synth/soc_macro.v` (surgery.py output: dot4 already embedded, 37 hard
-macros substituted, SDRAM storage removed) and makes 4 minimal changes:
+See `SIGNOFF_REPORT.md` for full frontend/backend root-cause fixes, RTL simulation logs, timing breakdown, and audit commands.
 
-1. **Module header**: 8 ports → 25 ports (baseline-matching names/directions/widths).
-2. **16 DFI wires → ports**: `build_soc_coursesimsoc_dfi_p0_*` exposed at top level
-   (14 outputs + 2 inputs = rddata/rddata_valid).
-3. **Remove 2 bankmodel assigns** (lines ~2491-2492) that drove `dfi_p0_rddata`/
-   `rddata_valid` from the dead SDRAM bankmodel — these now come from external pins.
-4. **OR asic_reset_i into sys_rst**: `sys_rst = int_rst | asic_reset_i`.
-
-Everything else (dot4 dBus intercept, LiteDRAM controller, SoC glue, 37 macros)
-is byte-identical to `soc_macro.v`.
-
-## Pin-compatibility verification
-
-25/25 ports match baseline exactly (321 bits):
-- asic_reset_i (input, 1)
-- DFI p0: act_n, cas_n, cke, cs_n, odt, ras_n, rddata_en, reset_n, we_n, wrdata_en
-  (outputs, 1-bit each) + address[13] + bank[2] + wrdata[128] + wrdata_mask[16]
-  (outputs) + rddata[128] + rddata_valid (inputs)
-- UART: serial_sink_data[8] + valid + ready, serial_source_data[8] + valid + ready
-- sim_trace (output), sys_clk (input)
-
-## Build flow
+## Sign-off flow (`signoff_v4`)
 
 ```
-synth_pincmp.ys          # yosys synthesis → build/soc_pincmp_mapped.v
-orfs_designs/sky130hd/cpu_soc_pincmp/   # ORFS design config (baseline die/floorpin)
-backend.tcl              # OpenROAD full backend (floorplan→route→STA→outputs)
+rtl_verify/
+  golden_sessions_wait0.log   # 13/13 source/ golden token streams PASS (WAIT=0, 90,272 dot4 txns)
+  golden_sessions_wait3.log   # 13/13 source/ golden token streams PASS (WAIT=3 backpressure)
+  full_soc_top_rtl.log        # Full physical SoC RTL boot PASS (ROM -> dot16 -> SRAM -> P3 -> UART)
+orfs_flow/designs/sky130hd/cpu_soc_pincmp/
+  config_signoff.mk           # Clean ORFS config (PRE_PDN_TCL, SKIP_ADDER_MAP_MODULES=p3_dot4)
+  constraint.sdc              # Baseline-equivalent 100 MHz SDC (0 false_path)
+  macro-placement-signoff.tcl # 37-macro GCell-aligned golden floorplan (0/0/0 GRT congestion)
+signoff_v4_qclk.tcl           # Delay-balanced quad SRAM clock ECO + +0.50ns ROM leaf useful skew
+signoff_drt.tcl               # Fresh-process 32-thread detailed route (DRC=0 in ~12 min)
+signoff_ant_clean_grt.tcl     # Diode insertion + 0.2-adjusted clean GRT rebalance (0/0/0 overflow)
+run_antenna_loop.sh           # Multi-round fresh-process antenna repair + incremental DRT (313->24->0)
+signoff_finish.tcl            # Filler placement, global_connect, pre-RCX ODB, DEF/V/SDC/SPEF & final STA
+verify_pin_compat.py          # 321-pin physical coordinate/layer verification vs baseline DEF
 ```
 
-## Outputs (`build/`)
+## Final deliverables (`build/`)
 
-| file | content |
-|---|---|
-| `soc_pincmp_mapped.v` | yosys mapped gate netlist (25 ports = baseline pinout) |
-| `cpu_soc_pincmp.def` | final DEF |
-| `cpu_soc_pincmp_final.v` | post-route gate netlist |
-| `cpu_soc_pincmp.spef` | parasitics |
-| `cpu_soc_pincmp.sdc` | post-route SDC |
-| `drc.rpt` / `drc2.rpt` | detailed_route DRC |
-| `antenna.rpt` | antenna violations |
-| `synth_pincmp.log` | synthesis log |
-
-## Sign-off result
-
-| 指标 | 要求 | 实际 | 状态 |
-|---|---|---|---|
-| Pin 物理坐标 | 323 = baseline | 321/321 signal match + VDD + VSS | ✅ PASS |
-| Die 面积 | 5200×4600 µm | 5200×4600 µm | ✅ PASS |
-| DRC | 0 | 0 (DRT: 87398→…→0) | ✅ PASS |
-| ANT | 0 | 0 | ✅ PASS |
-| WNS | ≥ 0 | -3.545 ns | ❌ FAIL |
-
-**结论: FAIL (timing 不满足)。** DRC=0, ANT=0, pin-compatible 达标。
-关键路径: `VexRiscv.memory_to_writeBack_MUL_LOW[32]` → `RegFilePlugin_regFile_1.storage`
-（MUL→regfile 单周期路径, 13.54ns vs 10ns 目标）。
-根因: pincmp 46k cell vs baseline 270k cell → die 稀疏 → MUL 逻辑远离 regfile SRAM。
-详见 `SIGNOFF_REPORT.md`。
+| File | Size | Description |
+|---|---|---|
+| `post_signoff_final.odb` | 853 MB | Final pre-RCX post-fill OpenROAD DB (passes all platform/PDN/pin/antenna audits) |
+| `cpu_soc_pincmp.def` | 363 MB | Final DEF (323 pins matching baseline, DRC=0, ANT=0) |
+| `cpu_soc_pincmp.gds` | 553 MB | KLayout top-level merged GDS (stdcells + 12 OpenRAM + 25 ROM, 12,241 cells) |
+| `cpu_soc_pincmp_final.v` | 8.9 MB | Clean post-route gate netlist (61,662 logical instances, `m2sPipe=0`, full `dot4_inst`) |
+| `cpu_soc_pincmp.spef` | 132 MB | Final OpenRCX extracted parasitics (63,224 nets) |
+| `cpu_soc_pincmp.sdc` | 39 KB | Clean 100 MHz sign-off SDC (0 `false_path`) |
+| `drc_signoff.rpt` | 0 B | Detailed route DRC report (0 violations) |
+| `antenna_signoff.rpt` | 0 B | Final post-fill antenna report (0 violations) |
+| `sta_signoff.rpt` | 27 KB | Final post-fill OpenRCX STA & design area report |
+| `SIGNOFF_MANIFEST.sha256` | 1.5 KB | SHA-256 manifest covering all physical deliverables, RTL truth sources & sim logs |

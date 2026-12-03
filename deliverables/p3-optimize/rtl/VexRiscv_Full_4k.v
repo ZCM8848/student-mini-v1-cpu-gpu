@@ -1715,10 +1715,9 @@ module VexRiscv (
     .io_cpu_flush_payload_lineId            (dataCache_1_io_cpu_flush_payload_lineId[6:0]     ), //i
     .io_cpu_writesPending                   (dataCache_1_io_cpu_writesPending                 ), //o
     .io_mem_cmd_valid                       (dataCache_1_io_mem_cmd_valid                     ), //o
-    // MODIFIED: combinational early-accept — bypass rValidN register for cmd_ready
-    // When pipe is empty (rValidN=1) OR downstream is ready (s2mPipe_ready), accept immediately.
-    // This saves 1 cycle per IO access vs the registered rValidN.
-    .io_mem_cmd_ready                       (toplevel_dataCache_1_io_mem_cmd_rValidN || toplevel_dataCache_1_io_mem_cmd_s2mPipe_ready          ), //i
+    // Keep standard s2mPipe cmd_ready = rValidN (100% protocol-exact under multi-cycle Wishbone
+    // backpressure; zero dropped commands and no combinational ACK -> writeBack_haltIt path).
+    .io_mem_cmd_ready                       (toplevel_dataCache_1_io_mem_cmd_rValidN          ), //i
     .io_mem_cmd_payload_wr                  (dataCache_1_io_mem_cmd_payload_wr                ), //o
     .io_mem_cmd_payload_uncached            (dataCache_1_io_mem_cmd_payload_uncached          ), //o
     .io_mem_cmd_payload_address             (dataCache_1_io_mem_cmd_payload_address[31:0]     ), //o
@@ -3295,15 +3294,12 @@ module VexRiscv (
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_payload_last = (toplevel_dataCache_1_io_mem_cmd_rValidN ? dataCache_1_io_mem_cmd_payload_last : toplevel_dataCache_1_io_mem_cmd_rData_last);
   always @(*) begin
     toplevel_dataCache_1_io_mem_cmd_s2mPipe_ready = toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_ready;
-    if(when_Stream_l369) begin
-      toplevel_dataCache_1_io_mem_cmd_s2mPipe_ready = 1'b1;
-    end
   end
 
-  assign when_Stream_l369 = (! toplevel_dataCache_1_io_mem_cmd_s2mPipe_valid);
+  assign when_Stream_l369 = 1'b0;
   // MODIFIED: bypass m2sPipe register stage — connect s2mPipe combinational output directly to dBus
   // Original: dBus_cmd_valid = s2mPipe_m2sPipe_valid (= s2mPipe_rValid, registered, +1 cycle latency)
-  // Now: dBus_cmd_valid = s2mPipe_valid (combinational, saves 1 cycle per IO access)
+  // Now: dBus_cmd_valid = s2mPipe_valid (combinational, saves 1 cycle per IO access & cache refill)
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_valid = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rValid;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_wr = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_wr;
   assign toplevel_dataCache_1_io_mem_cmd_s2mPipe_m2sPipe_payload_uncached = toplevel_dataCache_1_io_mem_cmd_s2mPipe_rData_uncached;

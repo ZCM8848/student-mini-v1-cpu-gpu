@@ -1,0 +1,7 @@
+%Warning: sim_mem.init:0: $readmem file not found
+SOC_BOOT_OK
+DOT16_HW_20_PASS
+SRAM_64W_PASS
+P3_EXPERT_8VEC_PASS
+SOC_PINCMP_PASS
+FULL_SOC_TOP_RTL_SUMMARY cycles=59710 pass=1 fail=0

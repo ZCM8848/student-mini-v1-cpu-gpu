@@ -17,7 +17,6 @@
 // Total transactions: 248 (vs 384 with 4-A single-B, vs 512 original).
 //
 // 16 multipliers, 4 add trees + final sum. Combinational read + registered writes.
-/* verilator public_module */
 module p3_dot4 (
   input  wire        clk,
   input  wire        reset,

@@ -1,5 +1,7 @@
 # Exclude intermediate build artifacts (large, regenerable)
 build/*.odb
+!build/post_signoff_final.odb
+build/legacy_logs/
 build/*.log
 build/congestion*.rpt
 build/*.pid

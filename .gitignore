@@ -6,3 +6,4 @@ __pycache__/
 *~
 orfs_run/results/
 *.gds
+!deliverables/p3-optimize/synth/pincmp/build/cpu_soc_pincmp.gds
