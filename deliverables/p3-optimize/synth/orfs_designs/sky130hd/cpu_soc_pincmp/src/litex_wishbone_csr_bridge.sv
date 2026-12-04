@@ -1,0 +1,1 @@
+../../cpu_soc/src/litex_wishbone_csr_bridge.sv

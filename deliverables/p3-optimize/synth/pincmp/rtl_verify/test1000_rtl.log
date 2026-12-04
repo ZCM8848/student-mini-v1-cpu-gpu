@@ -1,0 +1,33 @@
+=== [1] fw_scalar WAIT=0 ===
+File: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/out_scalar_w0.jsonl
+Summary: PASS=970, DMA_INJECT_WITNESS=30, FAIL=0 (Total=1000/1000)
+By operator: P1(pass=320, dma=10, fail=0), P2(pass=330, dma=10, fail=0), P3(pass=320, dma=10, fail=0)
+By status: {'OK': 770, 'BAD_LENGTH': 20, 'NUMERIC_ERROR': 150, 'BUS_ERROR(dma_witness)': 30, 'BAD_DESCRIPTOR': 30}
+P3 OK (250 cases): total=23,276,018 cyc, avg=93104.1 cyc
+All 1000 cases sum cycles: 32,268,153
+
+=== [2] fw_dot16 WAIT=0 ===
+File: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/out_dot16_w0.jsonl
+Summary: PASS=970, DMA_INJECT_WITNESS=30, FAIL=0 (Total=1000/1000)
+By operator: P1(pass=320, dma=10, fail=0), P2(pass=330, dma=10, fail=0), P3(pass=320, dma=10, fail=0)
+By status: {'OK': 770, 'BAD_LENGTH': 20, 'NUMERIC_ERROR': 150, 'BUS_ERROR(dma_witness)': 30, 'BAD_DESCRIPTOR': 30}
+P3 OK (250 cases): total=21,835,546 cyc, avg=87342.2 cyc
+All 1000 cases sum cycles: 30,687,901
+
+=== [3] fw_scalar WAIT=3 ===
+RTL_1000_SUMMARY wait_cycles=3 cases_done=1000 dot4_hw_txns=0 total_cycles=46712082 done=1
+File: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/out_scalar_w3.jsonl
+Summary: PASS=970, DMA_INJECT_WITNESS=30, FAIL=0 (Total=1000/1000)
+By operator: P1(pass=320, dma=10, fail=0), P2(pass=330, dma=10, fail=0), P3(pass=320, dma=10, fail=0)
+By status: {'OK': 770, 'BAD_LENGTH': 20, 'NUMERIC_ERROR': 150, 'BUS_ERROR(dma_witness)': 30, 'BAD_DESCRIPTOR': 30}
+P3 OK (250 cases): total=33,266,122 cyc, avg=133064.5 cyc
+All 1000 cases sum cycles: 46,694,418
+
+=== [4] fw_dot16 WAIT=3 ===
+RTL_1000_SUMMARY wait_cycles=3 cases_done=1000 dot4_hw_txns=121520 total_cycles=48113675 done=1
+File: /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/out_dot16_w3.jsonl
+Summary: PASS=970, DMA_INJECT_WITNESS=30, FAIL=0 (Total=1000/1000)
+By operator: P1(pass=320, dma=10, fail=0), P2(pass=330, dma=10, fail=0), P3(pass=320, dma=10, fail=0)
+By status: {'OK': 770, 'BAD_LENGTH': 20, 'NUMERIC_ERROR': 150, 'BUS_ERROR(dma_witness)': 30, 'BAD_DESCRIPTOR': 30}
+P3 OK (250 cases): total=34,957,707 cyc, avg=139830.8 cyc
+All 1000 cases sum cycles: 48,052,847

@@ -1,0 +1,1 @@
+../../cpu_soc/src/vortex_sp_wrapper.v

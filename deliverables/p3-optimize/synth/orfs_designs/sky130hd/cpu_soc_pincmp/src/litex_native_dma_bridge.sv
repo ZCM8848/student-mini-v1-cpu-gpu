@@ -1,0 +1,1 @@
+../../cpu_soc/src/litex_native_dma_bridge.sv

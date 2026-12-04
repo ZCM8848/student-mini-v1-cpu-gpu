@@ -1,0 +1,1 @@
+../../cpu_soc/src/course_csr.sv

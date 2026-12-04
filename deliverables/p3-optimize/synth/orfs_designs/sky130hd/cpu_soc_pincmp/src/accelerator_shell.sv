@@ -1,0 +1,1 @@
+../../cpu_soc/src/accelerator_shell.sv

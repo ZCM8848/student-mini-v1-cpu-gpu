@@ -1,0 +1,1 @@
+/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_designs/sky130hd/cpu_soc/clock_period.txt

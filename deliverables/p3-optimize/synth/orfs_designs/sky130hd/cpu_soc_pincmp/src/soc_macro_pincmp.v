@@ -1,0 +1,1 @@
+../../../../pincmp/soc_macro_pincmp.v
