@@ -456,6 +456,139 @@
     "results/baseline/profiling/gpu_profiling.json": "f5852cd296f3123e41ae26505e3037592b23462726a26b7acb1cf41f77cc38a2",
     "results/baseline/rtl/gpu.json": "76a6a0f95c74c9e88504b54034db32251613838937c5bd17da12cd8249c3ec3e",
     "results/baseline/rtl/gpu_nano.json": "a1c085fdc24f523067ecc10065be6d8111f0dfea382a2644622c8bd2df392c03",
-    "results/toolchain.json": "7d9e8c8ec875e76a1c6acf9d2b9953d096ef59b0c206e75fe52d9d6e82a92a85"
+    "results/toolchain.json": "7d9e8c8ec875e76a1c6acf9d2b9953d096ef59b0c206e75fe52d9d6e82a92a85",
+    "results/baseline/gate/gpu_nano_13.json": "326fdf635af29ab024c2ef9748ca044cfdff0dfbce6df6b3d75345489e9ba790",
+    "NANO_13_GATE_REPORT.md": "8c2148758878528dce99193b6412427447133e0c8f3a204b893b0c8070039ddd",
+    "harness/record_nano_13_gate.py": "c73bd87b928e3c92153c754a31f237a60caff2715abaecdba3db1d079ce1fe31"
+  },
+  "nano_13_gate": {
+    "description": "13 NanoChat sessions (12 sessions.json + sqrt5) gate-level per-cycle replay on gpu_vortex_pincmp_final.v via gatesim_nosaif_readfirst",
+    "sessions_total": 13,
+    "all_pass": true,
+    "total_gate_checked_cycles": 157301563,
+    "total_gate_mismatched_cycles": 0,
+    "engine": "gatesim_nosaif_readfirst",
+    "netlist": "deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v",
+    "sessions": [
+      {
+        "session": 0,
+        "question": "你好呀",
+        "domain": "greeting",
+        "token_match": true,
+        "gate_checked_cycles": 7045312,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 1,
+        "question": "早上好",
+        "domain": "greeting",
+        "token_match": true,
+        "gate_checked_cycles": 7031737,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 2,
+        "question": "嗨",
+        "domain": "greeting",
+        "token_match": true,
+        "gate_checked_cycles": 5668642,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 3,
+        "question": "你叫什么",
+        "domain": "identity",
+        "token_match": true,
+        "gate_checked_cycles": 11057484,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 4,
+        "question": "你是谁呀",
+        "domain": "identity",
+        "token_match": true,
+        "gate_checked_cycles": 11050240,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 5,
+        "question": "介绍自己",
+        "domain": "identity",
+        "token_match": true,
+        "gate_checked_cycles": 11053186,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 6,
+        "question": "今天天气怎么样？",
+        "domain": "weather",
+        "token_match": true,
+        "gate_checked_cycles": 19311053,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 7,
+        "question": "今天会下雨吗？",
+        "domain": "weather",
+        "token_match": true,
+        "gate_checked_cycles": 18383717,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 8,
+        "question": "现在冷不冷？",
+        "domain": "weather",
+        "token_match": true,
+        "gate_checked_cycles": 17546968,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 9,
+        "question": "一加一等于几？",
+        "domain": "arithmetic",
+        "token_match": true,
+        "gate_checked_cycles": 10953612,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 10,
+        "question": "1+1是多少？",
+        "domain": "arithmetic",
+        "token_match": true,
+        "gate_checked_cycles": 10977019,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 11,
+        "question": "一加一？",
+        "domain": "arithmetic",
+        "token_match": true,
+        "gate_checked_cycles": 8787732,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      },
+      {
+        "session": 12,
+        "question": "根号5等于几？",
+        "domain": "math_sqrt5",
+        "token_match": true,
+        "gate_checked_cycles": 18434861,
+        "gate_mismatched_cycles": 0,
+        "gate_pass": true
+      }
+    ],
+    "evidence_file": "results/baseline/gate/gpu_nano_13.json",
+    "report": "NANO_13_GATE_REPORT.md"
   }
 }

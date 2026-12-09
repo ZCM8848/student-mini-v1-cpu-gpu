@@ -1,0 +1,20 @@
+[reuse] all 13 traces already recorded; skipping compile + RTLSIM
+[3/4] Replaying 13 traces through gatesim_nosaif_readfirst (13 parallel)...
+      s2: checked=5,668,642 mismatch=0 wall=2124.7s
+      s0: checked=7,045,312 mismatch=0 wall=2421.0s
+      s1: checked=7,031,737 mismatch=0 wall=2611.7s
+      s11: checked=8,787,732 mismatch=0 wall=3161.4s
+      s4: checked=11,050,240 mismatch=0 wall=3782.6s
+      s3: checked=11,057,484 mismatch=0 wall=3845.2s
+      s5: checked=11,053,186 mismatch=0 wall=3952.2s
+      s9: checked=10,953,612 mismatch=0 wall=3998.8s
+      s10: checked=10,977,019 mismatch=0 wall=4036.9s
+      s8: checked=17,546,968 mismatch=0 wall=6014.9s
+      s12: checked=18,434,861 mismatch=0 wall=6044.9s
+      s7: checked=18,383,717 mismatch=0 wall=6181.7s
+      s6: checked=19,311,053 mismatch=0 wall=6635.9s
+      gate replay done in 6636.2s
+[4/4] Packaging gpu_nano_13.json...
+
+DONE 6636.2s: 13 sessions, all_pass=True, total checked=157,301,563, total mismatch=0
+wrote /mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/gate/gpu_nano_13.json
