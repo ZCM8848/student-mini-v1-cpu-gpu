@@ -1,0 +1,1412 @@
+[INFO DPL-0006] Core area: 23506044.16 um^2
+[INFO DPL-0007] Movable instances area: 15.01 um^2
+[INFO DPL-0008] Fixed instances area within core: 9019187.40 um^2
+[INFO DPL-0009] Utilization: 38.4%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 248824 cells
+[INFO DPL-0393]   height 111 row(s): 25 cells
+[INFO DPL-0393]   height 244 row(s): 12 cells
+[INFO DPL-0500] Runtime: 1.91s
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL         5708123.4 u
+legalized HPWL        5708123.4 u
+delta HPWL                    0 %
+
+[WARNING GRT-0300] Timing is not available, setting critical nets percentage to 0.
+[WARNING GRT-0281] Net _36499_ has a large fanout of 1743 terminals.
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     467
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+[WARNING DRT-0120] Large net _36499_ has 1743 pins which may impact routing performance. Consider optimization.
+
+Design:                   cpu_student_mini_physical_top_asic
+Die area:                 ( 0 0 ) ( 5200000 4600000 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     248861
+Number of terminals:      323
+Number of snets:          2
+Number of nets:           69301
+
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[31]
+[WARNING DRT-0419] message limit (1000) reached. This message will no longer print.
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+[INFO DRT-0164] Number of unique instances = 378.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 3354309.
+[INFO DRT-0033] mcon shape region query size = 2135439.
+[INFO DRT-0033] met1 shape region query size = 980927.
+[INFO DRT-0033] via shape region query size = 906720.
+[INFO DRT-0033] met2 shape region query size = 545439.
+[INFO DRT-0033] via2 shape region query size = 725376.
+[INFO DRT-0033] met3 shape region query size = 546038.
+[INFO DRT-0033] via3 shape region query size = 725376.
+[INFO DRT-0033] met4 shape region query size = 238405.
+[INFO DRT-0033] via4 shape region query size = 49763.
+[INFO DRT-0033] met5 shape region query size = 50433.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0076]   Complete 4000 pins.
+[INFO DRT-0078]   Complete 4107 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 351 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0084]   Complete 56772 groups.
+#scanned instances     = 248861
+#unique  instances     = 378
+#stdCellGenAp          = 11751
+#stdCellValidPlanarAp  = 146
+#stdCellValidViaAp     = 8296
+#stdCellPinNoAp        = 6
+#stdCellPinCnt         = 230143
+#instTermValidViaApCnt = 0
+#macroGenAp            = 3786
+#macroValidPlanarAp    = 3076
+#macroValidViaAp       = 30
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:20:37, elapsed time = 00:00:37, memory = 3372.38 (MB), peak = 3398.83 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+
+[INFO DRT-0157] Number of guides:     616611
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 753 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 666 STEP 6900 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 196308.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 189946.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 101079.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 8212.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 4790.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 19.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:01, memory = 3578.82 (MB), peak = 3548.45 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 302177 vertical wires in 16 frboxes and 198177 horizontal wires in 14 frboxes.
+[INFO DRT-0186] Done with 27419 vertical wires in 16 frboxes and 61092 horizontal wires in 14 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:01:04, elapsed time = 00:00:23, memory = 4507.04 (MB), peak = 4631.61 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 4507.10 (MB), peak = 4631.61 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:01, memory = 5288.12 (MB).
+    Completing 20% with 14 violations.
+    elapsed time = 00:00:07, memory = 8634.71 (MB).
+    Completing 30% with 14 violations.
+    elapsed time = 00:00:07, memory = 8625.30 (MB).
+    Completing 40% with 14 violations.
+    elapsed time = 00:00:10, memory = 9382.06 (MB).
+    Completing 50% with 19 violations.
+    elapsed time = 00:00:13, memory = 9519.52 (MB).
+    Completing 60% with 20 violations.
+    elapsed time = 00:00:14, memory = 9517.02 (MB).
+    Completing 70% with 23 violations.
+    elapsed time = 00:00:20, memory = 9975.09 (MB).
+    Completing 80% with 23 violations.
+    elapsed time = 00:00:20, memory = 9967.16 (MB).
+    Completing 90% with 26 violations.
+    elapsed time = 00:00:23, memory = 10213.31 (MB).
+    Completing 100% with 28 violations.
+    elapsed time = 00:00:27, memory = 10369.53 (MB).
+[INFO DRT-0199]   Number of violations = 30.
+Viol/Layer         li1   met1   met3
+Metal Spacing       10     10      0
+Recheck              0      1      1
+Short                0      4      4
+[INFO DRT-0267] cpu time = 00:15:52, elapsed time = 00:00:27, memory = 10369.71 (MB), peak = 10340.47 (MB)
+Total wire length = 6751074 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3170795 um.
+Total wire length on LAYER met2 = 2765992 um.
+Total wire length on LAYER met3 = 522484 um.
+Total wire length on LAYER met4 = 285490 um.
+Total wire length on LAYER met5 = 6311 um.
+Total number of vias = 562106.
+Up-via summary (total 562106):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    227803
+           met1    305484
+           met2     21168
+           met3      7621
+           met4        30
+-------------------------
+               562106
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 30 violations.
+    elapsed time = 00:00:00, memory = 10348.30 (MB).
+    Completing 20% with 30 violations.
+    elapsed time = 00:00:06, memory = 10519.54 (MB).
+    Completing 30% with 30 violations.
+    elapsed time = 00:00:06, memory = 10519.54 (MB).
+    Completing 40% with 30 violations.
+    elapsed time = 00:00:09, memory = 10632.38 (MB).
+    Completing 50% with 24 violations.
+    elapsed time = 00:00:12, memory = 10313.29 (MB).
+    Completing 60% with 24 violations.
+    elapsed time = 00:00:13, memory = 10325.52 (MB).
+    Completing 70% with 24 violations.
+    elapsed time = 00:00:19, memory = 10428.25 (MB).
+    Completing 80% with 24 violations.
+    elapsed time = 00:00:19, memory = 10430.71 (MB).
+    Completing 90% with 24 violations.
+    elapsed time = 00:00:22, memory = 10598.29 (MB).
+    Completing 100% with 20 violations.
+    elapsed time = 00:00:26, memory = 10453.50 (MB).
+[INFO DRT-0199]   Number of violations = 20.
+Viol/Layer         li1   met1
+Metal Spacing       10     10
+[INFO DRT-0267] cpu time = 00:15:40, elapsed time = 00:00:26, memory = 10453.50 (MB), peak = 10677.22 (MB)
+Total wire length = 6751075 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3170793 um.
+Total wire length on LAYER met2 = 2765996 um.
+Total wire length on LAYER met3 = 522482 um.
+Total wire length on LAYER met4 = 285491 um.
+Total wire length on LAYER met5 = 6311 um.
+Total number of vias = 562110.
+Up-via summary (total 562110):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    227803
+           met1    305488
+           met2     21168
+           met3      7621
+           met4        30
+-------------------------
+               562110
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 20 violations.
+    elapsed time = 00:00:00, memory = 10453.50 (MB).
+    Completing 20% with 20 violations.
+    elapsed time = 00:00:00, memory = 10453.50 (MB).
+    Completing 30% with 20 violations.
+    elapsed time = 00:00:00, memory = 10453.50 (MB).
+    Completing 40% with 20 violations.
+    elapsed time = 00:00:00, memory = 10453.50 (MB).
+    Completing 50% with 20 violations.
+    elapsed time = 00:00:01, memory = 10453.50 (MB).
+    Completing 60% with 20 violations.
+    elapsed time = 00:00:01, memory = 10453.50 (MB).
+    Completing 70% with 20 violations.
+    elapsed time = 00:00:01, memory = 10453.50 (MB).
+    Completing 80% with 20 violations.
+    elapsed time = 00:00:01, memory = 10403.73 (MB).
+    Completing 90% with 20 violations.
+    elapsed time = 00:00:01, memory = 10403.73 (MB).
+    Completing 100% with 20 violations.
+    elapsed time = 00:00:02, memory = 10403.73 (MB).
+[INFO DRT-0199]   Number of violations = 20.
+Viol/Layer         li1   met1
+Metal Spacing       10     10
+[INFO DRT-0267] cpu time = 00:00:13, elapsed time = 00:00:02, memory = 10403.73 (MB), peak = 10677.22 (MB)
+Total wire length = 6751075 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3170793 um.
+Total wire length on LAYER met2 = 2765996 um.
+Total wire length on LAYER met3 = 522482 um.
+Total wire length on LAYER met4 = 285491 um.
+Total wire length on LAYER met5 = 6311 um.
+Total number of vias = 562110.
+Up-via summary (total 562110):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    227803
+           met1    305488
+           met2     21168
+           met3      7621
+           met4        30
+-------------------------
+               562110
+
+
+[INFO DRT-0195] Start 3rd guides tiles iteration.
+    Completing 10% with 20 violations.
+    elapsed time = 00:00:00, memory = 10533.00 (MB).
+    Completing 20% with 20 violations.
+    elapsed time = 00:00:00, memory = 10563.01 (MB).
+    Completing 30% with 20 violations.
+    elapsed time = 00:00:00, memory = 10603.33 (MB).
+    Completing 40% with 20 violations.
+    elapsed time = 00:00:00, memory = 10603.33 (MB).
+    Completing 50% with 20 violations.
+    elapsed time = 00:00:01, memory = 10532.50 (MB).
+    Completing 60% with 20 violations.
+    elapsed time = 00:00:01, memory = 10403.82 (MB).
+    Completing 70% with 0 violations.
+    elapsed time = 00:00:01, memory = 10403.39 (MB).
+    Completing 80% with 0 violations.
+    elapsed time = 00:00:01, memory = 10403.39 (MB).
+    Completing 90% with 0 violations.
+    elapsed time = 00:00:01, memory = 10403.39 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:01, memory = 10403.39 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:09, elapsed time = 00:00:01, memory = 10403.39 (MB), peak = 10677.22 (MB)
+Total wire length = 6751078 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3170791 um.
+Total wire length on LAYER met2 = 2765997 um.
+Total wire length on LAYER met3 = 522486 um.
+Total wire length on LAYER met4 = 285490 um.
+Total wire length on LAYER met5 = 6311 um.
+Total number of vias = 562111.
+Up-via summary (total 562111):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    227804
+           met1    305488
+           met2     21168
+           met3      7621
+           met4        30
+-------------------------
+               562111
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 6751078 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3170791 um.
+Total wire length on LAYER met2 = 2765997 um.
+Total wire length on LAYER met3 = 522486 um.
+Total wire length on LAYER met4 = 285490 um.
+Total wire length on LAYER met5 = 6311 um.
+Total number of vias = 562111.
+Up-via summary (total 562111):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    227804
+           met1    305488
+           met2     21168
+           met3      7621
+           met4        30
+-------------------------
+               562111
+
+
+[INFO DRT-0267] cpu time = 00:31:57, elapsed time = 00:00:58, memory = 10403.47 (MB), peak = 10677.22 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 127.61s
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+FIX_PROBE_RESULT DRC=0 ANT=0

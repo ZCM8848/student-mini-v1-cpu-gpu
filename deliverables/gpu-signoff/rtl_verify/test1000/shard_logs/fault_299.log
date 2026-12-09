@@ -1,0 +1,46 @@
+CHIP info [TID 2570129] [1796345357.747194233] : CHIP_PLATFORM=0
+CHIP info [TID 2570129] [1796345357.747395553] : CHIP_DEVICE_TYPE=gpu
+CHIP info [TID 2570129] [1796345357.747406783] : CHIP_DEVICE=0
+CHIP info [TID 2570129] [1796345357.747417752] : CHIP_BE=opencl
+CHIP info [TID 2570129] [1796345357.747424242] : CHIP_DUMP_SPIRV=off
+CHIP info [TID 2570129] [1796345357.747430798] : CHIP_RTC_SAVE_TEMPS=off
+CHIP info [TID 2570129] [1796345357.747439678] : CHIP_JIT_FLAGS_OVERRIDE=
+CHIP info [TID 2570129] [1796345357.747449697] : CHIP_L0_COLLECT_EVENTS_TIMEOUT=0
+CHIP info [TID 2570129] [1796345357.747460332] : CHIP_L0_EVENT_TIMEOUT=0
+CHIP info [TID 2570129] [1796345357.747466993] : CHIP_SKIP_UNINIT=off
+CHIP info [TID 2570129] [1796345357.747473092] : CHIP_LAZY_JIT=on
+CHIP info [TID 2570129] [1796345357.747479252] : CHIP_OCL_DISABLE_QUEUE_PROFILING=off
+CHIP info [TID 2570129] [1796345357.747485668] : CHIP_OCL_USE_ALLOC_STRATEGY=off
+CHIP info [TID 2570129] [1796345357.747493159] : CHIP_MODULE_CACHE_DIR=/mnt/hotmodels/soc/deliverables/gpu-signoff/work/test1000_build/runs/fault_299/cache
+CHIP info [TID 2570129] [1796345357.747515035] : CHIP_DUMP_PROCESSED_SPIRV=off
+CHIP debug [TID 2570129] [1796345357.748356539] : CHIPDriver Initialize
+CHIP debug [TID 2570129] [1796345357.748365088] : CHIPBE=OPENCL... Initializing OpenCL Backend
+CONFIGS: num_threads=4, num_warps=2, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+CHIP info [TID 2570129] [1796345357.792713244] : OpenCL Devices of type gpu with SPIR-V_1 support across all platforms:
+Platform 0: Vortex OpenGPU  is supported.
+
+CHIP warning [TID 2570129] [1796345357.793594270] : The device might not support subgroup size 32, warp-size sensitive kernels might not work correctly.
+CHIP info [TID 2570129] [1796345357.795616048] : No rtdevlib imports, building directly
+warning: overriding the module target triple with riscv32-unknown-unknown-elf [-Woverride-module]
+1 warning generated.
+CHIP info [TID 2570129] [1796345358.838092933] : Program LOG for device #0:Vortex OpenGPU:
+
+
+CHIP info [TID 2570129] [1796345358.838624644] : Kernel compilation took 1.04322 seconds
+CHIP info [TID 2570129] [1796345358.838654969] : Module compilation took 1043258 microseconds
+CHIP info [TID 2570129] [1796345358.838684600] : initDeviceHeap() device_heap: 0x0
+CHIP info [TID 2570129] [1796345358.838698663] : initDeviceHeap() allocated init_device_heap_ptr: 0x120c0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=1 busy=0
+STUDENT_GPU ordinal=299 status=6 primitive=0 bits= selected=
+STUDENT_GPU_COMPLETE start=299 count=1
+CHIP debug [TID 2570129] [1796345359.512675876] : Uninitializing CHIP...
+PERF: instrs=1803, cycles=25306, IPC=0.071

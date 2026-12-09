@@ -1,0 +1,33 @@
+{
+  "after_sha256": {
+    "gds": "7eec7bdc6783dce1cb19e1c9d5d5c4bb36f141c20e04d3450e7af32416d3ed1e",
+    "lef": "034fa2fcd201aeb217e1a65bb384192266959f28518bc00d114dbeaf9ea9d040"
+  },
+  "before_sha256": {
+    "gds": "3ee17d62da3e887fe575951ddb752b3587c1baf13d77b2f37039dca432b574d7",
+    "lef": "59f605e160963fa950ff98ee72cd8ef47699b1e77ea5943f168886b89cb70093"
+  },
+  "clock_track_shift": 0,
+  "macro_origin_um": [
+    15.64,
+    62.56
+  ],
+  "modified_pins": 154,
+  "rule": "collision-free-track-aligned-via3-dogbone",
+  "schema_version": 1,
+  "via3_count": 154,
+  "via3_geometry_um": {
+    "cut": [
+      0.2,
+      0.2
+    ],
+    "met3_landing": [
+      0.38,
+      0.32
+    ],
+    "met4_landing": [
+      0.33,
+      0.33
+    ]
+  }
+}

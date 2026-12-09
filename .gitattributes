@@ -7,3 +7,7 @@
 # Pin-compatible build products
 *_final.v filter=lfs diff=lfs merge=lfs -text
 *_mapped.v filter=lfs diff=lfs merge=lfs -text
+deliverables/gpu-hier-signoff/partition/raw/quad.v filter=lfs diff=lfs merge=lfs -text
+deliverables/gpu-hier-signoff/partition/blocks/*/block.v filter=lfs diff=lfs merge=lfs -text
+deliverables/gpu-signoff/gpu_evidence/harness/gatesim_program/saifmap.txt filter=lfs diff=lfs merge=lfs -text
+deliverables/gpu-signoff/gpu_evidence/harness/gatesim_program/program.txt filter=lfs diff=lfs merge=lfs -text

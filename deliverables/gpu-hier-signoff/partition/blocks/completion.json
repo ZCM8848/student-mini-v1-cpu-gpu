@@ -1,0 +1,49 @@
+{
+  "status": "GPU_PARTITION_STAGE_PASS",
+  "flat_logic_cells": 368735,
+  "blocks": {
+    "q0_LL": 133092,
+    "q1_LR": 87609,
+    "q2_UL": 62910,
+    "q3_UR": 85124
+  },
+  "total_macros": 37,
+  "one_track_pin_edges": [
+    "LL:vertical",
+    "LR:vertical"
+  ],
+  "artifacts": {
+    "common.mk": "3049954fabfa27f2283866786c5dbe95195723e2901b92e37fb8f6866809f577",
+    "q0_LL/block.v": "d686c53f5148a65dd65a5a1350e3812076ec90e10dd9d8eb8b02b97c9b5859c4",
+    "q0_LL/budgets.json": "a2d65c130f69a99eaeaec2bb3b5ae8af000db5d77bff9427e94423ea99cf92f9",
+    "q0_LL/chip_pins.json": "3820e6bdd3d6a8376ac3a29764b83d170448a2dd3a3d8c136c29264563e2b9ac",
+    "q0_LL/config.mk": "e7702485a375923611b5e27515ab17cd3583e2eea9f63eaa2274830e3625d899",
+    "q0_LL/constraint.sdc": "9071308f393616b70ce58113849fad4979d1f2a11d3d6a5dce6ad819570fe347",
+    "q0_LL/io.tcl": "b66b20e9d41b7be0e64e45a2548dfdb63db9aecc73b45e432246a77d56b3666e",
+    "q0_LL/macro-placement.tcl": "8d96320576232d652fb690181c7517b994525bd996466d9a20ec99f8011e3ae4",
+    "q1_LR/block.v": "6cbbcb809c571e8a4cefec60c0fabb062793d2f1b3be9d044e57a8d9261c4f18",
+    "q1_LR/budgets.json": "6a3002466e006a4960d8ef62112877204dbab52c6750c02853c06ba3cee97d57",
+    "q1_LR/chip_pins.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "q1_LR/config.mk": "94bc157f324c6941dd9086b42cb59467020cb41333441cb1a0458e55e1027852",
+    "q1_LR/constraint.sdc": "3db690e1d5a0d77464cdd5f100ad3b9e0bc1b3e0722ea2dd2f413f0c98c9cb29",
+    "q1_LR/io.tcl": "3ffb0225e31706c2adc56340db42cd1e70d9fc4bfe5393f6c3f92080c2666c42",
+    "q1_LR/macro-placement.tcl": "f8070df91d86de8564d32e6bc5756a6c4741ba9eca31304bd4e7e5dd6c6f4cff",
+    "q2_UL/block.v": "4b01ff2f2c1b12dfbc4d2043e98837d53835ec682dbd7b37406f9d9a27907794",
+    "q2_UL/budgets.json": "2427a9b979b189d02bcdb6eb0a0066eec163b762180d9b67adef2e63b19ac1be",
+    "q2_UL/chip_pins.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "q2_UL/config.mk": "435897ef0b8a30eee37a13d9257296065b133906689d0f49abc3ae16ba5748b7",
+    "q2_UL/constraint.sdc": "d458259e581e1e7a19a0a17e1892e5c56c1fdeaab48465342e50f579a546ee58",
+    "q2_UL/io.tcl": "15a3e76f99bb03d9c6780f746fbe3073f2adf3bf76a0daf7b83aa424f057c3cd",
+    "q2_UL/macro-placement.tcl": "be985cf275ad45e2c08bcd9e931ded721069b000a72147f76efa00e795c7482f",
+    "q3_UR/block.v": "c344282f111c5673d60fd45f0049d4e3bd59f0245b712cdce2634b30eef61c3c",
+    "q3_UR/budgets.json": "f1a939516f3252b3f3721fedd95aba1da9fac118531ff4f79c6a45ed9189c474",
+    "q3_UR/chip_pins.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "q3_UR/config.mk": "1b7773bc8732952ff7019079506d830b89e9bc8187836b5fec1c22b9c762b7fe",
+    "q3_UR/constraint.sdc": "41823b28d4e2050389ccecba575ebabf870b040258baa9bebbf5cfa4b00d93ea",
+    "q3_UR/io.tcl": "2c28513340e335f97027e8579e05c9d0ff3f9e43b6312fb0dd7c8580526084eb",
+    "q3_UR/macro-placement.tcl": "5a29771d3ba1125302f1e27b0e44df21b386c7618f3d3789291664a78ab18df2",
+    "summary.json": "1b1a56f69dfc09f2136a7f5ccb5f79e07beb4aa5b43e2b46475b41cf6879ff29",
+    "top.v": "f155d7281526d86808254c46789e28f558eee9a159aad3cb38239389dba62d15"
+  },
+  "reason": "Four partitions hold exactly the flat logic cells (0 lost, 0 duplicated); exact baseline chip pins preserved."
+}

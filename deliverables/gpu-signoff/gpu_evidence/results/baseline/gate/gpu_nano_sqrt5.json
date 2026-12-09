@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T02:52:59Z",
+  "platform": "gpu",
+  "question": "根号5等于几？",
+  "prompt_tokens": [
+    1,
+    2,
+    5,
+    5,
+    5,
+    92,
+    16,
+    27,
+    111,
+    3
+  ],
+  "expected_and_actual_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "decoded_answer": "我无法获知实时天气。",
+  "token_parity_all_4_modes": true,
+  "top_module": "vortex_physical_top",
+  "netlist_path": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v",
+  "netlist_sha256": "4a86e1999497a3c95d06b0ec4383b9482093854d400edbb75ee7f1c34310ba1f",
+  "rtl_trace_info": {
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "instrs": 1681058,
+    "cycles": 18430980,
+    "begin_cycle": 8,
+    "wall_seconds": 309.29,
+    "trace_bytes": 17325464
+  },
+  "run_a_write_first": {
+    "engine": "gatesim_nosaif (write-first negedge OpenRAM port order)",
+    "cycles": 18434869,
+    "checked_cycles": 18434861,
+    "mismatched_cycles": 948,
+    "first_mismatch_cycle": 86920,
+    "first_mismatch_bits": "220 222 223 224 226 228 230 232 233 236 238 239 241 243 244 248 249 251 348 350 351 352 354 356 358 360 361 364 366 368 370 371 376 377 379 476 478 479 480 482 484 486 488 489 492 493 498 504 505 507 604 606 607 608 610 612 614 616 617 620 622 625 626 627 628 629 632 633 635 ",
+    "races": 0,
+    "macro_read_write_conflicts": 17889
+  },
+  "run_b_read_first": {
+    "engine": "gatesim_nosaif_readfirst (read-first negedge OpenRAM port order matching RTL)",
+    "cycles": 18434869,
+    "checked_cycles": 18434861,
+    "mismatched_cycles": 0,
+    "first_mismatch_cycle": -1,
+    "races": 0,
+    "macro_read_write_conflicts": 17889,
+    "pass": true
+  },
+  "diagnostic_conclusion": "Write-first vs read-first same-cycle same-address SRAM collision explanation (cf. Sec 06 Page 2): Recorded 17889 simultaneous same-address read/write conflicts. Switching simulator macro negedge evaluation from write-first to read-first (matching RTL OpenRAM behavioral model) eliminates all mismatches (948 -> 0) over 18,434,861 cycles."
+}

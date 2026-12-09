@@ -1,0 +1,453 @@
+{
+  "harness": "Bare-metal Core RTL (tb_core_profile_ablation @ VexRiscv_baseline vs VexRiscv_Full_4k+p3_dot4, 1-cycle zero-wait SRAM)",
+  "regression_gate_A4_vs_A0": {
+    "total_cases": 1000,
+    "reg_gt_5pct_count": 0,
+    "max_ratio_vs_a0": 1.0332,
+    "passed": true
+  },
+  "configs": {
+    "A0": {
+      "description": "Baseline RTL (m2sPipe intact) + Baseline SW (student_mini_scalar.c)",
+      "total_cycles": 33121895,
+      "total_instructions": 15834542,
+      "ipc": 0.4781,
+      "ibus_bytes": 19909280,
+      "dbus_bytes": 3948078,
+      "dot4_hw_txns": 0,
+      "speedup_total_vs_a0": 1.0,
+      "geomean_speedup_vs_a0": 1.0,
+      "reg_gt_5pct_count": 0,
+      "max_ratio_vs_a0": 1.0,
+      "reg_gt_5pct_examples": [],
+      "by_operator": {
+        "p1": {
+          "count": 330,
+          "ok_count": 260,
+          "total_cycles": 3508539,
+          "ok_cycles": 3452404,
+          "ok_avg_cycles": 13278.48,
+          "total_instructions": 1797960,
+          "ibus_bytes": 1094616,
+          "dbus_bytes": 663530,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0,
+          "speedup_ok_vs_a0": 1.0,
+          "geomean_speedup_vs_a0": 1.0,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0
+        },
+        "p2": {
+          "count": 340,
+          "ok_count": 260,
+          "total_cycles": 4295178,
+          "ok_cycles": 4233533,
+          "ok_avg_cycles": 16282.82,
+          "total_instructions": 2335614,
+          "ibus_bytes": 1206480,
+          "dbus_bytes": 801604,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0,
+          "speedup_ok_vs_a0": 1.0,
+          "geomean_speedup_vs_a0": 1.0,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0
+        },
+        "p3": {
+          "count": 330,
+          "ok_count": 250,
+          "total_cycles": 25318178,
+          "ok_cycles": 25251558,
+          "ok_avg_cycles": 101006.23,
+          "total_instructions": 11700968,
+          "ibus_bytes": 17608184,
+          "dbus_bytes": 2482944,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0,
+          "speedup_ok_vs_a0": 1.0,
+          "geomean_speedup_vs_a0": 1.0,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0
+        }
+      }
+    },
+    "A1": {
+      "description": "Candidate RTL (m2sPipe bypass) + Baseline SW (student_mini_scalar.c)",
+      "total_cycles": 33080535,
+      "total_instructions": 15834542,
+      "ipc": 0.4787,
+      "ibus_bytes": 19910240,
+      "dbus_bytes": 3948078,
+      "dot4_hw_txns": 0,
+      "speedup_total_vs_a0": 1.0013,
+      "geomean_speedup_vs_a0": 1.0022,
+      "reg_gt_5pct_count": 0,
+      "max_ratio_vs_a0": 0.9994,
+      "reg_gt_5pct_examples": [],
+      "by_operator": {
+        "p1": {
+          "count": 330,
+          "ok_count": 260,
+          "total_cycles": 3501763,
+          "ok_cycles": 3445875,
+          "ok_avg_cycles": 13253.37,
+          "total_instructions": 1797960,
+          "ibus_bytes": 1094620,
+          "dbus_bytes": 663530,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0019,
+          "speedup_ok_vs_a0": 1.0019,
+          "geomean_speedup_vs_a0": 1.0024,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 0.9989
+        },
+        "p2": {
+          "count": 340,
+          "ok_count": 260,
+          "total_cycles": 4287292,
+          "ok_cycles": 4225913,
+          "ok_avg_cycles": 16253.51,
+          "total_instructions": 2335614,
+          "ibus_bytes": 1207432,
+          "dbus_bytes": 801604,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0018,
+          "speedup_ok_vs_a0": 1.0018,
+          "geomean_speedup_vs_a0": 1.0024,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 0.9989
+        },
+        "p3": {
+          "count": 330,
+          "ok_count": 250,
+          "total_cycles": 25291480,
+          "ok_cycles": 25225155,
+          "ok_avg_cycles": 100900.62,
+          "total_instructions": 11700968,
+          "ibus_bytes": 17608188,
+          "dbus_bytes": 2482944,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0011,
+          "speedup_ok_vs_a0": 1.001,
+          "geomean_speedup_vs_a0": 1.0019,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 0.9994
+        }
+      }
+    },
+    "A2": {
+      "description": "Candidate RTL (m2sPipe bypass + dot16 MMIO) + SW w/ dot16 only",
+      "total_cycles": 31375501,
+      "total_instructions": 14009792,
+      "ipc": 0.4465,
+      "ibus_bytes": 23344896,
+      "dbus_bytes": 3844574,
+      "dot4_hw_txns": 121520,
+      "speedup_total_vs_a0": 1.0557,
+      "geomean_speedup_vs_a0": 1.0459,
+      "reg_gt_5pct_count": 10,
+      "max_ratio_vs_a0": 1.3028,
+      "reg_gt_5pct_examples": [
+        {
+          "ordinal": 950,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1341,
+          "cycles": 1746,
+          "ratio": 1.302
+        },
+        {
+          "ordinal": 951,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1377,
+          "cycles": 1772,
+          "ratio": 1.2869
+        },
+        {
+          "ordinal": 952,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1365,
+          "cycles": 1761,
+          "ratio": 1.2901
+        },
+        {
+          "ordinal": 953,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1377,
+          "cycles": 1772,
+          "ratio": 1.2869
+        },
+        {
+          "ordinal": 954,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1365,
+          "cycles": 1761,
+          "ratio": 1.2901
+        },
+        {
+          "ordinal": 955,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1377,
+          "cycles": 1772,
+          "ratio": 1.2869
+        },
+        {
+          "ordinal": 956,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1365,
+          "cycles": 1761,
+          "ratio": 1.2901
+        },
+        {
+          "ordinal": 957,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1377,
+          "cycles": 1772,
+          "ratio": 1.2869
+        },
+        {
+          "ordinal": 958,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1365,
+          "cycles": 1761,
+          "ratio": 1.2901
+        },
+        {
+          "ordinal": 959,
+          "case_id": "P3-MINI-30",
+          "operator": "p3",
+          "status": 6,
+          "a0_cycles": 1377,
+          "cycles": 1794,
+          "ratio": 1.3028
+        }
+      ],
+      "by_operator": {
+        "p1": {
+          "count": 330,
+          "ok_count": 260,
+          "total_cycles": 3456934,
+          "ok_cycles": 3410571,
+          "ok_avg_cycles": 13117.58,
+          "total_instructions": 1799800,
+          "ibus_bytes": 980080,
+          "dbus_bytes": 671594,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0149,
+          "speedup_ok_vs_a0": 1.0123,
+          "geomean_speedup_vs_a0": 1.0496,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0218
+        },
+        "p2": {
+          "count": 340,
+          "ok_count": 260,
+          "total_cycles": 4248697,
+          "ok_cycles": 4196641,
+          "ok_avg_cycles": 16140.93,
+          "total_instructions": 2337684,
+          "ibus_bytes": 1123604,
+          "dbus_bytes": 804868,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0109,
+          "speedup_ok_vs_a0": 1.0088,
+          "geomean_speedup_vs_a0": 1.0439,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.036
+        },
+        "p3": {
+          "count": 330,
+          "ok_count": 250,
+          "total_cycles": 23669870,
+          "ok_cycles": 23599178,
+          "ok_avg_cycles": 94396.71,
+          "total_instructions": 9872308,
+          "ibus_bytes": 21241212,
+          "dbus_bytes": 2368112,
+          "dot4_hw_txns": 121520,
+          "speedup_total_vs_a0": 1.0696,
+          "speedup_ok_vs_a0": 1.07,
+          "geomean_speedup_vs_a0": 1.0443,
+          "reg_gt_5pct_count": 10,
+          "max_ratio_vs_a0": 1.3028
+        }
+      }
+    },
+    "A3": {
+      "description": "Baseline RTL (m2sPipe intact) + P3 SW S1-S7 only (Option A split)",
+      "total_cycles": 15688958,
+      "total_instructions": 9077113,
+      "ipc": 0.5786,
+      "ibus_bytes": 3340640,
+      "dbus_bytes": 2675310,
+      "dot4_hw_txns": 0,
+      "speedup_total_vs_a0": 2.1112,
+      "geomean_speedup_vs_a0": 1.3661,
+      "reg_gt_5pct_count": 1,
+      "max_ratio_vs_a0": 1.0541,
+      "reg_gt_5pct_examples": [
+        {
+          "ordinal": 443,
+          "case_id": "P2-MINI-12",
+          "operator": "p2",
+          "status": 1,
+          "a0_cycles": 555,
+          "cycles": 585,
+          "ratio": 1.0541
+        }
+      ],
+      "by_operator": {
+        "p1": {
+          "count": 330,
+          "ok_count": 260,
+          "total_cycles": 3496935,
+          "ok_cycles": 3440845,
+          "ok_avg_cycles": 13234.02,
+          "total_instructions": 1798620,
+          "ibus_bytes": 1050592,
+          "dbus_bytes": 656490,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0033,
+          "speedup_ok_vs_a0": 1.0034,
+          "geomean_speedup_vs_a0": 1.0028,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0422
+        },
+        "p2": {
+          "count": 340,
+          "ok_count": 260,
+          "total_cycles": 4284559,
+          "ok_cycles": 4222856,
+          "ok_avg_cycles": 16241.75,
+          "total_instructions": 2336294,
+          "ibus_bytes": 1159872,
+          "dbus_bytes": 805828,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0025,
+          "speedup_ok_vs_a0": 1.0025,
+          "geomean_speedup_vs_a0": 1.0018,
+          "reg_gt_5pct_count": 1,
+          "max_ratio_vs_a0": 1.0541
+        },
+        "p3": {
+          "count": 330,
+          "ok_count": 250,
+          "total_cycles": 7907464,
+          "ok_cycles": 7854540,
+          "ok_avg_cycles": 31418.16,
+          "total_instructions": 4942199,
+          "ibus_bytes": 1130176,
+          "dbus_bytes": 1212992,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 3.2018,
+          "speedup_ok_vs_a0": 3.2149,
+          "geomean_speedup_vs_a0": 2.5619,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 0.8857
+        }
+      }
+    },
+    "A4": {
+      "description": "Candidate RTL (m2sPipe bypass + dot16) + Full P3 SW S1-S7 (Option A split)",
+      "total_cycles": 12373443,
+      "total_instructions": 6903995,
+      "ipc": 0.558,
+      "ibus_bytes": 3293920,
+      "dbus_bytes": 2469774,
+      "dot4_hw_txns": 119840,
+      "speedup_total_vs_a0": 2.6769,
+      "geomean_speedup_vs_a0": 1.5591,
+      "reg_gt_5pct_count": 0,
+      "max_ratio_vs_a0": 1.0332,
+      "reg_gt_5pct_examples": [],
+      "by_operator": {
+        "p1": {
+          "count": 330,
+          "ok_count": 260,
+          "total_cycles": 3486258,
+          "ok_cycles": 3429763,
+          "ok_avg_cycles": 13191.4,
+          "total_instructions": 1798620,
+          "ibus_bytes": 1050592,
+          "dbus_bytes": 655402,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.0064,
+          "speedup_ok_vs_a0": 1.0066,
+          "geomean_speedup_vs_a0": 1.0041,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0331
+        },
+        "p2": {
+          "count": 340,
+          "ok_count": 260,
+          "total_cycles": 4269746,
+          "ok_cycles": 4207680,
+          "ok_avg_cycles": 16183.38,
+          "total_instructions": 2336294,
+          "ibus_bytes": 1159840,
+          "dbus_bytes": 797508,
+          "dot4_hw_txns": 0,
+          "speedup_total_vs_a0": 1.006,
+          "speedup_ok_vs_a0": 1.0061,
+          "geomean_speedup_vs_a0": 1.003,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 1.0332
+        },
+        "p3": {
+          "count": 330,
+          "ok_count": 250,
+          "total_cycles": 4617439,
+          "ok_cycles": 4561381,
+          "ok_avg_cycles": 18245.52,
+          "total_instructions": 2769081,
+          "ibus_bytes": 1083488,
+          "dbus_bytes": 1016864,
+          "dot4_hw_txns": 119840,
+          "speedup_total_vs_a0": 5.4832,
+          "speedup_ok_vs_a0": 5.5359,
+          "geomean_speedup_vs_a0": 3.8134,
+          "reg_gt_5pct_count": 0,
+          "max_ratio_vs_a0": 0.8992
+        }
+      }
+    }
+  },
+  "amdahl_analysis": {
+    "p3_ok_250": {
+      "A0_cycles": 25251558,
+      "A1_m2s_bypass_cycles": 25225155,
+      "A2_m2s_dot16_cycles": 23599178,
+      "A3_sw_only_cycles": 7854540,
+      "A4_full_cand_cycles": 4561381,
+      "m2s_bypass_only_speedup": 1.001,
+      "hw_dot16_marginal_over_sw": 1.722,
+      "sw_marginal_over_hw": 5.1737,
+      "combined_speedup_A4_vs_A0": 5.5359,
+      "naive_multiplicative_estimate_A2_x_A3": 3.4399,
+      "explanation": "A2 adds dot16 on top of scalar float/div bottlenecks (small 1.07x marginal gain when Amdahl-limited by scalar SW); A3 removes scalar float/q5/q22/silu bottlenecks (3.21x gain), exposing raw INT8 MACs as 42% of remaining P3 runtime, where hardware dot16 gives an additional 1.72x over A3 to reach 5.536x combined on P3 OK."
+    },
+    "p3_all_330": {
+      "A1": 1.0011,
+      "A2": 1.0696,
+      "A3": 3.2018,
+      "A4": 5.4832
+    }
+  }
+}

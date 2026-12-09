@@ -1,0 +1,20 @@
+{
+  "status": "HOLD",
+  "platform": "gpu-block",
+  "design": "vortex_physical_top_q0",
+  "variant": "hier-gpu-block-342cbb1ccfe5",
+  "run_config": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/blocks/pass1/q0_LL/config.mk",
+  "threads": 16,
+  "clock_period_ns": 10,
+  "eco_from": null,
+  "eco_context": null,
+  "result_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q0/hier-gpu-block-342cbb1ccfe5",
+  "metrics_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/logs/sky130hd/vortex_physical_top_q0/hier-gpu-block-342cbb1ccfe5",
+  "reports_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/reports/sky130hd/vortex_physical_top_q0/hier-gpu-block-342cbb1ccfe5",
+  "macro_pdn_preflight": {
+    "connected": 16,
+    "unconnected": 0
+  },
+  "reason": "TimeoutError: detailed route exceeded timeout",
+  "elapsed_seconds": 7213.69
+}

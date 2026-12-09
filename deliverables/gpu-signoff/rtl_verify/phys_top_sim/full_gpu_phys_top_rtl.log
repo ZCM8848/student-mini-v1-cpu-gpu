@@ -1,0 +1,11 @@
+=== Full Physical-Top GPU RTL Verification (vortex_physical_top + 37 OpenRAM .v + DCR 0xFFF) ===
+ORD=  0 case=P1-MINI-01   op=p1 status=OK         dcr_0xfff_fault=0 cycles=103,610 instrs=8,844 ok=1
+ORD= 10 case=P1-MINI-02   op=p1 status=OK         dcr_0xfff_fault=0 cycles=122,976 instrs=10,599 ok=1
+ORD=290 case=P1-MINI-30   op=p1 status=BUS_ERROR  dcr_0xfff_fault=1 cycles=27,488 instrs=1,803 ok=1
+ORD=330 case=P2-MINI-01   op=p2 status=OK         dcr_0xfff_fault=0 cycles=111,623 instrs=9,615 ok=1
+ORD=340 case=P2-MINI-02   op=p2 status=OK         dcr_0xfff_fault=0 cycles=124,903 instrs=10,822 ok=1
+ORD=620 case=P2-MINI-30   op=p2 status=BUS_ERROR  dcr_0xfff_fault=1 cycles=27,545 instrs=1,807 ok=1
+ORD=670 case=P3-MINI-02   op=p3 status=OK         dcr_0xfff_fault=0 cycles=381,427 instrs=34,681 ok=1
+ORD=680 case=P3-MINI-03   op=p3 status=OK         dcr_0xfff_fault=0 cycles=381,393 instrs=34,680 ok=1
+ORD=950 case=P3-MINI-30   op=p3 status=BUS_ERROR  dcr_0xfff_fault=1 cycles=28,295 instrs=1,866 ok=1
+PHYS_TOP_GPU_RTL_SUMMARY cases=9 passed=9 wall_s=105.4 RESULT=GPU_PHYS_TOP_PASS

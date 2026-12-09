@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T02:53:17Z",
+  "measured_versions": {
+    "verilator": "Verilator 5.050 2026-07-01 rev v5.050",
+    "yosys": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-476-g1a23d1ffd-dirty)",
+    "openroad": "26Q3-2130-g90e29809c3",
+    "opensta": "3.1.0",
+    "orfs_commit": "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000",
+    "vortex_commit": "b8c5a24336026d9d029a67197160eee6b017f262 2026-09-30 02:22:25 -0700",
+    "llvm_vortex": "clang version 20.1.8 (https://github.com/vortexgpgpu/llvm.git a81a5957f4060a2474ac372ff9eb98a64491aa0f)",
+    "riscv32_gcc": "riscv32-unknown-elf-gcc (g2ee5e430018-dirty) 12.2.0",
+    "python_system": "Python 3.12.3",
+    "python_conda": "Python 3.13.13",
+    "os_pretty_name": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-44-generic"
+  },
+  "frozen_bindings_sha256": {
+    "SPEC.json": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20",
+    "vectors.jsonl": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "rubric.json": "cec54dce462d1fc81fac2325e11acec4166008a701577dd867f4e1db5dde885d",
+    "model-card.json": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+    "ptq.npz": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "frozen_gpu_jsonl": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee"
+  }
+}

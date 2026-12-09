@@ -1,0 +1,14 @@
+SESSION idx=0 ok=1 p1=1 p2=3 p3=18 cycles=6370572 instrs=644550 ipc=0.101 fault=0 tokens=[23,52,109,4] question=你好呀
+SESSION idx=1 ok=1 p1=1 p2=3 p3=18 cycles=6358356 instrs=643250 ipc=0.101 fault=0 tokens=[23,52,109,4] question=早上好
+SESSION idx=2 ok=1 p1=1 p2=3 p3=14 cycles=5123744 instrs=518675 ipc=0.101 fault=0 tokens=[23,52,109,4] question=嗨
+SESSION idx=3 ok=1 p1=1 p2=6 p3=26 cycles=9991485 instrs=1010746 ipc=0.101 fault=0 tokens=[67,73,58,30,68,8,4] question=你叫什么
+SESSION idx=4 ok=1 p1=1 p2=6 p3=26 cycles=9984870 instrs=1010087 ipc=0.101 fault=0 tokens=[67,73,58,30,68,8,4] question=你是谁呀
+SESSION idx=5 ok=1 p1=1 p2=6 p3=26 cycles=9987731 instrs=1010338 ipc=0.101 fault=0 tokens=[67,73,58,30,68,8,4] question=介绍自己
+SESSION idx=6 ok=1 p1=1 p2=10 p3=42 cycles=17442939 instrs=1760897 ipc=0.101 fault=0 tokens=[67,69,84,97,90,56,71,51,82,8,4] question=今天天气怎么样？
+SESSION idx=7 ok=1 p1=1 p2=10 p3=40 cycles=16600820 instrs=1676120 ipc=0.101 fault=0 tokens=[67,69,84,97,90,56,71,51,82,8,4] question=今天会下雨吗？
+SESSION idx=8 ok=1 p1=1 p2=10 p3=38 cycles=15845558 instrs=1600882 ipc=0.101 fault=0 tokens=[67,69,84,97,90,56,71,51,82,8,4] question=现在冷不冷？
+SESSION idx=9 ok=1 p1=1 p2=4 p3=28 cycles=9906565 instrs=1000916 ipc=0.101 fault=0 tokens=[92,16,15,8,4] question=一加一等于几？
+SESSION idx=10 ok=1 p1=1 p2=4 p3=28 cycles=9927773 instrs=1003153 ipc=0.101 fault=0 tokens=[92,16,15,8,4] question=1+1是多少？
+SESSION idx=11 ok=1 p1=1 p2=4 p3=22 cycles=7944757 instrs=803639 ipc=0.101 fault=0 tokens=[92,16,15,8,4] question=一加一？
+SESSION idx=12 ok=1 p1=1 p2=10 p3=38 cycles=15876194 instrs=1604086 ipc=0.101 fault=0 tokens=[67,69,84,97,90,56,71,51,82,8,4] question=根号五等于几
+GOLDEN_GPU_RTL_SUMMARY sessions=13 passed=13 bitwise_parity=1 total_cycles=141361364 total_instrs=14287339 wall_s=180.0

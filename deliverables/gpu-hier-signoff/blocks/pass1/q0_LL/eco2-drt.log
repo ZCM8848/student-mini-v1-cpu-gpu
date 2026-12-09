@@ -1,0 +1,1505 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     445
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   vortex_physical_top_q0
+Die area:                 ( 0 0 ) ( 3628480 3628480 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     316138
+Number of terminals:      7502
+Number of snets:          2
+Number of nets:           152075
+
+[WARNING DRT-0422] No routing tracks pass through the center of Term busy_o.
+[WARNING DRT-0422] No routing tracks pass through the center of Term clk_i.
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[7].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[8].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_addr_i[9].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[12].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[13].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[14].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[15].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[16].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[17].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[18].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[19].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[20].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[21].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[22].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[23].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[24].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[25].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[26].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[27].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[28].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[29].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[30].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[31].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[7].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[8].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_data_i[9].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_kind_i[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_kind_i[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_ready_o.
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_cmd_valid_i.
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[12].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[13].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[14].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[15].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[16].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[17].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[18].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[19].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[20].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[21].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[22].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[23].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[24].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[25].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[26].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[27].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[28].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[29].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[30].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[31].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[7].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[8].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_data_o[9].
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_error_o.
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_ready_i.
+[WARNING DRT-0422] No routing tracks pass through the center of Term host_rsp_valid_o.
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[12].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[13].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[14].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[15].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[16].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[17].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[18].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[19].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[20].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[21].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[22].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[23].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[24].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[25].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[26].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[27].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[28].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[29].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[30].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[31].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[32].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[33].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[34].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[35].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[36].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[37].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[38].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[39].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[40].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[41].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[42].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[43].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[44].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[45].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[46].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[47].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[48].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[49].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[50].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[51].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[7].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[8].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_addr_o[9].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[100].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[101].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[102].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[103].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[104].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[105].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[106].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[107].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[108].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[109].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[110].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[111].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[112].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[113].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[114].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[115].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[116].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[117].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[118].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[119].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[120].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[121].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[122].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[123].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[124].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[125].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[126].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[127].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[12].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[13].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[14].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[15].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[16].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[17].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[18].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[19].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[20].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[21].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[22].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[23].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[24].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[25].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[26].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[27].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[28].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[29].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[30].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[31].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[32].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[33].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[34].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[35].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[36].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[37].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[38].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[39].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[40].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[41].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[42].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[43].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[44].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[45].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[46].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[47].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[48].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[49].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[50].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[51].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[52].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[53].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[54].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[55].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[56].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[57].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[58].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[59].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[60].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[61].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[62].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[63].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[64].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[65].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[66].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[67].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[68].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[69].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[70].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[71].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[72].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[73].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[74].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[75].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[76].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[77].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[78].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[79].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[7].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[80].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[81].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[82].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[83].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[84].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[85].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[86].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[87].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[88].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[89].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[8].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[90].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[91].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[92].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[93].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[94].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[95].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[96].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[97].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[98].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[99].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_byteen_o[9].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[0].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1000].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1001].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1002].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1003].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1004].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1005].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1006].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1007].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1008].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1009].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[100].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1010].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1011].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1012].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1013].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1014].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1015].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1016].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1017].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1018].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1019].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[101].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1020].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1021].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1022].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1023].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[102].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[103].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[104].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[105].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[106].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[107].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[108].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[109].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[10].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[110].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[111].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[112].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[113].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[114].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[115].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[116].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[117].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[118].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[119].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[11].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[120].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[121].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[122].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[123].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[124].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[125].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[126].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[127].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[128].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[129].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[12].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[130].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[131].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[132].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[133].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[134].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[135].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[136].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[137].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[138].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[139].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[13].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[140].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[141].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[142].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[143].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[144].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[145].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[146].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[147].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[148].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[149].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[14].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[150].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[151].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[152].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[153].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[154].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[155].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[156].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[157].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[158].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[159].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[15].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[160].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[161].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[162].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[163].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[164].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[165].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[166].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[167].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[168].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[169].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[16].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[170].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[171].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[172].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[173].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[174].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[175].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[176].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[177].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[178].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[179].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[17].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[180].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[181].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[182].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[183].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[184].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[185].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[186].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[187].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[188].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[189].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[18].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[190].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[191].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[192].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[193].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[194].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[195].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[196].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[197].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[198].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[199].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[19].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[1].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[200].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[201].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[202].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[203].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[204].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[205].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[206].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[207].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[208].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[209].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[20].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[210].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[211].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[212].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[213].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[214].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[215].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[216].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[217].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[218].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[219].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[21].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[220].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[221].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[222].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[223].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[224].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[225].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[226].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[227].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[228].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[229].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[22].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[230].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[231].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[232].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[233].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[234].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[235].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[236].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[237].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[238].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[239].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[23].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[240].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[241].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[242].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[243].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[244].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[245].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[246].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[247].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[248].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[249].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[24].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[250].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[251].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[252].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[253].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[254].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[255].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[256].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[257].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[258].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[259].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[25].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[260].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[261].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[262].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[263].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[264].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[265].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[266].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[267].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[268].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[269].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[26].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[270].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[271].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[272].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[273].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[274].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[275].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[276].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[277].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[278].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[279].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[27].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[280].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[281].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[282].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[283].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[284].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[285].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[286].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[287].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[288].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[289].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[28].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[290].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[291].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[292].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[293].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[294].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[295].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[296].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[297].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[298].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[299].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[29].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[2].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[300].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[301].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[302].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[303].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[304].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[305].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[306].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[307].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[308].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[309].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[30].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[310].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[311].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[312].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[313].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[314].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[315].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[316].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[317].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[318].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[319].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[31].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[320].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[321].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[322].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[323].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[324].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[325].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[326].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[327].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[328].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[329].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[32].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[330].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[331].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[332].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[333].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[334].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[335].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[336].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[337].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[338].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[339].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[33].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[340].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[341].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[342].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[343].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[344].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[345].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[346].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[347].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[348].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[349].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[34].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[350].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[351].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[352].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[353].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[354].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[355].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[356].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[357].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[358].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[359].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[35].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[360].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[361].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[362].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[363].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[364].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[365].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[366].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[367].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[368].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[369].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[36].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[370].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[371].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[372].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[373].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[374].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[375].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[376].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[377].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[378].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[379].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[37].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[380].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[381].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[382].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[383].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[384].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[385].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[386].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[387].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[388].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[389].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[38].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[390].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[391].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[392].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[393].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[394].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[395].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[396].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[397].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[398].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[399].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[39].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[3].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[400].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[401].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[402].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[403].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[404].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[405].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[406].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[407].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[408].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[409].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[40].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[410].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[411].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[412].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[413].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[414].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[415].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[416].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[417].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[418].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[419].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[41].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[420].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[421].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[422].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[423].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[424].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[425].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[426].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[427].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[428].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[429].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[42].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[430].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[431].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[432].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[433].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[434].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[435].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[436].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[437].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[438].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[439].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[43].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[440].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[441].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[442].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[443].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[444].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[445].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[446].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[447].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[448].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[449].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[44].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[450].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[451].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[452].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[453].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[454].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[455].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[456].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[457].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[458].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[459].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[45].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[460].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[461].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[462].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[463].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[464].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[465].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[466].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[467].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[468].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[469].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[46].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[470].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[471].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[472].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[473].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[474].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[475].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[476].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[477].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[478].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[479].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[47].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[480].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[481].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[482].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[483].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[484].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[485].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[486].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[487].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[488].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[489].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[48].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[490].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[491].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[492].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[493].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[494].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[495].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[496].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[497].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[498].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[499].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[49].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[4].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[500].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[501].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[502].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[503].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[504].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[505].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[506].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[507].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[508].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[509].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[50].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[510].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[511].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[512].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[513].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[514].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[515].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[516].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[517].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[518].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[519].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[51].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[520].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[521].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[522].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[523].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[524].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[525].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[526].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[527].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[528].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[529].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[52].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[530].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[531].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[532].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[533].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[534].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[535].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[536].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[537].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[538].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[539].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[53].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[540].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[541].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[542].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[543].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[544].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[545].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[546].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[547].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[548].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[549].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[54].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[550].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[551].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[552].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[553].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[554].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[555].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[556].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[557].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[558].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[559].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[55].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[560].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[561].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[562].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[563].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[564].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[565].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[566].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[567].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[568].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[569].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[56].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[570].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[571].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[572].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[573].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[574].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[575].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[576].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[577].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[578].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[579].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[57].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[580].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[581].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[582].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[583].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[584].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[585].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[586].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[587].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[588].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[589].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[58].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[590].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[591].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[592].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[593].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[594].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[595].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[596].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[597].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[598].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[599].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[59].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[5].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[600].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[601].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[602].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[603].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[604].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[605].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[606].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[607].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[608].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[609].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[60].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[610].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[611].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[612].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[613].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[614].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[615].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[616].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[617].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[618].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[619].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[61].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[620].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[621].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[622].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[623].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[624].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[625].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[626].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[627].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[628].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[629].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[62].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[630].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[631].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[632].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[633].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[634].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[635].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[636].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[637].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[638].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[639].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[63].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[640].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[641].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[642].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[643].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[644].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[645].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[646].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[647].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[648].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[649].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[64].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[650].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[651].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[652].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[653].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[654].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[655].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[656].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[657].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[658].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[659].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[65].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[660].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[661].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[662].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[663].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[664].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[665].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[666].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[667].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[668].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[669].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[66].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[670].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[671].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[672].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[673].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[674].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[675].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[676].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[677].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[678].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[679].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[67].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[680].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[681].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[682].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[683].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[684].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[685].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[686].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[687].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[688].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[689].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[68].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[690].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[691].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[692].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[693].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[694].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[695].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[696].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[697].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[698].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[699].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[69].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[6].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[700].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[701].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[702].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[703].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[704].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[705].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[706].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[707].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[708].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[709].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[70].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[710].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[711].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[712].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[713].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[714].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[715].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[716].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[717].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[718].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[719].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[71].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[720].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[721].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[722].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[723].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[724].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[725].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[726].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[727].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[728].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[729].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[72].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[730].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[731].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[732].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[733].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[734].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[735].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[736].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[737].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[738].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[739].
+[WARNING DRT-0422] No routing tracks pass through the center of Term mem_req_data_o[73].
+[WARNING DRT-0422] message limit (1000) reached. This message will no longer print.
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+  Complete 300000 instances.
+[INFO DRT-0164] Number of unique instances = 366.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0018]   Complete 300000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 6849422.
+[INFO DRT-0033] mcon shape region query size = 4658657.
+[INFO DRT-0033] met1 shape region query size = 1523726.
+[INFO DRT-0033] via shape region query size = 714175.
+[INFO DRT-0033] met2 shape region query size = 430402.
+[INFO DRT-0033] via2 shape region query size = 571340.
+[INFO DRT-0033] met3 shape region query size = 435788.
+[INFO DRT-0033] via3 shape region query size = 571340.
+[INFO DRT-0033] met4 shape region query size = 180195.
+[INFO DRT-0033] via4 shape region query size = 30789.
+[INFO DRT-0033] met5 shape region query size = 31319.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0078]   Complete 3367 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 363 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0082]   Complete 80000 groups.
+[INFO DRT-0082]   Complete 90000 groups.
+[INFO DRT-0082]   Complete 100000 groups.
+[INFO DRT-0084]   Complete 123221 groups.
+#scanned instances     = 316138
+#unique  instances     = 366
+#stdCellGenAp          = 12604
+#stdCellValidPlanarAp  = 164
+#stdCellValidViaAp     = 8620
+#stdCellPinNoAp        = 11
+#stdCellPinCnt         = 513724
+#instTermValidViaApCnt = 0
+#macroGenAp            = 2538
+#macroValidPlanarAp    = 744
+#macroValidViaAp       = 90
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:29:26, elapsed time = 00:02:06, memory = 3180.56 (MB), peak = 3261.12 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+[INFO DRT-0156] guideIn read 1000000 guides.
+
+[INFO DRT-0157] Number of guides:     1623732
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 525 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 525 STEP 6900 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0026]   Complete 700000 origin guides.
+[INFO DRT-0026]   Complete 800000 origin guides.
+[INFO DRT-0026]   Complete 900000 origin guides.
+[INFO DRT-0027]   Complete 1000000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+  complete 100000 nets.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0029]   Complete 100000 nets (guide).
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 446492.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 441971.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 245415.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 27284.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 9293.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:02, memory = 3724.00 (MB), peak = 3728.71 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 701200 vertical wires in 11 frboxes and 469255 horizontal wires in 11 frboxes.
+[INFO DRT-0186] Done with 66147 vertical wires in 11 frboxes and 153045 horizontal wires in 11 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:02:01, elapsed time = 00:00:28, memory = 4273.51 (MB), peak = 5885.78 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:02, memory = 4782.32 (MB), peak = 5885.78 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:08, memory = 5104.52 (MB).
+    Completing 20% with 39 violations.
+    elapsed time = 00:00:17, memory = 5004.17 (MB).
+    Completing 30% with 652 violations.
+    elapsed time = 00:00:25, memory = 4959.78 (MB).
+    Completing 40% with 657 violations.
+    elapsed time = 00:00:35, memory = 5051.18 (MB).
+    Completing 50% with 946 violations.
+    elapsed time = 00:00:45, memory = 5007.56 (MB).
+    Completing 60% with 1226 violations.
+    elapsed time = 00:00:53, memory = 4958.04 (MB).
+    Completing 70% with 1238 violations.
+    elapsed time = 00:01:02, memory = 4824.79 (MB).
+    Completing 80% with 1851 violations.
+    elapsed time = 00:01:12, memory = 4881.28 (MB).
+    Completing 90% with 1888 violations.
+    elapsed time = 00:01:23, memory = 4972.16 (MB).
+    Completing 100% with 2347 violations.
+    elapsed time = 00:01:35, memory = 4681.98 (MB).
+[INFO DRT-0199]   Number of violations = 2801.
+Viol/Layer         li1   met1   met2   met3
+Metal Spacing        5    220     94     29
+Recheck              0    243    209      2
+Short                0   1340    650      9
+[INFO DRT-0267] cpu time = 00:17:49, elapsed time = 00:01:35, memory = 4592.80 (MB), peak = 5885.78 (MB)
+Total wire length = 19109218 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8088117 um.
+Total wire length on LAYER met2 = 6596844 um.
+Total wire length on LAYER met3 = 3424120 um.
+Total wire length on LAYER met4 = 1000136 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430504.
+Up-via summary (total 1430504):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538713
+           met1     776531
+           met2      98851
+           met3      16409
+           met4          0
+--------------------------
+               1430504
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 2801 violations.
+    elapsed time = 00:00:08, memory = 4451.68 (MB).
+    Completing 20% with 2761 violations.
+    elapsed time = 00:00:17, memory = 4398.60 (MB).
+    Completing 30% with 2314 violations.
+    elapsed time = 00:00:25, memory = 4363.42 (MB).
+    Completing 40% with 2314 violations.
+    elapsed time = 00:00:35, memory = 4406.30 (MB).
+    Completing 50% with 1921 violations.
+    elapsed time = 00:00:44, memory = 4240.33 (MB).
+    Completing 60% with 1770 violations.
+    elapsed time = 00:00:52, memory = 4466.27 (MB).
+    Completing 70% with 1732 violations.
+    elapsed time = 00:01:01, memory = 4406.64 (MB).
+    Completing 80% with 1066 violations.
+    elapsed time = 00:01:09, memory = 4394.08 (MB).
+    Completing 90% with 1064 violations.
+    elapsed time = 00:01:18, memory = 4399.38 (MB).
+    Completing 100% with 528 violations.
+    elapsed time = 00:01:27, memory = 4236.65 (MB).
+[INFO DRT-0199]   Number of violations = 528.
+Viol/Layer         li1   met1   met2   met3
+Metal Spacing        5     95     17     12
+Short                0    323     62     14
+[INFO DRT-0267] cpu time = 00:17:25, elapsed time = 00:01:27, memory = 4292.95 (MB), peak = 5885.78 (MB)
+Total wire length = 19108656 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8087624 um.
+Total wire length on LAYER met2 = 6596691 um.
+Total wire length on LAYER met3 = 3424182 um.
+Total wire length on LAYER met4 = 1000157 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430403.
+Up-via summary (total 1430403):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538712
+           met1     776402
+           met2      98876
+           met3      16413
+           met4          0
+--------------------------
+               1430403
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 528 violations.
+    elapsed time = 00:00:00, memory = 4284.99 (MB).
+    Completing 20% with 532 violations.
+    elapsed time = 00:00:01, memory = 4272.80 (MB).
+    Completing 30% with 525 violations.
+    elapsed time = 00:00:03, memory = 4067.28 (MB).
+    Completing 40% with 525 violations.
+    elapsed time = 00:00:05, memory = 4049.99 (MB).
+    Completing 50% with 495 violations.
+    elapsed time = 00:00:08, memory = 3922.55 (MB).
+    Completing 60% with 474 violations.
+    elapsed time = 00:00:08, memory = 3912.86 (MB).
+    Completing 70% with 474 violations.
+    elapsed time = 00:00:08, memory = 3906.71 (MB).
+    Completing 80% with 469 violations.
+    elapsed time = 00:00:11, memory = 3904.95 (MB).
+    Completing 90% with 469 violations.
+    elapsed time = 00:00:12, memory = 3903.39 (MB).
+    Completing 100% with 436 violations.
+    elapsed time = 00:00:15, memory = 3920.49 (MB).
+[INFO DRT-0199]   Number of violations = 436.
+Viol/Layer         li1   met1   met2   met3
+Metal Spacing        5     85     17      8
+Short                0    274     39      8
+[INFO DRT-0267] cpu time = 00:00:51, elapsed time = 00:00:15, memory = 4008.76 (MB), peak = 5885.78 (MB)
+Total wire length = 19108519 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8087549 um.
+Total wire length on LAYER met2 = 6596640 um.
+Total wire length on LAYER met3 = 3424153 um.
+Total wire length on LAYER met4 = 1000175 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430372.
+Up-via summary (total 1430372):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538715
+           met1     776371
+           met2      98871
+           met3      16415
+           met4          0
+--------------------------
+               1430372
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 432 violations.
+    elapsed time = 00:00:01, memory = 4003.55 (MB).
+    Completing 20% with 420 violations.
+    elapsed time = 00:00:01, memory = 4005.51 (MB).
+    Completing 30% with 355 violations.
+    elapsed time = 00:00:11, memory = 3916.21 (MB).
+    Completing 40% with 352 violations.
+    elapsed time = 00:00:12, memory = 3915.90 (MB).
+    Completing 50% with 307 violations.
+    elapsed time = 00:00:14, memory = 3909.80 (MB).
+    Completing 60% with 269 violations.
+    elapsed time = 00:00:17, memory = 3907.02 (MB).
+    Completing 70% with 267 violations.
+    elapsed time = 00:00:17, memory = 3903.46 (MB).
+    Completing 80% with 182 violations.
+    elapsed time = 00:00:26, memory = 3881.44 (MB).
+    Completing 90% with 141 violations.
+    elapsed time = 00:00:27, memory = 3880.71 (MB).
+    Completing 100% with 30 violations.
+    elapsed time = 00:00:32, memory = 3904.30 (MB).
+[INFO DRT-0199]   Number of violations = 30.
+Viol/Layer        met1   met2
+Metal Spacing        9      0
+Short               19      2
+[INFO DRT-0267] cpu time = 00:01:10, elapsed time = 00:00:33, memory = 3958.48 (MB), peak = 5885.78 (MB)
+Total wire length = 19108567 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8086641 um.
+Total wire length on LAYER met2 = 6596420 um.
+Total wire length on LAYER met3 = 3425069 um.
+Total wire length on LAYER met4 = 1000436 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430650.
+Up-via summary (total 1430650):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538714
+           met1     776503
+           met2      98988
+           met3      16445
+           met4          0
+--------------------------
+               1430650
+
+
+[INFO DRT-0195] Start 4th guides tiles iteration.
+    Completing 10% with 30 violations.
+    elapsed time = 00:00:00, memory = 4486.14 (MB).
+    Completing 20% with 30 violations.
+    elapsed time = 00:00:00, memory = 4493.43 (MB).
+    Completing 30% with 30 violations.
+    elapsed time = 00:00:00, memory = 4467.86 (MB).
+    Completing 40% with 30 violations.
+    elapsed time = 00:00:00, memory = 4438.83 (MB).
+    Completing 50% with 30 violations.
+    elapsed time = 00:00:01, memory = 4425.07 (MB).
+    Completing 60% with 30 violations.
+    elapsed time = 00:00:02, memory = 4032.29 (MB).
+    Completing 70% with 11 violations.
+    elapsed time = 00:00:02, memory = 3985.99 (MB).
+    Completing 80% with 11 violations.
+    elapsed time = 00:00:02, memory = 3985.99 (MB).
+    Completing 90% with 11 violations.
+    elapsed time = 00:00:02, memory = 4005.95 (MB).
+    Completing 100% with 2 violations.
+    elapsed time = 00:00:03, memory = 3970.74 (MB).
+[INFO DRT-0199]   Number of violations = 2.
+Viol/Layer        met1
+Metal Spacing        2
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:04, memory = 3970.56 (MB), peak = 5885.78 (MB)
+Total wire length = 19108538 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8085813 um.
+Total wire length on LAYER met2 = 6596313 um.
+Total wire length on LAYER met3 = 3425892 um.
+Total wire length on LAYER met4 = 1000519 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430631.
+Up-via summary (total 1430631):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538713
+           met1     776475
+           met2      98994
+           met3      16449
+           met4          0
+--------------------------
+               1430631
+
+
+[INFO DRT-0195] Start 5th guides tiles iteration.
+    Completing 50% with 2 violations.
+    elapsed time = 00:00:00, memory = 3965.23 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 3965.23 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 3966.53 (MB), peak = 5885.78 (MB)
+Total wire length = 19108540 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8085813 um.
+Total wire length on LAYER met2 = 6596316 um.
+Total wire length on LAYER met3 = 3425890 um.
+Total wire length on LAYER met4 = 1000519 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430630.
+Up-via summary (total 1430630):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538713
+           met1     776476
+           met2      98992
+           met3      16449
+           met4          0
+--------------------------
+               1430630
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 19108540 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 8085813 um.
+Total wire length on LAYER met2 = 6596316 um.
+Total wire length on LAYER met3 = 3425890 um.
+Total wire length on LAYER met4 = 1000519 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 1430630.
+Up-via summary (total 1430630):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     538713
+           met1     776476
+           met2      98992
+           met3      16449
+           met4          0
+--------------------------
+               1430630
+
+
+[INFO DRT-0267] cpu time = 00:37:28, elapsed time = 00:03:56, memory = 3966.59 (MB), peak = 5885.78 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 407.74s
+[INFO ANT-0002] Found 1284 net violations.
+[INFO ANT-0001] Found 1690 pin violations.
+STUDENT_MINI_DRT_ANTENNA_NETS 1284
+STUDENT_MINI_DRT_COMPLETE
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/detail_route_fresh.tcl"
+	User time (seconds): 4293.03
+	System time (seconds): 82.08
+	Percent of CPU this job got: 1005%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:14.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6027036
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 36740263
+	Voluntary context switches: 13327
+	Involuntary context switches: 13806
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 686176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

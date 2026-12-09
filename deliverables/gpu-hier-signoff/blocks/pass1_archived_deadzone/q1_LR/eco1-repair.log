@@ -1,0 +1,82 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+STUDENT_MINI_ECO_CHIP_IO inputs=0 outputs=0 feedthroughs=0
+STUDENT_MINI_RC_SCALE 1.1
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+STUDENT_MINI_ECO_BEFORE wns=-6.862847373528663 tns=-4351.710354351003 hold=0.23004465650198247
+STUDENT_MINI_ECO_MACRO_NETS_DONT_TOUCH 1232 cells=1570
+[INFO RSZ-0100] Repair move sequence: SizeUpMove SwapPinsMove BufferMove 
+[INFO RSZ-0094] Found 2930 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 2930 out of 2930 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -6.863 |      -91.5 |    -4351.7 |   2930 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r\[62\]$_DFFE_PP_/D
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net43434. The following pins are not covered: wire43540/X .
+[WARNING EST-0026] Missing route to pin wire43540/X in net net43434.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net39984. The following pins are not covered: wire40093/X .
+[WARNING EST-0026] Missing route to pin wire40093/X in net net39984.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net _095556_. The following pins are not covered: _275246_/Y .
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net35071. The following pins are not covered: _275255_/A1 .
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net43546. The following pins are not covered: wire43652/X .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING EST-0026] Missing route to pin wire43652/X in net net43546.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net43393. The following pins are not covered: wire43499/X .
+[WARNING EST-0026] Missing route to pin wire43499/X in net net43393.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net36908. The following pins are not covered: _275246_/S .
+[WARNING EST-0026] Missing route to pin _275246_/S in net net36908.
+    1200* |       0 |       1 |        1 |      0 |     3 |    +0.0% |   -6.863 |      -91.5 |    -4348.4 |   2930 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r\[62\]$_DFFE_PP_/D
+    1200+ |       0 |       1 |        1 |      0 |     3 |    +0.0% |   -6.863 |      -91.5 |    -4348.4 |   2930 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r\[62\]$_DFFE_PP_/D
+    final |       0 |      10 |        1 |      0 |     6 |    +0.0% |   -6.863 |      -91.5 |    -4342.0 |   2930 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r\[62\]$_DFFE_PP_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 1 buffers.
+[INFO RSZ-0051] Resized 10 instances: 9 up, 1 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 6 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 49.03s

@@ -1,0 +1,178 @@
+{
+  "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+  "platform": "gpu-block",
+  "design": "vortex_physical_top_q3",
+  "variant": "hier-gpu-block-1b7773bc8732",
+  "run_config": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/blocks/pass1/q3_UR/config.mk",
+  "threads": 16,
+  "clock_period_ns": 10,
+  "eco_from": null,
+  "eco_context": null,
+  "result_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732",
+  "metrics_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/logs/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732",
+  "reports_directory": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/reports/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732",
+  "macro_pdn_preflight": {
+    "connected": 8,
+    "unconnected": 0
+  },
+  "detailed_route": {
+    "process": "fresh",
+    "drc": 0,
+    "peak_rss_bytes": 4032577536
+  },
+  "post_route_eco": [
+    {
+      "eco_pass": 0,
+      "timing": {
+        "wns_ns": -0.5519576063546503,
+        "tns_ns": -52.661823059532715,
+        "hold_wns_ns": 0.31143821736368876,
+        "r2r_wns_ns": 0.658458,
+        "log": "eco-timing-base.log",
+        "peak_rss_bytes": 1167192064
+      },
+      "accepted": true
+    },
+    {
+      "eco_pass": 1,
+      "accepted": true,
+      "repair_log": "eco1-repair.log",
+      "repair_peak_rss_bytes": 2401992704,
+      "changed_instances": 82,
+      "dropped_routes": 33,
+      "dont_touch_nets": [],
+      "skewed_flops": 5,
+      "drt_log": "eco1-drt.log",
+      "drt_peak_rss_bytes": 4368035840,
+      "drc": 0,
+      "timing": {
+        "wns_ns": -0.5498197608379697,
+        "tns_ns": -53.618927704384014,
+        "hold_wns_ns": 0.31143843940829996,
+        "r2r_wns_ns": 1.025846,
+        "log": "eco-timing-1.log",
+        "peak_rss_bytes": 1182142464
+      }
+    },
+    {
+      "eco_pass": 2,
+      "accepted": false,
+      "repair_log": "eco2-repair.log",
+      "repair_peak_rss_bytes": 2406232064,
+      "changed_instances": 7,
+      "dropped_routes": 9,
+      "dont_touch_nets": [],
+      "skewed_flops": 0,
+      "drt_log": "eco2-drt.log",
+      "drt_peak_rss_bytes": 4418007040,
+      "drc": 0,
+      "timing": {
+        "wns_ns": -0.5476694808230617,
+        "tns_ns": -53.57497708222056,
+        "hold_wns_ns": 0.31143843940829996,
+        "r2r_wns_ns": 1.025847,
+        "log": "eco-timing-2.log",
+        "peak_rss_bytes": 1179013120
+      }
+    }
+  ],
+  "antenna_rounds": [
+    {
+      "round": 1,
+      "mode": "default",
+      "log": "antenna1.log",
+      "antenna_nets_before": 199,
+      "drc_before": 0,
+      "peak_rss_bytes": 5339643904,
+      "antenna_nets_after": 11,
+      "drc_after": 0,
+      "diodes_inserted": 237,
+      "accepted": true
+    },
+    {
+      "round": 2,
+      "mode": "default",
+      "log": "antenna2.log",
+      "antenna_nets_before": 11,
+      "drc_before": 0,
+      "peak_rss_bytes": 5598048256,
+      "antenna_nets_after": 0,
+      "drc_after": 0,
+      "diodes_inserted": 22,
+      "accepted": true
+    },
+    {
+      "round": 3,
+      "mode": "default",
+      "log": "antenna3.log",
+      "antenna_nets_before": 0,
+      "drc_before": 0,
+      "peak_rss_bytes": 854097920
+    }
+  ],
+  "route_drc_errors": 0,
+  "make_exit_code": 0,
+  "stage_seconds": {
+    "1_2_yosys": 0.13,
+    "2_1_floorplan": 124.96,
+    "2_2_floorplan_macro": 1.4,
+    "2_3_floorplan_tapcell": 1.65,
+    "2_4_floorplan_pdn": 16.17,
+    "3_3_place_gp": 161.16,
+    "3_4_place_resized": 113.58,
+    "3_5_place_dp": 135.17,
+    "4_1_cts": 166.57999999999998,
+    "5_1_grt": 850.09,
+    "5_3_fillcell": 12.07,
+    "6_report": 265.65
+  },
+  "report_metrics": {
+    "finish__power__total": 319764000.0,
+    "finish__design__instance__area": 3459430.0,
+    "finish__design__instance__count__stdcell": 237786.0,
+    "finish__design__instance__count__macros": 4.0,
+    "finish__design__die__area": 13165900.0
+  },
+  "route_metrics": {
+    "clock_period_ns": 10,
+    "drc": 0,
+    "antenna_nets": 0,
+    "antenna_pins": 0,
+    "budget_setup_ws_ns": -0.550724,
+    "budget_hold_ws_ns": 0.311438,
+    "timing_signoff": "full-chip STA"
+  },
+  "macro_audit": {
+    "macros": 4,
+    "supply_pins_connected": 8,
+    "supply_pins_bad": 0,
+    "connected_signal_pins": 368,
+    "pins_reached_by_route": 368,
+    "pins_without_access": 0,
+    "unrouted_pins": 0,
+    "floating_output_pins": 0,
+    "power_grid": {
+      "VDD": "PASS",
+      "VSS": "PASS"
+    }
+  },
+  "max_routing_layer": "met4",
+  "abstract": {
+    "lef": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/vortex_physical_top_q3.lef",
+    "lib": "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/vortex_physical_top_q3_typ.lib"
+  },
+  "artifacts": {
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_final.def": "97c2613a5f3536da2627d0e11f43922a60ed3750e0e8ae9951d39881222d3cb4",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_final.v": "b40a58adc0b48085dedb99be57c474a6a88610ed1063861a07509aeef15be509",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_final.sdc": "2c7598f85e2a0577b04ac4b1524421bfde44c5ad07ac696c8fdf94239fc5b528",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_final.spef": "e2c730eb6b6fe21184491b34b8aaeb225547e86f6eee6bb5590a20a950a721dc",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_final.odb": "35d998693e3b779f6d1ff1ca69437507694b80cd476109122119bdd30d3d2cee",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/logs/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/6_report.json": "ab3c2cb9632c020fd8a448e8f5db5e4ee4d4a5cbf15c6906fba1947ea5ed63f0",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/blocks/pass1/q3_UR/audit.log": "abc997c6a5c836ba60840e8a512eb989e3d28bac3694e1c94abf4429df5d1c78",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/blocks/pass1/q3_UR/audit-pins.log": "b3d69f45fdebf94c4c4b77ece98246964aa1513f33c8d7087e2a4ac1a5cd7668",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/vortex_physical_top_q3.lef": "2fec936bc61097e61aa22f1445faf64cd961bf30a3602db10a5ec250cb749bd1",
+    "/mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/work/orfs_work/results/sky130hd/vortex_physical_top_q3/hier-gpu-block-1b7773bc8732/vortex_physical_top_q3_typ.lib": "3c38ecee8f0a7289908fd5f5d4adce609b25057325cb7d089c3fd0b31b0a7fdd"
+  },
+  "reason": "10 ns route/finish pass, DRC=0, antenna=0, macro access & PDN pass",
+  "elapsed_seconds": 3929.58
+}

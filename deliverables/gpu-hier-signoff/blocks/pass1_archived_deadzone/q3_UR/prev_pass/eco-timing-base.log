@@ -1,0 +1,66 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+STUDENT_MINI_ECO_CHIP_IO inputs=0 outputs=0 feedthroughs=0
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation vortex_physical_top_q3 (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 496865 rc segments
+[INFO RCX-0439] Coupling Cap extraction vortex_physical_top_q3 ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 13% of 1132026 wires extracted
+[INFO RCX-0442] 27% of 1132026 wires extracted
+[INFO RCX-0442] 38% of 1132026 wires extracted
+[INFO RCX-0442] 49% of 1132026 wires extracted
+[INFO RCX-0442] 56% of 1132026 wires extracted
+[INFO RCX-0442] 64% of 1132026 wires extracted
+[INFO RCX-0442] 71% of 1132026 wires extracted
+[INFO RCX-0442] 78% of 1132026 wires extracted
+[INFO RCX-0442] 84% of 1132026 wires extracted
+[INFO RCX-0442] 90% of 1132026 wires extracted
+[INFO RCX-0442] 97% of 1132026 wires extracted
+[INFO RCX-0442] 100% of 1132026 wires extracted
+[INFO RCX-0045] Extract 109407 nets, 605614 rsegs, 605614 caps, 891049 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0443] 109407 nets finished
+STUDENT_MINI_RCX_TIMING wns=-1.8313271417673795 tns=-87.51387773268915 hold=0.26710989731657975
+STUDENT_MINI_RCX_R2R wns=-1.227326
+max_delay/setup group core_clock
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p10[32]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.76   14.59   -1.83 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p10[30]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.75   14.22   -1.47 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p10[28]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.78   14.15   -1.37 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.rsp_xbar.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[0].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.57   13.80   -1.23 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.rsp_xbar.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[2].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.50   13.69   -1.19 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.rsp_xbar.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[3].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.51   13.68   -1.17 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p10[26]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.78   13.92   -1.14 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.rsp_xbar.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[1].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.52   13.65   -1.13 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.rsp_xbar.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[0].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.51   13.54   -1.04 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p10[33]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.75   13.71   -0.96 (VIOLATED)
+
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/post_route_timing.tcl"
+	User time (seconds): 69.01
+	System time (seconds): 27.51
+	Percent of CPU this job got: 188%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:51.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1233404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 791275
+	Voluntary context switches: 1720363
+	Involuntary context switches: 356
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 267032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

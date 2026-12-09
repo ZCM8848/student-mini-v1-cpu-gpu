@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T02:52:59Z",
+  "platform": "gpu",
+  "top_module": "vortex_physical_top",
+  "modified_from_source_rtl": false,
+  "rtl_register_array_parity": "2062/2062 identical",
+  "process": "sky130hd",
+  "corner": "tt_025C_1v80",
+  "clock_hz": 100000000,
+  "clock_period_ns": 10.0,
+  "set_false_path_count": 0,
+  "die_bbox_um": [
+    0,
+    0,
+    7400,
+    7400
+  ],
+  "die_area_mm2": 54.76,
+  "design_area_um2": 16286673,
+  "utilization_pct": 30.0,
+  "instances": {
+    "total": 6049463,
+    "logical_and_macro": 426928,
+    "sram_macros": 37,
+    "sequential": 126183,
+    "combinational": 194252,
+    "buffers_inverters": 68696,
+    "clock_buffers": 36674,
+    "hold_delay_cells": 1086,
+    "antenna_diodes": 51983,
+    "tap_cells": 611539,
+    "filler_cells": 4959013
+  },
+  "wirelength_m": 49.856,
+  "vias": 4225563,
+  "sta_openroad_post_fill_rcx": {
+    "setup_wns_ns": 0.0459,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.0623,
+    "hold_tns_ns": 0.0
+  },
+  "sta_standalone_opensta": {
+    "setup_wns_ns": 0.04587264,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.06230927,
+    "hold_tns_ns": 0.0,
+    "spef_warnings": 0
+  },
+  "drc_violations": 0,
+  "antenna_violations": 0,
+  "pin_compat_audit": "2366/2366 PASS (max_delta=0.5000 um) + VDD/VSS PASS",
+  "structural_lvs_audit": "426928/426928 PASS + 51983/51983 diode_2 PASS + 37/37 macros",
+  "platform_route_audit": "macros=37 supply_ok=74 supply_bad=0 signals=4356 unrouted=0 VDD/VSS PASS ANT=0",
+  "macro_pins_audit": "reached=4356 not_reached=0 floating=0",
+  "gds_merge": {
+    "file": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp.gds",
+    "cells": 803,
+    "empty_or_orphan": 0
+  },
+  "power_vectorless_mw": {
+    "dynamic": 1381.0275495052335,
+    "leakage": 0.4532616003416479,
+    "total": 1381.4808111055752
+  },
+  "power_workload_30_saif_mw": {
+    "mean": 1304.9793840250156,
+    "min": 1304.839393007569,
+    "max": 1305.0823068770114,
+    "min_annotation_percent": 100.0
+  },
+  "artifacts_sha256": {
+    "post_signoff_final.odb": "808fc0c15ec219296d687c78f8b30cb71a4e0c25d4ae8d34324401696de0c6bb",
+    "gpu_vortex_pincmp.def": "ba61b5b77bf7bd0d49d5f3b37765620f7be5a6648f26fc5b4270e8ac1bb7cc2d",
+    "gpu_vortex_pincmp.gds": "a840acb9eb830a54429e1578d7a9c9bc0c8a0f97243344e5b31dd43dd75dee16",
+    "gpu_vortex_pincmp_final.v": "4a86e1999497a3c95d06b0ec4383b9482093854d400edbb75ee7f1c34310ba1f",
+    "gpu_vortex_pincmp.spef": "b410279d5a68c861655abcc7bf601842a50d922d759aad576698f98a39cd7a8c",
+    "gpu_vortex_pincmp.sdc": "911ee845cc79c192eefa36a2abb036de7ba6a14dec7c05cd7a5a58a4cb67b3ec",
+    "drc_signoff.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "antenna_signoff.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sta_signoff.rpt": "82deda34e543aa6d82bd17aa3e323b84021880953a43f4de6c7ff604f821b7bb"
+  }
+}

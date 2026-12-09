@@ -1,0 +1,293 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+STUDENT_MINI_ECO_CHIP_IO inputs=0 outputs=0 feedthroughs=0
+STUDENT_MINI_RC_SCALE 1.1
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+[WARNING EST-0026] Missing route to pin wire33113/A in net net32812.
+[WARNING EST-0026] Missing route to pin output1561/A in net net1561.
+STUDENT_MINI_ECO_BEFORE wns=-0.7343530436043436 tns=-28.58002448930017 hold=0.318635793435895
+STUDENT_MINI_ECO_MACRO_NETS_DONT_TOUCH 1524 cells=1774
+[INFO RSZ-0100] Repair move sequence: SizeUpMove SwapPinsMove BufferMove 
+[INFO RSZ-0094] Found 148 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 148 out of 148 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.734 |      -18.8 |      -28.6 |    148 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.g_cores\[0\].core.g_lsu_scheduler\[0\].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r\[159\]$_DFFE_PP_/D
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[ERROR RSZ-0074] Failed to build tree from global routes for pin 'rebuffer33663/X' and net 'net33361' at grid (2963550, 500250): found route to 3 pins, expected 4
+STUDENT_MINI_ECO_DONT_TOUCH_NET net33361
+[INFO RSZ-0100] Repair move sequence: SizeUpMove SwapPinsMove BufferMove 
+[INFO RSZ-0094] Found 148 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 148 out of 148 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.734 |      -18.7 |      -28.5 |    148 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.g_cores\[0\].core.g_lsu_scheduler\[0\].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r\[159\]$_DFFE_PP_/D
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING RSZ-0075] makeBufferedNet failed for driver input388/X
+[WARNING GRT-0304] Fail to restore routing segments from guides for net _106123_. The following pins are not covered: _291746_/A1 .
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING RSZ-0075] makeBufferedNet failed for driver input388/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver input388/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver input388/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver input388/X
+     309* |       0 |       1 |        0 |      0 |     0 |    +0.0% |   -0.734 |      -18.7 |      -28.5 |    148 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.g_cores\[0\].core.g_lsu_scheduler\[0\].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r\[159\]$_DFFE_PP_/D
+[WARNING GRT-0304] Fail to restore routing segments from guides for net _106123_. The following pins are not covered: _291746_/A1 .
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net _106123_. The following pins are not covered: _291746_/A1 .
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+    final |       0 |       1 |        0 |      0 |     0 |    +0.0% |   -0.734 |      -18.7 |      -28.5 |    148 | core.g_clusters\[0\].cluster.g_sockets\[0\].socket.g_cores\[0\].core.g_lsu_scheduler\[0\].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r\[159\]$_DFFE_PP_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 1 instances: 1 up, 0 up match, 0 down, 0 VT
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 7.84s
+STUDENT_MINI_ECO_USEFUL_SKEW_CANDIDATES violating=279 internal=1 groups=1
+[WARNING EST-0026] Missing route to pin _345539_/X in net _045055_.
+[WARNING EST-0026] Missing route to pin _254009_/Y in net _081745_.
+[WARNING EST-0026] Missing route to pin _254066_/Y in net _081800_.
+[WARNING EST-0026] Missing route to pin _254282_/Y in net _082011_.
+[WARNING EST-0026] Missing route to pin _254324_/Y in net _082052_.
+[WARNING EST-0026] Missing route to pin _254473_/Y in net _082197_.
+[WARNING EST-0026] Missing route to pin _254678_/Y in net _082398_.
+[WARNING EST-0026] Missing route to pin _255060_/Y in net _082769_.
+[WARNING EST-0026] Missing route to pin _255062_/Y in net _082771_.
+[WARNING EST-0026] Missing route to pin wire31383/A in net _082772_.
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING EST-0026] Missing route to pin _254219_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[23\].
+[WARNING EST-0026] Missing route to pin _253947_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[30\].
+[WARNING EST-0026] Missing route to pin wire33113/A in net net32812.
+[WARNING EST-0026] Missing route to pin _254172_/A3 in net net26421.
+[WARNING EST-0026] Missing route to pin _254172_/A1 in net net26422.
+[WARNING EST-0026] Missing route to pin _254219_/A2 in net net25863.
+[WARNING EST-0026] Missing route to pin wire31383/X in net net31081.
+[WARNING EST-0026] Missing route to pin _254172_/A2 in net net31126.
+[WARNING EST-0026] Missing route to pin _254172_/A0 in net net31127.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _254064_/A1 in net net31252.
+[WARNING EST-0026] Missing route to pin place28112/X in net net27810.
+[WARNING EST-0026] Missing route to pin output1561/A in net net1561.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin wire32265/X in net net31963.
+[WARNING EST-0026] Missing route to pin wire32266/X in net net31964.
+[WARNING EST-0026] Missing route to pin wire32622/X in net net32320.
+[WARNING EST-0026] Missing route to pin _254282_/A1 in net net32394.
+[WARNING EST-0026] Missing route to pin wire32736/X in net net32434.
+[WARNING EST-0026] Missing route to pin _290148_/B in net net33361.
+[WARNING EST-0026] Missing route to pin rebuffer33677/X in net net33375.
+[WARNING EST-0026] Missing route to pin rebuffer33679/X in net net33377.
+[WARNING EST-0026] Missing route to pin _254172_/S1 in net net34121.
+[WARNING EST-0026] Missing route to pin wire34583/X in net net34281.
+[WARNING EST-0026] Missing route to pin wire34597/X in net net34295.
+[WARNING EST-0026] Missing route to pin wire34599/A in net net34298.
+[WARNING EST-0026] Missing route to pin wire34600/X in net net34298.
+[WARNING EST-0026] Missing route to pin rebuffer35177/X in net net34875.
+[WARNING EST-0026] Missing route to pin rebuffer35178/X in net net34876.
+[WARNING EST-0026] Missing route to pin rebuffer35182/X in net net34880.
+[WARNING EST-0026] Missing route to pin _291224_/S in net net34888.
+[WARNING EST-0026] Missing route to pin rebuffer35299/X in net net34997.
+[WARNING EST-0026] Missing route to pin rebuffer35301/X in net net34999.
+[WARNING EST-0026] Missing route to pin rebuffer35309/X in net net35007.
+[WARNING EST-0026] Missing route to pin _345539_/X in net _045055_.
+[WARNING EST-0026] Missing route to pin _254009_/Y in net _081745_.
+[WARNING EST-0026] Missing route to pin _254066_/Y in net _081800_.
+[WARNING EST-0026] Missing route to pin _254282_/Y in net _082011_.
+[WARNING EST-0026] Missing route to pin _254324_/Y in net _082052_.
+[WARNING EST-0026] Missing route to pin _254473_/Y in net _082197_.
+[WARNING EST-0026] Missing route to pin _254678_/Y in net _082398_.
+[WARNING EST-0026] Missing route to pin _255060_/Y in net _082769_.
+[WARNING EST-0026] Missing route to pin _255062_/Y in net _082771_.
+[WARNING EST-0026] Missing route to pin wire31383/A in net _082772_.
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING EST-0026] Missing route to pin _254219_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[23\].
+[WARNING EST-0026] Missing route to pin _253947_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[30\].
+[WARNING EST-0026] Missing route to pin wire33113/A in net net32812.
+[WARNING EST-0026] Missing route to pin _254172_/A3 in net net26421.
+[WARNING EST-0026] Missing route to pin _254172_/A1 in net net26422.
+[WARNING EST-0026] Missing route to pin _254219_/A2 in net net25863.
+[WARNING EST-0026] Missing route to pin wire31383/X in net net31081.
+[WARNING EST-0026] Missing route to pin _254172_/A2 in net net31126.
+[WARNING EST-0026] Missing route to pin _254172_/A0 in net net31127.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _254064_/A1 in net net31252.
+[WARNING EST-0026] Missing route to pin place28112/X in net net27810.
+[WARNING EST-0026] Missing route to pin output1561/A in net net1561.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin wire32265/X in net net31963.
+[WARNING EST-0026] Missing route to pin wire32266/X in net net31964.
+[WARNING EST-0026] Missing route to pin wire32622/X in net net32320.
+[WARNING EST-0026] Missing route to pin _254282_/A1 in net net32394.
+[WARNING EST-0026] Missing route to pin wire32736/X in net net32434.
+[WARNING EST-0026] Missing route to pin _290148_/B in net net33361.
+[WARNING EST-0026] Missing route to pin rebuffer33677/X in net net33375.
+[WARNING EST-0026] Missing route to pin rebuffer33679/X in net net33377.
+[WARNING EST-0026] Missing route to pin _254172_/S1 in net net34121.
+[WARNING EST-0026] Missing route to pin wire34583/X in net net34281.
+[WARNING EST-0026] Missing route to pin wire34597/X in net net34295.
+[WARNING EST-0026] Missing route to pin wire34599/A in net net34298.
+[WARNING EST-0026] Missing route to pin wire34600/X in net net34298.
+[WARNING EST-0026] Missing route to pin rebuffer35177/X in net net34875.
+[WARNING EST-0026] Missing route to pin rebuffer35178/X in net net34876.
+[WARNING EST-0026] Missing route to pin rebuffer35182/X in net net34880.
+[WARNING EST-0026] Missing route to pin _291224_/S in net net34888.
+[WARNING EST-0026] Missing route to pin rebuffer35299/X in net net34997.
+[WARNING EST-0026] Missing route to pin rebuffer35301/X in net net34999.
+[WARNING EST-0026] Missing route to pin rebuffer35309/X in net net35007.
+[WARNING EST-0026] Missing route to pin _345539_/X in net _045055_.
+[WARNING EST-0026] Missing route to pin _254009_/Y in net _081745_.
+[WARNING EST-0026] Missing route to pin _254066_/Y in net _081800_.
+[WARNING EST-0026] Missing route to pin _254282_/Y in net _082011_.
+[WARNING EST-0026] Missing route to pin _254324_/Y in net _082052_.
+[WARNING EST-0026] Missing route to pin _254473_/Y in net _082197_.
+[WARNING EST-0026] Missing route to pin _254678_/Y in net _082398_.
+[WARNING EST-0026] Missing route to pin _255060_/Y in net _082769_.
+[WARNING EST-0026] Missing route to pin _255062_/Y in net _082771_.
+[WARNING EST-0026] Missing route to pin wire31383/A in net _082772_.
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING EST-0026] Missing route to pin _254219_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[23\].
+[WARNING EST-0026] Missing route to pin _253947_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[30\].
+[WARNING EST-0026] Missing route to pin wire33113/A in net net32812.
+[WARNING EST-0026] Missing route to pin _254172_/A3 in net net26421.
+[WARNING EST-0026] Missing route to pin _254172_/A1 in net net26422.
+[WARNING EST-0026] Missing route to pin _254219_/A2 in net net25863.
+[WARNING EST-0026] Missing route to pin wire31383/X in net net31081.
+[WARNING EST-0026] Missing route to pin _254172_/A2 in net net31126.
+[WARNING EST-0026] Missing route to pin _254172_/A0 in net net31127.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _254064_/A1 in net net31252.
+[WARNING EST-0026] Missing route to pin place28112/X in net net27810.
+[WARNING EST-0026] Missing route to pin output1561/A in net net1561.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin wire32265/X in net net31963.
+[WARNING EST-0026] Missing route to pin wire32266/X in net net31964.
+[WARNING EST-0026] Missing route to pin wire32622/X in net net32320.
+[WARNING EST-0026] Missing route to pin _254282_/A1 in net net32394.
+[WARNING EST-0026] Missing route to pin wire32736/X in net net32434.
+[WARNING EST-0026] Missing route to pin _290148_/B in net net33361.
+[WARNING EST-0026] Missing route to pin rebuffer33677/X in net net33375.
+[WARNING EST-0026] Missing route to pin rebuffer33679/X in net net33377.
+[WARNING EST-0026] Missing route to pin _254172_/S1 in net net34121.
+[WARNING EST-0026] Missing route to pin wire34583/X in net net34281.
+[WARNING EST-0026] Missing route to pin wire34597/X in net net34295.
+[WARNING EST-0026] Missing route to pin wire34599/A in net net34298.
+[WARNING EST-0026] Missing route to pin wire34600/X in net net34298.
+[WARNING EST-0026] Missing route to pin rebuffer35177/X in net net34875.
+[WARNING EST-0026] Missing route to pin rebuffer35178/X in net net34876.
+[WARNING EST-0026] Missing route to pin rebuffer35182/X in net net34880.
+[WARNING EST-0026] Missing route to pin _291224_/S in net net34888.
+[WARNING EST-0026] Missing route to pin rebuffer35299/X in net net34997.
+[WARNING EST-0026] Missing route to pin rebuffer35301/X in net net34999.
+[WARNING EST-0026] Missing route to pin rebuffer35309/X in net net35007.
+STUDENT_MINI_ECO_USEFUL_SKEW leaf=useful_skew_net_10 flops=1 cell=sky130_fd_sc_hd__clkbuf_1 setup=0.254->0.422 hold=0.705 q=6.110
+STUDENT_MINI_ECO_SKEWED_FLOPS 1
+STUDENT_MINI_ECO_STEP legalize
+[INFO DPL-0006] Core area: 13013911.37 um^2
+[INFO DPL-0007] Movable instances area: 1336618.17 um^2
+[INFO DPL-0008] Fixed instances area within core: 3337641.34 um^2
+[INFO DPL-0009] Utilization: 35.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 188862 cells
+[INFO DPL-0393]   height 101 row(s): 1 cells
+[INFO DPL-0393]   height 141 row(s): 16 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          8 |         2 |         6
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 1.45s
+Placement Analysis
+---------------------------------
+total displacement          8.2 u
+average displacement        0.0 u
+max displacement            5.5 u
+original HPWL         7928642.7 u
+legalized HPWL        7928647.8 u
+delta HPWL                    0 %
+
+STUDENT_MINI_ECO_STEP check_placement
+STUDENT_MINI_ECO_STEP drop_routes
+STUDENT_MINI_ECO_STEP global_route
+[WARNING EST-0026] Missing route to pin _345539_/X in net _045055_.
+[WARNING EST-0026] Missing route to pin _254009_/Y in net _081745_.
+[WARNING EST-0026] Missing route to pin _254066_/Y in net _081800_.
+[WARNING EST-0026] Missing route to pin _254282_/Y in net _082011_.
+[WARNING EST-0026] Missing route to pin _254324_/Y in net _082052_.
+[WARNING EST-0026] Missing route to pin _254473_/Y in net _082197_.
+[WARNING EST-0026] Missing route to pin _254678_/Y in net _082398_.
+[WARNING EST-0026] Missing route to pin _255060_/Y in net _082769_.
+[WARNING EST-0026] Missing route to pin _255062_/Y in net _082771_.
+[WARNING EST-0026] Missing route to pin wire31383/A in net _082772_.
+[WARNING EST-0026] Missing route to pin _291746_/A1 in net _106123_.
+[WARNING EST-0026] Missing route to pin _254219_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[23\].
+[WARNING EST-0026] Missing route to pin _253947_/Y in net core.g_clusters\[0\].cluster.g_sockets\[0\].socket.icache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.core_rsp_queue.data_in\[30\].
+[WARNING EST-0026] Missing route to pin wire33113/A in net net32812.
+[WARNING EST-0026] Missing route to pin _254172_/A3 in net net26421.
+[WARNING EST-0026] Missing route to pin _254172_/A1 in net net26422.
+[WARNING EST-0026] Missing route to pin _254219_/A2 in net net25863.
+[WARNING EST-0026] Missing route to pin wire31383/X in net net31081.
+[WARNING EST-0026] Missing route to pin _254172_/A2 in net net31126.
+[WARNING EST-0026] Missing route to pin _254172_/A0 in net net31127.
+[WARNING EST-0026] Missing route to pin _290148_/A in net net28312.
+[WARNING EST-0026] Missing route to pin _254064_/A1 in net net31252.
+[WARNING EST-0026] Missing route to pin place28112/X in net net27810.
+[WARNING EST-0026] Missing route to pin output1561/A in net net1561.
+[WARNING EST-0026] Missing route to pin input388/X in net net388.
+[WARNING EST-0026] Missing route to pin wire32265/X in net net31963.
+[WARNING EST-0026] Missing route to pin wire32266/X in net net31964.
+[WARNING EST-0026] Missing route to pin wire32622/X in net net32320.
+[WARNING EST-0026] Missing route to pin _254282_/A1 in net net32394.
+[WARNING EST-0026] Missing route to pin wire32736/X in net net32434.
+[WARNING EST-0026] Missing route to pin _290148_/B in net net33361.
+[WARNING EST-0026] Missing route to pin rebuffer33677/X in net net33375.
+[WARNING EST-0026] Missing route to pin rebuffer33679/X in net net33377.
+[WARNING EST-0026] Missing route to pin _254172_/S1 in net net34121.
+[WARNING EST-0026] Missing route to pin wire34583/X in net net34281.
+[WARNING EST-0026] Missing route to pin wire34597/X in net net34295.
+[WARNING EST-0026] Missing route to pin wire34599/A in net net34298.
+[WARNING EST-0026] Missing route to pin wire34600/X in net net34298.
+[WARNING EST-0026] Missing route to pin rebuffer35177/X in net net34875.
+[WARNING EST-0026] Missing route to pin rebuffer35178/X in net net34876.
+[WARNING EST-0026] Missing route to pin rebuffer35182/X in net net34880.
+[WARNING EST-0026] Missing route to pin _291224_/S in net net34888.
+[WARNING EST-0026] Missing route to pin rebuffer35299/X in net net34997.
+[WARNING EST-0026] Missing route to pin rebuffer35301/X in net net34999.
+[WARNING EST-0026] Missing route to pin rebuffer35309/X in net net35007.
+STUDENT_MINI_ECO_REPAIRED wns=-0.7344107752032568 tns=-28.35634740611371 hold=0.318635793435895
+STUDENT_MINI_ECO_CHANGES insts=3 dropped_routes=2
+STUDENT_MINI_ECO_MACRO_ROUTES_DROPPED 0
+STUDENT_MINI_ECO_COMPLETE
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/post_route_eco.tcl"
+	User time (seconds): 82.35
+	System time (seconds): 20.91
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2175980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3162504
+	Voluntary context switches: 1821597
+	Involuntary context switches: 313
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 392704
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

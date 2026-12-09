@@ -1,0 +1,844 @@
+{
+  "method": "Exact cycle-by-cycle RTL PC sampling of VexRiscv lastStagePc & lastStageIsFiring mapped to ELF symbols",
+  "baseline_A0": {
+    "p1": {
+      "total_profiled_cycles": 3569820,
+      "total_profiled_instructions": 1825370,
+      "functions": [
+        {
+          "name": "student_mini_execute",
+          "cycles": 1072302,
+          "cycle_pct": 30.04,
+          "instructions": 614064,
+          "inst_pct": 33.64,
+          "cpi": 1.746
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 611192,
+          "cycle_pct": 17.12,
+          "instructions": 463014,
+          "inst_pct": 25.37,
+          "cpi": 1.32
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 518870,
+          "cycle_pct": 14.53,
+          "instructions": 121479,
+          "inst_pct": 6.66,
+          "cpi": 4.271
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 477505,
+          "cycle_pct": 13.38,
+          "instructions": 112019,
+          "inst_pct": 6.14,
+          "cpi": 4.263
+        },
+        {
+          "name": "memset",
+          "cycles": 308130,
+          "cycle_pct": 8.63,
+          "instructions": 230870,
+          "inst_pct": 12.65,
+          "cpi": 1.335
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 118492,
+          "cycle_pct": 3.32,
+          "instructions": 52240,
+          "inst_pct": 2.86,
+          "cpi": 2.268
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 93821,
+          "cycle_pct": 2.63,
+          "instructions": 70853,
+          "inst_pct": 3.88,
+          "cpi": 1.324
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 89660,
+          "cycle_pct": 2.51,
+          "instructions": 38290,
+          "inst_pct": 2.1,
+          "cpi": 2.342
+        },
+        {
+          "name": "main",
+          "cycles": 75863,
+          "cycle_pct": 2.13,
+          "instructions": 31370,
+          "inst_pct": 1.72,
+          "cpi": 2.418
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 70261,
+          "cycle_pct": 1.97,
+          "instructions": 35078,
+          "inst_pct": 1.92,
+          "cpi": 2.003
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 64010,
+          "cycle_pct": 1.79,
+          "instructions": 26220,
+          "inst_pct": 1.44,
+          "cpi": 2.441
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 39635,
+          "cycle_pct": 1.11,
+          "instructions": 23254,
+          "inst_pct": 1.27,
+          "cpi": 1.704
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 26315,
+          "cycle_pct": 0.74,
+          "instructions": 5319,
+          "inst_pct": 0.29,
+          "cpi": 4.947
+        },
+        {
+          "name": "word",
+          "cycles": 3764,
+          "cycle_pct": 0.11,
+          "instructions": 1300,
+          "inst_pct": 0.07,
+          "cpi": 2.895
+        }
+      ]
+    },
+    "p2": {
+      "total_profiled_cycles": 4488168,
+      "total_profiled_instructions": 2376619,
+      "functions": [
+        {
+          "name": "student_mini_execute",
+          "cycles": 1581005,
+          "cycle_pct": 35.23,
+          "instructions": 958684,
+          "inst_pct": 40.34,
+          "cpi": 1.649
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 628415,
+          "cycle_pct": 14.0,
+          "instructions": 448584,
+          "inst_pct": 18.87,
+          "cpi": 1.401
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 492330,
+          "cycle_pct": 10.97,
+          "instructions": 115943,
+          "inst_pct": 4.88,
+          "cpi": 4.246
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 461999,
+          "cycle_pct": 10.29,
+          "instructions": 106999,
+          "inst_pct": 4.5,
+          "cpi": 4.318
+        },
+        {
+          "name": "memset",
+          "cycles": 380330,
+          "cycle_pct": 8.47,
+          "instructions": 280110,
+          "inst_pct": 11.79,
+          "cpi": 1.358
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 261682,
+          "cycle_pct": 5.83,
+          "instructions": 138733,
+          "inst_pct": 5.84,
+          "cpi": 1.886
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 177190,
+          "cycle_pct": 3.95,
+          "instructions": 87140,
+          "inst_pct": 3.67,
+          "cpi": 2.033
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 123652,
+          "cycle_pct": 2.76,
+          "instructions": 52670,
+          "inst_pct": 2.22,
+          "cpi": 2.348
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 87638,
+          "cycle_pct": 1.95,
+          "instructions": 65838,
+          "inst_pct": 2.77,
+          "cpi": 1.331
+        },
+        {
+          "name": "main",
+          "cycles": 68970,
+          "cycle_pct": 1.54,
+          "instructions": 26400,
+          "inst_pct": 1.11,
+          "cpi": 2.612
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 60689,
+          "cycle_pct": 1.35,
+          "instructions": 16416,
+          "inst_pct": 0.69,
+          "cpi": 3.697
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 59764,
+          "cycle_pct": 1.33,
+          "instructions": 31832,
+          "inst_pct": 1.34,
+          "cpi": 1.877
+        },
+        {
+          "name": "course_q22_requantize_int8",
+          "cycles": 45484,
+          "cycle_pct": 1.01,
+          "instructions": 18302,
+          "inst_pct": 0.77,
+          "cpi": 2.485
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 36774,
+          "cycle_pct": 0.82,
+          "instructions": 21683,
+          "inst_pct": 0.91,
+          "cpi": 1.696
+        },
+        {
+          "name": "course_silu_q11",
+          "cycles": 16009,
+          "cycle_pct": 0.36,
+          "instructions": 3425,
+          "inst_pct": 0.14,
+          "cpi": 4.674
+        },
+        {
+          "name": "__nesf2",
+          "cycles": 4490,
+          "cycle_pct": 0.1,
+          "instructions": 2560,
+          "inst_pct": 0.11,
+          "cpi": 1.754
+        },
+        {
+          "name": "word",
+          "cycles": 1747,
+          "cycle_pct": 0.04,
+          "instructions": 1300,
+          "inst_pct": 0.05,
+          "cpi": 1.344
+        }
+      ]
+    },
+    "p3": {
+      "total_profiled_cycles": 25277336,
+      "total_profiled_instructions": 11738403,
+      "functions": [
+        {
+          "name": "student_mini_execute",
+          "cycles": 6890395,
+          "cycle_pct": 27.26,
+          "instructions": 3781009,
+          "inst_pct": 32.21,
+          "cpi": 1.822
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 4759662,
+          "cycle_pct": 18.83,
+          "instructions": 2413973,
+          "inst_pct": 20.56,
+          "cpi": 1.972
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 3397804,
+          "cycle_pct": 13.44,
+          "instructions": 1400620,
+          "inst_pct": 11.93,
+          "cpi": 2.426
+        },
+        {
+          "name": "course_q22_requantize_int8",
+          "cycles": 2172433,
+          "cycle_pct": 8.59,
+          "instructions": 875962,
+          "inst_pct": 7.46,
+          "cpi": 2.48
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 1860260,
+          "cycle_pct": 7.36,
+          "instructions": 1026550,
+          "inst_pct": 8.75,
+          "cpi": 1.812
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 1659694,
+          "cycle_pct": 6.57,
+          "instructions": 417650,
+          "inst_pct": 3.56,
+          "cpi": 3.974
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 1601001,
+          "cycle_pct": 6.33,
+          "instructions": 386097,
+          "inst_pct": 3.29,
+          "cpi": 4.147
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 1091278,
+          "cycle_pct": 4.32,
+          "instructions": 563040,
+          "inst_pct": 4.8,
+          "cpi": 1.938
+        },
+        {
+          "name": "course_silu_q11",
+          "cycles": 734618,
+          "cycle_pct": 2.91,
+          "instructions": 162522,
+          "inst_pct": 1.38,
+          "cpi": 4.52
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 319748,
+          "cycle_pct": 1.26,
+          "instructions": 229567,
+          "inst_pct": 1.96,
+          "cpi": 1.393
+        },
+        {
+          "name": "__nesf2",
+          "cycles": 210480,
+          "cycle_pct": 0.83,
+          "instructions": 123840,
+          "inst_pct": 1.05,
+          "cpi": 1.7
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 172478,
+          "cycle_pct": 0.68,
+          "instructions": 102264,
+          "inst_pct": 0.87,
+          "cpi": 1.687
+        },
+        {
+          "name": "memset",
+          "cycles": 152586,
+          "cycle_pct": 0.6,
+          "instructions": 113270,
+          "inst_pct": 0.96,
+          "cpi": 1.347
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 125533,
+          "cycle_pct": 0.5,
+          "instructions": 77873,
+          "inst_pct": 0.66,
+          "cpi": 1.612
+        },
+        {
+          "name": "main",
+          "cycles": 113458,
+          "cycle_pct": 0.45,
+          "instructions": 60080,
+          "inst_pct": 0.51,
+          "cpi": 1.888
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 14184,
+          "cycle_pct": 0.06,
+          "instructions": 2786,
+          "inst_pct": 0.02,
+          "cpi": 5.091
+        },
+        {
+          "name": "word",
+          "cycles": 1724,
+          "cycle_pct": 0.01,
+          "instructions": 1300,
+          "inst_pct": 0.01,
+          "cpi": 1.326
+        }
+      ]
+    }
+  },
+  "candidate_A4": {
+    "p1": {
+      "total_profiled_cycles": 3547991,
+      "total_profiled_instructions": 1825700,
+      "functions": [
+        {
+          "name": "student_mini_execute_baseline",
+          "cycles": 1056334,
+          "cycle_pct": 29.77,
+          "instructions": 614064,
+          "inst_pct": 33.63,
+          "cpi": 1.72
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 613410,
+          "cycle_pct": 17.29,
+          "instructions": 463014,
+          "inst_pct": 25.36,
+          "cpi": 1.325
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 510101,
+          "cycle_pct": 14.38,
+          "instructions": 121479,
+          "inst_pct": 6.65,
+          "cpi": 4.199
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 480009,
+          "cycle_pct": 13.53,
+          "instructions": 112019,
+          "inst_pct": 6.14,
+          "cpi": 4.285
+        },
+        {
+          "name": "memset",
+          "cycles": 308130,
+          "cycle_pct": 8.68,
+          "instructions": 230870,
+          "inst_pct": 12.65,
+          "cpi": 1.335
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 114098,
+          "cycle_pct": 3.22,
+          "instructions": 52240,
+          "inst_pct": 2.86,
+          "cpi": 2.184
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 93794,
+          "cycle_pct": 2.64,
+          "instructions": 70853,
+          "inst_pct": 3.88,
+          "cpi": 1.324
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 89660,
+          "cycle_pct": 2.53,
+          "instructions": 38290,
+          "inst_pct": 2.1,
+          "cpi": 2.342
+        },
+        {
+          "name": "main",
+          "cycles": 79333,
+          "cycle_pct": 2.24,
+          "instructions": 31700,
+          "inst_pct": 1.74,
+          "cpi": 2.503
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 67858,
+          "cycle_pct": 1.91,
+          "instructions": 26220,
+          "inst_pct": 1.44,
+          "cpi": 2.588
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 67325,
+          "cycle_pct": 1.9,
+          "instructions": 35078,
+          "inst_pct": 1.92,
+          "cpi": 1.919
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 39635,
+          "cycle_pct": 1.12,
+          "instructions": 23254,
+          "inst_pct": 1.27,
+          "cpi": 1.704
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 22466,
+          "cycle_pct": 0.63,
+          "instructions": 5319,
+          "inst_pct": 0.29,
+          "cpi": 4.224
+        },
+        {
+          "name": "word",
+          "cycles": 3860,
+          "cycle_pct": 0.11,
+          "instructions": 1300,
+          "inst_pct": 0.07,
+          "cpi": 2.969
+        },
+        {
+          "name": "exec_p3_body",
+          "cycles": 1978,
+          "cycle_pct": 0.06,
+          "instructions": 0,
+          "inst_pct": 0.0,
+          "cpi": null
+        }
+      ]
+    },
+    "p2": {
+      "total_profiled_cycles": 4048431,
+      "total_profiled_instructions": 2197033,
+      "functions": [
+        {
+          "name": "student_mini_execute_baseline",
+          "cycles": 1423403,
+          "cycle_pct": 35.16,
+          "instructions": 881114,
+          "inst_pct": 40.1,
+          "cpi": 1.615
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 535991,
+          "cycle_pct": 13.24,
+          "instructions": 402124,
+          "inst_pct": 18.3,
+          "cpi": 1.333
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 451303,
+          "cycle_pct": 11.15,
+          "instructions": 107463,
+          "inst_pct": 4.89,
+          "cpi": 4.2
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 428773,
+          "cycle_pct": 10.59,
+          "instructions": 99159,
+          "inst_pct": 4.51,
+          "cpi": 4.324
+        },
+        {
+          "name": "memset",
+          "cycles": 380546,
+          "cycle_pct": 9.4,
+          "instructions": 280110,
+          "inst_pct": 12.75,
+          "cpi": 1.359
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 185664,
+          "cycle_pct": 4.59,
+          "instructions": 109633,
+          "inst_pct": 4.99,
+          "cpi": 1.694
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 139638,
+          "cycle_pct": 3.45,
+          "instructions": 66500,
+          "inst_pct": 3.03,
+          "cpi": 2.1
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 104328,
+          "cycle_pct": 2.58,
+          "instructions": 41630,
+          "inst_pct": 1.89,
+          "cpi": 2.506
+        },
+        {
+          "name": "exec_p3_body",
+          "cycles": 92366,
+          "cycle_pct": 2.28,
+          "instructions": 52240,
+          "inst_pct": 2.38,
+          "cpi": 1.768
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 80799,
+          "cycle_pct": 2.0,
+          "instructions": 60878,
+          "inst_pct": 2.77,
+          "cpi": 1.327
+        },
+        {
+          "name": "main",
+          "cycles": 76471,
+          "cycle_pct": 1.89,
+          "instructions": 26770,
+          "inst_pct": 1.22,
+          "cpi": 2.857
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 54172,
+          "cycle_pct": 1.34,
+          "instructions": 16416,
+          "inst_pct": 0.75,
+          "cpi": 3.3
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 54048,
+          "cycle_pct": 1.34,
+          "instructions": 29592,
+          "inst_pct": 1.35,
+          "cpi": 1.826
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 34034,
+          "cycle_pct": 0.84,
+          "instructions": 20004,
+          "inst_pct": 0.91,
+          "cpi": 1.701
+        },
+        {
+          "name": "exec_p3_entry",
+          "cycles": 4865,
+          "cycle_pct": 0.12,
+          "instructions": 1940,
+          "inst_pct": 0.09,
+          "cpi": 2.508
+        },
+        {
+          "name": "word",
+          "cycles": 1734,
+          "cycle_pct": 0.04,
+          "instructions": 1300,
+          "inst_pct": 0.06,
+          "cpi": 1.334
+        },
+        {
+          "name": "__nesf2",
+          "cycles": 296,
+          "cycle_pct": 0.01,
+          "instructions": 160,
+          "inst_pct": 0.01,
+          "cpi": 1.85
+        }
+      ]
+    },
+    "p3": {
+      "total_profiled_cycles": 5003195,
+      "total_profiled_instructions": 2986112,
+      "functions": [
+        {
+          "name": "exec_p3_body",
+          "cycles": 3893233,
+          "cycle_pct": 77.81,
+          "instructions": 2367931,
+          "inst_pct": 79.3,
+          "cpi": 1.644
+        },
+        {
+          "name": "__mulsf3",
+          "cycles": 231418,
+          "cycle_pct": 4.63,
+          "instructions": 151500,
+          "inst_pct": 5.07,
+          "cpi": 1.528
+        },
+        {
+          "name": "student_mini_execute_baseline",
+          "cycles": 164601,
+          "cycle_pct": 3.29,
+          "instructions": 110829,
+          "inst_pct": 3.71,
+          "cpi": 1.485
+        },
+        {
+          "name": "memset",
+          "cycles": 159810,
+          "cycle_pct": 3.19,
+          "instructions": 113270,
+          "inst_pct": 3.79,
+          "cpi": 1.411
+        },
+        {
+          "name": "exec_p3_entry",
+          "cycles": 138618,
+          "cycle_pct": 2.77,
+          "instructions": 57810,
+          "inst_pct": 1.94,
+          "cpi": 2.398
+        },
+        {
+          "name": "main",
+          "cycles": 136913,
+          "cycle_pct": 2.74,
+          "instructions": 61370,
+          "inst_pct": 2.06,
+          "cpi": 2.231
+        },
+        {
+          "name": "__gtsf2",
+          "cycles": 65240,
+          "cycle_pct": 1.3,
+          "instructions": 35830,
+          "inst_pct": 1.2,
+          "cpi": 1.821
+        },
+        {
+          "name": "__ltsf2",
+          "cycles": 62040,
+          "cycle_pct": 1.24,
+          "instructions": 33120,
+          "inst_pct": 1.11,
+          "cpi": 1.873
+        },
+        {
+          "name": "__udivdi3",
+          "cycles": 47621,
+          "cycle_pct": 0.95,
+          "instructions": 10610,
+          "inst_pct": 0.36,
+          "cpi": 4.488
+        },
+        {
+          "name": "__umoddi3",
+          "cycles": 45294,
+          "cycle_pct": 0.91,
+          "instructions": 9777,
+          "inst_pct": 0.33,
+          "cpi": 4.633
+        },
+        {
+          "name": "course_int32_scale_to_q5_11",
+          "cycles": 22280,
+          "cycle_pct": 0.45,
+          "instructions": 14510,
+          "inst_pct": 0.49,
+          "cpi": 1.535
+        },
+        {
+          "name": "__nesf2",
+          "cycles": 13620,
+          "cycle_pct": 0.27,
+          "instructions": 7740,
+          "inst_pct": 0.26,
+          "cpi": 1.76
+        },
+        {
+          "name": "course_exp_neg_q15",
+          "cycles": 8503,
+          "cycle_pct": 0.17,
+          "instructions": 2786,
+          "inst_pct": 0.09,
+          "cpi": 3.052
+        },
+        {
+          "name": "__floatsisf",
+          "cycles": 6582,
+          "cycle_pct": 0.13,
+          "instructions": 4960,
+          "inst_pct": 0.17,
+          "cpi": 1.327
+        },
+        {
+          "name": "__clzsi2",
+          "cycles": 4375,
+          "cycle_pct": 0.09,
+          "instructions": 2466,
+          "inst_pct": 0.08,
+          "cpi": 1.774
+        },
+        {
+          "name": "course_bf16_rne_bits",
+          "cycles": 2727,
+          "cycle_pct": 0.05,
+          "instructions": 1603,
+          "inst_pct": 0.05,
+          "cpi": 1.701
+        },
+        {
+          "name": "word",
+          "cycles": 320,
+          "cycle_pct": 0.01,
+          "instructions": 0,
+          "inst_pct": 0.0,
+          "cpi": null
+        }
+      ]
+    }
+  },
+  "core_nano_13sessions": {
+    "session_count": 13,
+    "token_mismatches": 0,
+    "baseline_total_cycles": 93975170,
+    "candidate_total_cycles": 79938236,
+    "speedup_total": 1.1756,
+    "sqrt5_wall_clock_5runs": {
+      "baseline_seconds": [
+        5.140928,
+        6.116399,
+        5.030676,
+        5.272999,
+        6.015385
+      ],
+      "baseline_median_s": 5.273,
+      "candidate_seconds": [
+        4.644167,
+        6.981838,
+        5.224397,
+        5.374882,
+        4.694633
+      ],
+      "candidate_median_s": 5.2244
+    }
+  }
+}

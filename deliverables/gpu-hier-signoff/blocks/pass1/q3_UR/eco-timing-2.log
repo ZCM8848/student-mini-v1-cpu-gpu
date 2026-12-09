@@ -1,0 +1,66 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+STUDENT_MINI_ECO_CHIP_IO inputs=0 outputs=0 feedthroughs=0
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation vortex_physical_top_q3 (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 442698 rc segments
+[INFO RCX-0439] Coupling Cap extraction vortex_physical_top_q3 ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 12% of 1042784 wires extracted
+[INFO RCX-0442] 26% of 1042784 wires extracted
+[INFO RCX-0442] 40% of 1042784 wires extracted
+[INFO RCX-0442] 50% of 1042784 wires extracted
+[INFO RCX-0442] 58% of 1042784 wires extracted
+[INFO RCX-0442] 63% of 1042784 wires extracted
+[INFO RCX-0442] 73% of 1042784 wires extracted
+[INFO RCX-0442] 78% of 1042784 wires extracted
+[INFO RCX-0442] 84% of 1042784 wires extracted
+[INFO RCX-0442] 90% of 1042784 wires extracted
+[INFO RCX-0442] 95% of 1042784 wires extracted
+[INFO RCX-0442] 100% of 1042784 wires extracted
+[INFO RCX-0045] Extract 101887 nets, 543942 rsegs, 543942 caps, 768384 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0443] 101887 nets finished
+STUDENT_MINI_RCX_TIMING wns=-0.5476694808230617 tns=-53.57497708222056 hold=0.31143843940829996
+STUDENT_MINI_RCX_R2R wns=1.025847
+max_delay/setup group core_clock
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[244]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.31   12.86   -0.55 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[253]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.32   12.85   -0.53 (VIOLATED)
+part__138516_ (output)                  9.21    9.73   -0.52 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][253]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.33   12.82   -0.48 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][253]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.33   12.82   -0.48 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][253]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.33   12.82   -0.48 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[252]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.33   12.80   -0.48 (VIOLATED)
+part__138498_ (output)                  9.42    9.88   -0.46 (VIOLATED)
+part__138508_ (output)                  9.35    9.81   -0.46 (VIOLATED)
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_lsu_scheduler[0].lsu_scheduler.mem_scheduler.g_req_queue_rw.req_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[245]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)   12.32   12.78   -0.46 (VIOLATED)
+
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/post_route_timing.tcl"
+	User time (seconds): 74.38
+	System time (seconds): 20.65
+	Percent of CPU this job got: 167%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1151380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 726365
+	Voluntary context switches: 1751702
+	Involuntary context switches: 6147
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 236088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

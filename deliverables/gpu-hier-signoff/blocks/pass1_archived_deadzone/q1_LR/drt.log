@@ -1,0 +1,1614 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     445
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   vortex_physical_top_q1
+Die area:                 ( 0 0 ) ( 3628480 3628480 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     258424
+Number of terminals:      5517
+Number of snets:          2
+Number of nets:           113446
+
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__000006_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001235_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001236_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001237_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001239_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001242_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001281_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001284_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001285_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001296_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001366_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001367_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001368_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001369_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001370_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001374_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001376_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001377_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001379_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__001380_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002046_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002247_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002248_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002249_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002627_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002628_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__002751_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003019_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003020_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003021_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003109_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003119_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003120_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003121_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__003127_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004187_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004188_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004189_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004377_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004378_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004463_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004624_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__004705_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__005140_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__005243_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__005244_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__005245_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__005929_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__006432_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__006433_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__006912_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__006913_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__006995_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__007708_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__007709_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__007710_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__008481_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__008716_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__008717_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__008718_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009244_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009245_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009251_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009335_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009518_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009519_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009602_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009604_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009606_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__009607_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__013626_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__013676_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__013735_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__014922_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__015883_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__017935_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__017936_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018293_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018294_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018452_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018453_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018717_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__018718_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__019991_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__019992_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__020409_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__020410_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__020411_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__020470_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__020471_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__021098_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__021179_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__021917_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__023771_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__023980_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__026582_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__026680_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__026968_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__027802_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__027803_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__028512_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__028781_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029070_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029071_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029072_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029081_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029094_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029095_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029097_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029098_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029099_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029118_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029119_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029120_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029121_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029150_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029151_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029152_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029154_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029155_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029172_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029173_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029174_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029175_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029427_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029428_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029429_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__029693_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__031473_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__033681_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__037209_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__039364_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__039516_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__039701_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__039978_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__040176_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__040190_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041269_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041270_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041273_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041274_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041275_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041276_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041277_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041281_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041285_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041293_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041312_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041328_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041333_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041335_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041337_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041340_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041342_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041343_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041345_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041348_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041350_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041354_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041355_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041356_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041361_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041363_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041365_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041399_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041401_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041405_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041406_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041407_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041408_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041409_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041410_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041412_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041413_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041416_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041418_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041455_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041478_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041485_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041488_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041489_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041492_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041497_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041506_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041730_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041731_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041734_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041735_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041737_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041739_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041740_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041742_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__041748_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__042833_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__042844_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043606_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043610_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043617_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043621_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043625_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043627_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043628_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043681_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043686_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043695_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043697_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043698_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043706_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043745_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043751_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043753_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043754_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043756_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043768_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043769_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043770_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043771_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043776_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043824_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043825_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043827_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043828_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043829_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043830_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043834_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043835_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043836_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043837_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043838_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043840_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043841_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043842_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043843_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043845_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043846_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043847_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043848_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043849_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043894_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043895_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043897_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043899_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043900_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043901_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043903_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043904_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043905_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043907_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043909_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043911_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043912_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043913_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043914_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043915_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043916_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043918_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043977_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__043999_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044010_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044036_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044037_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044038_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044039_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044041_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044045_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044046_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044047_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044049_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044050_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044051_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044052_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044053_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044054_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044057_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044069_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044070_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044073_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044079_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__044119_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047675_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047678_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047681_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047683_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047687_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047690_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047692_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047694_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047701_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047704_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047711_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047712_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047714_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047716_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047717_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047718_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047728_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__047735_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__053838_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__053839_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__053934_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__053966_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__053969_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054073_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054086_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054090_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054096_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054247_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054264_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__054278_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__055928_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__055931_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__055985_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__057829_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__057830_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__057923_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__058995_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__059003_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__059008_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__059356_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__060876_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__060877_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__062132_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__063100_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__064315_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__066147_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__066809_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__066810_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__066811_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__068458_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__071745_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__071746_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__079998_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__080001_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__080006_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__080190_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__080273_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083812_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083822_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083825_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083828_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083834_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083840_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083851_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083863_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083868_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083877_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083881_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083885_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083888_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083894_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083920_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083928_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083931_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083939_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083948_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083950_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083963_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083971_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083972_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083977_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083980_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__083984_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084028_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084033_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084035_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084038_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084041_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084044_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084047_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084049_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084053_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084060_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084114_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084128_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084140_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084142_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084145_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084146_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084149_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084151_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084153_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084155_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084162_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084164_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084166_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084168_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084173_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084175_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084177_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084178_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084179_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084182_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084186_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084191_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084192_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084197_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084200_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084201_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084222_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084230_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084235_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084238_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084243_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084244_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084248_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084250_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084252_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084253_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084256_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084257_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084260_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084262_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084266_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084269_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084270_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084272_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084280_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084281_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084285_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084286_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084291_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084299_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084300_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084306_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084312_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084320_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084322_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084325_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084354_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084365_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084373_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084375_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084376_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084396_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084401_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084404_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084405_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084415_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084417_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084420_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084421_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084422_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084429_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084431_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084438_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084451_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084456_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084461_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084485_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084495_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084502_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084507_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084509_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084516_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084526_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084533_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084535_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084538_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084562_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084569_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084571_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084576_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084580_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084589_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084595_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084597_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084601_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084605_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084609_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084611_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084612_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084614_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084649_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084650_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084658_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084702_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084704_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084707_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084714_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084716_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084717_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084720_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084723_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__084744_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__086733_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__086751_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__086922_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087010_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087011_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087019_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087277_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087283_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087339_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__087417_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096669_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096670_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096671_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096831_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096862_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096879_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__096902_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097669_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097697_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097702_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097711_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097715_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097722_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097724_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097728_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097735_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097737_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097741_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097748_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097757_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097759_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097761_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097763_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097768_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097774_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__097781_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__100406_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__100496_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__100553_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__100559_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101291_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101315_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101321_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101326_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101345_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101357_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101375_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101387_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101388_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101389_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101401_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101435_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101441_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101465_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101473_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101489_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101495_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101579_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101585_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101591_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101597_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101609_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101617_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101639_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101645_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101651_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101663_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101669_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101675_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101681_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101689_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101711_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101717_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101723_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101729_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101741_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101747_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101753_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101777_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101789_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101801_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101813_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101814_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101816_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101819_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101849_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101861_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101867_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101873_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101879_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101885_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101891_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101897_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101905_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101917_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101921_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101927_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101933_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101934_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101939_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101945_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__101951_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102013_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102014_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102016_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102017_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102018_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102028_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102030_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102064_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102077_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__102201_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109400_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109401_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109402_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109403_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109404_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109405_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109406_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109407_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109408_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109409_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109415_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109420_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109421_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109423_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109427_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109430_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109433_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109437_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109440_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109442_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109443_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109445_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109447_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109450_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109452_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109453_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109457_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109461_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109464_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109466_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109467_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109471_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109472_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109474_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109475_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109476_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109479_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109481_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109482_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109485_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109488_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109491_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109492_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109496_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109498_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109499_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109502_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109506_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109508_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109509_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109511_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109512_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109515_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109518_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109521_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109720_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109721_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109724_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109731_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109732_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109733_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109757_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__109760_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159361_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159362_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159366_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159368_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159513_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159666_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159808_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159809_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159815_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__159817_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__161308_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__166888_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167151_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167162_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167185_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167186_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167187_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167188_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167195_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167209_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167213_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167216_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167244_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167250_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167251_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167285_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167296_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167305_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167314_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167318_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167319_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167323_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167325_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167329_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167331_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167336_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167338_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167341_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167342_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167344_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167346_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167347_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167350_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__167353_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__177891_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__178097_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__178098_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__178099_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179418_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179421_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179424_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179426_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179428_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179430_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179433_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179435_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179437_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179441_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179444_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179447_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179449_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179451_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179453_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179474_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179493_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179495_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179498_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179501_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179505_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179509_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179511_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179514_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179516_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179518_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__179524_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180436_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180463_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180473_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180476_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180493_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180504_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180513_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180520_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180527_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180535_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180544_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180552_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180560_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180568_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180577_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180583_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180591_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180598_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180605_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180612_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180621_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180625_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180631_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180637_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180639_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180640_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__180641_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__185428_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__185434_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__185628_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__186285_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__186419_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__188684_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__188692_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__188735_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__197359_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__197462_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198508_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198540_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198611_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198614_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198615_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198620_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198665_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198667_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__198939_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199071_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199072_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199327_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199328_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199329_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199333_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199334_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199655_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__199715_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200241_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200242_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200317_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200318_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200319_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200342_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200347_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200348_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200374_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200378_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200384_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200392_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200394_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200418_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200462_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200565_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200566_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200567_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200652_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200871_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200894_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200904_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200914_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__200935_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201201_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201306_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201321_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201620_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201825_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201965_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201983_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201984_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201987_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201992_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__201994_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202008_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202018_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202019_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202034_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202039_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202040_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202348_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202629_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202634_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202721_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202779_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202856_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202857_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202972_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__202980_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203066_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203069_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203070_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203181_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203182_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203188_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203190_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203236_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203301_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203386_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203387_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203396_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203407_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203456_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203457_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203536_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203571_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203572_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203795_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203818_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203819_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203820_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203821_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203826_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203827_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203853_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__203854_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204104_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204128_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204142_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204193_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204200_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204206_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204213_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204279_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204286_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204309_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204311_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204371_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204378_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204480_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204481_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204485_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204495_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204496_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204548_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204567_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204683_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204728_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204729_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204740_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204817_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204818_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204820_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204821_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204823_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204824_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204830_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204831_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204837_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204838_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204842_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204843_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204855_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204858_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204934_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204936_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204943_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204945_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__204987_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205094_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205095_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205102_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205105_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205206_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205209_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205210_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205228_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205231_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205263_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205264_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205311_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205385_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205463_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205467_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205474_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205478_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205480_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205481_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205484_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205497_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205517_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205533_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205567_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205580_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205779_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205825_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205915_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205916_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205950_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__205985_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__206697_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__206702_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__206704_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__207079_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__207352_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__207400_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208546_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208547_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208552_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208553_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208644_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__208711_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__209468_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__209567_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__209713_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__209793_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210106_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210280_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210292_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210406_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210696_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210711_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__210912_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211120_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211202_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211203_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211208_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211340_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211359_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211395_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211786_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__211826_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__212154_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__212157_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part__212356_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_0_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_24_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_27_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_28_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_30_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_32_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_34_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_38_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_39_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_46_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_47_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_48_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_49_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_58_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_62_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_67_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_71_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_73_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_74_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_77_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_78_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_82_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_86_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__req_data_88_.
+[WARNING DRT-0422] No routing tracks pass through the center of Term part_core_g_clusters_0__cluster_g_sockets_0__socket_dcache_arb_core_bus_if_0__rsp_data_10_.
+[WARNING DRT-0422] message limit (1000) reached. This message will no longer print.
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+[INFO DRT-0164] Number of unique instances = 387.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 4979982.
+[INFO DRT-0033] mcon shape region query size = 3362630.
+[INFO DRT-0033] met1 shape region query size = 1178625.
+[INFO DRT-0033] via shape region query size = 715515.
+[INFO DRT-0033] met2 shape region query size = 431008.
+[INFO DRT-0033] via2 shape region query size = 572412.
+[INFO DRT-0033] met3 shape region query size = 434805.
+[INFO DRT-0033] via3 shape region query size = 572412.
+[INFO DRT-0033] met4 shape region query size = 180555.
+[INFO DRT-0033] via4 shape region query size = 30881.
+[INFO DRT-0033] met5 shape region query size = 31411.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0078]   Complete 3427 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 385 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0082]   Complete 80000 groups.
+[INFO DRT-0084]   Complete 85579 groups.
+#scanned instances     = 258424
+#unique  instances     = 387
+#stdCellGenAp          = 13477
+#stdCellValidPlanarAp  = 204
+#stdCellValidViaAp     = 9226
+#stdCellPinNoAp        = 12
+#stdCellPinCnt         = 370337
+#instTermValidViaApCnt = 0
+#macroGenAp            = 1158
+#macroValidPlanarAp    = 488
+#macroValidViaAp       = 60
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:16:47, elapsed time = 00:01:08, memory = 2002.65 (MB), peak = 2112.76 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+[INFO DRT-0156] guideIn read 1000000 guides.
+
+[INFO DRT-0157] Number of guides:     1053031
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 525 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 525 STEP 6900 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0026]   Complete 700000 origin guides.
+[INFO DRT-0026]   Complete 800000 origin guides.
+[INFO DRT-0026]   Complete 900000 origin guides.
+[INFO DRT-0027]   Complete 1000000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+  complete 100000 nets.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0029]   Complete 100000 nets (guide).
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 319123.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 316395.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 176842.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 21005.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 8038.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:04, elapsed time = 00:00:01, memory = 2377.21 (MB), peak = 2370.80 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 504003 vertical wires in 11 frboxes and 337400 horizontal wires in 11 frboxes.
+[INFO DRT-0186] Done with 45777 vertical wires in 11 frboxes and 96831 horizontal wires in 11 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:01:26, elapsed time = 00:00:22, memory = 2879.59 (MB), peak = 4385.59 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 3176.29 (MB), peak = 4385.59 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 18802 violations.
+    elapsed time = 00:00:48, memory = 3342.99 (MB).
+    Completing 20% with 26970 violations.
+    elapsed time = 00:01:17, memory = 3261.88 (MB).
+    Completing 30% with 35969 violations.
+    elapsed time = 00:01:54, memory = 3516.70 (MB).
+    Completing 40% with 50830 violations.
+    elapsed time = 00:02:33, memory = 3482.07 (MB).
+    Completing 50% with 54372 violations.
+    elapsed time = 00:02:55, memory = 3120.64 (MB).
+    Completing 60% with 69755 violations.
+    elapsed time = 00:03:49, memory = 3435.03 (MB).
+    Completing 70% with 75644 violations.
+    elapsed time = 00:04:18, memory = 3326.01 (MB).
+    Completing 80% with 82845 violations.
+    elapsed time = 00:04:53, memory = 3693.88 (MB).
+    Completing 90% with 95192 violations.
+    elapsed time = 00:05:37, memory = 3595.00 (MB).
+    Completing 100% with 97905 violations.
+    elapsed time = 00:05:58, memory = 3267.29 (MB).
+[INFO DRT-0199]   Number of violations = 111500.
+Viol/Layer         li1   mcon   met1    via   met2   via2   met3   via3   met4
+Cut Spacing          0    127      0     22      0      0      0      1      0
+Metal Spacing        0      0  19914      0   3564      0   2112      0    469
+Min Hole             0      0     56      0     43      0      0      0      0
+Recheck             98      0   8412      0   4095      0    797      0    193
+Short                0     11  58299    159   9098     69   3719      3    239
+[INFO DRT-0267] cpu time = 00:56:03, elapsed time = 00:06:01, memory = 3640.78 (MB), peak = 4385.59 (MB)
+Total wire length = 11006308 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5004260 um.
+Total wire length on LAYER met2 = 4164502 um.
+Total wire length on LAYER met3 = 1362592 um.
+Total wire length on LAYER met4 = 474952 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 927366.
+Up-via summary (total 927366):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377410
+           met1    504169
+           met2     32942
+           met3     12845
+           met4         0
+-------------------------
+               927366
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 100967 violations.
+    elapsed time = 00:00:54, memory = 3329.13 (MB).
+    Completing 20% with 97099 violations.
+    elapsed time = 00:01:23, memory = 3132.68 (MB).
+    Completing 30% with 91514 violations.
+    elapsed time = 00:02:03, memory = 3413.78 (MB).
+    Completing 40% with 84147 violations.
+    elapsed time = 00:02:45, memory = 3403.32 (MB).
+    Completing 50% with 82208 violations.
+    elapsed time = 00:03:08, memory = 2997.80 (MB).
+    Completing 60% with 72475 violations.
+    elapsed time = 00:03:53, memory = 3281.19 (MB).
+    Completing 70% with 68793 violations.
+    elapsed time = 00:04:19, memory = 3062.82 (MB).
+    Completing 80% with 62854 violations.
+    elapsed time = 00:04:50, memory = 3415.36 (MB).
+    Completing 90% with 55652 violations.
+    elapsed time = 00:05:25, memory = 3410.41 (MB).
+    Completing 100% with 53636 violations.
+    elapsed time = 00:05:43, memory = 3022.75 (MB).
+[INFO DRT-0199]   Number of violations = 53636.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing         50      0      3      0      0      0
+Metal Spacing        0  10847      0   1159   1603    126
+Min Hole             0      5      0      2      0      0
+Recheck              0      1      0      2      0      0
+Short                0  35442      3   3666    652     75
+[INFO DRT-0267] cpu time = 00:52:23, elapsed time = 00:05:45, memory = 3466.66 (MB), peak = 4385.59 (MB)
+Total wire length = 10965996 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4983765 um.
+Total wire length on LAYER met2 = 4149403 um.
+Total wire length on LAYER met3 = 1359725 um.
+Total wire length on LAYER met4 = 473102 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 920081.
+Up-via summary (total 920081):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377353
+           met1    495716
+           met2     34392
+           met3     12620
+           met4         0
+-------------------------
+               920081
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 52504 violations.
+    elapsed time = 00:00:42, memory = 3260.95 (MB).
+    Completing 20% with 52262 violations.
+    elapsed time = 00:01:03, memory = 3072.78 (MB).
+    Completing 30% with 51636 violations.
+    elapsed time = 00:01:34, memory = 3498.00 (MB).
+    Completing 40% with 50517 violations.
+    elapsed time = 00:02:11, memory = 3343.48 (MB).
+    Completing 50% with 50414 violations.
+    elapsed time = 00:02:32, memory = 3079.37 (MB).
+    Completing 60% with 49618 violations.
+    elapsed time = 00:03:13, memory = 3237.60 (MB).
+    Completing 70% with 48862 violations.
+    elapsed time = 00:03:42, memory = 3134.89 (MB).
+    Completing 80% with 47977 violations.
+    elapsed time = 00:04:12, memory = 3392.24 (MB).
+    Completing 90% with 47022 violations.
+    elapsed time = 00:04:48, memory = 3311.08 (MB).
+    Completing 100% with 46742 violations.
+    elapsed time = 00:05:10, memory = 3073.93 (MB).
+[INFO DRT-0199]   Number of violations = 46742.
+Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+Cut Spacing         50      0      1      0      1      0      0
+Metal Spacing        0   9445      0    956      0   1567    115
+Min Hole             0      9      0      2      0      0      0
+NS Metal             0      1      0      0      0      0      0
+Recheck              0      0      0      1      0      0      0
+Short                0  30792      1   3223      0    503     75
+[INFO DRT-0267] cpu time = 00:45:17, elapsed time = 00:05:13, memory = 3471.73 (MB), peak = 4385.59 (MB)
+Total wire length = 10950097 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4976872 um.
+Total wire length on LAYER met2 = 4144715 um.
+Total wire length on LAYER met3 = 1356821 um.
+Total wire length on LAYER met4 = 471688 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 915433.
+Up-via summary (total 915433):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377387
+           met1    491984
+           met2     33633
+           met3     12429
+           met4         0
+-------------------------
+               915433
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 38863 violations.
+    elapsed time = 00:01:11, memory = 3478.64 (MB).
+    Completing 20% with 35797 violations.
+    elapsed time = 00:02:05, memory = 3065.62 (MB).
+    Completing 30% with 31858 violations.
+    elapsed time = 00:02:49, memory = 3603.97 (MB).
+    Completing 40% with 25923 violations.
+    elapsed time = 00:03:43, memory = 3234.63 (MB).
+    Completing 50% with 24415 violations.
+    elapsed time = 00:04:09, memory = 3070.60 (MB).
+    Completing 60% with 17111 violations.
+    elapsed time = 00:05:14, memory = 3285.04 (MB).
+    Completing 70% with 15008 violations.
+    elapsed time = 00:05:38, memory = 3103.36 (MB).
+    Completing 80% with 11855 violations.
+    elapsed time = 00:06:17, memory = 3594.54 (MB).
+    Completing 90% with 6108 violations.
+    elapsed time = 00:07:06, memory = 3016.27 (MB).
+    Completing 100% with 4903 violations.
+    elapsed time = 00:07:33, memory = 3047.94 (MB).
+[INFO DRT-0199]   Number of violations = 4908.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing          6      0     15      0      0      0
+Metal Spacing        0   1059      0    438    132      3
+Min Hole             0      1      0      0      0      0
+Recheck              0      3      0      2      0      0
+Short                0   2526      2    658     61      2
+[INFO DRT-0267] cpu time = 00:40:39, elapsed time = 00:07:34, memory = 3195.45 (MB), peak = 4385.59 (MB)
+Total wire length = 10950608 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4876231 um.
+Total wire length on LAYER met2 = 4144353 um.
+Total wire length on LAYER met3 = 1451206 um.
+Total wire length on LAYER met4 = 478816 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943292.
+Up-via summary (total 943292):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377411
+           met1    504023
+           met2     48531
+           met3     13327
+           met4         0
+-------------------------
+               943292
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 3874 violations.
+    elapsed time = 00:00:13, memory = 3075.50 (MB).
+    Completing 20% with 3595 violations.
+    elapsed time = 00:00:21, memory = 3071.74 (MB).
+    Completing 30% with 3202 violations.
+    elapsed time = 00:00:29, memory = 3091.94 (MB).
+    Completing 40% with 2627 violations.
+    elapsed time = 00:00:55, memory = 3058.74 (MB).
+    Completing 50% with 2498 violations.
+    elapsed time = 00:01:00, memory = 3045.55 (MB).
+    Completing 60% with 1880 violations.
+    elapsed time = 00:01:11, memory = 3057.01 (MB).
+    Completing 70% with 1707 violations.
+    elapsed time = 00:01:18, memory = 3043.04 (MB).
+    Completing 80% with 1271 violations.
+    elapsed time = 00:01:37, memory = 3024.21 (MB).
+    Completing 90% with 789 violations.
+    elapsed time = 00:02:01, memory = 3033.82 (MB).
+    Completing 100% with 691 violations.
+    elapsed time = 00:02:06, memory = 3041.88 (MB).
+[INFO DRT-0199]   Number of violations = 691.
+Viol/Layer        met1   met2   met3
+Metal Spacing       79     47      8
+Short              376    178      3
+[INFO DRT-0267] cpu time = 00:04:31, elapsed time = 00:02:06, memory = 3057.40 (MB), peak = 4385.59 (MB)
+Total wire length = 10950364 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4872726 um.
+Total wire length on LAYER met2 = 4143545 um.
+Total wire length on LAYER met3 = 1454604 um.
+Total wire length on LAYER met4 = 479488 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943720.
+Up-via summary (total 943720):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377409
+           met1    504156
+           met2     48808
+           met3     13347
+           met4         0
+-------------------------
+               943720
+
+
+[INFO DRT-0195] Start 5th optimization iteration.
+    Completing 10% with 670 violations.
+    elapsed time = 00:00:02, memory = 3041.70 (MB).
+    Completing 20% with 663 violations.
+    elapsed time = 00:00:04, memory = 3059.12 (MB).
+    Completing 30% with 655 violations.
+    elapsed time = 00:00:07, memory = 3062.02 (MB).
+    Completing 40% with 374 violations.
+    elapsed time = 00:00:24, memory = 3026.52 (MB).
+    Completing 50% with 368 violations.
+    elapsed time = 00:00:25, memory = 3019.65 (MB).
+    Completing 60% with 352 violations.
+    elapsed time = 00:00:25, memory = 3027.82 (MB).
+    Completing 70% with 337 violations.
+    elapsed time = 00:00:29, memory = 3033.05 (MB).
+    Completing 80% with 252 violations.
+    elapsed time = 00:00:34, memory = 3034.12 (MB).
+    Completing 90% with 193 violations.
+    elapsed time = 00:00:37, memory = 3050.55 (MB).
+    Completing 100% with 185 violations.
+    elapsed time = 00:00:45, memory = 3028.86 (MB).
+[INFO DRT-0199]   Number of violations = 185.
+Viol/Layer        met1   met2
+Metal Spacing       41     19
+Short               95     30
+[INFO DRT-0267] cpu time = 00:00:57, elapsed time = 00:00:45, memory = 2960.32 (MB), peak = 4385.59 (MB)
+Total wire length = 10950376 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4872446 um.
+Total wire length on LAYER met2 = 4143300 um.
+Total wire length on LAYER met3 = 1454881 um.
+Total wire length on LAYER met4 = 479748 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943767.
+Up-via summary (total 943767):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377401
+           met1    504183
+           met2     48835
+           met3     13348
+           met4         0
+-------------------------
+               943767
+
+
+[INFO DRT-0195] Start 6th optimization iteration.
+    Completing 10% with 185 violations.
+    elapsed time = 00:00:00, memory = 2960.27 (MB).
+    Completing 20% with 185 violations.
+    elapsed time = 00:00:00, memory = 2960.27 (MB).
+    Completing 30% with 185 violations.
+    elapsed time = 00:00:00, memory = 2960.27 (MB).
+    Completing 40% with 125 violations.
+    elapsed time = 00:00:05, memory = 2924.46 (MB).
+    Completing 50% with 125 violations.
+    elapsed time = 00:00:05, memory = 2924.46 (MB).
+    Completing 60% with 125 violations.
+    elapsed time = 00:00:05, memory = 2936.38 (MB).
+    Completing 70% with 92 violations.
+    elapsed time = 00:00:11, memory = 2935.90 (MB).
+    Completing 80% with 40 violations.
+    elapsed time = 00:00:15, memory = 2952.23 (MB).
+    Completing 90% with 34 violations.
+    elapsed time = 00:00:15, memory = 2972.21 (MB).
+    Completing 100% with 25 violations.
+    elapsed time = 00:00:20, memory = 2983.52 (MB).
+[INFO DRT-0199]   Number of violations = 25.
+Viol/Layer        met1   met2
+Metal Spacing        5      2
+Short               16      2
+[INFO DRT-0267] cpu time = 00:00:24, elapsed time = 00:00:20, memory = 3011.76 (MB), peak = 4385.59 (MB)
+Total wire length = 10950403 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4872406 um.
+Total wire length on LAYER met2 = 4143296 um.
+Total wire length on LAYER met3 = 1454900 um.
+Total wire length on LAYER met4 = 479800 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943775.
+Up-via summary (total 943775):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377400
+           met1    504184
+           met2     48841
+           met3     13350
+           met4         0
+-------------------------
+               943775
+
+
+[INFO DRT-0195] Start 7th guides tiles iteration.
+    Completing 20% with 25 violations.
+    elapsed time = 00:00:00, memory = 3082.20 (MB).
+    Completing 40% with 25 violations.
+    elapsed time = 00:00:00, memory = 3111.34 (MB).
+    Completing 60% with 25 violations.
+    elapsed time = 00:00:00, memory = 3111.37 (MB).
+    Completing 80% with 25 violations.
+    elapsed time = 00:00:00, memory = 3022.67 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 3022.67 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:00, memory = 3019.66 (MB), peak = 4385.59 (MB)
+Total wire length = 10950400 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4872416 um.
+Total wire length on LAYER met2 = 4143292 um.
+Total wire length on LAYER met3 = 1454891 um.
+Total wire length on LAYER met4 = 479800 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943775.
+Up-via summary (total 943775):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377400
+           met1    504185
+           met2     48840
+           met3     13350
+           met4         0
+-------------------------
+               943775
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 10950400 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 4872416 um.
+Total wire length on LAYER met2 = 4143292 um.
+Total wire length on LAYER met3 = 1454891 um.
+Total wire length on LAYER met4 = 479800 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 943775.
+Up-via summary (total 943775):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    377400
+           met1    504185
+           met2     48840
+           met3     13350
+           met4         0
+-------------------------
+               943775
+
+
+[INFO DRT-0267] cpu time = 03:20:21, elapsed time = 00:27:52, memory = 3019.72 (MB), peak = 4385.59 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 1771.83s
+[INFO ANT-0002] Found 480 net violations.
+[INFO ANT-0001] Found 533 pin violations.
+STUDENT_MINI_DRT_ANTENNA_NETS 480
+STUDENT_MINI_DRT_COMPLETE
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/detail_route_fresh.tcl"
+	User time (seconds): 13115.15
+	System time (seconds): 132.60
+	Percent of CPU this job got: 742%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:45.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4490848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 53828959
+	Voluntary context switches: 19410
+	Involuntary context switches: 36506
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 509352
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

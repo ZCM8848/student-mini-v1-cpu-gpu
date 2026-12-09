@@ -1,6 +1,6 @@
 {
   "release_id": "student-mini-v1-cpu-p3-optimized",
-  "generated_at": "2026-11-20T08:33:47.214823+00:00",
+  "generated_at": "2026-12-09T09:05:00.000000+00:00",
   "status": "COMPLETE",
   "gates": {
     "p3-optimization": true,
@@ -9,7 +9,10 @@
     "p3-timing-clean": true,
     "p3-rtl-real-soc": true,
     "p3-power": true,
-    "release-package": true
+    "release-package": true,
+    "candidate-gate-nano": true,
+    "fullchip-power-saif": true,
+    "signoff-v5": true
   },
   "baselines": [
     {
@@ -104,22 +107,85 @@
   },
   "power": {
     "complete": true,
-    "method": "OpenROAD report_power on routed dot4 netlist (6_final.def) + final SPEF + sky130hd liberty (tt 25C 1.8V), default static activity",
-    "block": "p3_dot4 (the optimised P3 circuit increment)",
-    "power_mw": {
-      "internal": 0.4273,
-      "switching": 0.1473,
-      "leakage": 7e-06,
-      "total": 0.575
+    "method": "OpenROAD report_power on full-chip pincmp signoff_v5 (post_signoff_v5.odb + OpenRCX SPEF + clean SDC, tt 25C 1.8V, 100 MHz, 32 threads); vectorless + 30-window gate-level SAIF replay of P1/P2/P3 MINI-01 seeds 1-10",
+    "block": "cpu_soc_pincmp_v5 (full CPU die: mapped VexRiscv SoC top std cells + 12 OpenRAM SRAM + 25 ROM-bank hard macros)",
+    "vectorless_total_mw": 189.0,
+    "vectorless_dynamic_mw": 188.5,
+    "vectorless_leakage_mw": 0.422,
+    "workload_30_saif_mean_mw": 202.67,
+    "workload_30_saif_range_mw": [194.0, 205.0],
+    "workload_30_saif_annotation_coverage_pct": 100.14,
+    "nano_sqrt5_session_energy_mj": 20.54,
+    "nano_sqrt5_ms": 101.37,
+    "evidence": {
+      "vectorless": "cpu_evidence/results/candidate/power/cpu_vectorless.json",
+      "workload_30_saif": "cpu_evidence/results/candidate/power/cpu_workload.json",
+      "gatesim": "cpu_evidence/scratch/saif_v5/window-1..30.saif (30 x ~18MB, from port-trace.txt 548,559-cycle traced replay)",
+      "run_script": "cpu_evidence/harness/run_v5_power.tcl (reused, SAIF_DIR=scratch/saif_v5)",
+      "report": "cpu_evidence/results/candidate/power/EVIDENCE.md"
     },
-    "note": "Static estimate (default toggle 0.2 / static_prob 0.5 on inputs). The trace-driven gatesim flow is set up: synth/gatesim-build/program.txt + saifmap.txt compiled from 6_final.v + liberty (1567 elements, 64 flops); a cycle-accurate SAIF from the standalone circuit sim stimulus would refine the switching component. The dot4 is a tiny block (4982 cells incl. fillers/taps; 1079 simulated) so its power is ~0.6 mW, a small fraction of the baseline CPU P3 power (184.026 mW).",
+    "power_dot4_increment": {
+      "method": "OpenROAD report_power on routed dot4 netlist (6_final.def) + final SPEF + sky130hd liberty, default static activity",
+      "block": "p3_dot4 (the optimised P3 circuit increment only, 4982 cells)",
+      "power_mw": { "internal": 0.4273, "switching": 0.1473, "leakage": 0.000007, "total": 0.575 },
+      "evidence": "evidence/phys/power.json (retained unchanged for traceability)"
+    },
     "baseline_cpu_p3_power_mw": 184.026,
-    "baseline_reference": "source/.../release.json cpu/p3 power=184.026 mW (CPU SoC hardware unchanged; carried over)",
-    "optimized_total_p3_power_mw_estimate": 184.6,
-    "command": "openroad -exit synth/orfs/power.tcl"
+    "baseline_reference": "source/.../release.json cpu/p3 power=184.026 mW",
+    "command": "SAIF_DIR=cpu_evidence/scratch/saif_v5 /home/soclab/.local/bin/openroad -exit cpu_evidence/harness/run_v5_power.tcl"
+  },
+  "candidate_gate": {
+    "complete": true,
+    "platform": "cpu",
+    "build": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5_final.v (signoff_v5 full-chip gate netlist, 61,662 logical instances)",
+    "simulator": "Vcand_soc_gate (Verilator closed-loop gatesim, full_soc_tb_top.sv + tb_full_soc_closed_loop.cpp + 25 ROM + 12 OpenRAM + DFI SDRAM model)",
+    "sessions_total": 13,
+    "token_mismatches": 0,
+    "bit_identical": true,
+    "sqrt5_gate_e2e_ms": 100.54,
+    "sqrt5_gate_cycles": 10054160,
+    "sqrt5_wall_clock_5runs_s": [399.50, 387.36, 388.85, 390.04, 390.18],
+    "ops_1000_pass": true,
+    "speedup_vs_baseline_gate_e2e_geomean": 1.232,
+    "speedup_vs_baseline_gate_moe_ffn": 7.42,
+    "evidence": {
+      "nano": "cpu_evidence/results/candidate/gate/cpu_nano.json",
+      "ops": "cpu_evidence/results/candidate/gate/cpu_ops.json",
+      "raw_nano": "cpu_evidence/results/candidate/gate/cand_gate_nano_all.jsonl",
+      "raw_ops": "cpu_evidence/results/candidate/gate/cand_gate_ops_all.jsonl",
+      "sqrt5_walls": "cpu_evidence/results/candidate/gate/cand_gate_sqrt5_walls.log",
+      "report": "cpu_evidence/results/candidate/gate/EVIDENCE.md"
+    }
+  },
+  "signoff_v5": {
+    "complete": true,
+    "build_dir": "synth/pincmp/build_v5_1r1w",
+    "variant": "signoff_v5 (1R1W ROM + restored traffic DMA counters for SAIF power replay; dot16 + m2sPipe bypass same as v4)",
+    "setup_wns_ns": 0.312,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.322,
+    "hold_tns_ns": 0.0,
+    "drc": 0,
+    "antenna": 0,
+    "pdn": "VDD PASS / VSS PASS",
+    "rcx_nets": 69301,
+    "false_path_count": 0,
+    "clock_mhz": 100,
+    "evidence": {
+      "sta_signoff": "synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
+      "report": "synth/pincmp/build_v5_1r1w/SIGNOFF_REPORT.md",
+      "manifest": "synth/pincmp/build_v5_1r1w/SIGNOFF_MANIFEST.sha256",
+      "netlist": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5_final.v",
+      "spef": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef",
+      "odb": "synth/pincmp/build_v5_1r1w/post_signoff_v5.odb"
+    },
+    "note": "v5 is timing-clean (post-route OpenRCX STA setup +0.312 / hold +0.322). The pre-route synthesis check (zwl_sta_v5.log) showed -6.138 ns which the post-route qclk ECO + useful skew resolved; the authoritative number is sta_signoff.rpt."
   },
   "disclosures": [
-    "full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)"
+    "full-cpu-soc-physical-v5: the full-chip CPU SoC (pincmp signoff_v5, cpu_soc_pincmp_v5, 61,662 instances, 37 macros) is physically implemented and signed off (setup +0.312 / hold +0.322 ns, DRC 0, antenna 0); see signoff_v5 section.",
+    "full-cpu-soc-power-v5: full-chip vectorless (189.00 mW) + 30-window gate-level SAIF (mean 202.67 mW, coverage 100.14%) power on signoff_v5; the earlier dot4-only default-activity estimate (0.575 mW) is retained as power_dot4_increment for traceability.",
+    "candidate-gate-nano-v5: 13 Nano sessions + 5x sqrt5 gate-level timing on the signoff_v5 netlist (100.54 ms, bit-identical), filling the previously-missing 4th quadrant; baseline 3 quadrants unchanged.",
+    "historical-dot4-only-release: the original 2026-11-20 release covered only the dot4 increment physically; full-chip physical + power + candidate-gate were added 2026-12-09 on signoff_v5 without modifying prior artifacts."
   ],
   "baseline_reference": "source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)"
 }

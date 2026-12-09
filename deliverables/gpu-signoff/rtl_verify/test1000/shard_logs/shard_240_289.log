@@ -1,0 +1,95 @@
+CHIP info [TID 2570109] [1796345357.729159287] : CHIP_PLATFORM=0
+CHIP info [TID 2570109] [1796345357.729315873] : CHIP_DEVICE_TYPE=gpu
+CHIP info [TID 2570109] [1796345357.729323821] : CHIP_DEVICE=0
+CHIP info [TID 2570109] [1796345357.729331066] : CHIP_BE=opencl
+CHIP info [TID 2570109] [1796345357.729335562] : CHIP_DUMP_SPIRV=off
+CHIP info [TID 2570109] [1796345357.729339072] : CHIP_RTC_SAVE_TEMPS=off
+CHIP info [TID 2570109] [1796345357.729344578] : CHIP_JIT_FLAGS_OVERRIDE=
+CHIP info [TID 2570109] [1796345357.729348202] : CHIP_L0_COLLECT_EVENTS_TIMEOUT=0
+CHIP info [TID 2570109] [1796345357.729355522] : CHIP_L0_EVENT_TIMEOUT=0
+CHIP info [TID 2570109] [1796345357.729359374] : CHIP_SKIP_UNINIT=off
+CHIP info [TID 2570109] [1796345357.729363058] : CHIP_LAZY_JIT=on
+CHIP info [TID 2570109] [1796345357.729366918] : CHIP_OCL_DISABLE_QUEUE_PROFILING=off
+CHIP info [TID 2570109] [1796345357.729371094] : CHIP_OCL_USE_ALLOC_STRATEGY=off
+CHIP info [TID 2570109] [1796345357.729375011] : CHIP_MODULE_CACHE_DIR=/mnt/hotmodels/soc/deliverables/gpu-signoff/work/test1000_build/runs/shard_240_289/cache
+CHIP info [TID 2570109] [1796345357.729378827] : CHIP_DUMP_PROCESSED_SPIRV=off
+CHIP debug [TID 2570109] [1796345357.729967185] : CHIPDriver Initialize
+CHIP debug [TID 2570109] [1796345357.729979675] : CHIPBE=OPENCL... Initializing OpenCL Backend
+CONFIGS: num_threads=4, num_warps=2, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+CHIP info [TID 2570109] [1796345357.777326465] : OpenCL Devices of type gpu with SPIR-V_1 support across all platforms:
+Platform 0: Vortex OpenGPU  is supported.
+
+CHIP warning [TID 2570109] [1796345357.778314146] : The device might not support subgroup size 32, warp-size sensitive kernels might not work correctly.
+CHIP info [TID 2570109] [1796345357.781636632] : No rtdevlib imports, building directly
+warning: overriding the module target triple with riscv32-unknown-unknown-elf [-Woverride-module]
+1 warning generated.
+CHIP info [TID 2570109] [1796345358.834302044] : Program LOG for device #0:Vortex OpenGPU:
+
+
+CHIP info [TID 2570109] [1796345358.834662942] : Kernel compilation took 1.05324 seconds
+CHIP info [TID 2570109] [1796345358.834685419] : Module compilation took 1053267 microseconds
+CHIP info [TID 2570109] [1796345358.834707249] : initDeviceHeap() device_heap: 0x0
+CHIP info [TID 2570109] [1796345358.834720318] : initDeviceHeap() allocated init_device_heap_ptr: 0x10840
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU ordinal=240 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=241 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=242 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=243 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=244 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=245 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=246 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=247 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=248 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=249 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=250 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=251 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=252 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=253 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=254 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=255 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=256 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=257 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=258 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=259 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=260 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=261 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=262 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=263 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=264 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=265 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=266 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=267 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=268 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=269 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=270 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=271 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=272 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=273 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=274 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=275 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=276 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=277 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=278 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=279 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=280 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=281 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=282 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=283 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=284 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=285 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=286 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=287 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=288 status=4 primitive=0 bits= selected=
+STUDENT_GPU ordinal=289 status=4 primitive=0 bits= selected=
+STUDENT_GPU_COMPLETE start=240 count=50
+CHIP debug [TID 2570109] [1796345360.450569749] : Uninitializing CHIP...
+PERF: instrs=17399, cycles=107997, IPC=0.161

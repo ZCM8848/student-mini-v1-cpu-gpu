@@ -1,0 +1,9 @@
+{
+  "source_dbu_per_micron": 2000,
+  "target_dbu_per_micron": 1000,
+  "geometry_byte_identical": true,
+  "coordinate_count": 4334,
+  "rectangles": 1083,
+  "rounding_performed": false,
+  "scale_factor": 1
+}

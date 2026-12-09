@@ -1,0 +1,1411 @@
+[INFO ORD-0030] Using 64 thread(s).
+[INFO ANT-0002] Found 929 net violations.
+[INFO ANT-0001] Found 1036 pin violations.
+V5_CLEAN_GRT_ANT_BEFORE=929
+[WARNING GRT-0281] Net _36499_ has a large fanout of 1738 terminals.
+[WARNING GRT-0281] Net _36499_ has a large fanout of 1738 terminals.
+[INFO GRT-0012] Found 983 antenna violations.
+[WARNING GRT-0243] Unable to repair antennas on net with diodes.
+[INFO DPL-0006] Core area: 23506044.16 um^2
+[INFO DPL-0007] Movable instances area: 543.02 um^2
+[INFO DPL-0008] Fixed instances area within core: 9015208.58 um^2
+[INFO DPL-0009] Utilization: 38.4%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 247445 cells
+[INFO DPL-0393]   height 111 row(s): 25 cells
+[INFO DPL-0393]   height 244 row(s): 12 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        118 |        34 |        67
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 2.66s
+[INFO GRT-0015] Inserted 2564 diodes.
+V5_CLEAN_GRT_CLEARED_WIRES=64897
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 37
+[INFO GRT-0004] Blockages: 401257
+[INFO GRT-0019] Found 3335 clock nets.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[58\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[48\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[124\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_valid is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[127\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[15\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[74\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[71\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[49\] is outside die area.
+[WARNING GRT-0281] Net _36499_ has a large fanout of 1743 terminals.
+[WARNING GRT-0036] Pin asic_reset_i is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[0\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[10\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[11\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[12\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[1\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[2\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[3\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[4\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[5\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[6\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[7\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[8\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_address\[9\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_bank\[0\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_bank\[1\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_cas_n is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_cke is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_ras_n is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_odt is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[0\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[100\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[101\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[102\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[103\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[104\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[105\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[106\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[107\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[108\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[109\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[10\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[110\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[111\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[112\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[113\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[114\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[115\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[116\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[117\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[118\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[119\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[11\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[120\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[121\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[122\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[123\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[124\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[125\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[126\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[127\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[12\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[13\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[14\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[15\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[16\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[17\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[18\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[19\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[1\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[20\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[21\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[22\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[23\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[24\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[25\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[26\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[27\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[28\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[29\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[2\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[30\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[31\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[32\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[33\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[34\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[35\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[36\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[37\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[38\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[39\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[3\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[40\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[41\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[42\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[43\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[44\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[45\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[46\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[47\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[48\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[49\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[4\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[50\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[51\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[52\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[53\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[54\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[55\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[56\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[57\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[58\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[59\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[5\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[60\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[61\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[62\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[63\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[64\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[65\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[66\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[67\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[68\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[69\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[6\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[70\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[71\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[72\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[73\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[74\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[75\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[76\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[77\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[78\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[79\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[7\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[80\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[81\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[82\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[83\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[84\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[85\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[86\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[87\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[88\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[89\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[8\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[90\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[91\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[92\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[93\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[94\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[95\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[96\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[97\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[98\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[99\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata\[9\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata_en is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_rddata_valid is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_reset_n is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[79\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[101\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[78\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[69\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[104\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[65\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[106\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[103\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[100\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[109\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[110\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[99\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[98\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[92\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[76\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[8\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[120\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[113\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[62\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[12\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[17\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[1\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[24\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[25\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[26\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[27\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[28\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[30\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[35\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[37\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[38\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[39\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[2\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[40\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[42\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[43\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[44\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[54\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[60\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[61\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[67\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[5\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[70\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[68\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[73\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[72\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[77\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[80\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[81\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[82\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[85\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[86\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[87\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[88\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[83\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[91\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[90\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[93\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[94\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[95\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_en is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[8\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[0\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[1\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[2\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[3\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[4\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[5\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[6\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_data\[7\] is outside die area.
+[WARNING GRT-0036] Pin serial_sink_ready is outside die area.
+[WARNING GRT-0036] Pin serial_sink_valid is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[0\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[1\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[2\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[3\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[4\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[5\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[6\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_data\[7\] is outside die area.
+[WARNING GRT-0036] Pin serial_source_ready is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[123\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[122\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[121\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[119\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[75\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[118\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[117\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[116\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[115\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[114\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[112\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[111\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[108\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[107\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[105\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[102\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[97\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[96\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[89\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[84\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[66\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[64\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[63\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[59\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[57\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[56\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[55\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[53\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[52\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[51\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[50\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[47\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[46\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[45\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[34\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[33\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[31\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[22\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[21\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[20\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[18\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[16\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[15\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[14\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[13\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[11\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[10\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[9\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[7\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[6\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[4\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[3\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[0\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[14\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[13\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_we_n is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_cs_n is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[126\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[125\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[12\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[11\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[10\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[9\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[7\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[6\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[5\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[4\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[3\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[2\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[1\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata_mask\[0\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[19\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[23\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[29\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[32\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[36\] is outside die area.
+[WARNING GRT-0036] Pin build_soc_coursesimsoc_dfi_p0_wrdata\[41\] is outside die area.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 1743
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    5719127       4428445          22.57%
+met2       Vertical      4514132       3492873          22.62%
+met3       Horizontal    3307559       2597118          21.48%
+met4       Vertical      2189105       1603276          26.76%
+met5       Horizontal     478848        341322          28.72%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove congestion.
+[INFO GRT-0102] Start extra iteration 1/50
+[INFO GRT-0102] Start extra iteration 2/50
+[INFO GRT-0102] Start extra iteration 3/50
+[WARNING EST-0026] Missing route to pin _58843_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[10\].
+[WARNING EST-0026] Missing route to pin _42815_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[10\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[10\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[10\].
+[WARNING EST-0026] Missing route to pin _58854_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[11\].
+[WARNING EST-0026] Missing route to pin _42243_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[11\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[11\].
+[WARNING EST-0026] Missing route to pin _58862_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[12\].
+[WARNING EST-0026] Missing route to pin _46550_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[12\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[12\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[12\].
+[WARNING EST-0026] Missing route to pin _58869_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\].
+[WARNING EST-0026] Missing route to pin _46565_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[13\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\].
+[WARNING EST-0026] Missing route to pin _58879_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[14\].
+[WARNING EST-0026] Missing route to pin _46585_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[14\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[14\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[14\].
+[WARNING EST-0026] Missing route to pin _58888_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[15\].
+[WARNING EST-0026] Missing route to pin _46597_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[15\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[15\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[15\].
+[WARNING EST-0026] Missing route to pin _58896_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[16\].
+[WARNING EST-0026] Missing route to pin _46618_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[16\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[16\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[16\].
+[WARNING EST-0026] Missing route to pin _58904_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[17\].
+[WARNING EST-0026] Missing route to pin _46631_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[17\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[17\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[17\].
+[WARNING EST-0026] Missing route to pin _58911_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[18\].
+[WARNING EST-0026] Missing route to pin _46650_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[18\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[18\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[18\].
+[WARNING EST-0026] Missing route to pin _58919_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[19\].
+[WARNING EST-0026] Missing route to pin _46666_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[19\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[19\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[19\].
+[WARNING EST-0026] Missing route to pin _42249_/A in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[1\].
+[WARNING EST-0026] Missing route to pin _41372_/C in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[1\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[1\].
+[WARNING EST-0026] Missing route to pin _58928_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[20\].
+[WARNING EST-0026] Missing route to pin _46683_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[20\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[20\].
+[WARNING EST-0026] Missing route to pin _58939_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[21\].
+[WARNING EST-0026] Missing route to pin _46696_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[21\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[21\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[21\].
+[WARNING EST-0026] Missing route to pin ANTENNA_1/DIODE in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin _58946_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin _46712_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[22\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin _58955_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[23\].
+[WARNING EST-0026] Missing route to pin _46727_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[23\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[23\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[23\].
+[WARNING EST-0026] Missing route to pin _58963_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[24\].
+[WARNING EST-0026] Missing route to pin _46744_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[24\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[24\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[24\].
+[WARNING EST-0026] Missing route to pin _58971_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[25\].
+[WARNING EST-0026] Missing route to pin _46757_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[25\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[25\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[25\].
+[WARNING EST-0026] Missing route to pin _58978_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[26\].
+[WARNING EST-0026] Missing route to pin _46776_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[26\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[26\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[26\].
+[WARNING EST-0026] Missing route to pin _58986_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[27\].
+[WARNING EST-0026] Missing route to pin _46790_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[27\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[27\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[27\].
+[WARNING EST-0026] Missing route to pin _58994_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[28\].
+[WARNING EST-0026] Missing route to pin _46807_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[28\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[28\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[28\].
+[WARNING EST-0026] Missing route to pin _59001_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[29\].
+[WARNING EST-0026] Missing route to pin _46820_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[29\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[29\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[29\].
+[WARNING EST-0026] Missing route to pin _58776_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[2\].
+[WARNING EST-0026] Missing route to pin _43599_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[2\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[2\].
+[WARNING EST-0026] Missing route to pin _59009_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[30\].
+[WARNING EST-0026] Missing route to pin _46842_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[30\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[30\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[30\].
+[WARNING EST-0026] Missing route to pin _42933_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[31\].
+[WARNING EST-0026] Missing route to pin _41417_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[31\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[31\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[31\].
+[WARNING EST-0026] Missing route to pin _58784_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[3\].
+[WARNING EST-0026] Missing route to pin _43590_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[3\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[3\].
+[WARNING EST-0026] Missing route to pin _58794_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[4\].
+[WARNING EST-0026] Missing route to pin _43581_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[4\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[4\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[4\].
+[WARNING EST-0026] Missing route to pin _58802_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[5\].
+[WARNING EST-0026] Missing route to pin _43556_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[5\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[5\].
+[WARNING EST-0026] Missing route to pin _58810_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[6\].
+[WARNING EST-0026] Missing route to pin _43544_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[6\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[6\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[6\].
+[WARNING EST-0026] Missing route to pin _58818_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[7\].
+[WARNING EST-0026] Missing route to pin _43402_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[7\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[7\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[7\].
+[WARNING EST-0026] Missing route to pin _58826_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[8\].
+[WARNING EST-0026] Missing route to pin _43322_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[8\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[8\].
+[WARNING EST-0026] Missing route to pin _58833_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[9\].
+[WARNING EST-0026] Missing route to pin _42984_/A1 in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[9\].
+[WARNING EST-0026] Missing route to pin VexRiscv.execute_to_memory_BRANCH_CALC\[9\]$_DFFE_PN_/Q in net VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[9\].
+[WARNING EST-0026] Missing route to pin _73459_/A in net VexRiscv.BranchPlugin_jumpInterface_valid.
+[WARNING EST-0026] Missing route to pin _42732_/A in net VexRiscv.BranchPlugin_jumpInterface_valid.
+[WARNING EST-0026] Missing route to pin _42249_/B in net VexRiscv.BranchPlugin_jumpInterface_valid.
+[WARNING EST-0026] Missing route to pin _42228_/A in net VexRiscv.BranchPlugin_jumpInterface_valid.
+[WARNING EST-0026] Missing route to pin _36595_/X in net VexRiscv.BranchPlugin_jumpInterface_valid.
+[WARNING EST-0026] Missing route to pin place23021/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[0\].
+[WARNING EST-0026] Missing route to pin _51845_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[0\].
+[WARNING EST-0026] Missing route to pin place22819/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[10\].
+[WARNING EST-0026] Missing route to pin _51965_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[10\].
+[WARNING EST-0026] Missing route to pin _59407_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _59263_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _52772_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _52624_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _52466_/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _52302_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _51972_/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _42703_/A3 in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _42684_/C in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin _42683_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mtvec_base\[9\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mscratch\[11\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[11\].
+[WARNING EST-0026] Missing route to pin place22856/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[12\].
+[WARNING EST-0026] Missing route to pin _42701_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[12\].
+[WARNING EST-0026] Missing route to pin place23018/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[13\].
+[WARNING EST-0026] Missing route to pin _51995_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[13\].
+[WARNING EST-0026] Missing route to pin place22636/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[14\].
+[WARNING EST-0026] Missing route to pin _52009_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[14\].
+[WARNING EST-0026] Missing route to pin place22635/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[15\].
+[WARNING EST-0026] Missing route to pin _52023_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[15\].
+[WARNING EST-0026] Missing route to pin place22633/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[17\].
+[WARNING EST-0026] Missing route to pin _52052_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[17\].
+[WARNING EST-0026] Missing route to pin place22818/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[18\].
+[WARNING EST-0026] Missing route to pin _52069_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[18\].
+[WARNING EST-0026] Missing route to pin place22817/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[19\].
+[WARNING EST-0026] Missing route to pin _52084_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[19\].
+[WARNING EST-0026] Missing route to pin place23020/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[1\].
+[WARNING EST-0026] Missing route to pin _51861_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mscratch\[20\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mtvec_base\[18\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52098_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52346_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52509_/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52670_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52806_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _59308_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _59440_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin _52097_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[20\].
+[WARNING EST-0026] Missing route to pin place22632/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[21\].
+[WARNING EST-0026] Missing route to pin _52112_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[21\].
+[WARNING EST-0026] Missing route to pin place22631/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[22\].
+[WARNING EST-0026] Missing route to pin _52126_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[22\].
+[WARNING EST-0026] Missing route to pin place22630/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[23\].
+[WARNING EST-0026] Missing route to pin _52139_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[23\].
+[WARNING EST-0026] Missing route to pin place22629/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[24\].
+[WARNING EST-0026] Missing route to pin _52152_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[24\].
+[WARNING EST-0026] Missing route to pin place22816/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[25\].
+[WARNING EST-0026] Missing route to pin _52166_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[25\].
+[WARNING EST-0026] Missing route to pin place22628/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[26\].
+[WARNING EST-0026] Missing route to pin _52180_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[26\].
+[WARNING EST-0026] Missing route to pin place22627/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[27\].
+[WARNING EST-0026] Missing route to pin _52194_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[27\].
+[WARNING EST-0026] Missing route to pin place23017/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[28\].
+[WARNING EST-0026] Missing route to pin _52207_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[28\].
+[WARNING EST-0026] Missing route to pin place23016/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[29\].
+[WARNING EST-0026] Missing route to pin _52219_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[29\].
+[WARNING EST-0026] Missing route to pin place23019/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[2\].
+[WARNING EST-0026] Missing route to pin _51877_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[2\].
+[WARNING EST-0026] Missing route to pin place22626/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[30\].
+[WARNING EST-0026] Missing route to pin _52234_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[30\].
+[WARNING EST-0026] Missing route to pin place23051/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[31\].
+[WARNING EST-0026] Missing route to pin _41107_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[31\].
+[WARNING EST-0026] Missing route to pin _52422_/A1 in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _52262_/A1 in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _51883_/A1 in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _42715_/A1 in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _42252_/C in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _41060_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mtvec_base\[1\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mscratch\[3\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[3\].
+[WARNING EST-0026] Missing route to pin _59383_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _59233_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _52752_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _52590_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _52430_/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _52271_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _51912_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin _51911_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mtvec_base\[3\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mscratch\[5\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[5\].
+[WARNING EST-0026] Missing route to pin place22821/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[6\].
+[WARNING EST-0026] Missing route to pin _51925_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[6\].
+[WARNING EST-0026] Missing route to pin place22871/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[7\].
+[WARNING EST-0026] Missing route to pin _41077_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[7\].
+[WARNING EST-0026] Missing route to pin _59395_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _59248_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _52762_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _52606_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _52449_/A in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _52286_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _51943_/B in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _51942_/Y in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mtvec_base\[6\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mscratch\[8\]$_DFFE_PP_/D in net VexRiscv.CsrPlugin_csrMapping_writeDataSignal\[8\].
+[WARNING EST-0026] Missing route to pin _42570_/A1 in net VexRiscv.CsrPlugin_exceptionPendings_0.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_decode$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_exceptionPendings_0.
+[WARNING EST-0026] Missing route to pin _42563_/A in net VexRiscv.CsrPlugin_exceptionPendings_1.
+[WARNING EST-0026] Missing route to pin _40946_/A in net VexRiscv.CsrPlugin_exceptionPendings_1.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_execute$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_exceptionPendings_1.
+[WARNING EST-0026] Missing route to pin _42561_/A1 in net VexRiscv.CsrPlugin_exceptionPendings_2.
+[WARNING EST-0026] Missing route to pin _40946_/B in net VexRiscv.CsrPlugin_exceptionPendings_2.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_memory$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_exceptionPendings_2.
+[WARNING EST-0026] Missing route to pin _59502_/A1 in net VexRiscv.CsrPlugin_exceptionPendings_3.
+[WARNING EST-0026] Missing route to pin _40946_/C in net VexRiscv.CsrPlugin_exceptionPendings_3.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_writeBack$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_exceptionPendings_3.
+[WARNING EST-0026] Missing route to pin _59365_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[0\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[0\].
+[WARNING EST-0026] Missing route to pin _59402_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[10\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[10\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[10\].
+[WARNING EST-0026] Missing route to pin _59406_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[11\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[11\].
+[WARNING EST-0026] Missing route to pin _59409_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[12\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[12\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[12\].
+[WARNING EST-0026] Missing route to pin _59416_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[14\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[14\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[14\].
+[WARNING EST-0026] Missing route to pin _59419_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[15\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[15\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[15\].
+[WARNING EST-0026] Missing route to pin _59422_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[16\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[16\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[16\].
+[WARNING EST-0026] Missing route to pin _59426_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[17\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[17\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[17\].
+[WARNING EST-0026] Missing route to pin _59430_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[18\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[18\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[18\].
+[WARNING EST-0026] Missing route to pin _59368_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[1\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[1\].
+[WARNING EST-0026] Missing route to pin _59439_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[20\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[20\].
+[WARNING EST-0026] Missing route to pin _59442_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[21\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[21\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[21\].
+[WARNING EST-0026] Missing route to pin _59445_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[22\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[22\].
+[WARNING EST-0026] Missing route to pin _59449_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[23\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[23\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[23\].
+[WARNING EST-0026] Missing route to pin _59452_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[24\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[24\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[24\].
+[WARNING EST-0026] Missing route to pin _59455_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[25\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[25\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[25\].
+[WARNING EST-0026] Missing route to pin _59459_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[26\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[26\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[26\].
+[WARNING EST-0026] Missing route to pin _59462_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[27\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[27\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[27\].
+[WARNING EST-0026] Missing route to pin _59465_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[28\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[28\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[28\].
+[WARNING EST-0026] Missing route to pin _59468_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[29\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[29\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[29\].
+[WARNING EST-0026] Missing route to pin _59372_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[2\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[2\].
+[WARNING EST-0026] Missing route to pin _59472_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[30\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[30\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[30\].
+[WARNING EST-0026] Missing route to pin _41884_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[31\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[31\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[31\].
+[WARNING EST-0026] Missing route to pin _59375_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[3\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[3\].
+[WARNING EST-0026] Missing route to pin _59378_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[4\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[4\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[4\].
+[WARNING EST-0026] Missing route to pin _59382_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[5\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[5\].
+[WARNING EST-0026] Missing route to pin _59385_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[6\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[6\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[6\].
+[WARNING EST-0026] Missing route to pin _59389_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[7\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[7\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[7\].
+[WARNING EST-0026] Missing route to pin _59394_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[8\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[8\].
+[WARNING EST-0026] Missing route to pin _59398_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[9\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[9\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr\[9\].
+[WARNING EST-0026] Missing route to pin ANTENNA_2/DIODE in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[0\].
+[WARNING EST-0026] Missing route to pin _59354_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[0\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[0\].
+[WARNING EST-0026] Missing route to pin _59357_/A1 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[1\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[1\].
+[WARNING EST-0026] Missing route to pin _59362_/A2 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[2\]$_DFFE_PP_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[2\].
+[WARNING EST-0026] Missing route to pin _41767_/A2 in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[3\]$_SDFFCE_PP0P_/Q in net VexRiscv.CsrPlugin_exceptionPortCtrl_exceptionContext_code\[3\].
+[WARNING EST-0026] Missing route to pin place27502/A in net VexRiscv.CsrPlugin_hadException.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_hadException$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_hadException.
+[WARNING EST-0026] Missing route to pin _41765_/A1 in net VexRiscv.CsrPlugin_interrupt_code\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_interrupt_code\[3\]$_SDFFCE_PP1P_/Q in net VexRiscv.CsrPlugin_interrupt_code\[3\].
+[WARNING EST-0026] Missing route to pin _70637_/A1 in net VexRiscv.CsrPlugin_interrupt_valid.
+[WARNING EST-0026] Missing route to pin _42552_/A in net VexRiscv.CsrPlugin_interrupt_valid.
+[WARNING EST-0026] Missing route to pin _42546_/A in net VexRiscv.CsrPlugin_interrupt_valid.
+[WARNING EST-0026] Missing route to pin _42057_/B in net VexRiscv.CsrPlugin_interrupt_valid.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_interrupt_valid$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_interrupt_valid.
+[WARNING EST-0026] Missing route to pin _59354_/A0 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[0\].
+[WARNING EST-0026] Missing route to pin _51837_/A2 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcause_exceptionCode\[0\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mcause_exceptionCode\[0\].
+[WARNING EST-0026] Missing route to pin _59357_/A0 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[1\].
+[WARNING EST-0026] Missing route to pin _51855_/B1 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcause_exceptionCode\[1\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mcause_exceptionCode\[1\].
+[WARNING EST-0026] Missing route to pin _59361_/C_N in net VexRiscv.CsrPlugin_mcause_exceptionCode\[2\].
+[WARNING EST-0026] Missing route to pin _51872_/B1 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcause_exceptionCode\[2\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mcause_exceptionCode\[2\].
+[WARNING EST-0026] Missing route to pin _41765_/A0 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[3\].
+[WARNING EST-0026] Missing route to pin _41045_/A1 in net VexRiscv.CsrPlugin_mcause_exceptionCode\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcause_exceptionCode\[3\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mcause_exceptionCode\[3\].
+[WARNING EST-0026] Missing route to pin _41762_/A1 in net VexRiscv.CsrPlugin_mcause_interrupt.
+[WARNING EST-0026] Missing route to pin _41097_/B2 in net VexRiscv.CsrPlugin_mcause_interrupt.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcause_interrupt$_DFF_P_/Q in net VexRiscv.CsrPlugin_mcause_interrupt.
+[WARNING EST-0026] Missing route to pin _73332_/A in net VexRiscv.CsrPlugin_mcycle\[0\].
+[WARNING EST-0026] Missing route to pin _51848_/A1 in net VexRiscv.CsrPlugin_mcycle\[0\].
+[WARNING EST-0026] Missing route to pin _51841_/A1 in net VexRiscv.CsrPlugin_mcycle\[0\].
+[WARNING EST-0026] Missing route to pin _42643_/A in net VexRiscv.CsrPlugin_mcycle\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[0\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[0\].
+[WARNING EST-0026] Missing route to pin _51960_/A1 in net VexRiscv.CsrPlugin_mcycle\[10\].
+[WARNING EST-0026] Missing route to pin _51959_/A in net VexRiscv.CsrPlugin_mcycle\[10\].
+[WARNING EST-0026] Missing route to pin _42649_/B in net VexRiscv.CsrPlugin_mcycle\[10\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[10\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[10\].
+[WARNING EST-0026] Missing route to pin _51982_/A in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin _51976_/A in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin _51971_/A in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin _42678_/A1 in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin _42650_/A in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[11\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[11\].
+[WARNING EST-0026] Missing route to pin _51982_/B in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin _51977_/A in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin _42695_/A2 in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin _42694_/C2 in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin _42650_/B in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[12\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[12\].
+[WARNING EST-0026] Missing route to pin _51988_/A1 in net VexRiscv.CsrPlugin_mcycle\[13\].
+[WARNING EST-0026] Missing route to pin _51983_/A in net VexRiscv.CsrPlugin_mcycle\[13\].
+[WARNING EST-0026] Missing route to pin _42650_/C in net VexRiscv.CsrPlugin_mcycle\[13\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[13\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[13\].
+[WARNING EST-0026] Missing route to pin _52012_/A in net VexRiscv.CsrPlugin_mcycle\[14\].
+[WARNING EST-0026] Missing route to pin _52004_/A1 in net VexRiscv.CsrPlugin_mcycle\[14\].
+[WARNING EST-0026] Missing route to pin _51999_/A in net VexRiscv.CsrPlugin_mcycle\[14\].
+[WARNING EST-0026] Missing route to pin _42651_/A in net VexRiscv.CsrPlugin_mcycle\[14\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[14\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[14\].
+[WARNING EST-0026] Missing route to pin _52017_/A1 in net VexRiscv.CsrPlugin_mcycle\[15\].
+[WARNING EST-0026] Missing route to pin _52014_/A in net VexRiscv.CsrPlugin_mcycle\[15\].
+[WARNING EST-0026] Missing route to pin _42651_/B in net VexRiscv.CsrPlugin_mcycle\[15\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[15\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[15\].
+[WARNING EST-0026] Missing route to pin _52041_/A in net VexRiscv.CsrPlugin_mcycle\[16\].
+[WARNING EST-0026] Missing route to pin _52032_/A1 in net VexRiscv.CsrPlugin_mcycle\[16\].
+[WARNING EST-0026] Missing route to pin _52028_/A in net VexRiscv.CsrPlugin_mcycle\[16\].
+[WARNING EST-0026] Missing route to pin _42652_/A in net VexRiscv.CsrPlugin_mcycle\[16\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[16\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[16\].
+[WARNING EST-0026] Missing route to pin _52047_/A1 in net VexRiscv.CsrPlugin_mcycle\[17\].
+[WARNING EST-0026] Missing route to pin _52042_/A in net VexRiscv.CsrPlugin_mcycle\[17\].
+[WARNING EST-0026] Missing route to pin _42652_/B in net VexRiscv.CsrPlugin_mcycle\[17\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[17\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[17\].
+[WARNING EST-0026] Missing route to pin _52101_/A in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _52087_/A in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _52074_/A in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _52064_/A1 in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _52056_/A in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _42642_/A in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[18\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[18\].
+[WARNING EST-0026] Missing route to pin _52101_/B in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin _52087_/B in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin _52078_/A1 in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin _52075_/A in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin _42642_/B in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[19\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[19\].
+[WARNING EST-0026] Missing route to pin _73332_/B in net VexRiscv.CsrPlugin_mcycle\[1\].
+[WARNING EST-0026] Missing route to pin _51852_/B1 in net VexRiscv.CsrPlugin_mcycle\[1\].
+[WARNING EST-0026] Missing route to pin _42643_/C in net VexRiscv.CsrPlugin_mcycle\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[1\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[1\].
+[WARNING EST-0026] Missing route to pin _52101_/C in net VexRiscv.CsrPlugin_mcycle\[20\].
+[WARNING EST-0026] Missing route to pin _52091_/A1 in net VexRiscv.CsrPlugin_mcycle\[20\].
+[WARNING EST-0026] Missing route to pin _52088_/A in net VexRiscv.CsrPlugin_mcycle\[20\].
+[WARNING EST-0026] Missing route to pin _42642_/C in net VexRiscv.CsrPlugin_mcycle\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[20\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[20\].
+[WARNING EST-0026] Missing route to pin _52107_/A1 in net VexRiscv.CsrPlugin_mcycle\[21\].
+[WARNING EST-0026] Missing route to pin _52102_/A in net VexRiscv.CsrPlugin_mcycle\[21\].
+[WARNING EST-0026] Missing route to pin _42642_/D in net VexRiscv.CsrPlugin_mcycle\[21\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[21\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[21\].
+[WARNING EST-0026] Missing route to pin _52155_/A in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _52142_/A in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _52129_/A in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _52120_/A1 in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _52117_/A in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _42641_/A in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[22\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[22\].
+[WARNING EST-0026] Missing route to pin _52155_/B in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin _52142_/B in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin _52133_/A1 in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin _52130_/A in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin _42641_/B in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[23\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[23\].
+[WARNING EST-0026] Missing route to pin _52155_/C in net VexRiscv.CsrPlugin_mcycle\[24\].
+[WARNING EST-0026] Missing route to pin _52146_/A1 in net VexRiscv.CsrPlugin_mcycle\[24\].
+[WARNING EST-0026] Missing route to pin _52143_/A in net VexRiscv.CsrPlugin_mcycle\[24\].
+[WARNING EST-0026] Missing route to pin _42641_/C in net VexRiscv.CsrPlugin_mcycle\[24\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[24\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[24\].
+[WARNING EST-0026] Missing route to pin _52164_/A1 in net VexRiscv.CsrPlugin_mcycle\[25\].
+[WARNING EST-0026] Missing route to pin _52156_/A in net VexRiscv.CsrPlugin_mcycle\[25\].
+[WARNING EST-0026] Missing route to pin _42641_/D in net VexRiscv.CsrPlugin_mcycle\[25\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[25\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[25\].
+[WARNING EST-0026] Missing route to pin _52210_/A in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _52197_/A in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _52184_/A in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _52175_/A1 in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _52172_/A in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _42640_/A in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[26\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[26\].
+[WARNING EST-0026] Missing route to pin _52210_/B in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin _52197_/B in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin _52188_/A1 in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin _52185_/A in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin _42640_/B in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[27\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[27\].
+[WARNING EST-0026] Missing route to pin _52210_/C in net VexRiscv.CsrPlugin_mcycle\[28\].
+[WARNING EST-0026] Missing route to pin _52201_/A1 in net VexRiscv.CsrPlugin_mcycle\[28\].
+[WARNING EST-0026] Missing route to pin _52199_/A in net VexRiscv.CsrPlugin_mcycle\[28\].
+[WARNING EST-0026] Missing route to pin _42640_/C in net VexRiscv.CsrPlugin_mcycle\[28\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[28\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[28\].
+[WARNING EST-0026] Missing route to pin _52213_/A1 in net VexRiscv.CsrPlugin_mcycle\[29\].
+[WARNING EST-0026] Missing route to pin _52211_/A in net VexRiscv.CsrPlugin_mcycle\[29\].
+[WARNING EST-0026] Missing route to pin _42640_/D in net VexRiscv.CsrPlugin_mcycle\[29\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[29\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[29\].
+[WARNING EST-0026] Missing route to pin _51885_/B in net VexRiscv.CsrPlugin_mcycle\[2\].
+[WARNING EST-0026] Missing route to pin _51874_/A1 in net VexRiscv.CsrPlugin_mcycle\[2\].
+[WARNING EST-0026] Missing route to pin _51865_/B in net VexRiscv.CsrPlugin_mcycle\[2\].
+[WARNING EST-0026] Missing route to pin _42643_/B in net VexRiscv.CsrPlugin_mcycle\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[2\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[2\].
+[WARNING EST-0026] Missing route to pin _52244_/B in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin _52239_/A in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin _52227_/A1 in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin _52223_/A in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin _42638_/B in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[30\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[30\].
+[WARNING EST-0026] Missing route to pin _52244_/A in net VexRiscv.CsrPlugin_mcycle\[31\].
+[WARNING EST-0026] Missing route to pin _52240_/A in net VexRiscv.CsrPlugin_mcycle\[31\].
+[WARNING EST-0026] Missing route to pin _42638_/A in net VexRiscv.CsrPlugin_mcycle\[31\].
+[WARNING EST-0026] Missing route to pin _41105_/A1 in net VexRiscv.CsrPlugin_mcycle\[31\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[31\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[31\].
+[WARNING EST-0026] Missing route to pin _52245_/A in net VexRiscv.CsrPlugin_mcycle\[32\].
+[WARNING EST-0026] Missing route to pin _51842_/B2 in net VexRiscv.CsrPlugin_mcycle\[32\].
+[WARNING EST-0026] Missing route to pin _42638_/C in net VexRiscv.CsrPlugin_mcycle\[32\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[32\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[32\].
+[WARNING EST-0026] Missing route to pin _52254_/A in net VexRiscv.CsrPlugin_mcycle\[33\].
+[WARNING EST-0026] Missing route to pin _52251_/A in net VexRiscv.CsrPlugin_mcycle\[33\].
+[WARNING EST-0026] Missing route to pin _51859_/A1 in net VexRiscv.CsrPlugin_mcycle\[33\].
+[WARNING EST-0026] Missing route to pin _42639_/A in net VexRiscv.CsrPlugin_mcycle\[33\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[33\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[33\].
+[WARNING EST-0026] Missing route to pin _52255_/A in net VexRiscv.CsrPlugin_mcycle\[34\].
+[WARNING EST-0026] Missing route to pin _51866_/A in net VexRiscv.CsrPlugin_mcycle\[34\].
+[WARNING EST-0026] Missing route to pin _42639_/B in net VexRiscv.CsrPlugin_mcycle\[34\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[34\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[34\].
+[WARNING EST-0026] Missing route to pin _52264_/A in net VexRiscv.CsrPlugin_mcycle\[35\].
+[WARNING EST-0026] Missing route to pin _52260_/A in net VexRiscv.CsrPlugin_mcycle\[35\].
+[WARNING EST-0026] Missing route to pin _42656_/A in net VexRiscv.CsrPlugin_mcycle\[35\].
+[WARNING EST-0026] Missing route to pin _41040_/B2 in net VexRiscv.CsrPlugin_mcycle\[35\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[35\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[35\].
+[WARNING EST-0026] Missing route to pin _52273_/A in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin _52268_/A in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin _52265_/A in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin _51889_/B2 in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin _42637_/A in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[36\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[36\].
+[WARNING EST-0026] Missing route to pin _52273_/B in net VexRiscv.CsrPlugin_mcycle\[37\].
+[WARNING EST-0026] Missing route to pin _52270_/A in net VexRiscv.CsrPlugin_mcycle\[37\].
+[WARNING EST-0026] Missing route to pin _51904_/B2 in net VexRiscv.CsrPlugin_mcycle\[37\].
+[WARNING EST-0026] Missing route to pin _42637_/B in net VexRiscv.CsrPlugin_mcycle\[37\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[37\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[37\].
+[WARNING EST-0026] Missing route to pin _52274_/A in net VexRiscv.CsrPlugin_mcycle\[38\].
+[WARNING EST-0026] Missing route to pin _51917_/B2 in net VexRiscv.CsrPlugin_mcycle\[38\].
+[WARNING EST-0026] Missing route to pin _42637_/C in net VexRiscv.CsrPlugin_mcycle\[38\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[38\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[38\].
+[WARNING EST-0026] Missing route to pin _52283_/A in net VexRiscv.CsrPlugin_mcycle\[39\].
+[WARNING EST-0026] Missing route to pin _52278_/A in net VexRiscv.CsrPlugin_mcycle\[39\].
+[WARNING EST-0026] Missing route to pin _42657_/A in net VexRiscv.CsrPlugin_mcycle\[39\].
+[WARNING EST-0026] Missing route to pin _41073_/B2 in net VexRiscv.CsrPlugin_mcycle\[39\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[39\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[39\].
+[WARNING EST-0026] Missing route to pin _51885_/C in net VexRiscv.CsrPlugin_mcycle\[3\].
+[WARNING EST-0026] Missing route to pin _51881_/A in net VexRiscv.CsrPlugin_mcycle\[3\].
+[WARNING EST-0026] Missing route to pin _42644_/A in net VexRiscv.CsrPlugin_mcycle\[3\].
+[WARNING EST-0026] Missing route to pin _41037_/A1 in net VexRiscv.CsrPlugin_mcycle\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[3\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[3\].
+[WARNING EST-0026] Missing route to pin _52300_/A in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _52295_/A in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _52288_/A in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _52284_/A in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _51937_/B2 in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _42635_/A in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[40\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[40\].
+[WARNING EST-0026] Missing route to pin _52300_/B in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin _52295_/B in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin _52289_/A in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin _51949_/B2 in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin _42635_/B in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[41\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[41\].
+[WARNING EST-0026] Missing route to pin _52300_/C in net VexRiscv.CsrPlugin_mcycle\[42\].
+[WARNING EST-0026] Missing route to pin _52296_/A in net VexRiscv.CsrPlugin_mcycle\[42\].
+[WARNING EST-0026] Missing route to pin _51960_/B2 in net VexRiscv.CsrPlugin_mcycle\[42\].
+[WARNING EST-0026] Missing route to pin _42635_/C in net VexRiscv.CsrPlugin_mcycle\[42\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[42\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[42\].
+[WARNING EST-0026] Missing route to pin _52301_/A in net VexRiscv.CsrPlugin_mcycle\[43\].
+[WARNING EST-0026] Missing route to pin _42679_/B2 in net VexRiscv.CsrPlugin_mcycle\[43\].
+[WARNING EST-0026] Missing route to pin _42635_/D in net VexRiscv.CsrPlugin_mcycle\[43\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[43\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[43\].
+[WARNING EST-0026] Missing route to pin _52313_/A in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin _52309_/A in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin _52306_/A in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin _42698_/B2 in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin _42633_/A in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[44\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[44\].
+[WARNING EST-0026] Missing route to pin _52313_/B in net VexRiscv.CsrPlugin_mcycle\[45\].
+[WARNING EST-0026] Missing route to pin _52310_/A in net VexRiscv.CsrPlugin_mcycle\[45\].
+[WARNING EST-0026] Missing route to pin _51988_/B2 in net VexRiscv.CsrPlugin_mcycle\[45\].
+[WARNING EST-0026] Missing route to pin _42633_/B in net VexRiscv.CsrPlugin_mcycle\[45\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[45\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[45\].
+[WARNING EST-0026] Missing route to pin _52316_/A in net VexRiscv.CsrPlugin_mcycle\[46\].
+[WARNING EST-0026] Missing route to pin _52004_/B2 in net VexRiscv.CsrPlugin_mcycle\[46\].
+[WARNING EST-0026] Missing route to pin _42633_/C in net VexRiscv.CsrPlugin_mcycle\[46\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[46\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[46\].
+[WARNING EST-0026] Missing route to pin _52329_/A in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin _52323_/A in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin _52320_/A in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin _52017_/B2 in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin _42634_/A in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[47\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[47\].
+[WARNING EST-0026] Missing route to pin _52329_/B in net VexRiscv.CsrPlugin_mcycle\[48\].
+[WARNING EST-0026] Missing route to pin _52326_/A in net VexRiscv.CsrPlugin_mcycle\[48\].
+[WARNING EST-0026] Missing route to pin _52032_/B2 in net VexRiscv.CsrPlugin_mcycle\[48\].
+[WARNING EST-0026] Missing route to pin _42634_/B in net VexRiscv.CsrPlugin_mcycle\[48\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[48\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[48\].
+[WARNING EST-0026] Missing route to pin _52331_/A in net VexRiscv.CsrPlugin_mcycle\[49\].
+[WARNING EST-0026] Missing route to pin _52330_/B1 in net VexRiscv.CsrPlugin_mcycle\[49\].
+[WARNING EST-0026] Missing route to pin _52047_/B2 in net VexRiscv.CsrPlugin_mcycle\[49\].
+[WARNING EST-0026] Missing route to pin _42634_/C in net VexRiscv.CsrPlugin_mcycle\[49\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[49\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[49\].
+[WARNING EST-0026] Missing route to pin _51974_/A in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin _51915_/A in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin _51889_/A1 in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin _51886_/A in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin _42644_/B in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[4\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[4\].
+[WARNING EST-0026] Missing route to pin _52344_/A in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin _52339_/A in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin _52335_/A in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin _52064_/B2 in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin _42632_/A in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[50\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[50\].
+[WARNING EST-0026] Missing route to pin _52344_/B in net VexRiscv.CsrPlugin_mcycle\[51\].
+[WARNING EST-0026] Missing route to pin _52340_/A in net VexRiscv.CsrPlugin_mcycle\[51\].
+[WARNING EST-0026] Missing route to pin _52078_/B2 in net VexRiscv.CsrPlugin_mcycle\[51\].
+[WARNING EST-0026] Missing route to pin _42632_/B in net VexRiscv.CsrPlugin_mcycle\[51\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[51\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[51\].
+[WARNING EST-0026] Missing route to pin _52345_/A in net VexRiscv.CsrPlugin_mcycle\[52\].
+[WARNING EST-0026] Missing route to pin _52091_/B2 in net VexRiscv.CsrPlugin_mcycle\[52\].
+[WARNING EST-0026] Missing route to pin _42632_/C in net VexRiscv.CsrPlugin_mcycle\[52\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[52\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[52\].
+[WARNING EST-0026] Missing route to pin _52355_/A in net VexRiscv.CsrPlugin_mcycle\[53\].
+[WARNING EST-0026] Missing route to pin _52351_/A in net VexRiscv.CsrPlugin_mcycle\[53\].
+[WARNING EST-0026] Missing route to pin _52107_/B2 in net VexRiscv.CsrPlugin_mcycle\[53\].
+[WARNING EST-0026] Missing route to pin _42661_/A in net VexRiscv.CsrPlugin_mcycle\[53\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[53\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[53\].
+[WARNING EST-0026] Missing route to pin _52370_/A in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin _52364_/A in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin _52354_/A in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin _52120_/B2 in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin _42628_/A in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[54\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[54\].
+[WARNING EST-0026] Missing route to pin _52370_/B in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin _52364_/B in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin _52361_/A in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin _52133_/B2 in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin _42628_/B in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[55\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[55\].
+[WARNING EST-0026] Missing route to pin _52370_/C in net VexRiscv.CsrPlugin_mcycle\[56\].
+[WARNING EST-0026] Missing route to pin _52366_/A in net VexRiscv.CsrPlugin_mcycle\[56\].
+[WARNING EST-0026] Missing route to pin _52146_/B2 in net VexRiscv.CsrPlugin_mcycle\[56\].
+[WARNING EST-0026] Missing route to pin _42628_/C in net VexRiscv.CsrPlugin_mcycle\[56\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[56\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[56\].
+[WARNING EST-0026] Missing route to pin _52375_/A in net VexRiscv.CsrPlugin_mcycle\[57\].
+[WARNING EST-0026] Missing route to pin _52372_/A in net VexRiscv.CsrPlugin_mcycle\[57\].
+[WARNING EST-0026] Missing route to pin _52159_/B2 in net VexRiscv.CsrPlugin_mcycle\[57\].
+[WARNING EST-0026] Missing route to pin _42629_/A in net VexRiscv.CsrPlugin_mcycle\[57\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[57\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[57\].
+[WARNING EST-0026] Missing route to pin _52377_/A in net VexRiscv.CsrPlugin_mcycle\[58\].
+[WARNING EST-0026] Missing route to pin _52175_/B2 in net VexRiscv.CsrPlugin_mcycle\[58\].
+[WARNING EST-0026] Missing route to pin _42629_/B in net VexRiscv.CsrPlugin_mcycle\[58\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[58\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[58\].
+[WARNING EST-0026] Missing route to pin _52393_/A in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin _52386_/A in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin _52383_/A in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin _52188_/B2 in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin _42630_/A in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[59\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[59\].
+[WARNING EST-0026] Missing route to pin _51974_/B in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _51928_/A in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _51915_/B in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _51904_/A1 in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _51900_/A in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _42646_/A in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[5\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[5\].
+[WARNING EST-0026] Missing route to pin _52393_/B in net VexRiscv.CsrPlugin_mcycle\[60\].
+[WARNING EST-0026] Missing route to pin _52388_/A in net VexRiscv.CsrPlugin_mcycle\[60\].
+[WARNING EST-0026] Missing route to pin _52201_/B2 in net VexRiscv.CsrPlugin_mcycle\[60\].
+[WARNING EST-0026] Missing route to pin _42630_/B in net VexRiscv.CsrPlugin_mcycle\[60\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[60\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[60\].
+[WARNING EST-0026] Missing route to pin _52398_/A in net VexRiscv.CsrPlugin_mcycle\[61\].
+[WARNING EST-0026] Missing route to pin _52395_/A in net VexRiscv.CsrPlugin_mcycle\[61\].
+[WARNING EST-0026] Missing route to pin _52213_/B2 in net VexRiscv.CsrPlugin_mcycle\[61\].
+[WARNING EST-0026] Missing route to pin _42631_/A in net VexRiscv.CsrPlugin_mcycle\[61\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[61\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[61\].
+[WARNING EST-0026] Missing route to pin _52400_/A in net VexRiscv.CsrPlugin_mcycle\[62\].
+[WARNING EST-0026] Missing route to pin _52227_/B2 in net VexRiscv.CsrPlugin_mcycle\[62\].
+[WARNING EST-0026] Missing route to pin _42631_/B in net VexRiscv.CsrPlugin_mcycle\[62\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[62\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[62\].
+[WARNING EST-0026] Missing route to pin _42663_/A in net VexRiscv.CsrPlugin_mcycle\[63\].
+[WARNING EST-0026] Missing route to pin _42662_/B1 in net VexRiscv.CsrPlugin_mcycle\[63\].
+[WARNING EST-0026] Missing route to pin _41095_/B2 in net VexRiscv.CsrPlugin_mcycle\[63\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[63\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[63\].
+[WARNING EST-0026] Missing route to pin _51933_/A in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin _51929_/A in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin _51917_/A1 in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin _51916_/A in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin _42648_/A in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[6\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[6\].
+[WARNING EST-0026] Missing route to pin _51933_/B in net VexRiscv.CsrPlugin_mcycle\[7\].
+[WARNING EST-0026] Missing route to pin _51930_/A in net VexRiscv.CsrPlugin_mcycle\[7\].
+[WARNING EST-0026] Missing route to pin _42648_/B in net VexRiscv.CsrPlugin_mcycle\[7\].
+[WARNING EST-0026] Missing route to pin _41072_/A1 in net VexRiscv.CsrPlugin_mcycle\[7\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[7\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[7\].
+[WARNING EST-0026] Missing route to pin _51937_/A1 in net VexRiscv.CsrPlugin_mcycle\[8\].
+[WARNING EST-0026] Missing route to pin _51934_/A in net VexRiscv.CsrPlugin_mcycle\[8\].
+[WARNING EST-0026] Missing route to pin _42648_/C in net VexRiscv.CsrPlugin_mcycle\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[8\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[8\].
+[WARNING EST-0026] Missing route to pin _51957_/A in net VexRiscv.CsrPlugin_mcycle\[9\].
+[WARNING EST-0026] Missing route to pin _51949_/A1 in net VexRiscv.CsrPlugin_mcycle\[9\].
+[WARNING EST-0026] Missing route to pin _51948_/A in net VexRiscv.CsrPlugin_mcycle\[9\].
+[WARNING EST-0026] Missing route to pin _42649_/A in net VexRiscv.CsrPlugin_mcycle\[9\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mcycle\[9\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_mcycle\[9\].
+[WARNING EST-0026] Missing route to pin _59211_/A in net VexRiscv.CsrPlugin_mepc\[0\].
+[WARNING EST-0026] Missing route to pin _51838_/B1 in net VexRiscv.CsrPlugin_mepc\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[0\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[0\].
+[WARNING EST-0026] Missing route to pin _59255_/A in net VexRiscv.CsrPlugin_mepc\[10\].
+[WARNING EST-0026] Missing route to pin _51961_/A2 in net VexRiscv.CsrPlugin_mepc\[10\].
+[WARNING EST-0026] Missing route to pin _42814_/A1 in net VexRiscv.CsrPlugin_mepc\[10\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[10\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[10\].
+[WARNING EST-0026] Missing route to pin _59261_/A in net VexRiscv.CsrPlugin_mepc\[11\].
+[WARNING EST-0026] Missing route to pin _42675_/B2 in net VexRiscv.CsrPlugin_mepc\[11\].
+[WARNING EST-0026] Missing route to pin _42241_/A1 in net VexRiscv.CsrPlugin_mepc\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[11\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[11\].
+[WARNING EST-0026] Missing route to pin _59266_/A in net VexRiscv.CsrPlugin_mepc\[12\].
+[WARNING EST-0026] Missing route to pin _46549_/A1 in net VexRiscv.CsrPlugin_mepc\[12\].
+[WARNING EST-0026] Missing route to pin _42695_/B1 in net VexRiscv.CsrPlugin_mepc\[12\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[12\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[12\].
+[WARNING EST-0026] Missing route to pin _59271_/A in net VexRiscv.CsrPlugin_mepc\[13\].
+[WARNING EST-0026] Missing route to pin _51989_/A2 in net VexRiscv.CsrPlugin_mepc\[13\].
+[WARNING EST-0026] Missing route to pin _46564_/A1 in net VexRiscv.CsrPlugin_mepc\[13\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[13\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[13\].
+[WARNING EST-0026] Missing route to pin _59275_/A in net VexRiscv.CsrPlugin_mepc\[14\].
+[WARNING EST-0026] Missing route to pin _52005_/A2 in net VexRiscv.CsrPlugin_mepc\[14\].
+[WARNING EST-0026] Missing route to pin _46584_/A1 in net VexRiscv.CsrPlugin_mepc\[14\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[14\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[14\].
+[WARNING EST-0026] Missing route to pin _59279_/A in net VexRiscv.CsrPlugin_mepc\[15\].
+[WARNING EST-0026] Missing route to pin _52018_/A2 in net VexRiscv.CsrPlugin_mepc\[15\].
+[WARNING EST-0026] Missing route to pin _46596_/A1 in net VexRiscv.CsrPlugin_mepc\[15\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[15\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[15\].
+[WARNING EST-0026] Missing route to pin _59285_/A in net VexRiscv.CsrPlugin_mepc\[16\].
+[WARNING EST-0026] Missing route to pin _52033_/A2 in net VexRiscv.CsrPlugin_mepc\[16\].
+[WARNING EST-0026] Missing route to pin _46617_/A1 in net VexRiscv.CsrPlugin_mepc\[16\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[16\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[16\].
+[WARNING EST-0026] Missing route to pin _59289_/A in net VexRiscv.CsrPlugin_mepc\[17\].
+[WARNING EST-0026] Missing route to pin _52048_/A2 in net VexRiscv.CsrPlugin_mepc\[17\].
+[WARNING EST-0026] Missing route to pin _46630_/A1 in net VexRiscv.CsrPlugin_mepc\[17\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[17\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[17\].
+[WARNING EST-0026] Missing route to pin _59295_/A in net VexRiscv.CsrPlugin_mepc\[18\].
+[WARNING EST-0026] Missing route to pin _52065_/A2 in net VexRiscv.CsrPlugin_mepc\[18\].
+[WARNING EST-0026] Missing route to pin _46649_/A1 in net VexRiscv.CsrPlugin_mepc\[18\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[18\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[18\].
+[WARNING EST-0026] Missing route to pin _59299_/A in net VexRiscv.CsrPlugin_mepc\[19\].
+[WARNING EST-0026] Missing route to pin _52079_/A2 in net VexRiscv.CsrPlugin_mepc\[19\].
+[WARNING EST-0026] Missing route to pin _46664_/A1 in net VexRiscv.CsrPlugin_mepc\[19\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[19\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[19\].
+[WARNING EST-0026] Missing route to pin _59213_/A in net VexRiscv.CsrPlugin_mepc\[1\].
+[WARNING EST-0026] Missing route to pin _51853_/A2 in net VexRiscv.CsrPlugin_mepc\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[1\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[1\].
+[WARNING EST-0026] Missing route to pin _59305_/A in net VexRiscv.CsrPlugin_mepc\[20\].
+[WARNING EST-0026] Missing route to pin _52093_/A2 in net VexRiscv.CsrPlugin_mepc\[20\].
+[WARNING EST-0026] Missing route to pin _46682_/A1 in net VexRiscv.CsrPlugin_mepc\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[20\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[20\].
+[WARNING EST-0026] Missing route to pin _59310_/A in net VexRiscv.CsrPlugin_mepc\[21\].
+[WARNING EST-0026] Missing route to pin _52108_/A2 in net VexRiscv.CsrPlugin_mepc\[21\].
+[WARNING EST-0026] Missing route to pin _46695_/A1 in net VexRiscv.CsrPlugin_mepc\[21\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[21\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[21\].
+[WARNING EST-0026] Missing route to pin _59315_/A in net VexRiscv.CsrPlugin_mepc\[22\].
+[WARNING EST-0026] Missing route to pin _52121_/A2 in net VexRiscv.CsrPlugin_mepc\[22\].
+[WARNING EST-0026] Missing route to pin _46711_/A1 in net VexRiscv.CsrPlugin_mepc\[22\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[22\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[22\].
+[WARNING EST-0026] Missing route to pin _59319_/A in net VexRiscv.CsrPlugin_mepc\[23\].
+[WARNING EST-0026] Missing route to pin _52134_/A2 in net VexRiscv.CsrPlugin_mepc\[23\].
+[WARNING EST-0026] Missing route to pin _46726_/A1 in net VexRiscv.CsrPlugin_mepc\[23\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[23\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[23\].
+[WARNING EST-0026] Missing route to pin _59323_/A in net VexRiscv.CsrPlugin_mepc\[24\].
+[WARNING EST-0026] Missing route to pin _52148_/A2 in net VexRiscv.CsrPlugin_mepc\[24\].
+[WARNING EST-0026] Missing route to pin _46743_/A1 in net VexRiscv.CsrPlugin_mepc\[24\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[24\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[24\].
+[WARNING EST-0026] Missing route to pin _59328_/A in net VexRiscv.CsrPlugin_mepc\[25\].
+[WARNING EST-0026] Missing route to pin _52161_/A2 in net VexRiscv.CsrPlugin_mepc\[25\].
+[WARNING EST-0026] Missing route to pin _46756_/A1 in net VexRiscv.CsrPlugin_mepc\[25\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[25\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[25\].
+[WARNING EST-0026] Missing route to pin _59332_/A in net VexRiscv.CsrPlugin_mepc\[26\].
+[WARNING EST-0026] Missing route to pin _52176_/A2 in net VexRiscv.CsrPlugin_mepc\[26\].
+[WARNING EST-0026] Missing route to pin _46775_/A1 in net VexRiscv.CsrPlugin_mepc\[26\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[26\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[26\].
+[WARNING EST-0026] Missing route to pin _59337_/A in net VexRiscv.CsrPlugin_mepc\[27\].
+[WARNING EST-0026] Missing route to pin _52189_/A2 in net VexRiscv.CsrPlugin_mepc\[27\].
+[WARNING EST-0026] Missing route to pin _46789_/A1 in net VexRiscv.CsrPlugin_mepc\[27\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[27\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[27\].
+[WARNING EST-0026] Missing route to pin _59341_/A in net VexRiscv.CsrPlugin_mepc\[28\].
+[WARNING EST-0026] Missing route to pin _52202_/A2 in net VexRiscv.CsrPlugin_mepc\[28\].
+[WARNING EST-0026] Missing route to pin _46806_/A1 in net VexRiscv.CsrPlugin_mepc\[28\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[28\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[28\].
+[WARNING EST-0026] Missing route to pin _59345_/A in net VexRiscv.CsrPlugin_mepc\[29\].
+[WARNING EST-0026] Missing route to pin _52215_/A2 in net VexRiscv.CsrPlugin_mepc\[29\].
+[WARNING EST-0026] Missing route to pin _46819_/A1 in net VexRiscv.CsrPlugin_mepc\[29\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[29\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[29\].
+[WARNING EST-0026] Missing route to pin _59216_/A in net VexRiscv.CsrPlugin_mepc\[2\].
+[WARNING EST-0026] Missing route to pin _51872_/A2 in net VexRiscv.CsrPlugin_mepc\[2\].
+[WARNING EST-0026] Missing route to pin _43598_/A1 in net VexRiscv.CsrPlugin_mepc\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[2\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[2\].
+[WARNING EST-0026] Missing route to pin _59350_/A in net VexRiscv.CsrPlugin_mepc\[30\].
+[WARNING EST-0026] Missing route to pin _52229_/A2 in net VexRiscv.CsrPlugin_mepc\[30\].
+[WARNING EST-0026] Missing route to pin _46841_/A1 in net VexRiscv.CsrPlugin_mepc\[30\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[30\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[30\].
+[WARNING EST-0026] Missing route to pin _42931_/A1 in net VexRiscv.CsrPlugin_mepc\[31\].
+[WARNING EST-0026] Missing route to pin _41751_/A in net VexRiscv.CsrPlugin_mepc\[31\].
+[WARNING EST-0026] Missing route to pin _41097_/A1 in net VexRiscv.CsrPlugin_mepc\[31\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[31\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[31\].
+[WARNING EST-0026] Missing route to pin _59221_/A in net VexRiscv.CsrPlugin_mepc\[3\].
+[WARNING EST-0026] Missing route to pin _43589_/A1 in net VexRiscv.CsrPlugin_mepc\[3\].
+[WARNING EST-0026] Missing route to pin _41045_/B1 in net VexRiscv.CsrPlugin_mepc\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[3\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[3\].
+[WARNING EST-0026] Missing route to pin _59227_/A in net VexRiscv.CsrPlugin_mepc\[4\].
+[WARNING EST-0026] Missing route to pin _51892_/A2 in net VexRiscv.CsrPlugin_mepc\[4\].
+[WARNING EST-0026] Missing route to pin _43579_/A1 in net VexRiscv.CsrPlugin_mepc\[4\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[4\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[4\].
+[WARNING EST-0026] Missing route to pin _59231_/A in net VexRiscv.CsrPlugin_mepc\[5\].
+[WARNING EST-0026] Missing route to pin _51907_/A2 in net VexRiscv.CsrPlugin_mepc\[5\].
+[WARNING EST-0026] Missing route to pin _43555_/A1 in net VexRiscv.CsrPlugin_mepc\[5\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[5\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[5\].
+[WARNING EST-0026] Missing route to pin _59235_/A in net VexRiscv.CsrPlugin_mepc\[6\].
+[WARNING EST-0026] Missing route to pin _51920_/A2 in net VexRiscv.CsrPlugin_mepc\[6\].
+[WARNING EST-0026] Missing route to pin _43543_/A1 in net VexRiscv.CsrPlugin_mepc\[6\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[6\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[6\].
+[WARNING EST-0026] Missing route to pin _59241_/A in net VexRiscv.CsrPlugin_mepc\[7\].
+[WARNING EST-0026] Missing route to pin _43401_/A1 in net VexRiscv.CsrPlugin_mepc\[7\].
+[WARNING EST-0026] Missing route to pin _41069_/B1 in net VexRiscv.CsrPlugin_mepc\[7\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[7\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[7\].
+[WARNING EST-0026] Missing route to pin _59245_/A in net VexRiscv.CsrPlugin_mepc\[8\].
+[WARNING EST-0026] Missing route to pin _51938_/A2 in net VexRiscv.CsrPlugin_mepc\[8\].
+[WARNING EST-0026] Missing route to pin _43321_/A1 in net VexRiscv.CsrPlugin_mepc\[8\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[8\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[8\].
+[WARNING EST-0026] Missing route to pin _59250_/A in net VexRiscv.CsrPlugin_mepc\[9\].
+[WARNING EST-0026] Missing route to pin _51950_/A2 in net VexRiscv.CsrPlugin_mepc\[9\].
+[WARNING EST-0026] Missing route to pin _42983_/A1 in net VexRiscv.CsrPlugin_mepc\[9\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mepc\[9\]$_DFF_P_/Q in net VexRiscv.CsrPlugin_mepc\[9\].
+[WARNING EST-0026] Missing route to pin _71046_/A in net VexRiscv.CsrPlugin_mie_MEIE.
+[WARNING EST-0026] Missing route to pin _42685_/A in net VexRiscv.CsrPlugin_mie_MEIE.
+[WARNING EST-0026] Missing route to pin _42675_/A2 in net VexRiscv.CsrPlugin_mie_MEIE.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mie_MEIE$_SDFFE_PP0P_/Q in net VexRiscv.CsrPlugin_mie_MEIE.
+[WARNING EST-0026] Missing route to pin _42668_/A1 in net VexRiscv.CsrPlugin_mie_MSIE.
+[WARNING EST-0026] Missing route to pin _41726_/A1 in net VexRiscv.CsrPlugin_mie_MSIE.
+[WARNING EST-0026] Missing route to pin _41044_/A2 in net VexRiscv.CsrPlugin_mie_MSIE.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mie_MSIE$_SDFFE_PP0P_/Q in net VexRiscv.CsrPlugin_mie_MSIE.
+[WARNING EST-0026] Missing route to pin _42672_/A in net VexRiscv.CsrPlugin_mie_MTIE.
+[WARNING EST-0026] Missing route to pin _41066_/A2 in net VexRiscv.CsrPlugin_mie_MTIE.
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_mie_MTIE$_SDFFE_PP0P_/Q in net VexRiscv.CsrPlugin_mie_MTIE.
+[WARNING EST-0026] Missing route to pin _73462_/A in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin _52419_/B in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin _52407_/A in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin _51842_/A1 in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin _42583_/B in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[0\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[0\].
+[WARNING EST-0026] Missing route to pin _52459_/A in net VexRiscv.CsrPlugin_minstret\[10\].
+[WARNING EST-0026] Missing route to pin _51962_/C2 in net VexRiscv.CsrPlugin_minstret\[10\].
+[WARNING EST-0026] Missing route to pin _42585_/C in net VexRiscv.CsrPlugin_minstret\[10\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[10\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[10\].
+[WARNING EST-0026] Missing route to pin _52474_/A in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin _52470_/A in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin _52465_/A in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin _42679_/A1 in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin _42587_/A in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[11\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[11\].
+[WARNING EST-0026] Missing route to pin _52474_/B in net VexRiscv.CsrPlugin_minstret\[12\].
+[WARNING EST-0026] Missing route to pin _52471_/A in net VexRiscv.CsrPlugin_minstret\[12\].
+[WARNING EST-0026] Missing route to pin _42697_/B1 in net VexRiscv.CsrPlugin_minstret\[12\].
+[WARNING EST-0026] Missing route to pin _42587_/B in net VexRiscv.CsrPlugin_minstret\[12\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[12\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[12\].
+[WARNING EST-0026] Missing route to pin _52475_/A in net VexRiscv.CsrPlugin_minstret\[13\].
+[WARNING EST-0026] Missing route to pin _51992_/C2 in net VexRiscv.CsrPlugin_minstret\[13\].
+[WARNING EST-0026] Missing route to pin _42587_/C in net VexRiscv.CsrPlugin_minstret\[13\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[13\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[13\].
+[WARNING EST-0026] Missing route to pin _52483_/A in net VexRiscv.CsrPlugin_minstret\[14\].
+[WARNING EST-0026] Missing route to pin _52479_/A in net VexRiscv.CsrPlugin_minstret\[14\].
+[WARNING EST-0026] Missing route to pin _52006_/C2 in net VexRiscv.CsrPlugin_minstret\[14\].
+[WARNING EST-0026] Missing route to pin _42588_/A in net VexRiscv.CsrPlugin_minstret\[14\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[14\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[14\].
+[WARNING EST-0026] Missing route to pin _52484_/A in net VexRiscv.CsrPlugin_minstret\[15\].
+[WARNING EST-0026] Missing route to pin _52020_/C2 in net VexRiscv.CsrPlugin_minstret\[15\].
+[WARNING EST-0026] Missing route to pin _42588_/B in net VexRiscv.CsrPlugin_minstret\[15\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[15\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[15\].
+[WARNING EST-0026] Missing route to pin _52492_/A in net VexRiscv.CsrPlugin_minstret\[16\].
+[WARNING EST-0026] Missing route to pin _52488_/A in net VexRiscv.CsrPlugin_minstret\[16\].
+[WARNING EST-0026] Missing route to pin _52034_/C2 in net VexRiscv.CsrPlugin_minstret\[16\].
+[WARNING EST-0026] Missing route to pin _42589_/A in net VexRiscv.CsrPlugin_minstret\[16\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[16\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[16\].
+[WARNING EST-0026] Missing route to pin _52493_/A in net VexRiscv.CsrPlugin_minstret\[17\].
+[WARNING EST-0026] Missing route to pin _52049_/C2 in net VexRiscv.CsrPlugin_minstret\[17\].
+[WARNING EST-0026] Missing route to pin _42589_/B in net VexRiscv.CsrPlugin_minstret\[17\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[17\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[17\].
+[WARNING EST-0026] Missing route to pin _52066_/C2 in net VexRiscv.CsrPlugin_minstret\[18\].
+[WARNING EST-0026] Missing route to pin _42586_/A in net VexRiscv.CsrPlugin_minstret\[18\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[18\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[18\].
+[WARNING EST-0026] Missing route to pin _52513_/B in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin _52507_/A in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin _52504_/A in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin _52080_/C2 in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin _42592_/B in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[19\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[19\].
+[WARNING EST-0026] Missing route to pin _73462_/B in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin _52419_/C in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin _52411_/A0 in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin _51856_/B2 in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin _42583_/C in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[1\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[1\].
+[WARNING EST-0026] Missing route to pin _52513_/A in net VexRiscv.CsrPlugin_minstret\[20\].
+[WARNING EST-0026] Missing route to pin _52508_/A in net VexRiscv.CsrPlugin_minstret\[20\].
+[WARNING EST-0026] Missing route to pin _52094_/C2 in net VexRiscv.CsrPlugin_minstret\[20\].
+[WARNING EST-0026] Missing route to pin _42592_/A in net VexRiscv.CsrPlugin_minstret\[20\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[20\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[20\].
+[WARNING EST-0026] Missing route to pin _52515_/A in net VexRiscv.CsrPlugin_minstret\[21\].
+[WARNING EST-0026] Missing route to pin _52109_/C2 in net VexRiscv.CsrPlugin_minstret\[21\].
+[WARNING EST-0026] Missing route to pin _42592_/C in net VexRiscv.CsrPlugin_minstret\[21\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[21\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[21\].
+[WARNING EST-0026] Missing route to pin _52519_/A in net VexRiscv.CsrPlugin_minstret\[22\].
+[WARNING EST-0026] Missing route to pin _52122_/C2 in net VexRiscv.CsrPlugin_minstret\[22\].
+[WARNING EST-0026] Missing route to pin _42593_/A in net VexRiscv.CsrPlugin_minstret\[22\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[22\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[22\].
+[WARNING EST-0026] Missing route to pin _52535_/A in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _52531_/A in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _52527_/A in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _52522_/A in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _52135_/C2 in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _42596_/A in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[23\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[23\].
+[WARNING EST-0026] Missing route to pin _52535_/B in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin _52531_/B in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin _52528_/A in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin _52149_/C2 in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin _42596_/B in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[24\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[24\].
+[WARNING EST-0026] Missing route to pin _52535_/C in net VexRiscv.CsrPlugin_minstret\[25\].
+[WARNING EST-0026] Missing route to pin _52532_/A in net VexRiscv.CsrPlugin_minstret\[25\].
+[WARNING EST-0026] Missing route to pin _52159_/A1 in net VexRiscv.CsrPlugin_minstret\[25\].
+[WARNING EST-0026] Missing route to pin _42596_/C in net VexRiscv.CsrPlugin_minstret\[25\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[25\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[25\].
+[WARNING EST-0026] Missing route to pin _52537_/A in net VexRiscv.CsrPlugin_minstret\[26\].
+[WARNING EST-0026] Missing route to pin _52177_/C2 in net VexRiscv.CsrPlugin_minstret\[26\].
+[WARNING EST-0026] Missing route to pin _42596_/D in net VexRiscv.CsrPlugin_minstret\[26\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[26\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[26\].
+[WARNING EST-0026] Missing route to pin _52554_/A in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _52550_/A in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _52545_/A in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _52541_/A in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _52190_/C2 in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _42597_/A in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[27\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[27\].
+[WARNING EST-0026] Missing route to pin _52554_/B in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin _52550_/B in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin _52546_/A in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin _52204_/C2 in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin _42597_/B in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[28\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[28\].
+[WARNING EST-0026] Missing route to pin _52554_/C in net VexRiscv.CsrPlugin_minstret\[29\].
+[WARNING EST-0026] Missing route to pin _52551_/A in net VexRiscv.CsrPlugin_minstret\[29\].
+[WARNING EST-0026] Missing route to pin _52216_/C2 in net VexRiscv.CsrPlugin_minstret\[29\].
+[WARNING EST-0026] Missing route to pin _42597_/C in net VexRiscv.CsrPlugin_minstret\[29\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[29\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[29\].
+[WARNING EST-0026] Missing route to pin _52419_/A in net VexRiscv.CsrPlugin_minstret\[2\].
+[WARNING EST-0026] Missing route to pin _52416_/A in net VexRiscv.CsrPlugin_minstret\[2\].
+[WARNING EST-0026] Missing route to pin _51874_/B2 in net VexRiscv.CsrPlugin_minstret\[2\].
+[WARNING EST-0026] Missing route to pin _42582_/A in net VexRiscv.CsrPlugin_minstret\[2\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[2\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[2\].
+[WARNING EST-0026] Missing route to pin _52555_/A in net VexRiscv.CsrPlugin_minstret\[30\].
+[WARNING EST-0026] Missing route to pin _52227_/C2 in net VexRiscv.CsrPlugin_minstret\[30\].
+[WARNING EST-0026] Missing route to pin _42597_/D in net VexRiscv.CsrPlugin_minstret\[30\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[30\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[30\].
+[WARNING EST-0026] Missing route to pin _52572_/A in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin _52564_/A in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin _52561_/A in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin _42598_/A in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin _41095_/A1 in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[31\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[31\].
+[WARNING EST-0026] Missing route to pin _52572_/B in net VexRiscv.CsrPlugin_minstret\[32\].
+[WARNING EST-0026] Missing route to pin _52565_/A in net VexRiscv.CsrPlugin_minstret\[32\].
+[WARNING EST-0026] Missing route to pin _51841_/B2 in net VexRiscv.CsrPlugin_minstret\[32\].
+[WARNING EST-0026] Missing route to pin _42598_/B in net VexRiscv.CsrPlugin_minstret\[32\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[32\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[32\].
+[WARNING EST-0026] Missing route to pin _52584_/A in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _52578_/A in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _52574_/A in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _52568_/A in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _51856_/A1 in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _42600_/B in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[33\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[33\].
+[WARNING EST-0026] Missing route to pin _52584_/B in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin _52578_/B in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin _52575_/A in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin _51868_/B1 in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin _42600_/C in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[34\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[34\].
+[WARNING EST-0026] Missing route to pin _52584_/C in net VexRiscv.CsrPlugin_minstret\[35\].
+[WARNING EST-0026] Missing route to pin _52579_/A in net VexRiscv.CsrPlugin_minstret\[35\].
+[WARNING EST-0026] Missing route to pin _42600_/D in net VexRiscv.CsrPlugin_minstret\[35\].
+[WARNING EST-0026] Missing route to pin _41037_/B2 in net VexRiscv.CsrPlugin_minstret\[35\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[35\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[35\].
+[WARNING EST-0026] Missing route to pin _52585_/A in net VexRiscv.CsrPlugin_minstret\[36\].
+[WARNING EST-0026] Missing route to pin _51890_/B2 in net VexRiscv.CsrPlugin_minstret\[36\].
+[WARNING EST-0026] Missing route to pin _42600_/A in net VexRiscv.CsrPlugin_minstret\[36\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[36\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[36\].
+[WARNING EST-0026] Missing route to pin _52601_/B in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin _52593_/A in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin _52589_/A in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin _51905_/B2 in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin _42601_/B in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[37\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[37\].
+[WARNING EST-0026] Missing route to pin _52601_/A in net VexRiscv.CsrPlugin_minstret\[38\].
+[WARNING EST-0026] Missing route to pin _52594_/A in net VexRiscv.CsrPlugin_minstret\[38\].
+[WARNING EST-0026] Missing route to pin _51918_/B2 in net VexRiscv.CsrPlugin_minstret\[38\].
+[WARNING EST-0026] Missing route to pin _42601_/A in net VexRiscv.CsrPlugin_minstret\[38\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[38\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[38\].
+[WARNING EST-0026] Missing route to pin _52608_/B in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin _52604_/A in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin _52598_/A in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin _42603_/C in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin _41073_/A1 in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[39\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[39\].
+[WARNING EST-0026] Missing route to pin _52420_/A in net VexRiscv.CsrPlugin_minstret\[3\].
+[WARNING EST-0026] Missing route to pin _42582_/B in net VexRiscv.CsrPlugin_minstret\[3\].
+[WARNING EST-0026] Missing route to pin _41037_/C1 in net VexRiscv.CsrPlugin_minstret\[3\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[3\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[3\].
+[WARNING EST-0026] Missing route to pin _52608_/A in net VexRiscv.CsrPlugin_minstret\[40\].
+[WARNING EST-0026] Missing route to pin _52605_/A in net VexRiscv.CsrPlugin_minstret\[40\].
+[WARNING EST-0026] Missing route to pin _51937_/C2 in net VexRiscv.CsrPlugin_minstret\[40\].
+[WARNING EST-0026] Missing route to pin _42603_/B in net VexRiscv.CsrPlugin_minstret\[40\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[40\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[40\].
+[WARNING EST-0026] Missing route to pin _52610_/A in net VexRiscv.CsrPlugin_minstret\[41\].
+[WARNING EST-0026] Missing route to pin _51949_/C2 in net VexRiscv.CsrPlugin_minstret\[41\].
+[WARNING EST-0026] Missing route to pin _42603_/A in net VexRiscv.CsrPlugin_minstret\[41\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[41\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[41\].
+[WARNING EST-0026] Missing route to pin _52627_/B in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin _52621_/A in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin _52618_/A in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin _51960_/C2 in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin _42604_/C in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[42\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[42\].
+[WARNING EST-0026] Missing route to pin _52627_/A in net VexRiscv.CsrPlugin_minstret\[43\].
+[WARNING EST-0026] Missing route to pin _52623_/A in net VexRiscv.CsrPlugin_minstret\[43\].
+[WARNING EST-0026] Missing route to pin _42678_/B2 in net VexRiscv.CsrPlugin_minstret\[43\].
+[WARNING EST-0026] Missing route to pin _42604_/B in net VexRiscv.CsrPlugin_minstret\[43\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[43\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[43\].
+[WARNING EST-0026] Missing route to pin _52628_/A in net VexRiscv.CsrPlugin_minstret\[44\].
+[WARNING EST-0026] Missing route to pin _42698_/A1 in net VexRiscv.CsrPlugin_minstret\[44\].
+[WARNING EST-0026] Missing route to pin _42604_/A in net VexRiscv.CsrPlugin_minstret\[44\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[44\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[44\].
+[WARNING EST-0026] Missing route to pin _52641_/B in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin _52637_/A in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin _52633_/A in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin _51988_/C2 in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin _42605_/C in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[45\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[45\].
+[WARNING EST-0026] Missing route to pin _52641_/A in net VexRiscv.CsrPlugin_minstret\[46\].
+[WARNING EST-0026] Missing route to pin _52638_/A in net VexRiscv.CsrPlugin_minstret\[46\].
+[WARNING EST-0026] Missing route to pin _52004_/C2 in net VexRiscv.CsrPlugin_minstret\[46\].
+[WARNING EST-0026] Missing route to pin _42605_/B in net VexRiscv.CsrPlugin_minstret\[46\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[46\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[46\].
+[WARNING EST-0026] Missing route to pin _52643_/A in net VexRiscv.CsrPlugin_minstret\[47\].
+[WARNING EST-0026] Missing route to pin _52017_/C2 in net VexRiscv.CsrPlugin_minstret\[47\].
+[WARNING EST-0026] Missing route to pin _42605_/A in net VexRiscv.CsrPlugin_minstret\[47\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[47\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[47\].
+[WARNING EST-0026] Missing route to pin _52656_/A in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin _52651_/A in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin _52648_/A in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin _52032_/C2 in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin _42608_/A in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[48\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[48\].
+[WARNING EST-0026] Missing route to pin _52656_/B in net VexRiscv.CsrPlugin_minstret\[49\].
+[WARNING EST-0026] Missing route to pin _52652_/A in net VexRiscv.CsrPlugin_minstret\[49\].
+[WARNING EST-0026] Missing route to pin _52047_/C2 in net VexRiscv.CsrPlugin_minstret\[49\].
+[WARNING EST-0026] Missing route to pin _42608_/B in net VexRiscv.CsrPlugin_minstret\[49\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[49\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[49\].
+[WARNING EST-0026] Missing route to pin _52444_/A in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin _52433_/A in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin _52426_/A in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin _51889_/C2 in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin _42583_/A in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[4\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[4\].
+[WARNING EST-0026] Missing route to pin _52657_/A in net VexRiscv.CsrPlugin_minstret\[50\].
+[WARNING EST-0026] Missing route to pin _52064_/C2 in net VexRiscv.CsrPlugin_minstret\[50\].
+[WARNING EST-0026] Missing route to pin _42608_/C in net VexRiscv.CsrPlugin_minstret\[50\].
+[WARNING EST-0026] Missing route to pin VexRiscv.CsrPlugin_minstret\[50\]$_SDFF_PP0_/Q in net VexRiscv.CsrPlugin_minstret\[50\].
+[WARNING EST-0026] message limit (1000) reached. This message will no longer print.
+[INFO GRT-0102] Start extra iteration 4/50
+[INFO GRT-0102] Start extra iteration 5/50
+[INFO GRT-0102] Start extra iteration 6/50
+[INFO GRT-0102] Start extra iteration 7/50
+[INFO GRT-0102] Start extra iteration 8/50
+[INFO GRT-0197] Via related to pin nodes: 414321
+[INFO GRT-0198] Via related Steiner nodes: 15136
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 554388
+[INFO GRT-0112] Final usage 3D: 2640360
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1           4428445        460576           10.40%             0 /  0 /  0
+met2           3492873        385519           11.04%             0 /  0 /  0
+met3           2597118         77990            3.00%             0 /  0 /  0
+met4           1603276         52328            3.26%             0 /  0 /  0
+met5            341322           783            0.23%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total         12463034        977196            7.84%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 8170800 um
+[INFO GRT-0014] Routed nets: 65880
+[INFO GRT-0303] Global routing runtime = 00:00:53
+V5_CLEAN_GRT_STA SETUP_WNS=-0.006479261754958451 HOLD_WNS=0.06997957966733054
+V5_CLEAN_GRT_COMPLETE

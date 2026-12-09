@@ -1,0 +1,30 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 32 thread(s).
+=== PINCMP_V5_VECTORLESS_POWER_START ===
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             7.24e-02   5.06e-04   1.48e-07   7.29e-02  38.6%
+Combinational          4.25e-03   3.92e-03   1.65e-07   8.17e-03   4.3%
+Clock                  6.53e-02   4.20e-02   4.87e-08   1.07e-01  56.8%
+Macro                  0.00e+00   0.00e+00   4.22e-04   4.22e-04   0.2%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.42e-01   4.65e-02   4.22e-04   1.89e-01 100.0%
+                          75.2%      24.6%       0.2%
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.243069e-02 5.063021e-04 1.483235e-07 7.293714e-02  38.6%
+Combinational        4.245200e-03 3.924128e-03 1.650350e-07 8.169493e-03   4.3%
+Clock                6.534174e-02 4.204636e-02 4.869255e-08 1.073882e-01  56.8%
+Macro                0.000000e+00 0.000000e+00 4.216921e-04 4.216921e-04   0.2%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.420178e-01 4.647677e-02 4.218159e-04 1.889164e-01 100.0%
+                            75.2%        24.6%         0.2%
+=== PINCMP_V5_VECTORLESS_POWER_END ===
+PINCMP_V5_VECTORLESS_COMPLETE

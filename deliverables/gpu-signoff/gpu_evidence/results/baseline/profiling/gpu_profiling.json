@@ -1,0 +1,2181 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T00:58:17Z",
+  "platform": "gpu",
+  "method": "Exact Vortex SimX commit-PC histogram (eop committed instructions) mapped to compiled kernel ELF symbol table",
+  "by_operator": {
+    "p1": {
+      "ordinals": [
+        0,
+        10
+      ],
+      "total_warp_instrs": 19443,
+      "total_thread_instrs": 19443,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 11549,
+          "warp_pct": 59.399,
+          "thread_instrs": 11549,
+          "thread_pct": 59.399
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 4182,
+          "warp_pct": 21.509,
+          "thread_instrs": 4182,
+          "thread_pct": 21.509
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 1296,
+          "warp_pct": 6.666,
+          "thread_instrs": 1296,
+          "thread_pct": 6.666
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 620,
+          "warp_pct": 3.189,
+          "thread_instrs": 620,
+          "thread_pct": 3.189
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 480,
+          "warp_pct": 2.469,
+          "thread_instrs": 480,
+          "thread_pct": 2.469
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 400,
+          "warp_pct": 2.057,
+          "thread_instrs": 400,
+          "thread_pct": 2.057
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 380,
+          "warp_pct": 1.954,
+          "thread_instrs": 380,
+          "thread_pct": 1.954
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 260,
+          "warp_pct": 1.337,
+          "thread_instrs": 260,
+          "thread_pct": 1.337
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 30,
+          "warp_pct": 0.154,
+          "thread_instrs": 30,
+          "thread_pct": 0.154
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 30,
+          "warp_pct": 0.154,
+          "thread_instrs": 30,
+          "thread_pct": 0.154
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 30,
+          "warp_pct": 0.154,
+          "thread_instrs": 30,
+          "thread_pct": 0.154
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 14,
+          "warp_pct": 0.072,
+          "thread_instrs": 14,
+          "thread_pct": 0.072
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 14,
+          "warp_pct": 0.072,
+          "thread_instrs": 14,
+          "thread_pct": 0.072
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.062,
+          "thread_instrs": 12,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 2,
+          "warp_pct": 0.01,
+          "thread_instrs": 2,
+          "thread_pct": 0.01
+        }
+      ]
+    },
+    "p2": {
+      "ordinals": [
+        330,
+        340
+      ],
+      "total_warp_instrs": 20437,
+      "total_thread_instrs": 20437,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 12216,
+          "warp_pct": 59.774,
+          "thread_instrs": 12216,
+          "thread_pct": 59.774
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 4427,
+          "warp_pct": 21.662,
+          "thread_instrs": 4427,
+          "thread_pct": 21.662
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 1296,
+          "warp_pct": 6.341,
+          "thread_instrs": 1296,
+          "thread_pct": 6.341
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 702,
+          "warp_pct": 3.435,
+          "thread_instrs": 702,
+          "thread_pct": 3.435
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 480,
+          "warp_pct": 2.349,
+          "thread_instrs": 480,
+          "thread_pct": 2.349
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 400,
+          "warp_pct": 1.957,
+          "thread_instrs": 400,
+          "thread_pct": 1.957
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 380,
+          "warp_pct": 1.859,
+          "thread_instrs": 380,
+          "thread_pct": 1.859
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 260,
+          "warp_pct": 1.272,
+          "thread_instrs": 260,
+          "thread_pct": 1.272
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 30,
+          "warp_pct": 0.147,
+          "thread_instrs": 30,
+          "thread_pct": 0.147
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 30,
+          "warp_pct": 0.147,
+          "thread_instrs": 30,
+          "thread_pct": 0.147
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 30,
+          "warp_pct": 0.147,
+          "thread_instrs": 30,
+          "thread_pct": 0.147
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 14,
+          "warp_pct": 0.069,
+          "thread_instrs": 14,
+          "thread_pct": 0.069
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 14,
+          "warp_pct": 0.069,
+          "thread_instrs": 14,
+          "thread_pct": 0.069
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 12,
+          "warp_pct": 0.059,
+          "thread_instrs": 12,
+          "thread_pct": 0.059
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 2,
+          "warp_pct": 0.01,
+          "thread_instrs": 2,
+          "thread_pct": 0.01
+        }
+      ]
+    },
+    "p3": {
+      "ordinals": [
+        660,
+        670,
+        700,
+        800
+      ],
+      "total_warp_instrs": 122374,
+      "total_thread_instrs": 122374,
+      "functions": [
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 116118,
+          "warp_pct": 94.888,
+          "thread_instrs": 116118,
+          "thread_pct": 94.888
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 2080,
+          "warp_pct": 1.7,
+          "thread_instrs": 2080,
+          "thread_pct": 1.7
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 960,
+          "warp_pct": 0.784,
+          "thread_instrs": 960,
+          "thread_pct": 0.784
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 800,
+          "warp_pct": 0.654,
+          "thread_instrs": 800,
+          "thread_pct": 0.654
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 760,
+          "warp_pct": 0.621,
+          "thread_instrs": 760,
+          "thread_pct": 0.621
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 584,
+          "warp_pct": 0.477,
+          "thread_instrs": 584,
+          "thread_pct": 0.477
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 520,
+          "warp_pct": 0.425,
+          "thread_instrs": 520,
+          "thread_pct": 0.425
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 60,
+          "warp_pct": 0.049,
+          "thread_instrs": 60,
+          "thread_pct": 0.049
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 60,
+          "warp_pct": 0.049,
+          "thread_instrs": 60,
+          "thread_pct": 0.049
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 60,
+          "warp_pct": 0.049,
+          "thread_instrs": 60,
+          "thread_pct": 0.049
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 28,
+          "warp_pct": 0.023,
+          "thread_instrs": 28,
+          "thread_pct": 0.023
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 28,
+          "warp_pct": 0.023,
+          "thread_instrs": 28,
+          "thread_pct": 0.023
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 24,
+          "warp_pct": 0.02,
+          "thread_instrs": 24,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 4,
+          "warp_pct": 0.003,
+          "thread_instrs": 4,
+          "thread_pct": 0.003
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "ordinal": 0,
+      "total_warp_instrs": 8844,
+      "total_thread_instrs": 8844,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 5410,
+          "warp_pct": 61.171,
+          "thread_instrs": 5410,
+          "thread_pct": 61.171
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 1578,
+          "warp_pct": 17.843,
+          "thread_instrs": 1578,
+          "thread_pct": 17.843
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 648,
+          "warp_pct": 7.327,
+          "thread_instrs": 648,
+          "thread_pct": 7.327
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 310,
+          "warp_pct": 3.505,
+          "thread_instrs": 310,
+          "thread_pct": 3.505
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 2.714,
+          "thread_instrs": 240,
+          "thread_pct": 2.714
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 2.261,
+          "thread_instrs": 200,
+          "thread_pct": 2.261
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 2.148,
+          "thread_instrs": 190,
+          "thread_pct": 2.148
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 1.47,
+          "thread_instrs": 130,
+          "thread_pct": 1.47
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.17,
+          "thread_instrs": 15,
+          "thread_pct": 0.17
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.17,
+          "thread_instrs": 15,
+          "thread_pct": 0.17
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.17,
+          "thread_instrs": 15,
+          "thread_pct": 0.17
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.079,
+          "thread_instrs": 7,
+          "thread_pct": 0.079
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.079,
+          "thread_instrs": 7,
+          "thread_pct": 0.079
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.068,
+          "thread_instrs": 6,
+          "thread_pct": 0.068
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.011,
+          "thread_instrs": 1,
+          "thread_pct": 0.011
+        }
+      ],
+      "case_id": "P1-MINI-01",
+      "operator": "p1",
+      "seed": 1
+    },
+    {
+      "ordinal": 10,
+      "total_warp_instrs": 10599,
+      "total_thread_instrs": 10599,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 6139,
+          "warp_pct": 57.921,
+          "thread_instrs": 6139,
+          "thread_pct": 57.921
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 2604,
+          "warp_pct": 24.568,
+          "thread_instrs": 2604,
+          "thread_pct": 24.568
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 648,
+          "warp_pct": 6.114,
+          "thread_instrs": 648,
+          "thread_pct": 6.114
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 310,
+          "warp_pct": 2.925,
+          "thread_instrs": 310,
+          "thread_pct": 2.925
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 2.264,
+          "thread_instrs": 240,
+          "thread_pct": 2.264
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 1.887,
+          "thread_instrs": 200,
+          "thread_pct": 1.887
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 1.793,
+          "thread_instrs": 190,
+          "thread_pct": 1.793
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 1.227,
+          "thread_instrs": 130,
+          "thread_pct": 1.227
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.142,
+          "thread_instrs": 15,
+          "thread_pct": 0.142
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.142,
+          "thread_instrs": 15,
+          "thread_pct": 0.142
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.142,
+          "thread_instrs": 15,
+          "thread_pct": 0.142
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.066,
+          "thread_instrs": 7,
+          "thread_pct": 0.066
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.066,
+          "thread_instrs": 7,
+          "thread_pct": 0.066
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.057,
+          "thread_instrs": 6,
+          "thread_pct": 0.057
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.009,
+          "thread_instrs": 1,
+          "thread_pct": 0.009
+        }
+      ],
+      "case_id": "P1-MINI-02",
+      "operator": "p1",
+      "seed": 1
+    },
+    {
+      "ordinal": 330,
+      "total_warp_instrs": 9615,
+      "total_thread_instrs": 9615,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 6201,
+          "warp_pct": 64.493,
+          "thread_instrs": 6201,
+          "thread_pct": 64.493
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 1558,
+          "warp_pct": 16.204,
+          "thread_instrs": 1558,
+          "thread_pct": 16.204
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 648,
+          "warp_pct": 6.739,
+          "thread_instrs": 648,
+          "thread_pct": 6.739
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 310,
+          "warp_pct": 3.224,
+          "thread_instrs": 310,
+          "thread_pct": 3.224
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 2.496,
+          "thread_instrs": 240,
+          "thread_pct": 2.496
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 2.08,
+          "thread_instrs": 200,
+          "thread_pct": 2.08
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 1.976,
+          "thread_instrs": 190,
+          "thread_pct": 1.976
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 1.352,
+          "thread_instrs": 130,
+          "thread_pct": 1.352
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.156,
+          "thread_instrs": 15,
+          "thread_pct": 0.156
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.156,
+          "thread_instrs": 15,
+          "thread_pct": 0.156
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.156,
+          "thread_instrs": 15,
+          "thread_pct": 0.156
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.073,
+          "thread_instrs": 7,
+          "thread_pct": 0.073
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.073,
+          "thread_instrs": 7,
+          "thread_pct": 0.073
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.062,
+          "thread_instrs": 6,
+          "thread_pct": 0.062
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.01,
+          "thread_instrs": 1,
+          "thread_pct": 0.01
+        }
+      ],
+      "case_id": "P2-MINI-01",
+      "operator": "p2",
+      "seed": 1
+    },
+    {
+      "ordinal": 340,
+      "total_warp_instrs": 10822,
+      "total_thread_instrs": 10822,
+      "functions": [
+        {
+          "name": "__udivdi3",
+          "warp_instrs": 6015,
+          "warp_pct": 55.581,
+          "thread_instrs": 6015,
+          "thread_pct": 55.581
+        },
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 2869,
+          "warp_pct": 26.511,
+          "thread_instrs": 2869,
+          "thread_pct": 26.511
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 648,
+          "warp_pct": 5.988,
+          "thread_instrs": 648,
+          "thread_pct": 5.988
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 392,
+          "warp_pct": 3.622,
+          "thread_instrs": 392,
+          "thread_pct": 3.622
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 2.218,
+          "thread_instrs": 240,
+          "thread_pct": 2.218
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 1.848,
+          "thread_instrs": 200,
+          "thread_pct": 1.848
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 1.756,
+          "thread_instrs": 190,
+          "thread_pct": 1.756
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 1.201,
+          "thread_instrs": 130,
+          "thread_pct": 1.201
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.139,
+          "thread_instrs": 15,
+          "thread_pct": 0.139
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.139,
+          "thread_instrs": 15,
+          "thread_pct": 0.139
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.139,
+          "thread_instrs": 15,
+          "thread_pct": 0.139
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.065,
+          "thread_instrs": 7,
+          "thread_pct": 0.065
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.065,
+          "thread_instrs": 7,
+          "thread_pct": 0.065
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.055,
+          "thread_instrs": 6,
+          "thread_pct": 0.055
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.009,
+          "thread_instrs": 1,
+          "thread_pct": 0.009
+        }
+      ],
+      "case_id": "P2-MINI-02",
+      "operator": "p2",
+      "seed": 1
+    },
+    {
+      "ordinal": 660,
+      "total_warp_instrs": 18275,
+      "total_thread_instrs": 18275,
+      "functions": [
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 16711,
+          "warp_pct": 91.442,
+          "thread_instrs": 16711,
+          "thread_pct": 91.442
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 520,
+          "warp_pct": 2.845,
+          "thread_instrs": 520,
+          "thread_pct": 2.845
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 1.313,
+          "thread_instrs": 240,
+          "thread_pct": 1.313
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 1.094,
+          "thread_instrs": 200,
+          "thread_pct": 1.094
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 1.04,
+          "thread_instrs": 190,
+          "thread_pct": 1.04
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 146,
+          "warp_pct": 0.799,
+          "thread_instrs": 146,
+          "thread_pct": 0.799
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 0.711,
+          "thread_instrs": 130,
+          "thread_pct": 0.711
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.082,
+          "thread_instrs": 15,
+          "thread_pct": 0.082
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.082,
+          "thread_instrs": 15,
+          "thread_pct": 0.082
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.082,
+          "thread_instrs": 15,
+          "thread_pct": 0.082
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.038,
+          "thread_instrs": 7,
+          "thread_pct": 0.038
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.038,
+          "thread_instrs": 7,
+          "thread_pct": 0.038
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.033,
+          "thread_instrs": 6,
+          "thread_pct": 0.033
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.005,
+          "thread_instrs": 1,
+          "thread_pct": 0.005
+        }
+      ],
+      "case_id": "P3-MINI-01",
+      "operator": "p3",
+      "seed": 1
+    },
+    {
+      "ordinal": 670,
+      "total_warp_instrs": 34681,
+      "total_thread_instrs": 34681,
+      "functions": [
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 33117,
+          "warp_pct": 95.49,
+          "thread_instrs": 33117,
+          "thread_pct": 95.49
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 520,
+          "warp_pct": 1.499,
+          "thread_instrs": 520,
+          "thread_pct": 1.499
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 0.692,
+          "thread_instrs": 240,
+          "thread_pct": 0.692
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 0.577,
+          "thread_instrs": 200,
+          "thread_pct": 0.577
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 0.548,
+          "thread_instrs": 190,
+          "thread_pct": 0.548
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 146,
+          "warp_pct": 0.421,
+          "thread_instrs": 146,
+          "thread_pct": 0.421
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 0.375,
+          "thread_instrs": 130,
+          "thread_pct": 0.375
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.003,
+          "thread_instrs": 1,
+          "thread_pct": 0.003
+        }
+      ],
+      "case_id": "P3-MINI-02",
+      "operator": "p3",
+      "seed": 1
+    },
+    {
+      "ordinal": 700,
+      "total_warp_instrs": 34680,
+      "total_thread_instrs": 34680,
+      "functions": [
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 33116,
+          "warp_pct": 95.49,
+          "thread_instrs": 33116,
+          "thread_pct": 95.49
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 520,
+          "warp_pct": 1.499,
+          "thread_instrs": 520,
+          "thread_pct": 1.499
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 0.692,
+          "thread_instrs": 240,
+          "thread_pct": 0.692
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 0.577,
+          "thread_instrs": 200,
+          "thread_pct": 0.577
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 0.548,
+          "thread_instrs": 190,
+          "thread_pct": 0.548
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 146,
+          "warp_pct": 0.421,
+          "thread_instrs": 146,
+          "thread_pct": 0.421
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 0.375,
+          "thread_instrs": 130,
+          "thread_pct": 0.375
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.003,
+          "thread_instrs": 1,
+          "thread_pct": 0.003
+        }
+      ],
+      "case_id": "P3-MINI-05",
+      "operator": "p3",
+      "seed": 1
+    },
+    {
+      "ordinal": 800,
+      "total_warp_instrs": 34738,
+      "total_thread_instrs": 34738,
+      "functions": [
+        {
+          "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+          "warp_instrs": 33174,
+          "warp_pct": 95.498,
+          "thread_instrs": 33174,
+          "thread_pct": 95.498
+        },
+        {
+          "name": "memcpy",
+          "warp_instrs": 520,
+          "warp_pct": 1.497,
+          "thread_instrs": 520,
+          "thread_pct": 1.497
+        },
+        {
+          "name": "__libc_init_array",
+          "warp_instrs": 240,
+          "warp_pct": 0.691,
+          "thread_instrs": 240,
+          "thread_pct": 0.691
+        },
+        {
+          "name": "__init_tls",
+          "warp_instrs": 200,
+          "warp_pct": 0.576,
+          "thread_instrs": 200,
+          "thread_pct": 0.576
+        },
+        {
+          "name": "__vx_cta_entry",
+          "warp_instrs": 190,
+          "warp_pct": 0.547,
+          "thread_instrs": 190,
+          "thread_pct": 0.547
+        },
+        {
+          "name": "memset",
+          "warp_instrs": 146,
+          "warp_pct": 0.42,
+          "thread_instrs": 146,
+          "thread_pct": 0.42
+        },
+        {
+          "name": "__vx_kernel_setup",
+          "warp_instrs": 130,
+          "warp_pct": 0.374,
+          "thread_instrs": 130,
+          "thread_pct": 0.374
+        },
+        {
+          "name": "__chip_var_info___chipspv_device_heap",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 15,
+          "warp_pct": 0.043,
+          "thread_instrs": 15,
+          "thread_pct": 0.043
+        },
+        {
+          "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 7,
+          "warp_pct": 0.02,
+          "thread_instrs": 7,
+          "thread_pct": 0.02
+        },
+        {
+          "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_var_bind___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+          "warp_instrs": 6,
+          "warp_pct": 0.017,
+          "thread_instrs": 6,
+          "thread_pct": 0.017
+        },
+        {
+          "name": "__chip_reset_non_symbols",
+          "warp_instrs": 1,
+          "warp_pct": 0.003,
+          "thread_instrs": 1,
+          "thread_pct": 0.003
+        }
+      ],
+      "case_id": "P3-MINI-15",
+      "operator": "p3",
+      "seed": 1
+    }
+  ],
+  "wall_seconds": 28.44,
+  "rtl_1000_cycle_share": {
+    "p1": {
+      "cycles": 36472097,
+      "share_pct": 20.83
+    },
+    "p2": {
+      "cycles": 42987629,
+      "share_pct": 24.55
+    },
+    "p3": {
+      "cycles": 95662622,
+      "share_pct": 54.63
+    }
+  }
+}

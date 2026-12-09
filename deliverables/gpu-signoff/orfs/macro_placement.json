@@ -1,0 +1,286 @@
+{
+  "die_um": [
+    7400.0,
+    7400.0
+  ],
+  "sizes_um": {
+    "vortex_dp_80x64_w4": [
+      616.18,
+      272.69
+    ],
+    "vortex_sp_32x256_w1": [
+      491.18,
+      383.405
+    ],
+    "vortex_sp_64x128_w8": [
+      543.9,
+      394.21
+    ],
+    "vortex_sp_32x1024_w4": [
+      700.26,
+      661.19
+    ]
+  },
+  "count": 37,
+  "placements": [
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 2408.56,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 3034.16,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 3659.76,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 4285.36,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 4910.96,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 5536.56,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 6162.16,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 6787.76,
+      "y": 125.12,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 2408.56,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 3034.16,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 3659.76,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 4285.36,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 4910.96,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 5536.56,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 6162.16,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+      "master": "vortex_sp_64x128_w8",
+      "x": 6787.76,
+      "y": 625.6,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 125.12,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 688.16,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[11].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 1251.2,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[12].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 1814.24,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[13].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 2377.28,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[14].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 2940.32,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[15].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 3503.36,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 4066.4,
+      "y": 6944.16,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 125.12,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 688.16,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 1251.2,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 1814.24,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 2377.28,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 2940.32,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[8].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 3503.36,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[9].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+      "master": "vortex_sp_32x256_w1",
+      "x": 4066.4,
+      "y": 6443.68,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro",
+      "master": "vortex_dp_80x64_w4",
+      "x": 125.12,
+      "y": 5943.2,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+      "master": "vortex_sp_32x1024_w4",
+      "x": 5802.44,
+      "y": 6693.92,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+      "master": "vortex_sp_32x1024_w4",
+      "x": 6600.08,
+      "y": 6693.92,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+      "master": "vortex_sp_32x1024_w4",
+      "x": 5802.44,
+      "y": 5880.64,
+      "orient": "R0"
+    },
+    {
+      "instance": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+      "master": "vortex_sp_32x1024_w4",
+      "x": 6600.08,
+      "y": 5880.64,
+      "orient": "R0"
+    }
+  ]
+}

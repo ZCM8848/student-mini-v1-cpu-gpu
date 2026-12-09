@@ -1,0 +1,252 @@
+violation type: Metal Spacing
+	srcs: net:net24081
+	bbox = (1160.8950, 2213.1100) - (1161.1700, 2213.1600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:build_soc_uptime_cycles_status\[51\]
+	bbox = (2254.7750, 341.2600) - (2254.9600, 341.3600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24424
+	bbox = (2542.3600, 222.0700) - (2542.5650, 222.1200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24424
+	bbox = (2542.5650, 222.0700) - (2542.5800, 222.1200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net22062
+	bbox = (2548.2550, 3317.4300) - (2548.4600, 3317.4800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net27048
+	bbox = (2561.5900, 3259.4800) - (2561.8850, 3259.5300) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net27048
+	bbox = (2561.5950, 3259.4800) - (2561.8850, 3259.5300) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604
+	bbox = (2562.5000, 1181.8400) - (2562.5750, 1181.9400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604
+	bbox = (2562.5750, 1181.8400) - (2562.8650, 1181.9400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604
+	bbox = (2562.5750, 1181.8400) - (2562.9600, 1181.9400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604 net:net25415
+	bbox = (2562.9600, 1181.6550) - (2563.0550, 1181.7400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604 net:net25415
+	bbox = (2562.9600, 1181.6550) - (2563.0550, 1181.7850) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604
+	bbox = (2569.9500, 1176.7800) - (2570.0100, 1176.9800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv._zz_CsrPlugin_csrMapping_readDataInit\[0\]
+	bbox = (2574.0800, 3224.4600) - (2574.2950, 3224.5600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604 net:builder_slave_sel_r\[4\]
+	bbox = (2589.2700, 1176.1100) - (2589.2750, 1176.2400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604 net:builder_slave_sel_r\[4\]
+	bbox = (2589.2700, 1176.1100) - (2589.2750, 1176.3000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24604 net:builder_slave_sel_r\[4\]
+	bbox = (2589.2700, 1176.1100) - (2589.2750, 1176.3200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24230 net:build_soc_coursesimsoc_sdram_rddata_status\[127\]
+	bbox = (2618.5400, 234.8900) - (2618.6350, 235.1200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24229
+	bbox = (2630.9950, 251.1600) - (2631.0450, 251.2100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24229
+	bbox = (2631.0450, 251.1600) - (2631.1900, 251.2100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01845_ net:_23549_
+	bbox = (2673.6650, 3202.8800) - (2673.7550, 3203.0850) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01845_ net:_23549_
+	bbox = (2673.6650, 3202.9250) - (2673.6800, 3203.0850) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[15\]
+	bbox = (2674.5950, 3202.8000) - (2674.6000, 3202.9850) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\] net:_01845_
+	bbox = (2676.6700, 3213.8400) - (2676.6750, 3213.9900) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\] net:_01845_
+	bbox = (2676.6700, 3213.8400) - (2676.6750, 3214.0100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\] net:_01845_
+	bbox = (2676.6700, 3213.8850) - (2676.6750, 3213.9900) on Layer met1
+violation type: Metal Spacing
+	srcs: net:VexRiscv.BranchPlugin_branchExceptionPort_payload_badAddr\[13\] net:_01845_
+	bbox = (2676.6700, 3213.8850) - (2676.6750, 3214.0100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24229 net:build_soc_coursesimsoc_sdram_rddata_status\[58\]
+	bbox = (2692.4950, 276.1600) - (2692.6150, 276.3900) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24230
+	bbox = (2722.5800, 140.4700) - (2722.5850, 140.5200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24230
+	bbox = (2722.5850, 140.4700) - (2722.8100, 140.5200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24429
+	bbox = (2891.2950, 1181.7850) - (2891.4900, 1181.8800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24429
+	bbox = (2891.2950, 1181.7850) - (2891.5100, 1181.8800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427 net:net24429
+	bbox = (2922.4050, 1179.1750) - (2922.5400, 1179.4050) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427
+	bbox = (2926.0100, 1183.9800) - (2926.1300, 1184.1800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427 net:net29939
+	bbox = (2955.0850, 1181.6000) - (2955.2000, 1181.7600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428 net:net25339
+	bbox = (2976.2700, 1179.3300) - (2976.3600, 1179.4050) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428 net:net25339
+	bbox = (2976.3450, 1179.3300) - (2976.3600, 1179.4050) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428
+	bbox = (2976.3600, 1179.4700) - (2976.8850, 1179.5600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428
+	bbox = (2976.5000, 1179.3300) - (2976.5950, 1179.5100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428
+	bbox = (2976.5950, 1179.5100) - (2976.8850, 1179.5600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428
+	bbox = (2985.4100, 1186.8400) - (2985.6250, 1186.8900) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24429 net:data_mem_quad1_dout\[10\]
+	bbox = (3013.4850, 1184.6150) - (3013.6200, 1184.8000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24429 net:data_mem_quad1_dout\[10\]
+	bbox = (3013.4850, 1184.6600) - (3013.6200, 1184.8000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24429 net:data_mem_quad1_dout\[10\]
+	bbox = (3013.4850, 1184.6850) - (3013.6200, 1184.8000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428 net:net29946
+	bbox = (3018.7900, 1184.6050) - (3018.9150, 1184.7450) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427
+	bbox = (3025.2500, 1184.9500) - (3025.5650, 1185.0000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427
+	bbox = (3025.2750, 1184.9500) - (3025.5650, 1185.0000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427
+	bbox = (3025.5650, 1184.9500) - (3025.5800, 1185.0000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24428 net:net25355
+	bbox = (3045.5900, 1181.5400) - (3045.5950, 1181.6800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24427 net:net25354
+	bbox = (3053.9850, 1179.0800) - (3054.0100, 1179.1750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net24688
+	bbox = (2595.6200, 3123.5900) - (2595.6400, 3123.9100) on Layer met2
+violation type: Metal Spacing
+	srcs: net:_36499_
+	bbox = (1660.7550, 4178.3000) - (1660.8150, 4181.8100) on Layer met4
+violation type: Metal Spacing
+	srcs: net:_36499_
+	bbox = (2505.3150, 4178.3000) - (2505.3750, 4181.8100) on Layer met4
+violation type: Metal Spacing
+	srcs: net:_36499_
+	bbox = (3365.5150, 4178.3000) - (3365.5750, 4182.4900) on Layer met4
+violation type: Metal Spacing
+	srcs: net:_36499_
+	bbox = (5054.6350, 4178.3000) - (5054.6950, 4183.8500) on Layer met4
+violation type: Short
+	srcs: net:net24397 net:build_soc_uptime_cycles_status\[51\]
+	bbox = (2254.3100, 341.1200) - (2254.4500, 341.2600) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.execute_CsrPlugin_csr_772 net:net27048
+	bbox = (2562.2100, 3259.3400) - (2562.3500, 3259.4800) on Layer met1
+violation type: Short
+	srcs: net:_33555_ net:litex_descriptor_engine.opcode_q\[0\]
+	bbox = (2585.7450, 1170.7300) - (2585.7750, 1170.8700) on Layer met1
+violation type: Short
+	srcs: net:net24295 net:build_soc_coursesimsoc_sdram_csr_dfi_p0_wrdata\[30\]
+	bbox = (2631.9750, 251.3100) - (2632.4100, 251.4500) on Layer met1
+violation type: Short
+	srcs: net:net24295 net:build_soc_coursesimsoc_sdram_csr_dfi_p0_wrdata\[30\]
+	bbox = (2632.0900, 251.3100) - (2632.4100, 251.4500) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.CsrPlugin_mtval\[16\] net:net27049
+	bbox = (2648.9950, 3121.3600) - (2649.2100, 3121.4400) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.CsrPlugin_mtval\[16\] net:net27049
+	bbox = (2649.0100, 3121.3600) - (2649.1500, 3121.4400) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.CsrPlugin_mtval\[16\] net:net27049
+	bbox = (2649.0100, 3121.3600) - (2649.2100, 3121.4400) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.CsrPlugin_mtval\[16\] net:net27049
+	bbox = (2649.0700, 3121.3600) - (2649.1500, 3121.4400) on Layer met1
+violation type: Short
+	srcs: net:VexRiscv.CsrPlugin_mtval\[16\] net:net27049
+	bbox = (2649.0700, 3121.3600) - (2649.2100, 3121.4400) on Layer met1
+violation type: Short
+	srcs: net:net24229 net:build_soc_coursesimsoc_sdram_rddata_status\[58\]
+	bbox = (2692.4050, 276.2050) - (2692.4950, 276.3450) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net29939
+	bbox = (2955.2000, 1181.9400) - (2955.3400, 1182.0800) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net29939
+	bbox = (2955.2750, 1181.9400) - (2955.3400, 1182.0800) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.2200, 1184.8000) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.2200, 1184.8250) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.3500, 1184.8000) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.3500, 1184.8250) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.5250, 1184.8000) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2100, 1184.7650) - (3014.5250, 1184.8250) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2350, 1184.7200) - (3014.3500, 1184.8000) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2350, 1184.7200) - (3014.3500, 1184.8250) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2350, 1184.7200) - (3014.5250, 1184.8000) on Layer met1
+violation type: Short
+	srcs: net:net24427 net:data_mem_quad1_dout\[10\]
+	bbox = (3014.2350, 1184.7200) - (3014.5250, 1184.8250) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.5300) - (3046.0500, 1181.6800) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.5300) - (3046.0500, 1181.6950) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.5750) - (3046.0500, 1181.6800) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.5750) - (3046.0500, 1181.6950) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.6000) - (3046.0500, 1181.6800) on Layer met1
+violation type: Short
+	srcs: net:net24428 net:net25319
+	bbox = (3045.9750, 1181.6000) - (3046.0500, 1181.6950) on Layer met1

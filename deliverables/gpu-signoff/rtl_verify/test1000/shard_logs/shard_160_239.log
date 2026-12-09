@@ -1,0 +1,130 @@
+CHIP info [TID 2570106] [1796345357.728046043] : CHIP_PLATFORM=0
+CHIP info [TID 2570106] [1796345357.728202102] : CHIP_DEVICE_TYPE=gpu
+CHIP info [TID 2570106] [1796345357.728209936] : CHIP_DEVICE=0
+CHIP info [TID 2570106] [1796345357.728217116] : CHIP_BE=opencl
+CHIP info [TID 2570106] [1796345357.728221220] : CHIP_DUMP_SPIRV=off
+CHIP info [TID 2570106] [1796345357.728224841] : CHIP_RTC_SAVE_TEMPS=off
+CHIP info [TID 2570106] [1796345357.728230822] : CHIP_JIT_FLAGS_OVERRIDE=
+CHIP info [TID 2570106] [1796345357.728234540] : CHIP_L0_COLLECT_EVENTS_TIMEOUT=0
+CHIP info [TID 2570106] [1796345357.728241850] : CHIP_L0_EVENT_TIMEOUT=0
+CHIP info [TID 2570106] [1796345357.728245691] : CHIP_SKIP_UNINIT=off
+CHIP info [TID 2570106] [1796345357.728249513] : CHIP_LAZY_JIT=on
+CHIP info [TID 2570106] [1796345357.728253216] : CHIP_OCL_DISABLE_QUEUE_PROFILING=off
+CHIP info [TID 2570106] [1796345357.728256926] : CHIP_OCL_USE_ALLOC_STRATEGY=off
+CHIP info [TID 2570106] [1796345357.728260957] : CHIP_MODULE_CACHE_DIR=/mnt/hotmodels/soc/deliverables/gpu-signoff/work/test1000_build/runs/shard_160_239/cache
+CHIP info [TID 2570106] [1796345357.728265127] : CHIP_DUMP_PROCESSED_SPIRV=off
+CHIP debug [TID 2570106] [1796345357.728857302] : CHIPDriver Initialize
+CHIP debug [TID 2570106] [1796345357.728869273] : CHIPBE=OPENCL... Initializing OpenCL Backend
+CONFIGS: num_threads=4, num_warps=2, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+CHIP info [TID 2570106] [1796345357.769562777] : OpenCL Devices of type gpu with SPIR-V_1 support across all platforms:
+Platform 0: Vortex OpenGPU  is supported.
+
+CHIP warning [TID 2570106] [1796345357.770513100] : The device might not support subgroup size 32, warp-size sensitive kernels might not work correctly.
+CHIP info [TID 2570106] [1796345357.773580301] : No rtdevlib imports, building directly
+warning: overriding the module target triple with riscv32-unknown-unknown-elf [-Woverride-module]
+1 warning generated.
+CHIP info [TID 2570106] [1796345358.993901871] : Program LOG for device #0:Vortex OpenGPU:
+
+
+CHIP info [TID 2570106] [1796345358.994385597] : Kernel compilation took 1.22109 seconds
+CHIP info [TID 2570106] [1796345358.994416137] : Module compilation took 1221132 microseconds
+CHIP info [TID 2570106] [1796345358.994447317] : initDeviceHeap() device_heap: 0x0
+CHIP info [TID 2570106] [1796345358.994461341] : initDeviceHeap() allocated init_device_heap_ptr: 0x10840
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=254 target=255 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006172ba4ba640 HEAD_ADDR=0x00006172ba4ca700 CMPL_ADDR=0x00006172ba4ca800
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000003fc0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+STUDENT_GPU_DEVICE_STATUS fault=0 busy=0
+STUDENT_GPU ordinal=160 status=0 primitive=0 bits=b780,38d0,b8c0,b840,b880,3800,b820,3820 selected=2,3
+STUDENT_GPU ordinal=161 status=0 primitive=0 bits=0000,b700,3800,b890,b8b0,3820,b700,0000 selected=0,1
+STUDENT_GPU ordinal=162 status=0 primitive=0 bits=3860,b7c0,b7c0,3800,b8e0,38b0,3700,3890 selected=4,1
+STUDENT_GPU ordinal=163 status=0 primitive=0 bits=0000,b860,b800,b700,b8d0,3890,b8b0,b8b0 selected=0,1
+STUDENT_GPU ordinal=164 status=0 primitive=0 bits=3860,b7c0,b780,b7c0,0000,b780,b900,b700 selected=0,3
+STUDENT_GPU ordinal=165 status=0 primitive=0 bits=38a0,b7c0,37c0,b8c0,3880,3820,b880,3800 selected=2,4
+STUDENT_GPU ordinal=166 status=0 primitive=0 bits=b8e0,3700,3700,3880,b7c0,b7c0,3820,3840 selected=4,3
+STUDENT_GPU ordinal=167 status=0 primitive=0 bits=b800,0000,b780,b780,b8a0,b7c0,b820,b8a0 selected=2,4
+STUDENT_GPU ordinal=168 status=0 primitive=0 bits=37c0,b8d0,37c0,b700,b840,b8b0,b8b0,b7c0 selected=0,4
+STUDENT_GPU ordinal=169 status=0 primitive=0 bits=b8e0,3840,b780,b780,3800,3700,38b0,b820 selected=4,0
+STUDENT_GPU ordinal=170 status=0 primitive=0 bits=c780,48d0,c8c0,c840,c880,4800,c820,4820 selected=2,3
+STUDENT_GPU ordinal=171 status=0 primitive=0 bits=48e0,c800,48c0,c840,c8c0,48c0,c880,c840 selected=0,1
+STUDENT_GPU ordinal=172 status=0 primitive=0 bits=4860,c7c0,c7c0,4800,c8e0,48b0,4700,4890 selected=4,1
+STUDENT_GPU ordinal=173 status=0 primitive=0 bits=c840,c8e0,4840,c8e0,c8c0,48e0,c880,c8e0 selected=0,1
+STUDENT_GPU ordinal=174 status=0 primitive=0 bits=4860,c7c0,c780,c7c0,0000,c780,c900,c700 selected=0,3
+STUDENT_GPU ordinal=175 status=0 primitive=0 bits=48a0,c7c0,47c0,c8c0,4880,4820,c880,4800 selected=2,4
+STUDENT_GPU ordinal=176 status=0 primitive=0 bits=c8e0,4700,4700,4880,c7c0,c7c0,4820,4840 selected=4,3
+STUDENT_GPU ordinal=177 status=0 primitive=0 bits=c800,c8e0,c880,c8c0,c8e0,4800,4780,c8c0 selected=2,4
+STUDENT_GPU ordinal=178 status=0 primitive=0 bits=c780,c8a0,48e0,c840,c800,c8c0,c8c0,c900 selected=0,4
+STUDENT_GPU ordinal=179 status=0 primitive=0 bits=c8e0,48e0,c880,c8c0,c780,4840,48a0,0000 selected=4,0
+STUDENT_GPU ordinal=180 status=0 primitive=2 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=181 status=0 primitive=2 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=182 status=0 primitive=2 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=183 status=0 primitive=2 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=184 status=0 primitive=2 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=185 status=0 primitive=2 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=186 status=0 primitive=2 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=187 status=0 primitive=2 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=188 status=0 primitive=2 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=189 status=0 primitive=2 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU ordinal=190 status=0 primitive=4 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=191 status=0 primitive=4 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=192 status=0 primitive=4 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=193 status=0 primitive=4 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=194 status=0 primitive=4 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=195 status=0 primitive=4 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=196 status=0 primitive=4 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=197 status=0 primitive=4 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=198 status=0 primitive=4 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=199 status=0 primitive=4 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU ordinal=200 status=0 primitive=-2 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=201 status=0 primitive=-2 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=202 status=0 primitive=-2 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=203 status=0 primitive=-2 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=204 status=0 primitive=-2 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=205 status=0 primitive=-2 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=206 status=0 primitive=-2 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=207 status=0 primitive=-2 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=208 status=0 primitive=-2 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=209 status=0 primitive=-2 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU ordinal=210 status=0 primitive=-4 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=211 status=0 primitive=-4 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=212 status=0 primitive=-4 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=213 status=0 primitive=-4 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=214 status=0 primitive=-4 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=215 status=0 primitive=-4 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=216 status=0 primitive=-4 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=217 status=0 primitive=-4 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=218 status=0 primitive=-4 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=219 status=0 primitive=-4 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU ordinal=220 status=0 primitive=-128 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=221 status=0 primitive=-128 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=222 status=0 primitive=-128 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=223 status=0 primitive=-128 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=224 status=0 primitive=-128 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=225 status=0 primitive=-128 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=226 status=0 primitive=-128 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=227 status=0 primitive=-128 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=228 status=0 primitive=-128 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=229 status=0 primitive=-128 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU ordinal=230 status=0 primitive=127 bits=bc80,3dcf,bdc6,bd3a,bd7a,3cf4,bd17,3d3b selected=2,3
+STUDENT_GPU ordinal=231 status=0 primitive=127 bits=3daf,bcd6,3da4,bd55,bdbc,3da7,bd4f,bd16 selected=0,1
+STUDENT_GPU ordinal=232 status=0 primitive=127 bits=3d68,bcbb,bcb0,3cf5,bde0,3dac,3c37,3d8f selected=4,1
+STUDENT_GPU ordinal=233 status=0 primitive=127 bits=bd23,bdcf,3d0f,bdc0,bdc2,3dd4,bd87,bdd9 selected=0,1
+STUDENT_GPU ordinal=234 status=0 primitive=127 bits=3cf1,bbb0,ba9b,bd0c,bbed,3c59,be00,3c8f selected=0,3
+STUDENT_GPU ordinal=235 status=0 primitive=127 bits=3d88,bd35,bb51,bdb4,3d50,3cf7,bd68,3d49 selected=2,4
+STUDENT_GPU ordinal=236 status=0 primitive=127 bits=bde0,3c27,3c15,3d81,bcd4,bcb2,3d19,3d45 selected=4,3
+STUDENT_GPU ordinal=237 status=0 primitive=127 bits=bd00,bdc6,bd6a,bdae,bdd9,3ccc,3c19,bdbc selected=2,4
+STUDENT_GPU ordinal=238 status=0 primitive=127 bits=3ab1,bdb5,3d93,bcf5,bd1c,bdb9,bdb9,bda6 selected=0,4
+STUDENT_GPU ordinal=239 status=0 primitive=127 bits=bde0,3d90,bd07,bd37,3c62,3cb7,3daa,bcc9 selected=4,0
+STUDENT_GPU_COMPLETE start=160 count=80
+CHIP debug [TID 2570106] [1796345398.982414510] : Uninitializing CHIP...
+PERF: instrs=729952, cycles=3583994, IPC=0.204

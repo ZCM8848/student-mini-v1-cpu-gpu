@@ -1,0 +1,29 @@
+{
+  "elapsed_s": 5978.3,
+  "macros": [
+    {
+      "name": "vortex_dp_80x64_w4",
+      "elapsed_s": 756.6,
+      "size": "SIZE 616.18 BY 272.69 ;",
+      "dir": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_dp_80x64_w4"
+    },
+    {
+      "name": "vortex_sp_32x1024_w4",
+      "elapsed_s": 5978.3,
+      "size": "SIZE 700.26 BY 661.19 ;",
+      "dir": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4"
+    },
+    {
+      "name": "vortex_sp_32x256_w1",
+      "elapsed_s": 1641.7,
+      "size": "SIZE 491.18 BY 383.405 ;",
+      "dir": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x256_w1"
+    },
+    {
+      "name": "vortex_sp_64x128_w8",
+      "elapsed_s": 1553.1,
+      "size": "SIZE 543.9 BY 394.21 ;",
+      "dir": "/mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_64x128_w8"
+    }
+  ]
+}

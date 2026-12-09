@@ -1,0 +1,141 @@
+[INFO DRT-9001] Worker batch size 64 (STUDENT_MINI_DRT_BATCH_SIZE).
+STUDENT_MINI_ECO_CHIP_IO inputs=0 outputs=0 feedthroughs=0
+STUDENT_MINI_RC_SCALE 1.1
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+STUDENT_MINI_ECO_BEFORE wns=-0.5362199724908931 tns=-49.59290718457536 hold=0.25613023538172075
+STUDENT_MINI_ECO_MACRO_NETS_DONT_TOUCH 368 cells=429
+[INFO RSZ-0100] Repair move sequence: SizeUpMove SwapPinsMove BufferMove 
+[INFO RSZ-0094] Found 298 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 298 out of 298 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.536 |      -32.3 |      -49.6 |    298 | part__138516_
+       1* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.536 |      -32.3 |      -49.6 |    298 | part__138516_
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net13288. The following pins are not covered: _320768_/A3 .
+[WARNING EST-0026] Missing route to pin _320768_/A3 in net net13288.
+[WARNING EST-0026] Missing route to pin place15894/X in net net15798.
+[WARNING RSZ-0075] makeBufferedNet failed for driver place15894/X
+[WARNING GRT-0304] Fail to restore routing segments from guides for net _112010_. The following pins are not covered: _300409_/Y .
+[WARNING EST-0026] Missing route to pin _300279_/B in net _111881_.
+[WARNING EST-0026] Missing route to pin _300279_/B in net _111881_.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1047. The following pins are not covered: place16139/A .
+[WARNING EST-0026] Missing route to pin place16139/A in net net1047.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net part__155093_. The following pins are not covered: output1694/X .
+[WARNING EST-0026] Missing route to pin output1694/X in net part__155093_.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1114. The following pins are not covered: place16059/A input1113/X .
+[WARNING EST-0026] Missing route to pin place16059/A in net net1114.
+[WARNING EST-0026] Missing route to pin input1113/X in net net1114.
+[WARNING EST-0026] Missing route to pin rebuffer17576/X in net net17480.
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer17585/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer17585/X
+     474* |       0 |       5 |        1 |      0 |     5 |    +0.0% |   -0.536 |      -32.0 |      -49.3 |    298 | part__138516_
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net13288. The following pins are not covered: _320768_/A3 .
+[WARNING EST-0026] Missing route to pin _320768_/A3 in net net13288.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net13288. The following pins are not covered: _320768_/A3 .
+[WARNING EST-0026] Missing route to pin _320768_/A3 in net net13288.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1047. The following pins are not covered: place16139/A .
+[WARNING EST-0026] Missing route to pin place16139/A in net net1047.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1047. The following pins are not covered: place16139/A .
+[WARNING EST-0026] Missing route to pin place16139/A in net net1047.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1114. The following pins are not covered: place16059/A input1113/X .
+[WARNING EST-0026] Missing route to pin place16059/A in net net1114.
+[WARNING EST-0026] Missing route to pin input1113/X in net net1114.
+[WARNING GRT-0304] Fail to restore routing segments from guides for net net1114. The following pins are not covered: place16059/A input1113/X .
+[WARNING EST-0026] Missing route to pin place16059/A in net net1114.
+[WARNING EST-0026] Missing route to pin input1113/X in net net1114.
+    final |       0 |       5 |        1 |      0 |     5 |    +0.0% |   -0.536 |      -32.0 |      -49.3 |    297 | part__138516_
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 1 buffers.
+[INFO RSZ-0051] Resized 5 instances: 5 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 5 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 16.31s
+STUDENT_MINI_ECO_USEFUL_SKEW_CANDIDATES violating=529 internal=0 groups=0
+STUDENT_MINI_ECO_SKEWED_FLOPS 0
+STUDENT_MINI_ECO_STEP legalize
+[INFO DPL-0006] Core area: 13013911.37 um^2
+[INFO DPL-0007] Movable instances area: 1424991.68 um^2
+[INFO DPL-0008] Fixed instances area within core: 2033819.00 um^2
+[INFO DPL-0009] Utilization: 26.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 237528 cells
+[INFO DPL-0393]   height 244 row(s): 4 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         12 |         2 |        10
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 3.05s
+Placement Analysis
+---------------------------------
+total displacement          9.2 u
+average displacement        0.0 u
+max displacement            7.8 u
+original HPWL         5127828.8 u
+legalized HPWL        5127835.6 u
+delta HPWL                    0 %
+
+STUDENT_MINI_ECO_STEP check_placement
+STUDENT_MINI_ECO_STEP drop_routes
+STUDENT_MINI_ECO_STEP global_route
+[WARNING EST-0026] Missing route to pin _222200_/Y in net _061633_.
+[WARNING EST-0026] Missing route to pin _300279_/B in net _111881_.
+[WARNING EST-0026] Missing route to pin _335233_/B2 in net _140662_.
+[WARNING EST-0026] Missing route to pin _335233_/Y in net _140699_.
+[WARNING EST-0026] Missing route to pin _407015_/Y in net _193625_.
+[WARNING EST-0026] Missing route to pin _408823_/A in net _195188_.
+[WARNING EST-0026] Missing route to pin _408953_/X in net _195393_.
+[WARNING EST-0026] Missing route to pin output2078/X in net part_core_g_clusters_0__cluster_g_sockets_0__socket_g_cores_0__core_execute_lsu_unit_g_blocks_0__lsu_slice_g_full_addr_3__lsu_agu_agu_csa_g_compress_3_2_8__FA_cin.
+[WARNING EST-0026] Missing route to pin output1694/X in net part__155093_.
+[WARNING EST-0026] Missing route to pin output1381/X in net part__046390_.
+[WARNING EST-0026] Missing route to pin place15814/A in net net124.
+[WARNING EST-0026] Missing route to pin place16139/A in net net1047.
+[WARNING EST-0026] Missing route to pin place16059/A in net net1114.
+[WARNING EST-0026] Missing route to pin input1113/X in net net1114.
+[WARNING EST-0026] Missing route to pin _320768_/A3 in net net13288.
+[WARNING EST-0026] Missing route to pin place15894/X in net net15798.
+[WARNING EST-0026] Missing route to pin rebuffer17219/X in net net17123.
+[WARNING EST-0026] Missing route to pin rebuffer17512/X in net net17416.
+[WARNING EST-0026] Missing route to pin rebuffer17554/X in net net17458.
+[WARNING EST-0026] Missing route to pin rebuffer17555/X in net net17459.
+[WARNING EST-0026] Missing route to pin rebuffer17556/X in net net17460.
+[WARNING EST-0026] Missing route to pin rebuffer17558/X in net net17462.
+[WARNING EST-0026] Missing route to pin rebuffer17566/X in net net17470.
+[WARNING EST-0026] Missing route to pin rebuffer17569/X in net net17473.
+[WARNING EST-0026] Missing route to pin rebuffer17576/X in net net17480.
+[WARNING EST-0026] Missing route to pin rebuffer17585/X in net net17489.
+STUDENT_MINI_ECO_REPAIRED wns=-0.5362199724908931 tns=-49.26273928221193 hold=0.25613023538172075
+STUDENT_MINI_ECO_CHANGES insts=7 dropped_routes=9
+STUDENT_MINI_ECO_MACRO_ROUTES_DROPPED 0
+STUDENT_MINI_ECO_COMPLETE
+	Command being timed: "/home/soclab/.local/OpenROAD/bin/openroad -exit -no_splash -threads 16 /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/post_route_eco.tcl"
+	User time (seconds): 82.07
+	System time (seconds): 20.86
+	Percent of CPU this job got: 154%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2349836
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3230618
+	Voluntary context switches: 1093024
+	Involuntary context switches: 66280
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 440288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

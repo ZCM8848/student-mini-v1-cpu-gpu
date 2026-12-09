@@ -1,0 +1,3322 @@
+[INFO ORD-0030] Using 64 thread(s).
+[WARNING GRT-0281] Net _36499_ has a large fanout of 1743 terminals.
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     467
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+[WARNING DRT-0120] Large net _36499_ has 1743 pins which may impact routing performance. Consider optimization.
+
+Design:                   cpu_student_mini_physical_top_asic
+Die area:                 ( 0 0 ) ( 5200000 4600000 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     247482
+Number of terminals:      323
+Number of snets:          2
+Number of nets:           69301
+
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_00/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_01/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_02/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_03/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_04/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_05/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_06/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_07/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_08/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_09/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_10/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_11/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_12/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_13/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_14/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_15/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_16/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_17/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_18/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_19/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_20/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_21/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[31]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/data[9]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_22/sys_clk
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[3]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[4]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[5]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[6]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[7]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/address[8]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[0]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[10]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[11]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[12]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[13]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[14]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[15]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[16]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[17]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[18]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[19]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[1]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[20]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[21]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[22]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[23]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[24]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[25]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[26]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[27]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[28]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[29]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[2]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[30]
+[WARNING DRT-0419] No routing tracks pass through the center of Term bank_23/data[31]
+[WARNING DRT-0419] message limit (1000) reached. This message will no longer print.
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+[INFO DRT-0164] Number of unique instances = 379.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 3350172.
+[INFO DRT-0033] mcon shape region query size = 2129925.
+[INFO DRT-0033] met1 shape region query size = 978174.
+[INFO DRT-0033] via shape region query size = 906726.
+[INFO DRT-0033] met2 shape region query size = 545442.
+[INFO DRT-0033] via2 shape region query size = 725382.
+[INFO DRT-0033] met3 shape region query size = 546042.
+[INFO DRT-0033] via3 shape region query size = 725384.
+[INFO DRT-0033] met4 shape region query size = 238409.
+[INFO DRT-0033] via4 shape region query size = 49763.
+[INFO DRT-0033] met5 shape region query size = 50438.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0076]   Complete 4000 pins.
+[INFO DRT-0078]   Complete 4113 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 352 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0084]   Complete 56208 groups.
+#scanned instances     = 247482
+#unique  instances     = 379
+#stdCellGenAp          = 11767
+#stdCellValidPlanarAp  = 156
+#stdCellValidViaAp     = 8300
+#stdCellPinNoAp        = 6
+#stdCellPinCnt         = 230143
+#instTermValidViaApCnt = 0
+#macroGenAp            = 3786
+#macroValidPlanarAp    = 3076
+#macroValidViaAp       = 30
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:20:12, elapsed time = 00:00:36, memory = 2063.36 (MB), peak = 2091.47 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+
+[INFO DRT-0157] Number of guides:     617147
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 753 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 666 STEP 6900 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 195815.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 189729.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 101275.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 8624.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 4981.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 27.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:01, memory = 2240.57 (MB), peak = 2210.04 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 302071 vertical wires in 16 frboxes and 198380 horizontal wires in 14 frboxes.
+[INFO DRT-0186] Done with 26576 vertical wires in 16 frboxes and 60147 horizontal wires in 14 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:01:03, elapsed time = 00:00:23, memory = 3089.25 (MB), peak = 3373.38 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 3089.31 (MB), peak = 3373.38 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 681 violations.
+    elapsed time = 00:00:01, memory = 3561.93 (MB).
+    Completing 20% with 13103 violations.
+    elapsed time = 00:00:17, memory = 6982.77 (MB).
+    Completing 30% with 13176 violations.
+    elapsed time = 00:00:17, memory = 6987.32 (MB).
+    Completing 40% with 13725 violations.
+    elapsed time = 00:00:28, memory = 8036.98 (MB).
+    Completing 50% with 25337 violations.
+    elapsed time = 00:00:38, memory = 7812.76 (MB).
+    Completing 60% with 26103 violations.
+    elapsed time = 00:00:40, memory = 7796.41 (MB).
+    Completing 70% with 39186 violations.
+    elapsed time = 00:01:04, memory = 8274.69 (MB).
+    Completing 80% with 39252 violations.
+    elapsed time = 00:01:05, memory = 8257.36 (MB).
+    Completing 90% with 40019 violations.
+    elapsed time = 00:01:21, memory = 9005.61 (MB).
+    Completing 100% with 51582 violations.
+    elapsed time = 00:01:30, memory = 9065.91 (MB).
+[INFO DRT-0199]   Number of violations = 58676.
+Viol/Layer         li1   mcon   met1    via   met2   met3   via3   met4   via4   met5
+Cut Spacing          0    108      0     15      0      0      0      0      0      0
+Metal Spacing        0      0  11230      0   2329    281      0    281      0      5
+Min Hole             0      0     41      0      3      0      0      0      0      0
+NS Metal             0      0      4      0      0      0      0      0      0      0
+Recheck             68      0   4537      0   2122    185      0    173      0      9
+Short                0      5  32382     58   4286    218      4    315      2     15
+[INFO DRT-0267] cpu time = 00:56:48, elapsed time = 00:01:33, memory = 8977.92 (MB), peak = 9207.27 (MB)
+Total wire length = 6806794 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3235613 um.
+Total wire length on LAYER met2 = 2737615 um.
+Total wire length on LAYER met3 = 506992 um.
+Total wire length on LAYER met4 = 321400 um.
+Total wire length on LAYER met5 = 5171 um.
+Total number of vias = 549275.
+Up-via summary (total 549275):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226098
+           met1    303883
+           met2     11895
+           met3      7357
+           met4        42
+-------------------------
+               549275
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 58235 violations.
+    elapsed time = 00:00:03, memory = 8952.27 (MB).
+    Completing 20% with 50937 violations.
+    elapsed time = 00:00:22, memory = 9419.12 (MB).
+    Completing 30% with 50913 violations.
+    elapsed time = 00:00:22, memory = 9424.01 (MB).
+    Completing 40% with 50690 violations.
+    elapsed time = 00:00:31, memory = 9670.68 (MB).
+    Completing 50% with 43263 violations.
+    elapsed time = 00:00:40, memory = 9705.11 (MB).
+    Completing 60% with 42702 violations.
+    elapsed time = 00:00:44, memory = 9711.00 (MB).
+    Completing 70% with 34447 violations.
+    elapsed time = 00:01:02, memory = 9915.74 (MB).
+    Completing 80% with 34350 violations.
+    elapsed time = 00:01:03, memory = 9915.74 (MB).
+    Completing 90% with 34159 violations.
+    elapsed time = 00:01:15, memory = 10123.54 (MB).
+    Completing 100% with 26601 violations.
+    elapsed time = 00:01:24, memory = 10068.38 (MB).
+[INFO DRT-0199]   Number of violations = 26601.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing         96      0      1      0      0      0
+Metal Spacing        0   6040      0    563     62     45
+Min Hole             0      6      0      0      0      0
+Short                0  18583      1   1189      4     11
+[INFO DRT-0267] cpu time = 00:54:14, elapsed time = 00:01:27, memory = 9987.25 (MB), peak = 10101.04 (MB)
+Total wire length = 6784771 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3222748 um.
+Total wire length on LAYER met2 = 2730128 um.
+Total wire length on LAYER met3 = 507098 um.
+Total wire length on LAYER met4 = 319620 um.
+Total wire length on LAYER met5 = 5175 um.
+Total number of vias = 544506.
+Up-via summary (total 544506):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226062
+           met1    299187
+           met2     12142
+           met3      7083
+           met4        32
+-------------------------
+               544506
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 26493 violations.
+    elapsed time = 00:00:05, memory = 9987.25 (MB).
+    Completing 20% with 25797 violations.
+    elapsed time = 00:00:22, memory = 9952.07 (MB).
+    Completing 30% with 25792 violations.
+    elapsed time = 00:00:22, memory = 9952.07 (MB).
+    Completing 40% with 25752 violations.
+    elapsed time = 00:00:30, memory = 10106.01 (MB).
+    Completing 50% with 25001 violations.
+    elapsed time = 00:00:42, memory = 10075.66 (MB).
+    Completing 60% with 25001 violations.
+    elapsed time = 00:00:42, memory = 10088.13 (MB).
+    Completing 70% with 25011 violations.
+    elapsed time = 00:00:57, memory = 10091.32 (MB).
+    Completing 80% with 23636 violations.
+    elapsed time = 00:01:01, memory = 10091.32 (MB).
+    Completing 90% with 23618 violations.
+    elapsed time = 00:01:08, memory = 10191.41 (MB).
+    Completing 100% with 22618 violations.
+    elapsed time = 00:01:17, memory = 10126.04 (MB).
+[INFO DRT-0199]   Number of violations = 22618.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing         81      0      0      0      0      0
+Metal Spacing        0   5037      0    516     55     34
+Min Hole             0      2      0      0      0      0
+NS Metal             0      1      0      0      0      0
+Short                0  15897      2    970      5     18
+[INFO DRT-0267] cpu time = 00:45:37, elapsed time = 00:01:19, memory = 10091.46 (MB), peak = 10160.84 (MB)
+Total wire length = 6777129 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3218839 um.
+Total wire length on LAYER met2 = 2727974 um.
+Total wire length on LAYER met3 = 505981 um.
+Total wire length on LAYER met4 = 319141 um.
+Total wire length on LAYER met5 = 5193 um.
+Total number of vias = 541781.
+Up-via summary (total 541781):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226130
+           met1    296632
+           met2     11982
+           met3      7007
+           met4        30
+-------------------------
+               541781
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 22467 violations.
+    elapsed time = 00:00:03, memory = 10029.80 (MB).
+    Completing 20% with 17541 violations.
+    elapsed time = 00:00:16, memory = 10100.16 (MB).
+    Completing 30% with 17511 violations.
+    elapsed time = 00:00:16, memory = 10100.16 (MB).
+    Completing 40% with 17190 violations.
+    elapsed time = 00:00:24, memory = 10225.49 (MB).
+    Completing 50% with 12654 violations.
+    elapsed time = 00:00:36, memory = 10257.35 (MB).
+    Completing 60% with 12449 violations.
+    elapsed time = 00:00:40, memory = 10257.35 (MB).
+    Completing 70% with 7229 violations.
+    elapsed time = 00:00:56, memory = 10312.97 (MB).
+    Completing 80% with 7225 violations.
+    elapsed time = 00:00:56, memory = 10312.97 (MB).
+    Completing 90% with 6784 violations.
+    elapsed time = 00:01:09, memory = 10429.34 (MB).
+    Completing 100% with 2345 violations.
+    elapsed time = 00:01:24, memory = 10396.62 (MB).
+[INFO DRT-0199]   Number of violations = 2345.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing         13      0     12      0      0      0
+Metal Spacing        0    844      0    122     10      4
+Min Hole             0      0      0      1      0      0
+Short                0   1199      1    129     10      0
+[INFO DRT-0267] cpu time = 00:33:50, elapsed time = 00:01:26, memory = 10286.27 (MB), peak = 10445.19 (MB)
+Total wire length = 6776159 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3150998 um.
+Total wire length on LAYER met2 = 2729402 um.
+Total wire length on LAYER met3 = 568736 um.
+Total wire length on LAYER met4 = 321829 um.
+Total wire length on LAYER met5 = 5193 um.
+Total number of vias = 553722.
+Up-via summary (total 553722):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226148
+           met1    300707
+           met2     19555
+           met3      7282
+           met4        30
+-------------------------
+               553722
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 2337 violations.
+    elapsed time = 00:00:01, memory = 10286.27 (MB).
+    Completing 20% with 1761 violations.
+    elapsed time = 00:00:10, memory = 10266.05 (MB).
+    Completing 30% with 1761 violations.
+    elapsed time = 00:00:10, memory = 10266.05 (MB).
+    Completing 40% with 1745 violations.
+    elapsed time = 00:00:11, memory = 10266.05 (MB).
+    Completing 50% with 1381 violations.
+    elapsed time = 00:00:16, memory = 10266.05 (MB).
+    Completing 60% with 1331 violations.
+    elapsed time = 00:00:17, memory = 10266.05 (MB).
+    Completing 70% with 925 violations.
+    elapsed time = 00:00:22, memory = 10267.30 (MB).
+    Completing 80% with 925 violations.
+    elapsed time = 00:00:22, memory = 10267.30 (MB).
+    Completing 90% with 889 violations.
+    elapsed time = 00:00:23, memory = 10267.30 (MB).
+    Completing 100% with 258 violations.
+    elapsed time = 00:00:27, memory = 10273.02 (MB).
+[INFO DRT-0199]   Number of violations = 258.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          5      0      0      0      0
+Metal Spacing        0    116      9      1      4
+Short                0    122      1      0      0
+[INFO DRT-0267] cpu time = 00:04:20, elapsed time = 00:00:28, memory = 10190.20 (MB), peak = 10445.19 (MB)
+Total wire length = 6776072 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148444 um.
+Total wire length on LAYER met2 = 2729369 um.
+Total wire length on LAYER met3 = 571199 um.
+Total wire length on LAYER met4 = 321866 um.
+Total wire length on LAYER met5 = 5193 um.
+Total number of vias = 553846.
+Up-via summary (total 553846):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226159
+           met1    300592
+           met2     19782
+           met3      7283
+           met4        30
+-------------------------
+               553846
+
+
+[INFO DRT-0195] Start 5th optimization iteration.
+    Completing 10% with 229 violations.
+    elapsed time = 00:00:01, memory = 10190.20 (MB).
+    Completing 20% with 219 violations.
+    elapsed time = 00:00:06, memory = 10190.20 (MB).
+    Completing 30% with 219 violations.
+    elapsed time = 00:00:06, memory = 10190.20 (MB).
+    Completing 40% with 219 violations.
+    elapsed time = 00:00:06, memory = 10190.20 (MB).
+    Completing 50% with 166 violations.
+    elapsed time = 00:00:11, memory = 10190.20 (MB).
+    Completing 60% with 149 violations.
+    elapsed time = 00:00:11, memory = 10190.20 (MB).
+    Completing 70% with 128 violations.
+    elapsed time = 00:00:18, memory = 10190.20 (MB).
+    Completing 80% with 128 violations.
+    elapsed time = 00:00:18, memory = 10190.20 (MB).
+    Completing 90% with 125 violations.
+    elapsed time = 00:00:18, memory = 10190.20 (MB).
+    Completing 100% with 84 violations.
+    elapsed time = 00:00:20, memory = 10190.20 (MB).
+[INFO DRT-0199]   Number of violations = 84.
+Viol/Layer        met1   met2   met4
+Metal Spacing       50      1      4
+Short               29      0      0
+[INFO DRT-0267] cpu time = 00:01:12, elapsed time = 00:00:21, memory = 10190.39 (MB), peak = 10445.19 (MB)
+Total wire length = 6776088 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148498 um.
+Total wire length on LAYER met2 = 2729345 um.
+Total wire length on LAYER met3 = 571173 um.
+Total wire length on LAYER met4 = 321877 um.
+Total wire length on LAYER met5 = 5193 um.
+Total number of vias = 553858.
+Up-via summary (total 553858):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226160
+           met1    300606
+           met2     19780
+           met3      7282
+           met4        30
+-------------------------
+               553858
+
+
+[INFO DRT-0195] Start 6th guides tiles iteration.
+    Completing 10% with 84 violations.
+    elapsed time = 00:00:00, memory = 10307.15 (MB).
+    Completing 20% with 84 violations.
+    elapsed time = 00:00:00, memory = 10307.15 (MB).
+    Completing 30% with 84 violations.
+    elapsed time = 00:00:00, memory = 10307.15 (MB).
+    Completing 40% with 84 violations.
+    elapsed time = 00:00:00, memory = 10271.15 (MB).
+    Completing 50% with 84 violations.
+    elapsed time = 00:00:02, memory = 10271.15 (MB).
+    Completing 60% with 44 violations.
+    elapsed time = 00:00:07, memory = 10190.39 (MB).
+    Completing 70% with 44 violations.
+    elapsed time = 00:00:07, memory = 10190.39 (MB).
+    Completing 80% with 44 violations.
+    elapsed time = 00:00:07, memory = 10190.39 (MB).
+    Completing 90% with 44 violations.
+    elapsed time = 00:00:07, memory = 10190.39 (MB).
+    Completing 100% with 24 violations.
+    elapsed time = 00:00:08, memory = 10190.39 (MB).
+[INFO DRT-0199]   Number of violations = 24.
+Viol/Layer        met1   met4
+Metal Spacing       15      4
+Short                5      0
+[INFO DRT-0267] cpu time = 00:00:27, elapsed time = 00:00:09, memory = 10190.39 (MB), peak = 10445.19 (MB)
+Total wire length = 6776053 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148067 um.
+Total wire length on LAYER met2 = 2729326 um.
+Total wire length on LAYER met3 = 571170 um.
+Total wire length on LAYER met4 = 321859 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553838.
+Up-via summary (total 553838):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226159
+           met1    300580
+           met2     19782
+           met3      7285
+           met4        32
+-------------------------
+               553838
+
+
+[INFO DRT-0195] Start 7th guides tiles iteration.
+    Completing 10% with 24 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 20% with 24 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 30% with 24 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 40% with 24 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 50% with 24 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 60% with 19 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 70% with 19 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 80% with 19 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 90% with 15 violations.
+    elapsed time = 00:00:02, memory = 10190.39 (MB).
+    Completing 100% with 14 violations.
+    elapsed time = 00:00:02, memory = 10190.39 (MB).
+[INFO DRT-0199]   Number of violations = 14.
+Viol/Layer        met1   met4
+Metal Spacing        7      4
+Short                3      0
+[INFO DRT-0267] cpu time = 00:00:13, elapsed time = 00:00:03, memory = 10190.39 (MB), peak = 10445.19 (MB)
+Total wire length = 6776055 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148068 um.
+Total wire length on LAYER met2 = 2729327 um.
+Total wire length on LAYER met3 = 571170 um.
+Total wire length on LAYER met4 = 321859 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553836.
+Up-via summary (total 553836):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226160
+           met1    300578
+           met2     19781
+           met3      7285
+           met4        32
+-------------------------
+               553836
+
+
+[INFO DRT-0195] Start 8th guides tiles iteration.
+    Completing 10% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 20% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 30% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 40% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 50% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 60% with 14 violations.
+    elapsed time = 00:00:00, memory = 10190.39 (MB).
+    Completing 70% with 14 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 80% with 14 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 90% with 14 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+    Completing 100% with 14 violations.
+    elapsed time = 00:00:01, memory = 10190.39 (MB).
+[INFO DRT-0199]   Number of violations = 14.
+Viol/Layer        met1   met4
+Metal Spacing        7      4
+Short                3      0
+[INFO DRT-0267] cpu time = 00:00:09, elapsed time = 00:00:02, memory = 10190.39 (MB), peak = 10445.19 (MB)
+Total wire length = 6776055 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148068 um.
+Total wire length on LAYER met2 = 2729327 um.
+Total wire length on LAYER met3 = 571170 um.
+Total wire length on LAYER met4 = 321859 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553836.
+Up-via summary (total 553836):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226160
+           met1    300578
+           met2     19781
+           met3      7285
+           met4        32
+-------------------------
+               553836
+
+
+[INFO DRT-0195] Start 9th stubborn tiles iteration.
+    Completing 10% with 14 violations.
+    elapsed time = 00:00:02, memory = 10190.45 (MB).
+    Completing 20% with 14 violations.
+    elapsed time = 00:00:03, memory = 10190.45 (MB).
+    Completing 30% with 14 violations.
+    elapsed time = 00:00:04, memory = 10190.45 (MB).
+    Completing 40% with 14 violations.
+    elapsed time = 00:00:04, memory = 10190.45 (MB).
+    Completing 50% with 14 violations.
+    elapsed time = 00:00:05, memory = 10190.45 (MB).
+    Completing 60% with 14 violations.
+    elapsed time = 00:00:05, memory = 10190.45 (MB).
+    Completing 70% with 14 violations.
+    elapsed time = 00:00:06, memory = 10190.45 (MB).
+    Completing 80% with 14 violations.
+    elapsed time = 00:00:07, memory = 10190.45 (MB).
+    Completing 90% with 7 violations.
+    elapsed time = 00:00:12, memory = 10209.91 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:17, memory = 10190.45 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:09:22, elapsed time = 00:00:18, memory = 10190.45 (MB), peak = 10445.19 (MB)
+Total wire length = 6776056 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148031 um.
+Total wire length on LAYER met2 = 2729321 um.
+Total wire length on LAYER met3 = 571229 um.
+Total wire length on LAYER met4 = 321844 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553843.
+Up-via summary (total 553843):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300583
+           met2     19785
+           met3      7285
+           met4        32
+-------------------------
+               553843
+
+
+[INFO DRT-0195] Start 10th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10190.45 (MB), peak = 10445.19 (MB)
+Total wire length = 6776057 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148031 um.
+Total wire length on LAYER met2 = 2729321 um.
+Total wire length on LAYER met3 = 571229 um.
+Total wire length on LAYER met4 = 321845 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553844.
+Up-via summary (total 553844):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300583
+           met2     19785
+           met3      7286
+           met4        32
+-------------------------
+               553844
+
+
+[INFO DRT-0195] Start 11th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:02, memory = 10190.45 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:03, memory = 10190.45 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:02:21, elapsed time = 00:00:03, memory = 10190.45 (MB), peak = 10445.19 (MB)
+Total wire length = 6776057 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148031 um.
+Total wire length on LAYER met2 = 2729321 um.
+Total wire length on LAYER met3 = 571229 um.
+Total wire length on LAYER met4 = 321845 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553844.
+Up-via summary (total 553844):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300583
+           met2     19785
+           met3      7286
+           met4        32
+-------------------------
+               553844
+
+
+[INFO DRT-0200] Skipping iteration 12
+[INFO DRT-0200] Skipping iteration 13
+[INFO DRT-0200] Skipping iteration 14
+[INFO DRT-0195] Start 15th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10190.45 (MB), peak = 10445.19 (MB)
+Total wire length = 6776057 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148031 um.
+Total wire length on LAYER met2 = 2729321 um.
+Total wire length on LAYER met3 = 571229 um.
+Total wire length on LAYER met4 = 321845 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553844.
+Up-via summary (total 553844):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300583
+           met2     19785
+           met3      7286
+           met4        32
+-------------------------
+               553844
+
+
+[INFO DRT-0195] Start 16th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10190.45 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10190.45 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:02, memory = 10190.45 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:02:20, elapsed time = 00:00:04, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776057 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148031 um.
+Total wire length on LAYER met2 = 2729321 um.
+Total wire length on LAYER met3 = 571229 um.
+Total wire length on LAYER met4 = 321845 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553844.
+Up-via summary (total 553844):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300583
+           met2     19785
+           met3      7286
+           met4        32
+-------------------------
+               553844
+
+
+[INFO DRT-0195] Start 17th optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:12, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776036 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729312 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321840 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19783
+           met3      7289
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 18th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776042 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321841 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 19th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:01:49, elapsed time = 00:00:03, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776042 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321841 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 20th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776042 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321841 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 21st stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:01:48, elapsed time = 00:00:03, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776042 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321841 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0200] Skipping iteration 22
+[INFO DRT-0195] Start 23rd guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776050 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571225 um.
+Total wire length on LAYER met4 = 321853 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553846.
+Up-via summary (total 553846):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7286
+           met4        32
+-------------------------
+               553846
+
+
+[INFO DRT-0195] Start 24th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776046 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729316 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321845 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 25th optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:11, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571226 um.
+Total wire length on LAYER met4 = 321854 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553848.
+Up-via summary (total 553848):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7288
+           met4        32
+-------------------------
+               553848
+
+
+[INFO DRT-0195] Start 26th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776049 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571227 um.
+Total wire length on LAYER met4 = 321851 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553848.
+Up-via summary (total 553848):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7288
+           met4        32
+-------------------------
+               553848
+
+
+[INFO DRT-0195] Start 27th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:03:19, elapsed time = 00:00:05, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776048 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321849 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553848.
+Up-via summary (total 553848):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7288
+           met4        32
+-------------------------
+               553848
+
+
+[INFO DRT-0200] Skipping iteration 28
+[INFO DRT-0200] Skipping iteration 29
+[INFO DRT-0195] Start 30th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571228 um.
+Total wire length on LAYER met4 = 321852 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553848.
+Up-via summary (total 553848):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7288
+           met4        32
+-------------------------
+               553848
+
+
+[INFO DRT-0195] Start 31st guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776046 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571227 um.
+Total wire length on LAYER met4 = 321848 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553848.
+Up-via summary (total 553848):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7288
+           met4        32
+-------------------------
+               553848
+
+
+[INFO DRT-0195] Start 32nd stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:03:02, elapsed time = 00:00:04, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148026 um.
+Total wire length on LAYER met2 = 2729314 um.
+Total wire length on LAYER met3 = 571225 um.
+Total wire length on LAYER met4 = 321855 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553847.
+Up-via summary (total 553847):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300585
+           met2     19785
+           met3      7287
+           met4        32
+-------------------------
+               553847
+
+
+[INFO DRT-0195] Start 33rd optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:15, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776057 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729302 um.
+Total wire length on LAYER met3 = 571220 um.
+Total wire length on LAYER met4 = 321870 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553858.
+Up-via summary (total 553858):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19790
+           met3      7291
+           met4        32
+-------------------------
+               553858
+
+
+[INFO DRT-0195] Start 34th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571224 um.
+Total wire length on LAYER met4 = 321863 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0195] Start 35th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:03:52, elapsed time = 00:00:05, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776045 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571224 um.
+Total wire length on LAYER met4 = 321858 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0200] Skipping iteration 36
+[INFO DRT-0195] Start 37th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776053 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571219 um.
+Total wire length on LAYER met4 = 321871 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0195] Start 38th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776050 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571225 um.
+Total wire length on LAYER met4 = 321861 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553852.
+Up-via summary (total 553852):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7288
+           met4        32
+-------------------------
+               553852
+
+
+[INFO DRT-0195] Start 39th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:03:51, elapsed time = 00:00:05, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776048 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571223 um.
+Total wire length on LAYER met4 = 321861 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553852.
+Up-via summary (total 553852):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7288
+           met4        32
+-------------------------
+               553852
+
+
+[INFO DRT-0195] Start 40th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776052 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148034 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571223 um.
+Total wire length on LAYER met4 = 321866 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553852.
+Up-via summary (total 553852):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7288
+           met4        32
+-------------------------
+               553852
+
+
+[INFO DRT-0195] Start 41st optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:14, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776058 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729302 um.
+Total wire length on LAYER met3 = 571213 um.
+Total wire length on LAYER met4 = 321871 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553859.
+Up-via summary (total 553859):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19791
+           met3      7291
+           met4        32
+-------------------------
+               553859
+
+
+[INFO DRT-0195] Start 42nd guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776053 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729300 um.
+Total wire length on LAYER met3 = 571216 um.
+Total wire length on LAYER met4 = 321865 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553857.
+Up-via summary (total 553857):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19789
+           met3      7291
+           met4        32
+-------------------------
+               553857
+
+
+[INFO DRT-0195] Start 43rd stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:05, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:06, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:06, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:07, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:08, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:11, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:08:40, elapsed time = 00:00:12, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776054 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571216 um.
+Total wire length on LAYER met4 = 321867 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553854.
+Up-via summary (total 553854):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7290
+           met4        32
+-------------------------
+               553854
+
+
+[INFO DRT-0195] Start 44th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776048 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729300 um.
+Total wire length on LAYER met3 = 571214 um.
+Total wire length on LAYER met4 = 321862 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553857.
+Up-via summary (total 553857):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19789
+           met3      7291
+           met4        32
+-------------------------
+               553857
+
+
+[INFO DRT-0195] Start 45th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776050 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571212 um.
+Total wire length on LAYER met4 = 321867 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0195] Start 46th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:05, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:06, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:07, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:08, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:12, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:08:26, elapsed time = 00:00:12, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729299 um.
+Total wire length on LAYER met3 = 571211 um.
+Total wire length on LAYER met4 = 321870 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553851.
+Up-via summary (total 553851):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7287
+           met4        32
+-------------------------
+               553851
+
+
+[INFO DRT-0200] Skipping iteration 47
+[INFO DRT-0200] Skipping iteration 48
+[INFO DRT-0195] Start 49th optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:17, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776044 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148040 um.
+Total wire length on LAYER met2 = 2729300 um.
+Total wire length on LAYER met3 = 571213 um.
+Total wire length on LAYER met4 = 321861 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553851.
+Up-via summary (total 553851):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19785
+           met3      7289
+           met4        32
+-------------------------
+               553851
+
+
+[INFO DRT-0195] Start 50th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:13, elapsed time = 00:00:04, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148118 um.
+Total wire length on LAYER met2 = 2729304 um.
+Total wire length on LAYER met3 = 571141 um.
+Total wire length on LAYER met4 = 321858 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553855.
+Up-via summary (total 553855):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300589
+           met2     19786
+           met3      7290
+           met4        32
+-------------------------
+               553855
+
+
+[INFO DRT-0195] Start 51st guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148040 um.
+Total wire length on LAYER met2 = 2729304 um.
+Total wire length on LAYER met3 = 571216 um.
+Total wire length on LAYER met4 = 321860 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0195] Start 52nd guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:02, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:04, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:05, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:05, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:15, elapsed time = 00:00:06, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776048 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148040 um.
+Total wire length on LAYER met2 = 2729304 um.
+Total wire length on LAYER met3 = 571219 um.
+Total wire length on LAYER met4 = 321855 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553854.
+Up-via summary (total 553854):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7290
+           met4        32
+-------------------------
+               553854
+
+
+[INFO DRT-0195] Start 53rd stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:03, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:06, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:08, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:09, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:12, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:14, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:16, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:18, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:20, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:26, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:20:41, elapsed time = 00:00:27, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776048 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148040 um.
+Total wire length on LAYER met2 = 2729304 um.
+Total wire length on LAYER met3 = 571215 um.
+Total wire length on LAYER met4 = 321858 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553852.
+Up-via summary (total 553852):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7288
+           met4        32
+-------------------------
+               553852
+
+
+[INFO DRT-0200] Skipping iteration 54
+[INFO DRT-0200] Skipping iteration 55
+[INFO DRT-0200] Skipping iteration 56
+[INFO DRT-0195] Start 57th optimization iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:15, elapsed time = 00:00:01, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776060 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729302 um.
+Total wire length on LAYER met3 = 571214 um.
+Total wire length on LAYER met4 = 321872 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553858.
+Up-via summary (total 553858):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19790
+           met3      7291
+           met4        32
+-------------------------
+               553858
+
+
+[INFO DRT-0195] Start 58th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:00, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:02, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776051 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729300 um.
+Total wire length on LAYER met3 = 571216 um.
+Total wire length on LAYER met4 = 321863 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553859.
+Up-via summary (total 553859):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19789
+           met3      7293
+           met4        32
+-------------------------
+               553859
+
+
+[INFO DRT-0195] Start 59th guides tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:06, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:14, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:14, memory = 10140.73 (MB).
+    Completing 100% with 4 violations.
+    elapsed time = 00:00:15, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 4.
+Viol/Layer        met4
+Metal Spacing        4
+[INFO DRT-0267] cpu time = 00:00:30, elapsed time = 00:00:16, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776049 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729295 um.
+Total wire length on LAYER met3 = 571222 um.
+Total wire length on LAYER met4 = 321861 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553855.
+Up-via summary (total 553855):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19785
+           met3      7293
+           met4        32
+-------------------------
+               553855
+
+
+[INFO DRT-0195] Start 60th stubborn tiles iteration.
+    Completing 10% with 4 violations.
+    elapsed time = 00:00:01, memory = 10140.73 (MB).
+    Completing 20% with 4 violations.
+    elapsed time = 00:00:07, memory = 10140.73 (MB).
+    Completing 30% with 4 violations.
+    elapsed time = 00:00:12, memory = 10140.73 (MB).
+    Completing 40% with 4 violations.
+    elapsed time = 00:00:15, memory = 10140.73 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:18, memory = 10140.73 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:21, memory = 10140.73 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:24, memory = 10140.73 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:29, memory = 10140.73 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:34, memory = 10140.73 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:48, memory = 10140.73 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:34:19, elapsed time = 00:00:49, memory = 10140.73 (MB), peak = 10445.19 (MB)
+Total wire length = 6776041 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729301 um.
+Total wire length on LAYER met3 = 571214 um.
+Total wire length on LAYER met4 = 321854 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 6776041 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 3148041 um.
+Total wire length on LAYER met2 = 2729301 um.
+Total wire length on LAYER met3 = 571214 um.
+Total wire length on LAYER met4 = 321854 um.
+Total wire length on LAYER met5 = 5629 um.
+Total number of vias = 553853.
+Up-via summary (total 553853):
+
+-------------------------
+ FR_MASTERSLICE         0
+            li1    226158
+           met1    300587
+           met2     19787
+           met3      7289
+           met4        32
+-------------------------
+               553853
+
+
+[INFO DRT-0267] cpu time = 05:05:32, elapsed time = 00:10:43, memory = 10140.79 (MB), peak = 10445.19 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 711.15s
+[INFO ANT-0002] Found 438 net violations.
+[INFO ANT-0001] Found 495 pin violations.
+V5_DRT_ANTENNA_NETS=438
+V5_DRT_COMPLETE

@@ -1,0 +1,29 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ANT-0002] Found 438 net violations.
+[INFO ANT-0001] Found 495 pin violations.
+SIGNOFF_ANTENNA_INIT 438
+=== Antenna loop start: initial_ant=438 ===
+=== Round 1 (current ant=438) ===
+--- Round 1 try mode=default ---
+  mode=default -> DRC=0 ANT=43 (was 438)
+  ACCEPTED round 1 (default): DRC=0 ANT=43
+=== Round 2 (current ant=43) ===
+--- Round 2 try mode=default ---
+  mode=default -> DRC=0 ANT=8 (was 43)
+  ACCEPTED round 2 (default): DRC=0 ANT=8
+=== Round 3 (current ant=8) ===
+--- Round 3 try mode=default ---
+  mode=default -> DRC=0 ANT=4 (was 8)
+  ACCEPTED round 3 (default): DRC=0 ANT=4
+=== Round 4 (current ant=4) ===
+--- Round 4 try mode=default ---
+  mode=default -> DRC=0 ANT=2 (was 4)
+  ACCEPTED round 4 (default): DRC=0 ANT=2
+=== Round 5 (current ant=2) ===
+--- Round 5 try mode=default ---
+  mode=default -> DRC=0 ANT=0 (was 2)
+  ACCEPTED round 5 (default): DRC=0 ANT=0
+=== SUCCESS: DRC=0 AND ANT=0 after round 5! ===

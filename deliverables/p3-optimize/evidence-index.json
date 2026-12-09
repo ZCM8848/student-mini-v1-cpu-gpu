@@ -2,9 +2,84 @@
   "description": "P3-optimised deliverable evidence index (SHA-bound)",
   "files": [
     {
+      "path": "cpu_evidence/results/candidate/MANIFEST.md",
+      "sha256": "e8e46d8f03b064d3f9b96e6349db6444e8fb2b0d4980e59fa17dbce3a2bd23b6",
+      "bytes": 4942
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/EVIDENCE.md",
+      "sha256": "83abf25d0b2ee6895e158520ca1f85e126e12a51c87d77fa49a30cf2f71e26e0",
+      "bytes": 3310
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cand_gate_nano_all.jsonl",
+      "sha256": "bc23c1a21aeba9df34cbf302f86e8c24bdf325fa32cfec46862426a68d094dc9",
+      "bytes": 5084
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cand_gate_ops_all.jsonl",
+      "sha256": "9e7b6288e895180552ecb76dd42106cf2130a0c66361bcdb1e3ca76509748bb3",
+      "bytes": 211129
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cand_gate_sqrt5_r0.jsonl",
+      "sha256": "36c6c52de5d63ae11f8c4612dbb60c58112bac339a7f1afc88383ed5795c5727",
+      "bytes": 438
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cand_gate_sqrt5_walls.log",
+      "sha256": "a9a51223bbe30d4a6d481d9d980b0e1def1003e88403ec1b5f65ee3a37c0c6eb",
+      "bytes": 315
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cpu_nano.json",
+      "sha256": "c34445cd0e1fd8f42896698fd0764425cce9135fe84fbf4aac03fbbfee50635f",
+      "bytes": 11964
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cpu_ops.json",
+      "sha256": "e14b9efd055df508f0fe80bf517fbc579d7ac4def15f837319e2e299398ad4b7",
+      "bytes": 4318
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/EVIDENCE.md",
+      "sha256": "f68b764fe233b29485ab04ce1b4137d6f7d32099b10a0c5b0f01bb09068dac27",
+      "bytes": 4597
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/cpu_vectorless.json",
+      "sha256": "7b33977575b693dcdf8e9fd2359f5254c0daa64b4786d6901c7d884faf48c5e9",
+      "bytes": 1665
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/cpu_workload.json",
+      "sha256": "7bd5fc3c02c6e02a45b33be7d93e5bd2a86e9023a2a9067714e56f3bee683cd6",
+      "bytes": 37503
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/gatesim_prog_v5_summary.json",
+      "sha256": "b61b274138302e2f3b05f27b4057938b508e3a597f2e6d552b8591ea19cb01fe",
+      "bytes": 35994
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/gatesim_v5.json",
+      "sha256": "a97d618c29d235700cc56a366e17badd72426993dc4ecdf624a6bc94683d92bb",
+      "bytes": 17398
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/v5_saif30_run.log",
+      "sha256": "ac2016abf95b871c4b1eeb90d233164f40906e00c10bbe51d026ab2d3d23271b",
+      "bytes": 28391
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/vectorless_v5_run.log",
+      "sha256": "b3a7a78a4ad5ea43c926a3427f433a995c5b39dfa36dc41f08f48a1d154fa911",
+      "bytes": 2006
+    },
+    {
       "path": "evidence/SUMMARY.md",
-      "sha256": "a3d5e7b4818f75f8fcb1c4f837628dcc06fbadf132efe562d3c94e625ec10f1a",
-      "bytes": 6250
+      "sha256": "89ad5c9a36e1fc9ebbec0d01d19a43e7009f597d11695a29abf2ea67b0dcdeb3",
+      "bytes": 8068
     },
     {
       "path": "evidence/baseline.md",
@@ -150,6 +225,21 @@
       "path": "evidence/synthesis-sta.md",
       "sha256": "8df5c6eba272db62fecadb60b3a9ae3fed0305198da8077a3ac8c540f0af27cf",
       "bytes": 3059
+    },
+    {
+      "path": "synth/pincmp/build_v5_1r1w/SIGNOFF_MANIFEST.sha256",
+      "sha256": "70d178fd9fdcd73e62ec80ac6d6c0a64e3b0219d12e46cc8c8be2d203621099e",
+      "bytes": 1602
+    },
+    {
+      "path": "synth/pincmp/build_v5_1r1w/SIGNOFF_REPORT.md",
+      "sha256": "aea8dcecbdb9c2f61bb7f9f475528c808e49e4bf9e5baf2b711a954c7a9514ec",
+      "bytes": 6215
+    },
+    {
+      "path": "synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
+      "sha256": "189d2b2fe8a29bc93121b9050c4835684252103cb293e8f44c4d9a40003ad7f1",
+      "bytes": 24688
     }
   ],
   "missing": [],

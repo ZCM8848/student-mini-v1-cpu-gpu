@@ -1,0 +1,66 @@
+[2026-12-04 08:48:20.327921] WARNING: file globals.py: line 168: Failed to find coverage installation. This can be installed with pip3 install coverage
+
+[2026-12-04 08:48:21.448736] |==============================================================================|
+[2026-12-04 08:48:21.448891] |=========                      OpenRAM v1.2.49                       =========|
+[2026-12-04 08:48:21.448938] |=========                                                            =========|
+[2026-12-04 08:48:21.448969] |=========               VLSI Design and Automation Lab               =========|
+[2026-12-04 08:48:21.448996] |=========        Computer Science and Engineering Department         =========|
+[2026-12-04 08:48:21.449021] |=========            University of California Santa Cruz             =========|
+[2026-12-04 08:48:21.449045] |=========                                                            =========|
+[2026-12-04 08:48:21.449069] |=========          Usage help: openram-user-group@ucsc.edu           =========|
+[2026-12-04 08:48:21.449093] |=========        Development help: openram-dev-group@ucsc.edu        =========|
+[2026-12-04 08:48:21.449120] |=========                See LICENSE for license info                =========|
+[2026-12-04 08:48:21.449143] |==============================================================================|
+[2026-12-04 08:48:21.449175] ** Start: 12/04/2026 08:48:21
+[2026-12-04 08:48:21.449206] Technology: sky130
+[2026-12-04 08:48:21.449231] Total size: 32768 bits
+[2026-12-04 08:48:21.449256] Word size: 32
+Words: 1024
+Banks: 1
+[2026-12-04 08:48:21.449280] Write size: 8
+[2026-12-04 08:48:21.449304] RW ports: 0
+R-only ports: 1
+W-only ports: 1
+[2026-12-04 08:48:21.449328] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+[2026-12-04 08:48:21.449351] DRC/LVS/PEX is disabled (check_lvsdrc=True to enable).
+[2026-12-04 08:48:21.449373] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+[2026-12-04 08:48:21.449396] Only generating nominal corner timing.
+[2026-12-04 08:48:21.449420] Words per row: None
+[2026-12-04 08:48:21.449449] Output files are: 
+[2026-12-04 08:48:21.449480] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.lvs
+[2026-12-04 08:48:21.449511] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.sp
+[2026-12-04 08:48:21.449535] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.v
+[2026-12-04 08:48:21.449557] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.lib
+[2026-12-04 08:48:21.449580] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.py
+[2026-12-04 08:48:21.449602] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.html
+[2026-12-04 08:48:21.449624] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.log
+[2026-12-04 08:48:21.449646] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.lef
+[2026-12-04 08:48:21.449668] /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.gds
+[2026-12-04 08:56:26.916827] ** Submodules: 485.4 seconds
+[2026-12-04 08:56:26.953109] ** Placement: 0.0 seconds
+[2026-12-04 10:27:40.493743] ** Routing: 5473.5 seconds
+[2026-12-04 10:27:40.571877] ** Verification: 0.0 seconds
+[2026-12-04 10:27:40.572002] ** SRAM creation: 5959.1 seconds
+[2026-12-04 10:27:40.572059] SP: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.sp
+[2026-12-04 10:27:41.181015] ** Spice writing: 0.6 seconds
+[2026-12-04 10:27:41.181098] DELAY: Writing stimulus...
+[2026-12-04 10:27:43.718976] ** DELAY: 2.5 seconds
+[2026-12-04 10:27:44.245153] GDS: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.gds
+[2026-12-04 10:27:47.065626] ** GDS: 2.8 seconds
+[2026-12-04 10:27:47.065765] LEF: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.lef
+[2026-12-04 10:27:47.083787] ** LEF: 0.0 seconds
+[2026-12-04 10:27:47.083848] LVS: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.lvs.sp
+[2026-12-04 10:27:47.606168] ** LVS writing: 0.5 seconds
+[2026-12-04 10:27:47.606276] LIB: Characterizing... 
+[2026-12-04 10:27:47.647328] WARNING: file elmore.py: line 45: In analytical mode, all ports have the timing of the first read port.
+
+[2026-12-04 10:27:52.482104] WARNING: file lib.py: line 778: Failed to retrieve git id
+
+[2026-12-04 10:27:52.482962] ** Characterization: 4.9 seconds
+[2026-12-04 10:27:52.483104] Config: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.py
+[2026-12-04 10:27:52.483146] ** Config: 0.0 seconds
+[2026-12-04 10:27:52.484121] Datasheet: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.html
+[2026-12-04 10:27:52.485460] ** Datasheet: 0.0 seconds
+[2026-12-04 10:27:52.485522] Verilog: Writing to /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.v
+[2026-12-04 10:27:52.485684] ** Verilog: 0.0 seconds
+[2026-12-04 10:27:52.493466] ** End: 5971.0 seconds

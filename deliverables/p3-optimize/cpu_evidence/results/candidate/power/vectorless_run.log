@@ -1,0 +1,32 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 32 thread(s).
+[WARNING ORD-2056] The following 1 liberty cell(s) do not have LEF masters and will be marked as dont-use:
+  vortex_sp_32x1024_w4
+=== PINCMP_V4_VECTORLESS_POWER_START ===
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             7.10e-02   4.39e-04   1.21e-07   7.14e-02  46.9%
+Combinational          1.83e-03   3.16e-03   1.49e-07   5.00e-03   3.3%
+Clock                  4.26e-02   3.33e-02   3.15e-08   7.59e-02  49.8%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.15e-01   3.69e-02   3.01e-07   1.52e-01 100.0%
+                          75.8%      24.2%       0.0%
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.097866e-02 4.390192e-04 1.206930e-07 7.141780e-02  46.9%
+Combinational        1.834497e-03 3.162602e-03 1.491950e-07 4.997247e-03   3.3%
+Clock                4.259627e-02 3.330876e-02 3.153938e-08 7.590505e-02  49.8%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.154076e-01 3.691039e-02 3.014057e-07 1.523183e-01 100.0%
+                            75.8%        24.2%         0.0%
+=== PINCMP_V4_VECTORLESS_POWER_END ===
+PINCMP_V4_VECTORLESS_COMPLETE

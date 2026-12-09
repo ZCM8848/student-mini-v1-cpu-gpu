@@ -1,0 +1,11 @@
+=== Fresh Vortex 3.0 GPU RTL (RTLSIM) 1000-Case Verification ===
+Timestamp: 2026-12-04T00:51:37.005773+00:00
+Config: 1 core / 2 warps / 4 threads / STD FPU / no L2 (RV32IMAF)
+Summary: PASS=1000, FAIL=0, UNSUPPORTED=0 (Total=1000/1000)
+Strict 1000/1000: True
+By operator: P1(330/330, bus_err=10), P2(340/340, bus_err=10), P3(330/330, bus_err=10)
+By status: {'BAD_DESCRIPTOR': 30, 'BAD_LENGTH': 20, 'BUS_ERROR': 30, 'NUMERIC_ERROR': 150, 'OK': 770}
+Non-fault 970 cases (all fault=0): cycles=69,142,333, instrs=14,050,755, IPC=0.2032
+Fault-injected 30 cases (all fault=1, status=6->BUS_ERROR): cycles=767,210, instrs=54,760, IPC=0.0714
+Total 1000 cases: cycles=69,909,543, instrs=14,105,515, IPC=0.2018
+Wall time: 290.7s

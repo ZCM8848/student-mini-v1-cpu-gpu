@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "top_module": "cpu_student_mini_physical_top_asic",
+  "build": "synth/pincmp/build_v5_1r1w (signoff_v5, 1R1W ROM, dot16 + m2sPipe bypass)",
+  "method": "OpenROAD vectorless report_power on post_signoff_v5.odb + OpenRCX SPEF + clean sign-off SDC (tt_025C_1v80, 100 MHz)",
+  "frequency_hz": 100000000,
+  "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+  "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros; external SDRAM/host/board excluded",
+  "note": "OpenRAM/ROM internal_power analytical groups removed from cleaned liberty (broken characterization); macro leakage & pin capacitance retained",
+  "dynamic_mw": 188.5,
+  "leakage_mw": 0.422,
+  "total_mw": 189.0,
+  "groups": {
+    "Sequential": {
+      "internal": 72.4,
+      "switching": 0.506,
+      "leakage": 0.000148,
+      "total": 72.9
+    },
+    "Combinational": {
+      "internal": 4.25,
+      "switching": 3.92,
+      "leakage": 0.000165,
+      "total": 8.17
+    },
+    "Clock": {
+      "internal": 65.3,
+      "switching": 42.0,
+      "leakage": 4.87e-05,
+      "total": 107.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.422,
+      "total": 0.422
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 142.0,
+      "switching": 46.5,
+      "leakage": 0.422,
+      "total": 189.0
+    }
+  },
+  "odb_sha256": "b7f89e01c83ba802195f9aed7fd3bcb5c592ee50b9184c73b8adafa7b60d7430",
+  "spef_sha256": "0ab132c4cd88312d7510c42182d809e8dd277a1c5a85f4df39fdd4dec53ab628"
+}

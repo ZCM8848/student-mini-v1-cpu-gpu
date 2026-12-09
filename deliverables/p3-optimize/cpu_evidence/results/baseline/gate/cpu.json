@@ -1,0 +1,112 @@
+{
+  "total_cases": 1000,
+  "passed": 1000,
+  "failed": 0,
+  "hw_bus_error_cases": 30,
+  "dma_probe": {
+    "probe_status": 0,
+    "probe_dma_bytes": 64
+  },
+  "clock_hz": 100000000,
+  "groups": {
+    "all": {
+      "count": 1000,
+      "cycles_sum": 44655332,
+      "cycles_avg": 44655.332,
+      "cycles_geomean": 15500.699049323875,
+      "latency_us_avg": 446.55332000000004,
+      "instructions_sum": 15843362,
+      "ibus_bytes_sum": 20552576,
+      "dbus_bytes_sum": 3491982,
+      "dma_bytes_sum": 480
+    },
+    "ok": {
+      "count": 770,
+      "cycles_sum": 44390424,
+      "cycles_avg": 57649.9012987013,
+      "cycles_geomean": 34250.25990406272,
+      "latency_us_avg": 576.499012987013,
+      "instructions_sum": 15730322,
+      "ibus_bytes_sum": 20457024,
+      "dbus_bytes_sum": 3431350,
+      "dma_bytes_sum": 0
+    },
+    "p1": {
+      "count": 330,
+      "cycles_sum": 4332583,
+      "cycles_avg": 13129.039393939394,
+      "cycles_geomean": 9092.256740114748,
+      "latency_us_avg": 131.29039393939394,
+      "instructions_sum": 1800880,
+      "ibus_bytes_sum": 1319552,
+      "dbus_bytes_sum": 535570,
+      "dma_bytes_sum": 160
+    },
+    "p1_ok": {
+      "count": 260,
+      "cycles_sum": 4248908,
+      "cycles_avg": 16341.953846153847,
+      "cycles_geomean": 15901.665707212214,
+      "latency_us_avg": 163.41953846153848,
+      "instructions_sum": 1767280,
+      "ibus_bytes_sum": 1285568,
+      "dbus_bytes_sum": 516586,
+      "dma_bytes_sum": 0
+    },
+    "p2": {
+      "count": 340,
+      "cycles_sum": 5192290,
+      "cycles_avg": 15271.441176470587,
+      "cycles_geomean": 9691.148381156072,
+      "latency_us_avg": 152.7144117647059,
+      "instructions_sum": 2338594,
+      "ibus_bytes_sum": 1435296,
+      "dbus_bytes_sum": 664020,
+      "dma_bytes_sum": 160
+    },
+    "p2_ok": {
+      "count": 260,
+      "cycles_sum": 5102369,
+      "cycles_avg": 19624.496153846154,
+      "cycles_geomean": 19162.30891856272,
+      "latency_us_avg": 196.24496153846155,
+      "instructions_sum": 2300674,
+      "ibus_bytes_sum": 1401280,
+      "dbus_bytes_sum": 642884,
+      "dma_bytes_sum": 0
+    },
+    "p3": {
+      "count": 330,
+      "cycles_sum": 35130459,
+      "cycles_avg": 106455.93636363637,
+      "cycles_geomean": 42873.408479129,
+      "latency_us_avg": 1064.5593636363637,
+      "instructions_sum": 11703888,
+      "ibus_bytes_sum": 17797728,
+      "dbus_bytes_sum": 2292392,
+      "dma_bytes_sum": 160
+    },
+    "p3_ok": {
+      "count": 250,
+      "cycles_sum": 35039147,
+      "cycles_avg": 140156.588,
+      "cycles_geomean": 139161.35516084573,
+      "latency_us_avg": 1401.5658799999999,
+      "instructions_sum": 11662368,
+      "ibus_bytes_sum": 17770176,
+      "dbus_bytes_sum": 2271880,
+      "dma_bytes_sum": 0
+    },
+    "bus_error": {
+      "count": 30,
+      "cycles_sum": 55289,
+      "cycles_avg": 1842.9666666666667,
+      "cycles_geomean": 1837.9282311598977,
+      "latency_us_avg": 18.429666666666666,
+      "instructions_sum": 21800,
+      "ibus_bytes_sum": 21984,
+      "dbus_bytes_sum": 11816,
+      "dma_bytes_sum": 480
+    }
+  }
+}

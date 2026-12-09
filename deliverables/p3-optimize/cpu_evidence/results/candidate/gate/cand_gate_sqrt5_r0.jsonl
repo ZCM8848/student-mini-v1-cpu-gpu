@@ -1,0 +1,2 @@
+{"session":12,"ok":1,"cycles":10054160,"instructions":5223583,"ibus_bytes":2022240,"dbus_bytes":1124410,"dma_bytes":0,"prompt_tokens":9,"output_tokens":11,"op_cycles":[124905,303629,272932],"tokens":[67,69,84,97,90,56,71,51,82,8,4],"step_cycles":[2921846,3555438,4209313,4877978,5561918,6267492,6988952,7728676,8486327,9260574,10053942],"hidden":"3df8,bd28,3fa3,403d,bf11,3ee9,4017,bff4,bfe4,3fb3,bf29,3fc4,3f1c,bff9,3fef,c01c"}
+SOC_DONE
