@@ -7,5 +7,3 @@ synth/orfs/work/
 rtl/overlay/
 # real-SoC run work dir
 rtl/work-cpu-opt/
-# bios-opt session.c is a symlink to nano-run
-rtl/bios-opt/student_mini_native_session.c

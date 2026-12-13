@@ -5,12 +5,12 @@ set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
 set src  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_designs/sky130hd/cpu_soc_pincmp/src
 set shrd /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/shared/rtl
 set v5   /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
-set orfs /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow
+set orfs /home/soclab/src/orfs-clean-aabf2a/flow
 
 set kstone $orfs/platforms/common/lcu_kogge_stone.v
 set addmap $orfs/platforms/sky130hd/cells_adders_hd.v
 set latmap $orfs/platforms/sky130hd/cells_latch_hd.v
-set constr $orfs/objects/sky130hd/cpu_soc_pincmp/signoff_v4/abc.constr
+set constr $v5/abc.constr
 
 set lib_std  $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 set lib_sram /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib

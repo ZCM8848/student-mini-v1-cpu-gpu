@@ -13,9 +13,17 @@ for {set i 0} {$i < 25} {incr i} {
   read_lef $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i].lef
 }
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/power-libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
+read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/power_libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
   read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
+}
+
+file mkdir $base_dir
+if {![file exists $base_dir/6_final.v]} {
+  exec gzip -dc $src_cpu/6_final.v.gz > $base_dir/6_final.v
+}
+if {![file exists $base_dir/6_final.spef]} {
+  exec gzip -dc $src_cpu/6_final.spef.gz > $base_dir/6_final.spef
 }
 
 read_verilog $base_dir/6_final.v

@@ -7,9 +7,12 @@ __pycache__/
 orfs_run/results/
 *.gds
 !deliverables/p3-optimize/synth/pincmp/build/cpu_soc_pincmp.gds
+!deliverables/gpu-signoff/build/gpu_vortex_pincmp.gds
+!deliverables/gpu-signoff/openram/staged/*/*.gds
 
 # heavy build scratch / intermediates (not deliverable evidence)
-deliverables/gpu-signoff/build/
+# raw GPU post_signoff_final.odb is 2.54 GiB (> GitHub 2 GB LFS limit); tracked via post_signoff_final.odb.gz
+deliverables/gpu-signoff/build/post_signoff_final.odb
 deliverables/gpu-signoff/gpu_evidence/work/
 deliverables/gpu-signoff/gpu_evidence/tmp/
 deliverables/p3-optimize/cpu_evidence/scratch/

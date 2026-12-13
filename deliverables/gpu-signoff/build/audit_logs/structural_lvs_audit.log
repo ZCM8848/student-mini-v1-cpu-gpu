@@ -1,0 +1,6 @@
+DEF logical+macro instances: 426,928 (excluded physical-only: 5,622,535)
+Verilog logical+macro instances: 426,928
+only_in_def=0 only_in_verilog=0 master_mismatch=0
+DEF macros (37): {'vortex_sp_64x128_w8': 16, 'vortex_sp_32x1024_w4': 4, 'vortex_sp_32x256_w1': 16, 'vortex_dp_80x64_w4': 1}
+V   macros (37): {'vortex_sp_64x128_w8': 16, 'vortex_sp_32x1024_w4': 4, 'vortex_sp_32x256_w1': 16, 'vortex_dp_80x64_w4': 1}
+STRUCTURAL_LVS_RESULT: PASS (426928/426928 matched)

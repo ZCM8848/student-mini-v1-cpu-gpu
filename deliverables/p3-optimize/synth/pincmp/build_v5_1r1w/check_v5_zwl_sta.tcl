@@ -1,7 +1,6 @@
 set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
 set v5   /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
-set orfs /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow
 set sram /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 
 set_thread_count 32
@@ -18,7 +17,7 @@ for {set i 0} {$i < 25} {incr i} {
 }
 read_verilog $v5/soc_pincmp_v5_mapped.v
 link_design cpu_student_mini_physical_top_asic
-read_sdc $orfs/designs/sky130hd/cpu_soc_pincmp/constraint.sdc
+read_sdc $v5/constraint.sdc
 
 puts "=== ZWL WORST SLACK & TNS ==="
 report_worst_slack -max -digits 3

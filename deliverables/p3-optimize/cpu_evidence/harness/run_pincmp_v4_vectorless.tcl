@@ -12,7 +12,7 @@ set_thread_count 32
 
 # Liberty (std cells + cleaned SRAM + 25 ROM banks)
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/power-libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
+read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/power_libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
   read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
 }

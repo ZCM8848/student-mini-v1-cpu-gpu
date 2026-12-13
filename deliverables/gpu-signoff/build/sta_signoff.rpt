@@ -1,0 +1,344 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 32 thread(s).
+[INFO DPL-0001] Placed 4959013 filler instances.
+Design area 16286673 um^2 30% utilization.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+SIGNOFF_FINAL_ANTENNA_NETS 0
+[INFO PSM-0040] All shapes on net VDD are connected.
+SIGNOFF_FINAL_PDN VDD PASS
+[INFO PSM-0040] All shapes on net VSS are connected.
+SIGNOFF_FINAL_PDN VSS PASS
+Saved clean ODB: /mnt/hotmodels/SOC/deliverables/gpu-signoff/build/post_signoff_final.odb
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation vortex_physical_top (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 2539971 rc segments
+[INFO RCX-0439] Coupling Cap extraction vortex_physical_top ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 7% of 6025655 wires extracted
+[INFO RCX-0442] 12% of 6025655 wires extracted
+[INFO RCX-0442] 18% of 6025655 wires extracted
+[INFO RCX-0442] 23% of 6025655 wires extracted
+[INFO RCX-0442] 32% of 6025655 wires extracted
+[INFO RCX-0442] 37% of 6025655 wires extracted
+[INFO RCX-0442] 42% of 6025655 wires extracted
+[INFO RCX-0442] 47% of 6025655 wires extracted
+[INFO RCX-0442] 52% of 6025655 wires extracted
+[INFO RCX-0442] 58% of 6025655 wires extracted
+[INFO RCX-0442] 65% of 6025655 wires extracted
+[INFO RCX-0442] 72% of 6025655 wires extracted
+[INFO RCX-0442] 76% of 6025655 wires extracted
+[INFO RCX-0442] 84% of 6025655 wires extracted
+[INFO RCX-0442] 89% of 6025655 wires extracted
+[INFO RCX-0442] 94% of 6025655 wires extracted
+[INFO RCX-0442] 99% of 6025655 wires extracted
+[INFO RCX-0045] Extract 436624 nets, 2975151 rsegs, 2975151 caps, 5869956 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0042] 400000 nets finished
+[INFO RCX-0443] 436624 nets finished
+SIGNOFF_FINAL_STA SETUP_WNS=0.045872640318038935 SETUP_TNS=0.0 HOLD_WNS=0.06230927061786911 HOLD_TNS=0.0
+=== FINAL TOP 15 SETUP ===
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.05
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[26]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.13
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.g_out_reg.data_out_r[92]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.17
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[35]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.19
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[10]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.19
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s1.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0N_/Q (vortex_sp_64x128_w8) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[6] (vortex_sp_64x128_w8)    0.20
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s1.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0N_/Q (vortex_sp_64x128_w8) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[6] (vortex_sp_64x128_w8)    0.22
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[10]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.23
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[18]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.24
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.g_out_reg.data_out_r[109]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.25
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[47]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.28
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[29]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.28
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[29]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.29
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[43]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.29
+rst_ni (input)                       core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[47]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.29
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/Q (vortex_physical_top) host_cmd_ready_o (output)               4.01
+core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/Q (vortex_physical_top) busy_o (output)                         4.24
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.core_rsp_xbar.g_fallback.xbar_switch.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[1].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0P_/Q (vortex_physical_top) mem_rsp_ready_o[1] (output)             5.67
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.valid_in_r$_SDFFE_PN1P_/Q (vortex_physical_top) mem_rsp_ready_o[0] (output)             6.32
+g_memory_adapter[0].adapter.req_data_q[267]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[267] (output)            8.40
+g_memory_adapter[1].adapter.req_data_q[137]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[649] (output)            8.41
+g_memory_adapter[1].adapter.req_data_q[228]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[740] (output)            8.44
+g_memory_adapter[0].adapter.req_data_q[266]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[266] (output)            8.47
+g_memory_adapter[1].adapter.req_data_q[223]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[735] (output)            8.48
+g_memory_adapter[0].adapter.req_data_q[275]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[275] (output)            8.49
+g_memory_adapter[1].adapter.req_addr_q[2]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_addr_o[28] (output)             8.49
+g_memory_adapter[1].adapter.req_data_q[301]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[813] (output)            8.49
+g_memory_adapter[0].adapter.req_data_q[268]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[268] (output)            8.51
+g_memory_adapter[0].adapter.req_data_q[258]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[258] (output)            8.51
+g_memory_adapter[0].adapter.req_data_q[260]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[260] (output)            8.52
+
+=== FINAL TOP 15 HOLD ===
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[61]$_DFFE_PN_/Q (vortex_sp_64x128_w8) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[57] (vortex_sp_64x128_w8)    0.06
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)    0.07
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)    0.08
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][185]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.09
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_/Q (vortex_sp_64x128_w8) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/addr0[0] (vortex_sp_64x128_w8)    0.09
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)    0.11
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][169]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1) core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)    0.12
+g_memory_adapter[1].adapter.req_rw_q$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_rw_o[1] (output)                0.20
+g_memory_adapter[1].adapter.req_data_q[237]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[749] (output)            0.21
+g_memory_adapter[1].adapter.req_data_q[5]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[517] (output)            0.26
+g_memory_adapter[1].adapter.req_data_q[123]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[635] (output)            0.26
+g_memory_adapter[1].adapter.req_data_q[115]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[627] (output)            0.27
+g_memory_adapter[1].adapter.req_data_q[152]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[664] (output)            0.27
+g_memory_adapter[1].adapter.req_data_q[334]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[846] (output)            0.27
+g_memory_adapter[1].adapter.req_data_q[71]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[583] (output)            0.27
+g_memory_adapter[1].adapter.req_data_q[122]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[634] (output)            0.28
+g_memory_adapter[1].adapter.req_data_q[113]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[625] (output)            0.28
+g_memory_adapter[1].adapter.req_data_q[333]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[845] (output)            0.28
+g_memory_adapter[1].adapter.req_data_q[136]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[648] (output)            0.28
+g_memory_adapter[1].adapter.req_data_q[3]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[515] (output)            0.29
+g_memory_adapter[1].adapter.req_data_q[72]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[584] (output)            0.29
+g_memory_adapter[1].adapter.req_data_q[117]$_SDFFE_PN0P_/Q (vortex_physical_top) mem_req_data_o[629] (output)            0.30
+
+=== FINAL WORST SETUP FULL ===
+Startpoint: rst_ni (input port clocked by io_clock)
+Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+            0.000    0.000    0.000   clock io_clock (rise edge)
+                     5.950    5.950   clock network delay (ideal)
+                     0.500    6.450 v input external delay
+   0.010    0.000    0.000    6.450 v rst_ni (in)
+            0.000    0.000    6.450 v input1139/A (sky130_fd_sc_hd__buf_8)
+   0.359    0.109    0.138    6.588 v input1139/X (sky130_fd_sc_hd__buf_8)
+            0.655    0.320    6.908 v place121519/A (sky130_fd_sc_hd__buf_16)
+   0.216    0.095    0.394    7.301 v place121519/X (sky130_fd_sc_hd__buf_16)
+            0.324    0.152    7.453 v place121518/A (sky130_fd_sc_hd__buf_16)
+   0.174    0.086    0.274    7.728 v place121518/X (sky130_fd_sc_hd__buf_16)
+            0.205    0.091    7.818 v rebuffer125576/A (sky130_fd_sc_hd__buf_12)
+   0.172    0.069    0.221    8.040 v rebuffer125576/X (sky130_fd_sc_hd__buf_12)
+            0.228    0.107    8.147 v place121517/A (sky130_fd_sc_hd__buf_16)
+   0.121    0.072    0.236    8.383 v place121517/X (sky130_fd_sc_hd__buf_16)
+            0.118    0.046    8.429 v _238584_/A (sky130_fd_sc_hd__inv_16)
+   0.227    0.207    0.192    8.620 ^ _238584_/Y (sky130_fd_sc_hd__inv_16)
+            0.210    0.019    8.640 ^ place121304/A (sky130_fd_sc_hd__buf_16)
+   0.201    0.176    0.193    8.833 ^ place121304/X (sky130_fd_sc_hd__buf_16)
+            0.392    0.176    9.008 ^ place121303/A (sky130_fd_sc_hd__buf_16)
+   0.365    0.239    0.238    9.247 ^ place121303/X (sky130_fd_sc_hd__buf_16)
+            0.856    0.410    9.657 ^ place121302/A (sky130_fd_sc_hd__buf_16)
+   0.168    0.189    0.289    9.946 ^ place121302/X (sky130_fd_sc_hd__buf_16)
+            0.192    0.017    9.963 ^ place121301/A (sky130_fd_sc_hd__buf_12)
+   0.259    0.292    0.284   10.246 ^ place121301/X (sky130_fd_sc_hd__buf_12)
+            0.330    0.081   10.327 ^ place121300/A (sky130_fd_sc_hd__buf_16)
+   0.214    0.215    0.224   10.551 ^ place121300/X (sky130_fd_sc_hd__buf_16)
+            0.317    0.117   10.669 ^ rebuffer125817/A (sky130_fd_sc_hd__buf_4)
+   0.010    0.046    0.184   10.853 ^ rebuffer125817/X (sky130_fd_sc_hd__buf_4)
+            0.046    0.000   10.853 ^ place121288/A (sky130_fd_sc_hd__buf_12)
+   0.224    0.257    0.242   11.095 ^ place121288/X (sky130_fd_sc_hd__buf_12)
+            0.258    0.015   11.110 ^ _266212_/A (sky130_fd_sc_hd__nor2_1)
+   0.064    0.302    0.310   11.420 v _266212_/Y (sky130_fd_sc_hd__nor2_1)
+            0.303    0.013   11.433 v _266213_/B (sky130_fd_sc_hd__and2_2)
+   0.097    0.235    0.470   11.903 v _266213_/X (sky130_fd_sc_hd__and2_2)
+            0.242    0.032   11.936 v place103150/A (sky130_fd_sc_hd__buf_12)
+   0.123    0.075    0.254   12.189 v place103150/X (sky130_fd_sc_hd__buf_12)
+            0.079    0.013   12.202 v _266220_/A1 (sky130_fd_sc_hd__mux4_2)
+   0.052    0.201    0.623   12.825 v _266220_/X (sky130_fd_sc_hd__mux4_2)
+            0.202    0.010   12.835 v place100713/A (sky130_fd_sc_hd__buf_12)
+   0.347    0.158    0.253   13.088 v place100713/X (sky130_fd_sc_hd__buf_12)
+            0.253    0.101   13.189 v _266236_/A1 (sky130_fd_sc_hd__a211oi_4)
+   0.308    3.160    2.280   15.469 ^ _266236_/Y (sky130_fd_sc_hd__a211oi_4)
+            3.215    0.335   15.804 ^ place96569/A (sky130_fd_sc_hd__buf_12)
+   0.011    0.082    0.130   15.934 ^ place96569/X (sky130_fd_sc_hd__buf_12)
+            0.082    0.001   15.935 ^ _266237_/B1 (sky130_fd_sc_hd__a31oi_1)
+   0.019    0.317    0.105   16.040 v _266237_/Y (sky130_fd_sc_hd__a31oi_1)
+            0.317    0.001   16.041 v place95455/A (sky130_fd_sc_hd__buf_4)
+   0.008    0.033    0.253   16.294 v place95455/X (sky130_fd_sc_hd__buf_4)
+            0.034    0.000   16.294 v core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                             16.294   data arrival time
+
+                    10.000   10.000   clock core_clock (rise edge)
+                     6.579   16.579   clock network delay (propagated)
+                     0.000   16.579   clock reconvergence pessimism
+                             16.579 ^ core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                    -0.239   16.340   library setup time
+                             16.340   data required time
+---------------------------------------------------------------------------
+                             16.340   data required time
+                            -16.294   data arrival time
+---------------------------------------------------------------------------
+                              0.046   slack (MET)
+
+
+Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: host_cmd_ready_o (output port clocked by io_clock)
+Path Group: io_clock
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock core_clock (rise edge)
+                     5.115    5.115   clock network delay (propagated)
+            0.054    0.000    5.115 ^ core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.010    0.107    0.353    5.468 ^ core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/Q (sky130_fd_sc_hd__dfxtp_1)
+            0.107    0.001    5.468 ^ _224814_/A (sky130_fd_sc_hd__inv_1)
+   0.023    0.111    0.127    5.596 v _224814_/Y (sky130_fd_sc_hd__inv_1)
+            0.111    0.000    5.596 v _429439_/A (sky130_fd_sc_hd__ha_1)
+   0.008    0.075    0.341    5.937 v _429439_/SUM (sky130_fd_sc_hd__ha_1)
+            0.075    0.000    5.937 v _236011_/B_N (sky130_fd_sc_hd__nor2b_1)
+   0.004    0.039    0.145    6.083 v _236011_/Y (sky130_fd_sc_hd__nor2b_1)
+            0.039    0.000    6.083 v _236013_/A2 (sky130_fd_sc_hd__o21ai_0)
+   0.013    0.421    0.353    6.436 ^ _236013_/Y (sky130_fd_sc_hd__o21ai_0)
+            0.421    0.001    6.436 ^ _236014_/B (sky130_fd_sc_hd__nor2_1)
+   0.002    0.074    0.070    6.506 v _236014_/Y (sky130_fd_sc_hd__nor2_1)
+            0.074    0.000    6.507 v _236015_/B1 (sky130_fd_sc_hd__a31oi_1)
+   0.009    0.246    0.235    6.741 ^ _236015_/Y (sky130_fd_sc_hd__a31oi_1)
+            0.246    0.000    6.741 ^ _425310_/B (sky130_fd_sc_hd__ha_1)
+   0.010    0.114    0.246    6.988 ^ _425310_/COUT (sky130_fd_sc_hd__ha_1)
+            0.114    0.000    6.988 ^ _412958_/CIN (sky130_fd_sc_hd__fa_1)
+   0.005    0.085    0.433    7.421 v _412958_/SUM (sky130_fd_sc_hd__fa_1)
+            0.085    0.000    7.421 v _212659_/C_N (sky130_fd_sc_hd__nor3b_1)
+   0.004    0.040    0.155    7.576 v _212659_/Y (sky130_fd_sc_hd__nor3b_1)
+            0.040    0.000    7.576 v _212661_/A2 (sky130_fd_sc_hd__o211ai_1)
+   0.006    0.205    0.198    7.775 ^ _212661_/Y (sky130_fd_sc_hd__o211ai_1)
+            0.205    0.000    7.775 ^ _212662_/B (sky130_fd_sc_hd__nand2_1)
+   0.026    0.188    0.214    7.989 v _212662_/Y (sky130_fd_sc_hd__nand2_1)
+            0.188    0.001    7.990 v _212663_/A (sky130_fd_sc_hd__inv_1)
+   0.017    0.153    0.188    8.178 ^ _212663_/Y (sky130_fd_sc_hd__inv_1)
+            0.153    0.000    8.178 ^ _236020_/B (sky130_fd_sc_hd__nand2_1)
+   0.008    0.086    0.103    8.282 v _236020_/Y (sky130_fd_sc_hd__nand2_1)
+            0.086    0.000    8.282 v _236021_/B (sky130_fd_sc_hd__nand2_1)
+   0.006    0.068    0.096    8.378 ^ _236021_/Y (sky130_fd_sc_hd__nand2_1)
+            0.068    0.000    8.378 ^ _236022_/B1 (sky130_fd_sc_hd__a31oi_1)
+   0.007    0.143    0.059    8.438 v _236022_/Y (sky130_fd_sc_hd__a31oi_1)
+            0.143    0.000    8.438 v _236024_/A2 (sky130_fd_sc_hd__o211a_1)
+   0.007    0.059    0.263    8.700 v _236024_/X (sky130_fd_sc_hd__o211a_1)
+            0.059    0.000    8.701 v _355080_/C (sky130_fd_sc_hd__or3_1)
+   0.120    0.582    0.748    9.449 v _355080_/X (sky130_fd_sc_hd__or3_1)
+            0.591    0.057    9.506 v place88045/A (sky130_fd_sc_hd__buf_4)
+   0.066    0.101    0.413    9.919 v place88045/X (sky130_fd_sc_hd__buf_4)
+            0.107    0.019    9.938 v _355086_/A (sky130_fd_sc_hd__nor2_4)
+   0.035    0.236    0.246   10.184 ^ _355086_/Y (sky130_fd_sc_hd__nor2_4)
+            0.236    0.007   10.192 ^ place87899/A (sky130_fd_sc_hd__buf_4)
+   0.131    0.357    0.346   10.537 ^ place87899/X (sky130_fd_sc_hd__buf_4)
+            0.397    0.091   10.628 ^ _355087_/A2 (sky130_fd_sc_hd__o21a_1)
+   0.020    0.197    0.275   10.903 ^ _355087_/X (sky130_fd_sc_hd__o21a_1)
+            0.197    0.001   10.904 ^ output1141/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+   0.006    0.073    0.536   11.440 ^ output1141/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+            0.073    0.000   11.441 ^ host_cmd_ready_o (out)
+                             11.441   data arrival time
+
+            0.000   10.000   10.000   clock io_clock (rise edge)
+                     5.950   15.950   clock network delay (ideal)
+                     0.000   15.950   clock reconvergence pessimism
+                    -0.500   15.450   output external delay
+                             15.450   data required time
+---------------------------------------------------------------------------
+                             15.450   data required time
+                            -11.441   data arrival time
+---------------------------------------------------------------------------
+                              4.010   slack (MET)
+
+
+=== FINAL WORST HOLD FULL ===
+Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[61]$_DFFE_PN_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock core_clock (rise edge)
+                     5.050    5.050   clock network delay (propagated)
+            0.049    0.000    5.050 ^ core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[61]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+   0.005    0.066    0.331    5.381 ^ core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[61]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+            0.066    0.000    5.381 ^ place118955/A (sky130_fd_sc_hd__buf_4)
+   0.059    0.166    0.208    5.589 ^ place118955/X (sky130_fd_sc_hd__buf_4)
+            0.166    0.005    5.594 ^ _278053_/A (sky130_fd_sc_hd__nand2_1)
+   0.003    0.050    0.067    5.661 v _278053_/Y (sky130_fd_sc_hd__nand2_1)
+            0.050    0.000    5.661 v place92981/A (sky130_fd_sc_hd__buf_4)
+   0.377    0.439    0.325    5.987 v place92981/X (sky130_fd_sc_hd__buf_4)
+            0.509    0.135    6.121 v place92980/A (sky130_fd_sc_hd__buf_4)
+   0.112    0.148    0.425    6.546 v place92980/X (sky130_fd_sc_hd__buf_4)
+            0.150    0.013    6.560 v _278055_/A (sky130_fd_sc_hd__nand2_4)
+   0.075    0.225    0.224    6.784 ^ _278055_/Y (sky130_fd_sc_hd__nand2_4)
+            0.228    0.023    6.807 ^ wire122001/A (sky130_fd_sc_hd__buf_16)
+   0.140    0.151    0.201    7.008 ^ wire122001/X (sky130_fd_sc_hd__buf_16)
+            0.198    0.065    7.072 ^ INC1_sh_5183/A (sky130_fd_sc_hd__buf_8)
+   0.120    0.196    0.225    7.297 ^ INC1_sh_5183/X (sky130_fd_sc_hd__buf_8)
+            0.218    0.050    7.347 ^ INC1_sh_5182/A (sky130_fd_sc_hd__buf_8)
+   0.137    0.222    0.242    7.589 ^ INC1_sh_5182/X (sky130_fd_sc_hd__buf_8)
+            0.248    0.058    7.648 ^ INC1_sh_5181/A (sky130_fd_sc_hd__buf_8)
+   0.119    0.195    0.254    7.902 ^ INC1_sh_5181/X (sky130_fd_sc_hd__buf_8)
+            0.196    0.011    7.913 ^ INC1_sh_5180/A (sky130_fd_sc_hd__buf_12)
+   0.013    0.034    0.132    8.045 ^ INC1_sh_5180/X (sky130_fd_sc_hd__buf_12)
+            0.034    0.000    8.045 ^ place91894/A (sky130_fd_sc_hd__buf_12)
+   0.393    0.429    0.312    8.357 ^ place91894/X (sky130_fd_sc_hd__buf_12)
+            0.543    0.173    8.530 ^ place91893/A (sky130_fd_sc_hd__buf_12)
+   0.240    0.270    0.296    8.827 ^ place91893/X (sky130_fd_sc_hd__buf_12)
+            0.443    0.100    8.927 ^ core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[57] (vortex_sp_64x128_w8)
+                              8.927   data arrival time
+
+                     0.000    0.000   clock core_clock (rise edge)
+                     8.920    8.920   clock network delay (propagated)
+                     0.000    8.920   clock reconvergence pessimism
+                              8.920 ^ core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk0 (vortex_sp_64x128_w8)
+                    -0.056    8.864   library hold time
+                              8.864   data required time
+---------------------------------------------------------------------------
+                              8.864   data required time
+                             -8.927   data arrival time
+---------------------------------------------------------------------------
+                              0.062   slack (MET)
+
+
+Startpoint: g_memory_adapter[1].adapter.req_rw_q$_SDFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: mem_req_rw_o[1] (output port clocked by io_clock)
+Path Group: io_clock
+Path Type: min
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock core_clock (rise edge)
+                     5.105    5.105   clock network delay (propagated)
+            0.049    0.000    5.105 ^ g_memory_adapter[1].adapter.req_rw_q$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.012    0.064    0.328    5.433 v g_memory_adapter[1].adapter.req_rw_q$_SDFFE_PN0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+            0.064    0.000    5.433 v place66844/A (sky130_fd_sc_hd__buf_4)
+   0.066    0.093    0.202    5.636 v place66844/X (sky130_fd_sc_hd__buf_4)
+            0.097    0.016    5.652 v mem_req_rw_o[1] (out)
+                              5.652   data arrival time
+
+            0.000    0.000    0.000   clock io_clock (rise edge)
+                     5.950    5.950   clock network delay (ideal)
+                     0.000    5.950   clock reconvergence pessimism
+                    -0.500    5.450   output external delay
+                              5.450   data required time
+---------------------------------------------------------------------------
+                              5.450   data required time
+                             -5.652   data arrival time
+---------------------------------------------------------------------------
+                              0.202   slack (MET)
+
+
+=== FINAL RECOVERY/REMOVAL ===
+No paths found.
+SIGNOFF_FINISH_DONE

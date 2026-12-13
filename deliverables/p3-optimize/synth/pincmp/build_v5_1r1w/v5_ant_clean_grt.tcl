@@ -3,7 +3,7 @@ set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
 set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
-set clean_sdc /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow/designs/sky130hd/cpu_soc_pincmp/constraint.sdc
+set clean_sdc $build_dir/constraint.sdc
 
 set_thread_count 64
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

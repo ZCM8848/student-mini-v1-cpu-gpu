@@ -1,0 +1,6 @@
+baseline signal pins: 2366  power pins: ['VDD', 'VSS']
+target   signal pins: 2366  power pins: ['VDD', 'VSS']
+
+=== GPU PIN-COMPATIBILITY REPORT (tol=1.0 um) ===
+missing: 0  extra: 0  mismatches: 0  max_delta_um: 0.5000  power_ok: True
+RESULT: PHYSICALLY PIN-COMPATIBLE PASS

@@ -1,0 +1,7 @@
+OpenROAD 26Q3-2130-g90e29809c3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING ORD-0039] .openroad ignored with -python
+PLATFORM_AUDIT_PINS reached=4356 not_reached=0 floating=0
+PLATFORM_AUDIT_PINS_COMPLETE
