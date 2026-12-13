@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "variant": "signoff_v5_1r1w",
+  "top_module": "cpu_student_mini_physical_top_asic",
+  "clock_target_mhz": 100.0,
+  "clock_period_ns": 10.0,
+  "die_bbox_um": [
+    0,
+    0,
+    5200,
+    4600
+  ],
+  "die_area_um2": 23920000,
+  "core_area_um2": 23506044.16,
+  "pin_compatibility": {
+    "signal_pins": 321,
+    "power_pins": 2,
+    "total_pins": 323,
+    "max_snap_delta_um": 0.003,
+    "matches_baseline_6_final_sdc": true
+  },
+  "macros": {
+    "total": 37,
+    "sram_1r1w_vortex_sp_32x1024_w4": 12,
+    "rom_banks": 25,
+    "macro_area_um2": 7806058.91
+  },
+  "architecture_delta_vs_baseline": [
+    "VexRiscv m2sPipe bypass (eliminating s2mPipe_rValid/rData bubble)",
+    "16-MAC p3_dot4 (dot16) Wishbone CSR/MMIO accelerator @ 0xF0001000",
+    "Restored student_mini_native_dma_bridge + build_soc_cpu_traffic_dma_count + csrbank1_dma_bytes (0xF0000818)",
+    "All 12 SRAMs mapped natively onto 1R1W vortex_sp_32x1024_w4 OpenRAM macro"
+  ],
+  "physical_metrics": {
+    "setup_wns_ns": 0.31216718982227437,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.32191183962961184,
+    "hold_tns_ns": 0.0,
+    "design_area_um2": 9019202,
+    "utilization_pct": 38,
+    "rcx": {
+      "nets": 69301,
+      "rsegs": 414821,
+      "caps": 414821,
+      "coupling_caps": 721545
+    },
+    "cell_usage": {
+      "Macro": {
+        "count": 37,
+        "area_um2": 7806058.91
+      },
+      "Fill cell": {
+        "count": 1527242,
+        "area_um2": 12059737.49
+      },
+      "Tap cell": {
+        "count": 177616,
+        "area_um2": 222233.14
+      },
+      "Antenna cell": {
+        "count": 3943,
+        "area_um2": 9866.96
+      },
+      "Buffer": {
+        "count": 2669,
+        "area_um2": 10244.83
+      },
+      "Clock buffer": {
+        "count": 3674,
+        "area_um2": 91953.19
+      },
+      "Timing Repair Buffer": {
+        "count": 10265,
+        "area_um2": 114444.76
+      },
+      "Inverter": {
+        "count": 1248,
+        "area_um2": 4967.26
+      },
+      "Clock inverter": {
+        "count": 774,
+        "area_um2": 4053.89
+      },
+      "Sequential cell": {
+        "count": 16173,
+        "area_um2": 456439.01
+      },
+      "Multi-Input combinational cell": {
+        "count": 32462,
+        "area_um2": 298940.46
+      },
+      "Total": {
+        "count": 1776103,
+        "area_um2": 21078939.91
+      }
+    },
+    "logical_plus_macro_instances": 67302,
+    "stdcell_logic_instances": 67265,
+    "drc_violations": 0,
+    "antenna_nets": 0,
+    "antenna_report_empty": true,
+    "pdn_vdd": "PASS",
+    "pdn_vss": "PASS",
+    "false_path_count": 0
+  },
+  "power_summary_mw": {
+    "baseline_vectorless_total_mw": 163.0,
+    "candidate_vectorless_total_mw": 189.0,
+    "candidate_workload_30_saif_mean_mw": 195.9333,
+    "candidate_workload_30_saif_range_mw": [
+      192.0,
+      202.0
+    ],
+    "annotation_coverage_percent": 98.34,
+    "gatesim_mismatched_cycles": 0
+  },
+  "baseline_reference": {
+    "source_dir": "source/student-mini-v1-cpu-gpu/physical/cpu/top",
+    "design_area_um2": 8915120.0,
+    "stdcell_count": 270293,
+    "macro_count": 37,
+    "setup_wns_ns": 0.0648086,
+    "hold_wns_ns": 0.325232,
+    "drc": 0,
+    "antenna_nets": 0,
+    "pdn": {
+      "VDD": "PASS",
+      "VSS": "PASS"
+    },
+    "vectorless_cleaned_power_mw": 163.0,
+    "uncleaned_upstream_power_mw": 959292000.0
+  },
+  "historical_comparison": {
+    "signoff_v4_dir": "deliverables/p3-optimize/synth/pincmp/build",
+    "note": "Historical signoff_v4 mapped 1R1W SRAMs onto 1RW output_vortex_sp and omitted student_mini_native_dma_bridge/dma_bytes CSR; retained untouched as archival baseline-in-repo while signoff_v5_1r1w supersedes it with full native 1R1W SRAM + full closed-loop parity."
+  },
+  "artifacts": {
+    "odb": {
+      "path": "synth/pincmp/build_v5_1r1w/post_signoff_v5.odb",
+      "sha256": "b7f89e01c83ba802195f9aed7fd3bcb5c592ee50b9184c73b8adafa7b60d7430"
+    },
+    "netlist": {
+      "path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5_final.v",
+      "sha256": "8b784b239eaecd32d25978914e7a01379f7a66fe8204cee0d2d9fa2d5f9f4d28"
+    },
+    "spef": {
+      "path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef",
+      "sha256": "0ab132c4cd88312d7510c42182d809e8dd277a1c5a85f4df39fdd4dec53ab628"
+    },
+    "sdc": {
+      "path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.sdc",
+      "sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f"
+    },
+    "def": {
+      "path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.def",
+      "sha256": "3f5d3afdf519cf73e2e159abe55e3d7ae3b5a8a841fd376015e9501cc32839c7"
+    },
+    "sta_rpt": {
+      "path": "synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
+      "sha256": "189d2b2fe8a29bc93121b9050c4835684252103cb293e8f44c4d9a40003ad7f1"
+    }
+  }
+}

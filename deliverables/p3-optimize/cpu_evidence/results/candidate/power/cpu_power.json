@@ -1,0 +1,1758 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "top_module": "cpu_student_mini_physical_top_asic",
+  "signoff_variant": "signoff_v5_1r1w",
+  "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+  "frequency_hz": 100000000,
+  "baseline_vectorless": {
+    "source_log": "cpu_evidence/scratch/base_vectorless_power.log",
+    "netlist": "source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.v.gz",
+    "note": "Cleaned OpenRAM liberty (stripping spurious 959 MW analytical internal_power)",
+    "total_mw": 163.0,
+    "groups_mw": {
+      "Sequential": {
+        "internal": 76.0,
+        "switching": 0.906,
+        "leakage": 0.000153,
+        "total": 76.89999999999999
+      },
+      "Combinational": {
+        "internal": 2.2399999999999998,
+        "switching": 4.41,
+        "leakage": 0.000118,
+        "total": 6.6499999999999995
+      },
+      "Clock": {
+        "internal": 42.6,
+        "switching": 36.3,
+        "leakage": 3.17e-05,
+        "total": 78.89999999999999
+      },
+      "Macro": {
+        "internal": 0.0,
+        "switching": 0.0,
+        "leakage": 0.422,
+        "total": 0.422
+      },
+      "Pad": {
+        "internal": 0.0,
+        "switching": 0.0,
+        "leakage": 0.0,
+        "total": 0.0
+      },
+      "Total": {
+        "internal": 121.0,
+        "switching": 41.6,
+        "leakage": 0.422,
+        "total": 163.0
+      }
+    }
+  },
+  "candidate_vectorless": {
+    "schema_version": 1,
+    "platform": "cpu",
+    "top_module": "cpu_student_mini_physical_top_asic",
+    "build": "synth/pincmp/build_v5_1r1w (signoff_v5, 12x 1R1W SRAM + restored DMA counters + dot16 + m2sPipe bypass)",
+    "method": "OpenROAD vectorless report_power on post_signoff_v5.odb + OpenRCX SPEF + clean sign-off SDC (tt_025C_1v80, 100 MHz)",
+    "frequency_hz": 100000000,
+    "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+    "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros; external SDRAM/host/board excluded",
+    "note": "OpenRAM/ROM broken internal_power groups removed from power-only liberty; macro leakage & pin capacitance retained",
+    "dynamic_mw": 188.5,
+    "leakage_mw": 0.422,
+    "total_mw": 189.0,
+    "groups": {
+      "Sequential": {
+        "internal": 72.4,
+        "switching": 0.506,
+        "leakage": 0.000148,
+        "total": 72.9
+      },
+      "Combinational": {
+        "internal": 4.25,
+        "switching": 3.92,
+        "leakage": 0.000165,
+        "total": 8.17
+      },
+      "Clock": {
+        "internal": 65.3,
+        "switching": 42.0,
+        "leakage": 4.87e-05,
+        "total": 107.0
+      },
+      "Macro": {
+        "internal": 0.0,
+        "switching": 0.0,
+        "leakage": 0.422,
+        "total": 0.422
+      },
+      "Pad": {
+        "internal": 0.0,
+        "switching": 0.0,
+        "leakage": 0.0,
+        "total": 0.0
+      },
+      "Total": {
+        "internal": 142.0,
+        "switching": 46.5,
+        "leakage": 0.422,
+        "total": 189.0
+      }
+    },
+    "odb_sha256": "b7f89e01c83ba802195f9aed7fd3bcb5c592ee50b9184c73b8adafa7b60d7430",
+    "spef_sha256": "0ab132c4cd88312d7510c42182d809e8dd277a1c5a85f4df39fdd4dec53ab628"
+  },
+  "candidate_workload_saif30": {
+    "schema_version": 1,
+    "platform": "cpu",
+    "top_module": "cpu_student_mini_physical_top_asic",
+    "build": "synth/pincmp/build_v5_1r1w (signoff_v5)",
+    "method": "30 per-seed gate-level SAIF replay (P1/P2/P3 MINI-01 seeds 1-10) through matching port-trace.txt + gatesim_rom (--check-from 1, 0 mismatches) + OpenROAD report_power on post_signoff_v5.odb + OpenRCX SPEF (tt_025C_1v80, 100 MHz, 32 threads)",
+    "frequency_hz": 100000000,
+    "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+    "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros",
+    "stimulus": "port-trace.txt (matching trace from Vcand_soc_rtl_trace + scratch/rom_cand_ops, 548,374 cycles, 31 marker pairs; windows 1-30)",
+    "gatesim": {
+      "program": "cpu_evidence/scratch/gatesim_prog_v5",
+      "checked_cycles": 541444,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "saif_instances": 67302,
+      "saif_pins": 233420,
+      "odb_signal_pins": 237686
+    },
+    "window_count": 30,
+    "annotation_coverage_percent": 98.34,
+    "workload_30_saif_mean_mw": 195.9333,
+    "workload_30_saif_median_mw": 193.5,
+    "workload_30_saif_range_mw": [
+      192.0,
+      202.0
+    ],
+    "by_operator": {
+      "p1": {
+        "window_count": 10,
+        "mean_mw": 192.9,
+        "min_mw": 192.0,
+        "max_mw": 193.0,
+        "mean_energy_uj": 23.244
+      },
+      "p2": {
+        "window_count": 10,
+        "mean_mw": 193.5,
+        "min_mw": 193.0,
+        "max_mw": 194.0,
+        "mean_energy_uj": 22.945
+      },
+      "p3": {
+        "window_count": 10,
+        "mean_mw": 201.4,
+        "min_mw": 200.0,
+        "max_mw": 202.0,
+        "mean_energy_uj": 25.179
+      }
+    },
+    "nano_sqrt5": {
+      "basis": "30-workload 0-mismatch SAIF mean OpenROAD power (signoff_v5) x signoff_v5 gate-level Nano sqrt5 E2E time",
+      "sqrt5_cycles": 10054160,
+      "sqrt5_ms": 100.5416,
+      "session_energy_mj_at_mean_power": 19.6995,
+      "sqrt5_full_run_cycles": 10143186,
+      "sqrt5_full_run_ms": 101.4319,
+      "full_run_energy_mj_at_mean_power": 19.8739
+    }
+  },
+  "windows": [
+    {
+      "window": 1,
+      "operator": "p1",
+      "seed": 1,
+      "cycles": 12600,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-1.saif",
+      "saif_sha256": "36b62320de38ef143f16ffded65b96e91191d165ad1312f680068492ebe5c5a6",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.484,
+          "leakage": 0.00017900000000000001,
+          "total": 72.9
+        },
+        "Combinational": {
+          "internal": 3.0500000000000003,
+          "switching": 8.11,
+          "leakage": 0.000176,
+          "total": 11.2
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 50.6,
+          "leakage": 0.422,
+          "total": 192.0
+        }
+      },
+      "total_mw": 192.0,
+      "energy_uj": 24.192
+    },
+    {
+      "window": 2,
+      "operator": "p1",
+      "seed": 2,
+      "cycles": 11956,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-2.saif",
+      "saif_sha256": "b6ee9e7c85ea515ba4243d9c3bb0ecc43ec9c3c5b72453b08486d57bda66941c",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.5339999999999999,
+          "leakage": 0.00017900000000000001,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.3400000000000003,
+          "switching": 8.95,
+          "leakage": 0.000176,
+          "total": 12.3
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.5,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.0751
+    },
+    {
+      "window": 3,
+      "operator": "p1",
+      "seed": 3,
+      "cycles": 11943,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-3.saif",
+      "saif_sha256": "9b57f0dc6bac0a35f9990e1e278bc609d80f2da0335fcd60b0814d82a1d3c72a",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.527,
+          "leakage": 0.00017900000000000001,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.32,
+          "switching": 8.88,
+          "leakage": 0.000176,
+          "total": 12.200000000000001
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.4,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.05
+    },
+    {
+      "window": 4,
+      "operator": "p1",
+      "seed": 4,
+      "cycles": 11884,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-4.saif",
+      "saif_sha256": "a564d36773cd4e12e96a2fba38ddbee677621adcf64de7d34e13974e1806ea6f",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.539,
+          "leakage": 0.00017900000000000001,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.4099999999999997,
+          "switching": 9.129999999999999,
+          "leakage": 0.000176,
+          "total": 12.5
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.7,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.9361
+    },
+    {
+      "window": 5,
+      "operator": "p1",
+      "seed": 5,
+      "cycles": 12079,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-5.saif",
+      "saif_sha256": "cacae9f132256f8f17b04e069e1b3389d9a969f6c948106da56a283216f0e092",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.523,
+          "leakage": 0.00017900000000000001,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.27,
+          "switching": 8.77,
+          "leakage": 0.000176,
+          "total": 12.0
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.3,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.3125
+    },
+    {
+      "window": 6,
+      "operator": "p1",
+      "seed": 6,
+      "cycles": 11899,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-6.saif",
+      "saif_sha256": "98f08cb50e53461b1e6383b2ab7727d3e82cc5a4c6bad5a32e4186c0f354ac5a",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.523,
+          "leakage": 0.00017800000000000002,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.29,
+          "switching": 8.79,
+          "leakage": 0.000176,
+          "total": 12.1
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.4,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.9651
+    },
+    {
+      "window": 7,
+      "operator": "p1",
+      "seed": 7,
+      "cycles": 12382,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-7.saif",
+      "saif_sha256": "ff84b79fdeea7ed88bf2914c6a837375955581b7d28b8a498dac17683f13abae",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.516,
+          "leakage": 0.00017800000000000002,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.27,
+          "switching": 8.73,
+          "leakage": 0.000176,
+          "total": 12.0
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.3,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.8973
+    },
+    {
+      "window": 8,
+      "operator": "p1",
+      "seed": 8,
+      "cycles": 11950,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-8.saif",
+      "saif_sha256": "a36ee0375f25d44ed779406a6321fa4c53fc30c667cc7a51e3d6c2ed8dfe5f9d",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.5289999999999999,
+          "leakage": 0.00017800000000000002,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.3600000000000003,
+          "switching": 8.98,
+          "leakage": 0.000176,
+          "total": 12.3
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.6,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.0635
+    },
+    {
+      "window": 9,
+      "operator": "p1",
+      "seed": 9,
+      "cycles": 11879,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-9.saif",
+      "saif_sha256": "cfa3f1881a38a39185e35db5b88d3f3f449aedbd5de49ab96fe694f124aedd30",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.541,
+          "leakage": 0.00017800000000000002,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.4099999999999997,
+          "switching": 9.14,
+          "leakage": 0.000176,
+          "total": 12.5
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.7,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.9265
+    },
+    {
+      "window": 10,
+      "operator": "p1",
+      "seed": 10,
+      "cycles": 11931,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-10.saif",
+      "saif_sha256": "500f12c5c0ba6df8b19fb10d29a959c86c37bcbded14595a29d2ff1d578ad07b",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.532,
+          "leakage": 0.00017700000000000002,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.37,
+          "switching": 8.99,
+          "leakage": 0.000176,
+          "total": 12.4
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.6,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.0268
+    },
+    {
+      "window": 11,
+      "operator": "p2",
+      "seed": 1,
+      "cycles": 11888,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-11.saif",
+      "saif_sha256": "0867da506bc9259851a5004bf1793b610b027bfa84e2519142b5ed4537bb9154",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.5469999999999999,
+          "leakage": 0.00017700000000000002,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.44,
+          "switching": 9.22,
+          "leakage": 0.000176,
+          "total": 12.7
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.8,
+          "leakage": 0.422,
+          "total": 194.0
+        }
+      },
+      "total_mw": 194.0,
+      "energy_uj": 23.0627
+    },
+    {
+      "window": 12,
+      "operator": "p2",
+      "seed": 2,
+      "cycles": 11861,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-12.saif",
+      "saif_sha256": "5485e8c168be81105d9526a6809fbd65dd9eaf2fbbe1b9e6e380a64019c810fd",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.5429999999999999,
+          "leakage": 0.000176,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.44,
+          "switching": 9.19,
+          "leakage": 0.000176,
+          "total": 12.6
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.8,
+          "leakage": 0.422,
+          "total": 194.0
+        }
+      },
+      "total_mw": 194.0,
+      "energy_uj": 23.0103
+    },
+    {
+      "window": 13,
+      "operator": "p2",
+      "seed": 3,
+      "cycles": 11952,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-13.saif",
+      "saif_sha256": "3a3f1d74f3b47561711ec7c051f5d378501b5d0ed5bbd22c2dc87834c72c4288",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.522,
+          "leakage": 0.000176,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.29,
+          "switching": 8.78,
+          "leakage": 0.000176,
+          "total": 12.1
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.3,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.0674
+    },
+    {
+      "window": 14,
+      "operator": "p2",
+      "seed": 4,
+      "cycles": 11794,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-14.saif",
+      "saif_sha256": "12b3a53c0b5ff32764e9dc5ea714ede2da0ef50d0d9daff39f163576d6d469fb",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.5289999999999999,
+          "leakage": 0.000176,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.37,
+          "switching": 8.98,
+          "leakage": 0.000176,
+          "total": 12.4
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.6,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.7624
+    },
+    {
+      "window": 15,
+      "operator": "p2",
+      "seed": 5,
+      "cycles": 11926,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-15.saif",
+      "saif_sha256": "def991dc54cabd55ef0c4eff34ac7a139bba96cdf12e562233fca9c74c89805d",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.518,
+          "leakage": 0.000175,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.32,
+          "switching": 8.82,
+          "leakage": 0.000176,
+          "total": 12.1
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.4,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 23.0172
+    },
+    {
+      "window": 16,
+      "operator": "p2",
+      "seed": 6,
+      "cycles": 11828,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-16.saif",
+      "saif_sha256": "5fdf735e44c19a605ed4813d031660186450a200d383721e532b830c4f392656",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.535,
+          "leakage": 0.000175,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.46,
+          "switching": 9.180000000000001,
+          "leakage": 0.000176,
+          "total": 12.6
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.8,
+          "leakage": 0.422,
+          "total": 194.0
+        }
+      },
+      "total_mw": 194.0,
+      "energy_uj": 22.9463
+    },
+    {
+      "window": 17,
+      "operator": "p2",
+      "seed": 7,
+      "cycles": 11911,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-17.saif",
+      "saif_sha256": "d2a279576626f561a9f32a26d382c3d81a21336f7d9ed7357143c0d52a77c934",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.531,
+          "leakage": 0.000174,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.3899999999999997,
+          "switching": 9.02,
+          "leakage": 0.000175,
+          "total": 12.4
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.6,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.9882
+    },
+    {
+      "window": 18,
+      "operator": "p2",
+      "seed": 8,
+      "cycles": 11862,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-18.saif",
+      "saif_sha256": "f36ff2002bd7da0c60987e078877e6ad92b62cbd319778e1d562856fcd27fdc3",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.539,
+          "leakage": 0.000174,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.4499999999999997,
+          "switching": 9.17,
+          "leakage": 0.000176,
+          "total": 12.6
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.8,
+          "leakage": 0.422,
+          "total": 194.0
+        }
+      },
+      "total_mw": 194.0,
+      "energy_uj": 23.0123
+    },
+    {
+      "window": 19,
+      "operator": "p2",
+      "seed": 9,
+      "cycles": 11774,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-19.saif",
+      "saif_sha256": "3d819651ddd90998626354d0deb6726d9252971e3b7e25d79a6273f0ce4c097d",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.6,
+          "switching": 0.541,
+          "leakage": 0.000173,
+          "total": 73.1
+        },
+        "Combinational": {
+          "internal": 3.49,
+          "switching": 9.26,
+          "leakage": 0.000175,
+          "total": 12.8
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.9,
+          "leakage": 0.422,
+          "total": 194.0
+        }
+      },
+      "total_mw": 194.0,
+      "energy_uj": 22.8416
+    },
+    {
+      "window": 20,
+      "operator": "p2",
+      "seed": 10,
+      "cycles": 11783,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-20.saif",
+      "saif_sha256": "a9b28e18fb9ba0a0a825f13ccfa1f0390c31f96927851c24d23f5e6d6b5837c6",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 72.5,
+          "switching": 0.518,
+          "leakage": 0.000173,
+          "total": 73.0
+        },
+        "Combinational": {
+          "internal": 3.35,
+          "switching": 8.85,
+          "leakage": 0.000176,
+          "total": 12.200000000000001
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 141.0,
+          "switching": 51.4,
+          "leakage": 0.422,
+          "total": 193.0
+        }
+      },
+      "total_mw": 193.0,
+      "energy_uj": 22.7412
+    },
+    {
+      "window": 21,
+      "operator": "p3",
+      "seed": 1,
+      "cycles": 13188,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-21.saif",
+      "saif_sha256": "9a581d480c07caf45e2cd8850d2a9f8929b3b1d77a1721dc935db85b36c5034e",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.0,
+          "switching": 0.746,
+          "leakage": 0.000172,
+          "total": 73.7
+        },
+        "Combinational": {
+          "internal": 4.88,
+          "switching": 13.2,
+          "leakage": 0.00017800000000000002,
+          "total": 18.0
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 143.0,
+          "switching": 55.9,
+          "leakage": 0.422,
+          "total": 200.0
+        }
+      },
+      "total_mw": 200.0,
+      "energy_uj": 26.376
+    },
+    {
+      "window": 22,
+      "operator": "p3",
+      "seed": 2,
+      "cycles": 12345,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-22.saif",
+      "saif_sha256": "f396813d46256c695cd95fd36487d40d04bcb3b91195aa4b67d40e8f72ad484f",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.787,
+          "leakage": 0.000171,
+          "total": 73.89999999999999
+        },
+        "Combinational": {
+          "internal": 5.2700000000000005,
+          "switching": 14.200000000000001,
+          "leakage": 0.00017900000000000001,
+          "total": 19.400000000000002
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.0,
+          "leakage": 0.422,
+          "total": 201.0
+        }
+      },
+      "total_mw": 201.0,
+      "energy_uj": 24.8134
+    },
+    {
+      "window": 23,
+      "operator": "p3",
+      "seed": 3,
+      "cycles": 12618,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-23.saif",
+      "saif_sha256": "77e22b59ff1e7826ed1e036566d2afbf6a89629e941444862e7579d1f1e4bb65",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.795,
+          "leakage": 0.00016999999999999999,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.28,
+          "switching": 14.200000000000001,
+          "leakage": 0.00017800000000000002,
+          "total": 19.5
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.1,
+          "leakage": 0.422,
+          "total": 201.0
+        }
+      },
+      "total_mw": 201.0,
+      "energy_uj": 25.3622
+    },
+    {
+      "window": 24,
+      "operator": "p3",
+      "seed": 4,
+      "cycles": 12312,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-24.saif",
+      "saif_sha256": "ad39d3a2b52518cb2d7583e13d7ba7f0580626d480a3492358859570e6355743",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.812,
+          "leakage": 0.000169,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.42,
+          "switching": 14.6,
+          "leakage": 0.00017800000000000002,
+          "total": 20.0
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.5,
+          "leakage": 0.422,
+          "total": 202.0
+        }
+      },
+      "total_mw": 202.0,
+      "energy_uj": 24.8702
+    },
+    {
+      "window": 25,
+      "operator": "p3",
+      "seed": 5,
+      "cycles": 12441,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-25.saif",
+      "saif_sha256": "c239bb45ff431b2f7582a6c024d75fd3c3697a1338eeef4316c37330f398fc40",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.8109999999999999,
+          "leakage": 0.000168,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.38,
+          "switching": 14.6,
+          "leakage": 0.00017800000000000002,
+          "total": 19.900000000000002
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.4,
+          "leakage": 0.422,
+          "total": 202.0
+        }
+      },
+      "total_mw": 202.0,
+      "energy_uj": 25.1308
+    },
+    {
+      "window": 26,
+      "operator": "p3",
+      "seed": 6,
+      "cycles": 12361,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-26.saif",
+      "saif_sha256": "2ac9b4698da41e171fd6ccf0918490a599877d744f44437fa2a0038d0683eb87",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.8099999999999999,
+          "leakage": 0.000168,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.4,
+          "switching": 14.5,
+          "leakage": 0.00017800000000000002,
+          "total": 19.900000000000002
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.4,
+          "leakage": 0.422,
+          "total": 202.0
+        }
+      },
+      "total_mw": 202.0,
+      "energy_uj": 24.9692
+    },
+    {
+      "window": 27,
+      "operator": "p3",
+      "seed": 7,
+      "cycles": 12671,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-27.saif",
+      "saif_sha256": "7ea4eedda6aa43cf8032fd148b6643ebf94b89bacb396f40cc555f15145ce175",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.794,
+          "leakage": 0.000167,
+          "total": 73.89999999999999
+        },
+        "Combinational": {
+          "internal": 5.19,
+          "switching": 14.1,
+          "leakage": 0.00017800000000000002,
+          "total": 19.3
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 56.9,
+          "leakage": 0.422,
+          "total": 201.0
+        }
+      },
+      "total_mw": 201.0,
+      "energy_uj": 25.4687
+    },
+    {
+      "window": 28,
+      "operator": "p3",
+      "seed": 8,
+      "cycles": 12347,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-28.saif",
+      "saif_sha256": "486b5ac57518a3a3d14739e9a5c7fe88763f54f6f8fef9a46736296722839bce",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.82,
+          "leakage": 0.000167,
+          "total": 74.1
+        },
+        "Combinational": {
+          "internal": 5.46,
+          "switching": 14.8,
+          "leakage": 0.00017800000000000002,
+          "total": 20.2
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.6,
+          "leakage": 0.422,
+          "total": 202.0
+        }
+      },
+      "total_mw": 202.0,
+      "energy_uj": 24.9409
+    },
+    {
+      "window": 29,
+      "operator": "p3",
+      "seed": 9,
+      "cycles": 12485,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-29.saif",
+      "saif_sha256": "0fef3838391e6cabc1ebdfe793ecc532a42005936e2149f7238961427ba70305",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.805,
+          "leakage": 0.000166,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.26,
+          "switching": 14.3,
+          "leakage": 0.00017800000000000002,
+          "total": 19.599999999999998
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.2,
+          "leakage": 0.422,
+          "total": 201.0
+        }
+      },
+      "total_mw": 201.0,
+      "energy_uj": 25.0948
+    },
+    {
+      "window": 30,
+      "operator": "p3",
+      "seed": 10,
+      "cycles": 12259,
+      "mismatched_cycles": 0,
+      "saif": "/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/saif_v5/window-30.saif",
+      "saif_sha256": "34e5144c3aa6a6a05ce6fa750fea0f09e9a90801e6a66b4ee22b04f48911ddbe",
+      "annotated_pins": 233741,
+      "odb_signal_pins": 237686,
+      "gatesim_saif_pins": 233420,
+      "annotation_coverage_percent": 98.34,
+      "power_mw": {
+        "Sequential": {
+          "internal": 73.2,
+          "switching": 0.804,
+          "leakage": 0.000166,
+          "total": 74.0
+        },
+        "Combinational": {
+          "internal": 5.37,
+          "switching": 14.5,
+          "leakage": 0.00017800000000000002,
+          "total": 19.900000000000002
+        },
+        "Clock": {
+          "internal": 65.3,
+          "switching": 42.0,
+          "leakage": 4.87e-05,
+          "total": 107.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.422,
+          "total": 0.422
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 144.0,
+          "switching": 57.3,
+          "leakage": 0.422,
+          "total": 202.0
+        }
+      },
+      "total_mw": 202.0,
+      "energy_uj": 24.7632
+    }
+  ]
+}

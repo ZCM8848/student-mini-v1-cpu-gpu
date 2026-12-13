@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "promoted_candidate": "signoff_v5_1r1w",
+  "entries": [
+    {
+      "id": "A0",
+      "stage": "core_ablation",
+      "status": "BASELINE",
+      "parent": null,
+      "cycles_1000_ops": 33121895,
+      "geomean_speedup_vs_a0": 1.0,
+      "reg_gt_5pct_count": 0
+    },
+    {
+      "id": "A1",
+      "stage": "core_ablation",
+      "status": "ABLATION",
+      "parent": "A0",
+      "description": "m2sPipe bypass only + scalar SW",
+      "cycles_1000_ops": 33080535,
+      "geomean_speedup_vs_a0": 1.0022,
+      "reg_gt_5pct_count": 0
+    },
+    {
+      "id": "A2",
+      "stage": "core_ablation",
+      "status": "REJECTED_SOLO_HW",
+      "parent": "A1",
+      "description": "m2sPipe bypass + dot16 HW only (without scalar float/q5 SW opt; 10 ops >5% slower on error/short cases)",
+      "cycles_1000_ops": 31375501,
+      "geomean_speedup_vs_a0": 1.0459,
+      "reg_gt_5pct_count": 10,
+      "max_ratio_vs_a0": 1.3028
+    },
+    {
+      "id": "A3",
+      "stage": "core_ablation",
+      "status": "HOLD_SW_ONLY",
+      "parent": "A0",
+      "description": "P3 SW S1-S7 only on baseline RTL (1 op at 1.0541x fails 5% gate)",
+      "cycles_1000_ops": 15688958,
+      "geomean_speedup_vs_a0": 1.3661,
+      "reg_gt_5pct_count": 1,
+      "max_ratio_vs_a0": 1.0541
+    },
+    {
+      "id": "A4",
+      "stage": "core_ablation",
+      "status": "PROMOTED_CORE",
+      "parent": "A3",
+      "description": "m2sPipe bypass + dot16 + P3 SW S1-S7 + fast entry on core RTL",
+      "cycles_1000_ops": 12373443,
+      "geomean_speedup_vs_a0": 1.5591,
+      "reg_gt_5pct_count": 0,
+      "max_ratio_vs_a0": 1.0332
+    },
+    {
+      "id": "signoff_v4",
+      "stage": "full_soc_physical_archival",
+      "status": "ARCHIVED_SUPERSEDED",
+      "parent": "A4",
+      "description": "Historical pincmp build mapped 1R1W SRAMs to 1RW output_vortex_sp and omitted DMA bridge/dma_bytes CSR"
+    },
+    {
+      "id": "signoff_v5_1r1w",
+      "stage": "full_soc_signoff",
+      "status": "PROMOTE",
+      "parent": "A4",
+      "description": "Full closed-loop 1R1W SRAM + dot16 + m2sPipe + DMA BUS_ERROR/dma_bytes + P3 SW signoff SoC",
+      "promotion_gates": {
+        "rtl_1000_pass": true,
+        "gate_1000_pass": true,
+        "rtl_vs_gate_ops_parity": true,
+        "nano_13_bit_identical": true,
+        "regression_gate_rtl": true,
+        "regression_gate_gate": true,
+        "setup_wns_ns_ge_0": true,
+        "hold_wns_ns_ge_0": true,
+        "drc_eq_0": true,
+        "antenna_eq_0": true,
+        "pdn_pass": true,
+        "false_path_eq_0": true,
+        "gatesim_saif_0_mismatch": true,
+        "saif_annotation_gt_90pct": true
+      }
+    }
+  ]
+}

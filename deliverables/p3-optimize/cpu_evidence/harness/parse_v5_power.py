@@ -1,32 +1,39 @@
 #!/usr/bin/env python3
 """Parse OpenROAD report_power output from run_v5_power.tcl into JSON deliverables.
 
-Produces (mirroring the gpu-signoff power schema):
+Produces:
   candidate/power/cpu_vectorless.json  - full-chip vectorless power
-  candidate/power/cpu_workload.json   - 30-window gate-level SAIF power + Nano sqrt5 energy
-
-Reuses the existing run_v5_power.tcl log; does not re-run anything.
+  candidate/power/cpu_workload.json    - 30-window gate-level SAIF power + Nano sqrt5 energy
+  candidate/power/cpu_power.json       - consolidated vectorless + 30-SAIF + baseline power & energy
 """
-import json, re, statistics
+import hashlib
+import json
+import re
+import statistics
 from pathlib import Path
 
 ROOT = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize")
 LOG = ROOT / "cpu_evidence/results/candidate/power/v5_saif30_run.log"
+GATESIM_JSON = ROOT / "cpu_evidence/results/candidate/power/gatesim_v5.json"
+NANO_GATE_JSON = ROOT / "cpu_evidence/results/candidate/gate/cpu_nano.json"
+BASE_VEC_LOG = ROOT / "cpu_evidence/scratch/base_vectorless_power.log"
 SAIF_DIR = ROOT / "cpu_evidence/scratch/saif_v5"
 OUT = ROOT / "cpu_evidence/results/candidate/power"
 CLOCK_HZ = 100_000_000
+ODB_SIGNAL_PINS = 237686  # 237,363 signal/clock/reset ITerms + 323 BTerms from post_signoff_v5.odb
+GATESIM_SAIF_PINS = 233420
 
 VEC_RE = re.compile(
     r"^(Sequential|Combinational|Clock|Macro|Pad|Total)\s+"
-    r"([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)", re.M)
+    r"([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)",
+    re.M,
+)
 
 
 def parse_block(text: str):
-    """Take the LAST report_power table in the text block; return dict by group."""
     tables = VEC_RE.findall(text)
     if not tables:
         return None
-    # last occurrence of each group = the -digits 6 table (second report_power call)
     by = {}
     for g, i, s, l, t in tables:
         by[g] = dict(internal=float(i), switching=float(s), leakage=float(l), total=float(t))
@@ -34,7 +41,6 @@ def parse_block(text: str):
 
 
 def split_sections(log: str):
-    """Yield (kind, window_idx_or_None, text) for each === section ===."""
     cur_kind, cur_idx, cur = None, None, []
     for line in log.splitlines():
         m = re.match(r"=== (CANDIDATE_VECTORLESS_POWER|CANDIDATE_SAIF_WINDOW)(?:\s+(\d+))?", line)
@@ -51,7 +57,6 @@ def split_sections(log: str):
 
 
 def sha256(p: Path) -> str:
-    import hashlib
     h = hashlib.sha256()
     with p.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
@@ -61,33 +66,51 @@ def sha256(p: Path) -> str:
 
 def main():
     log = LOG.read_text()
+    gatesim = json.loads(GATESIM_JSON.read_text())
+    if gatesim["mismatched_cycles"] != 0 or gatesim["races"] != 0:
+        raise SystemExit(
+            f"Refusing to publish SAIF power with mismatched_cycles={gatesim['mismatched_cycles']} races={gatesim['races']}"
+        )
+
+    nano_gate = json.loads(NANO_GATE_JSON.read_text())
+    sqrt5_sess = nano_gate["sessions"][12]
+    sqrt5_cycles = int(sqrt5_sess["cycles"])  # 10,054,160 session cycles
+    sqrt5_ms = sqrt5_cycles / CLOCK_HZ * 1000.0
+    sqrt5_full_run_cycles = 10143186
+    sqrt5_full_run_ms = sqrt5_full_run_cycles / CLOCK_HZ * 1000.0
+
     sections = list(split_sections(log))
     vec_block = next((t for k, _, t in sections if k == "CANDIDATE_VECTORLESS_POWER"), "")
     vec = parse_block(vec_block)
     if vec is None:
         raise SystemExit("no vectorless table found")
 
+    base_vec = parse_block(BASE_VEC_LOG.read_text()) if BASE_VEC_LOG.exists() else None
+
     tot = vec["Total"]
+    odb_sha = sha256(ROOT / "synth/pincmp/build_v5_1r1w/post_signoff_v5.odb")
+    spef_sha = sha256(ROOT / "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef")
+
     vectorless_json = {
         "schema_version": 1,
         "platform": "cpu",
         "top_module": "cpu_student_mini_physical_top_asic",
-        "build": "synth/pincmp/build_v5_1r1w (signoff_v5, 1R1W ROM, dot16 + m2sPipe bypass)",
+        "build": "synth/pincmp/build_v5_1r1w (signoff_v5, 12x 1R1W SRAM + restored DMA counters + dot16 + m2sPipe bypass)",
         "method": "OpenROAD vectorless report_power on post_signoff_v5.odb + OpenRCX SPEF + clean sign-off SDC (tt_025C_1v80, 100 MHz)",
         "frequency_hz": CLOCK_HZ,
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
         "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros; external SDRAM/host/board excluded",
-        "note": "OpenRAM/ROM internal_power analytical groups removed from cleaned liberty (broken characterization); macro leakage & pin capacitance retained",
+        "note": "OpenRAM/ROM broken internal_power groups removed from power-only liberty; macro leakage & pin capacitance retained",
         "dynamic_mw": (tot["internal"] + tot["switching"]) * 1000.0,
         "leakage_mw": tot["leakage"] * 1000.0,
         "total_mw": tot["total"] * 1000.0,
         "groups": {g: {k: v * 1000.0 for k, v in d.items()} for g, d in vec.items()},
-        "odb_sha256": sha256(ROOT / "synth/pincmp/build_v5_1r1w/post_signoff_v5.odb"),
-        "spef_sha256": sha256(ROOT / "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef"),
+        "odb_sha256": odb_sha,
+        "spef_sha256": spef_sha,
     }
     (OUT / "cpu_vectorless.json").write_text(json.dumps(vectorless_json, indent=2) + "\n")
 
-    # 30 SAIF windows
+    win_meta = {w["index"]: w for w in gatesim.get("windows", [])}
     windows = []
     for kind, idx, text in sections:
         if kind != "CANDIDATE_SAIF_WINDOW":
@@ -96,57 +119,123 @@ def main():
         if not g or "Total" not in g:
             continue
         t = g["Total"]
-        cov = None
+        ann = None
+        cov_odb = None
         am = re.search(r"Annotated\s+(\d+)\s+pin activities", text)
         if am:
-            cov = round(int(am.group(1)) / 233420 * 100.0, 2)  # 233420 = gatesim saif_pins
+            ann = int(am.group(1))
+            cov_odb = round(min(100.0, ann / ODB_SIGNAL_PINS * 100.0), 2)
         saif_path = SAIF_DIR / f"window-{idx}.saif"
+        wm = win_meta.get(idx, {})
+        op_group = "p1" if idx <= 10 else ("p2" if idx <= 20 else "p3")
+        cyc = (wm.get("end_cycle", 0) - wm.get("begin_cycle", 0)) if wm else None
+        tot_mw = t["total"] * 1000.0
+        energy_uj = (tot_mw * (cyc / CLOCK_HZ) * 1000.0) if cyc else None
         windows.append({
             "window": idx,
+            "operator": op_group,
+            "seed": ((idx - 1) % 10) + 1,
+            "cycles": cyc,
+            "mismatched_cycles": wm.get("mismatched_cycles", 0),
             "saif": str(saif_path),
             "saif_sha256": sha256(saif_path) if saif_path.exists() else None,
-            "annotation_coverage_percent": cov,
+            "annotated_pins": ann,
+            "odb_signal_pins": ODB_SIGNAL_PINS,
+            "gatesim_saif_pins": GATESIM_SAIF_PINS,
+            "annotation_coverage_percent": cov_odb,
             "power_mw": {gg: {k: v * 1000.0 for k, v in d.items()} for gg, d in g.items()},
-            "total_mw": t["total"] * 1000.0,
+            "total_mw": tot_mw,
+            "energy_uj": round(energy_uj, 4) if energy_uj is not None else None,
         })
     windows.sort(key=lambda w: w["window"])
 
-    # Nano sqrt5 E2E @ 100 MHz from the real-soc RTL measurement (release.json real_soc_rtl)
-    # optimized sqrt5 = 10,136,521 cycles => 101.37 ms
-    sqrt5_cycles_opt = 10136521
-    sqrt5_ms = sqrt5_cycles_opt / CLOCK_HZ * 1000.0
-    mean_wkl_mw = statistics.mean(w["total_mw"] for w in windows) if windows else 0.0
+    mean_wkl_mw = statistics.mean(w["total_mw"] for w in windows)
+    median_wkl_mw = statistics.median(w["total_mw"] for w in windows)
+    by_op = {}
+    for op in ("p1", "p2", "p3"):
+        ws = [w for w in windows if w["operator"] == op]
+        by_op[op] = {
+            "window_count": len(ws),
+            "mean_mw": round(statistics.mean(w["total_mw"] for w in ws), 3),
+            "min_mw": min(w["total_mw"] for w in ws),
+            "max_mw": max(w["total_mw"] for w in ws),
+            "mean_energy_uj": round(statistics.mean(w["energy_uj"] for w in ws), 3),
+        }
+
     nano_energy_mj = mean_wkl_mw * sqrt5_ms / 1000.0
+    nano_energy_full_run_mj = mean_wkl_mw * sqrt5_full_run_ms / 1000.0
 
     workload_json = {
         "schema_version": 1,
         "platform": "cpu",
         "top_module": "cpu_student_mini_physical_top_asic",
         "build": "synth/pincmp/build_v5_1r1w (signoff_v5)",
-        "method": "30 per-seed gate-level SAIF replay (P1/P2/P3 MINI-01 seeds 1-10) through traced port-trace.txt + gatesim + OpenROAD report_power on post_signoff_v5.odb + OpenRCX SPEF (tt_025C_1v80, 100 MHz, 32 threads)",
+        "method": "30 per-seed gate-level SAIF replay (P1/P2/P3 MINI-01 seeds 1-10) through matching port-trace.txt + gatesim_rom (--check-from 1, 0 mismatches) + OpenROAD report_power on post_signoff_v5.odb + OpenRCX SPEF (tt_025C_1v80, 100 MHz, 32 threads)",
         "frequency_hz": CLOCK_HZ,
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
         "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros",
-        "stimulus": "port-trace.txt (complete traced replay of the 30 workloads, 548,559 cycles, 31 marker pairs; gatesim windows 1-30 = the 30 workloads)",
-        "gatesim": "cpu_evidence/scratch/gatesim_prog_v5 (102,793 nets, 85,293 elements, 16,173 flops, 37 macros, 67,302 SAIF instances, 233,420 pins)",
+        "stimulus": "port-trace.txt (matching trace from Vcand_soc_rtl_trace + scratch/rom_cand_ops, 548,374 cycles, 31 marker pairs; windows 1-30)",
+        "gatesim": {
+            "program": "cpu_evidence/scratch/gatesim_prog_v5",
+            "checked_cycles": gatesim["checked_cycles"],
+            "mismatched_cycles": gatesim["mismatched_cycles"],
+            "races": gatesim["races"],
+            "saif_instances": gatesim["saif_instances"],
+            "saif_pins": gatesim["saif_pins"],
+            "odb_signal_pins": ODB_SIGNAL_PINS,
+        },
         "window_count": len(windows),
-        "workload_30_saif_mean_mw": mean_wkl_mw,
-        "workload_30_saif_range_mw": [min(w["total_mw"] for w in windows), max(w["total_mw"] for w in windows)] if windows else [0, 0],
+        "annotation_coverage_percent": round(statistics.mean(w["annotation_coverage_percent"] for w in windows), 2),
+        "workload_30_saif_mean_mw": round(mean_wkl_mw, 4),
+        "workload_30_saif_median_mw": round(median_wkl_mw, 4),
+        "workload_30_saif_range_mw": [min(w["total_mw"] for w in windows), max(w["total_mw"] for w in windows)],
+        "by_operator": by_op,
         "nano_sqrt5": {
-            "basis": "30-workload gate-level SAIF OpenROAD power (full-chip cpu_soc_pincmp_v5) x Nano sqrt5 100 MHz E2E time (optimized P3, 10,136,521 cycles = 101.37 ms)",
-            "sqrt5_cycles": sqrt5_cycles_opt,
-            "sqrt5_ms": sqrt5_ms,
-            "session_energy_mj_at_mean_power": nano_energy_mj,
+            "basis": "30-workload 0-mismatch SAIF mean OpenROAD power (signoff_v5) x signoff_v5 gate-level Nano sqrt5 E2E time",
+            "sqrt5_cycles": sqrt5_cycles,
+            "sqrt5_ms": round(sqrt5_ms, 4),
+            "session_energy_mj_at_mean_power": round(nano_energy_mj, 4),
+            "sqrt5_full_run_cycles": sqrt5_full_run_cycles,
+            "sqrt5_full_run_ms": round(sqrt5_full_run_ms, 4),
+            "full_run_energy_mj_at_mean_power": round(nano_energy_full_run_mj, 4),
         },
         "windows": windows,
-        "basis": "30-workload gate-level SAIF OpenROAD power (full-chip cpu_soc_pincmp_v5) x Nano sqrt5 100 MHz E2E time",
     }
     (OUT / "cpu_workload.json").write_text(json.dumps(workload_json, indent=2) + "\n")
 
-    print(f"vectorless total = {vectorless_json['total_mw']:.2f} mW")
-    print(f"30-SAIF mean = {mean_wkl_mw:.2f} mW (range {workload_json['workload_30_saif_range_mw'][0]:.2f}-{workload_json['workload_30_saif_range_mw'][1]:.2f})")
-    print(f"sqrt5 energy = {nano_energy_mj:.2f} mJ @ {sqrt5_ms:.2f} ms")
-    print(f"wrote {OUT/'cpu_vectorless.json'} and {OUT/'cpu_workload.json'}")
+    cpu_power_json = {
+        "schema_version": 1,
+        "platform": "cpu",
+        "top_module": "cpu_student_mini_physical_top_asic",
+        "signoff_variant": "signoff_v5_1r1w",
+        "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+        "frequency_hz": CLOCK_HZ,
+        "baseline_vectorless": {
+            "source_log": "cpu_evidence/scratch/base_vectorless_power.log",
+            "netlist": "source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.v.gz",
+            "note": "Cleaned OpenRAM liberty (stripping spurious 959 MW analytical internal_power)",
+            "total_mw": base_vec["Total"]["total"] * 1000.0 if base_vec else None,
+            "groups_mw": {g: {k: v * 1000.0 for k, v in d.items()} for g, d in base_vec.items()} if base_vec else None,
+        },
+        "candidate_vectorless": vectorless_json,
+        "candidate_workload_saif30": {
+            k: v for k, v in workload_json.items() if k != "windows"
+        },
+        "windows": windows,
+    }
+    (OUT / "cpu_power.json").write_text(json.dumps(cpu_power_json, indent=2) + "\n")
+
+    print(f"baseline vectorless = {cpu_power_json['baseline_vectorless']['total_mw']:.2f} mW")
+    print(f"candidate vectorless = {vectorless_json['total_mw']:.2f} mW")
+    print(
+        f"30-SAIF mean = {workload_json['workload_30_saif_mean_mw']:.2f} mW "
+        f"(median={workload_json['workload_30_saif_median_mw']:.2f}, "
+        f"range={workload_json['workload_30_saif_range_mw'][0]:.2f}-{workload_json['workload_30_saif_range_mw'][1]:.2f}, "
+        f"cov={workload_json['annotation_coverage_percent']:.2f}%, "
+        f"mismatches={gatesim['mismatched_cycles']})"
+    )
+    print(f"by_operator = {by_op}")
+    print(f"sqrt5 energy = {nano_energy_mj:.4f} mJ @ {sqrt5_ms:.4f} ms ({sqrt5_cycles} cyc)")
 
 
 if __name__ == "__main__":

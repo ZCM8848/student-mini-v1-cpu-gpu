@@ -1,12 +1,10 @@
 # Candidate (optimized, pincmp signoff_v5) — task-2304 & task-2336 补齐产物清单
 
 本清单汇总基于全芯片 pincmp **signoff_v5** (`synth/pincmp/build_v5_1r1w/`,
-`cpu_soc_pincmp_v5_final.v`, 61,662 逻辑实例, dot16 + m2sPipe bypass, DRC 0 /
-antenna 0 / setup +0.303 ns / hold +0.238 ns) 补齐的两类最终签核产物。
+`cpu_soc_pincmp_v5_final.v`, 61,662 逻辑实例, 37 硬宏, dot16 + m2sPipe bypass, DRC 0 /
+antenna 0 / setup +0.312 ns / hold +0.322 ns) 补齐的四类最终签核与汇总产物。
 
-**不覆盖原则**：以下产物全部写入此前为空的 `candidate/gate/` 与 `candidate/power/`
-目录，或为新脚本/新日志文件。`release.json`、`evidence/phys/power.json`（dot4）、
-`run_v5_power.tcl`、`run_base_vectorless_power.tcl`、所有 baseline/GPU 产物均未改动。
+**不覆盖原则**：以下产物全部写入 `candidate/gate/`、`candidate/power/`、`candidate/physical/` 及汇总 `results/*.json`，并同步刷新 `release.json`（保留 `evidence/phys/power.json` dot4 增量块与全部 baseline/GPU 产物未改动）。
 
 ---
 
@@ -27,8 +25,8 @@ gatesim `Vcand_soc_gate` + 25 ROM + 12 OpenRAM + DFI SDRAM 模型，13 会话 = 
 | 证据说明 | `candidate/gate/EVIDENCE.md` | 方法、结果、复现命令、边界 |
 
 **关键数**：13 会话全 token 一致；sqrt5 E2E = **100.54 ms** (10,054,160 cyc);
-vs baseline 门级提速 E2E geomean **1.232×**、MoE-FFN **7.42×**；5 次 sqrt5 硬件
-周期稳定 10,143,186 cyc。
+vs baseline 门级提速 E2E 总周期比 **1.2319×**、E2E 几何平均 **1.2398×**、MoE-FFN **7.4195×**；
+5 次 sqrt5 硬件周期稳定 10,143,186 cyc。
 
 ---
 
@@ -41,9 +39,10 @@ vs baseline 门级提速 E2E geomean **1.232×**、MoE-FFN **7.42×**；5 次 sq
 
 | 产物 | 路径 | 内容 |
 |---|---|---|
-| 全芯片 vectorless | `candidate/power/cpu_vectorless.json` | 189.00 mW（dynamic 188.50 + leakage 0.42） |
-| 30-SAIF 工作负载 | `candidate/power/cpu_workload.json` | 30 窗口逐窗口功耗 + sqrt5 能耗 20.54 mJ |
-| gatesim 元数据 | `candidate/power/gatesim_v5.json` | 548,559 cyc, 30 窗口, 67,302 实例, 233,420 pins |
+| 全芯片综合功耗 | `candidate/power/cpu_power.json` | baseline 163.0 mW + candidate vectorless 189.0 mW + 30-SAIF 全量数据 |
+| 全芯片 vectorless | `candidate/power/cpu_vectorless.json` | 189.00 mW（dynamic 188.50 + leakage 0.422） |
+| 30-SAIF 工作负载 | `candidate/power/cpu_workload.json` | 30 窗口逐窗口 0-mismatch SAIF 功耗 + sqrt5 能耗 19.70 mJ |
+| gatesim 元数据 | `candidate/power/gatesim_v5.json` | 541,445 cyc, **0 mismatched**, **0 races**, 30 窗口, 67,302 实例, 233,420 pins |
 | gatesim program | `candidate/power/gatesim_prog_v5_summary.json` | 102,793 nets / 85,293 elements / 16,173 flops / 37 macros |
 | vectorless 日志 | `candidate/power/vectorless_v5_run.log` | OpenROAD vectorless transcript |
 | 30-SAIF 日志 | `candidate/power/v5_saif30_run.log` | run_v5_power.tcl 完整 transcript |
@@ -52,9 +51,9 @@ vs baseline 门级提速 E2E geomean **1.232×**、MoE-FFN **7.42×**；5 次 sq
 | vectorless 脚本 | `harness/run_pincmp_v5_vectorless.tcl`（新，辅助） | vectorless-only 快速版 |
 
 **关键数**：
-- vectorless **189.00 mW**（Sequential 72.9 + Combinational 8.2 + Clock 107.4 + Macro leakage 0.4）
-- 30-SAIF mean **202.67 mW**（range 194–205），annotation coverage **100.14%**
-- Nano sqrt5 单轮能耗 **20.54 mJ** @ 101.37 ms
+- vectorless **189.00 mW**（Sequential 72.9 + Combinational 8.2 + Clock 107.4 + Macro leakage 0.422；对比 baseline vectorless **163.00 mW**）
+- 30-SAIF（0 失配校验 `mismatched_cycles=0`）mean **195.93 mW**（median **193.50 mW**, range **192.00–202.00 mW**；P1 192.90 / P2 193.50 / P3 201.40 mW），annotation coverage **98.34%** (`233,741 / 237,686`)
+- Nano sqrt5 单轮能耗 **19.70 mJ** (19.6995 mJ) @ 100.54 ms (10,054,160 cyc)
 
 **对比**：此前 `evidence/phys/power.json` 只对 dot4 小块（4982 cell）做默认翻转率
 估计 0.575 mW，全 SoC 沿用 baseline 单点 184.026 mW。现补齐为真全芯片

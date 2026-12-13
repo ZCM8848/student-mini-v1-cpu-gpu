@@ -1,0 +1,142 @@
+{
+  "total_cases": 1000,
+  "passed": 1000,
+  "failed": 0,
+  "hw_bus_error_cases": 30,
+  "dma_probe": {
+    "probe_status": 0,
+    "probe_dma_bytes": 64
+  },
+  "clock_hz": 100000000,
+  "groups": {
+    "all": {
+      "count": 1000,
+      "cycles_sum": 13944257,
+      "cycles_avg": 13944.257,
+      "cycles_geomean": 8371.750835373154,
+      "latency_us_avg": 139.44257,
+      "instructions_sum": 6800075,
+      "ibus_bytes_sum": 3754816,
+      "dbus_bytes_sum": 2449310,
+      "dma_bytes_sum": 480,
+      "speedup_vs_baseline_geomean": 1.8515480637370132,
+      "speedup_vs_baseline_sum": 3.2024174540099195
+    },
+    "ok": {
+      "count": 770,
+      "cycles_sum": 13751454,
+      "cycles_avg": 17859.03116883117,
+      "cycles_geomean": 17377.63575354118,
+      "latency_us_avg": 178.59031168831171,
+      "instructions_sum": 6716985,
+      "ibus_bytes_sum": 3673920,
+      "dbus_bytes_sum": 2396582,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.9709389924969052,
+      "speedup_vs_baseline_sum": 3.2280531207827186
+    },
+    "p1": {
+      "count": 330,
+      "cycles_sum": 4034937,
+      "cycles_avg": 12227.081818181818,
+      "cycles_geomean": 8422.650023967766,
+      "latency_us_avg": 122.27081818181819,
+      "instructions_sum": 1802200,
+      "ibus_bytes_sum": 1323520,
+      "dbus_bytes_sum": 537202,
+      "dma_bytes_sum": 160,
+      "speedup_vs_baseline_geomean": 1.0795007170239208,
+      "speedup_vs_baseline_sum": 1.0737671988435011
+    },
+    "p1_ok": {
+      "count": 260,
+      "cycles_sum": 3959493,
+      "cycles_avg": 15228.819230769232,
+      "cycles_geomean": 14799.210936454456,
+      "latency_us_avg": 152.28819230769233,
+      "instructions_sum": 1768320,
+      "ibus_bytes_sum": 1289760,
+      "dbus_bytes_sum": 518154,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.0744941588772214,
+      "speedup_vs_baseline_sum": 1.0730939542007019
+    },
+    "p2": {
+      "count": 340,
+      "cycles_sum": 4844563,
+      "cycles_avg": 14248.714705882352,
+      "cycles_geomean": 9010.416917564968,
+      "latency_us_avg": 142.48714705882352,
+      "instructions_sum": 2339954,
+      "ibus_bytes_sum": 1391744,
+      "dbus_bytes_sum": 667604,
+      "dma_bytes_sum": 160,
+      "speedup_vs_baseline_geomean": 1.0755493857630583,
+      "speedup_vs_baseline_sum": 1.0717767526193798
+    },
+    "p2_ok": {
+      "count": 260,
+      "cycles_sum": 4762822,
+      "cycles_avg": 18318.546153846153,
+      "cycles_geomean": 17864.45878768309,
+      "latency_us_avg": 183.18546153846154,
+      "instructions_sum": 2301714,
+      "ibus_bytes_sum": 1357952,
+      "dbus_bytes_sum": 646436,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.0726498432616642,
+      "speedup_vs_baseline_sum": 1.0712911379010175
+    },
+    "p3": {
+      "count": 330,
+      "cycles_sum": 5064757,
+      "cycles_avg": 15347.748484848486,
+      "cycles_geomean": 7714.143393957648,
+      "latency_us_avg": 153.47748484848486,
+      "instructions_sum": 2657921,
+      "ibus_bytes_sum": 1039552,
+      "dbus_bytes_sum": 1244504,
+      "dma_bytes_sum": 160,
+      "speedup_vs_baseline_geomean": 5.557766596964077,
+      "speedup_vs_baseline_sum": 6.936257553916209
+    },
+    "p3_ok": {
+      "count": 250,
+      "cycles_sum": 5029139,
+      "cycles_avg": 20116.556,
+      "cycles_geomean": 19955.093361364645,
+      "latency_us_avg": 201.16556,
+      "instructions_sum": 2646951,
+      "ibus_bytes_sum": 1026208,
+      "dbus_bytes_sum": 1231992,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 6.973726087910867,
+      "speedup_vs_baseline_sum": 6.967225801474169
+    },
+    "bus_error": {
+      "count": 30,
+      "cycles_sum": 42652,
+      "cycles_avg": 1421.7333333333333,
+      "cycles_geomean": 1392.2022111523681,
+      "latency_us_avg": 14.217333333333334,
+      "instructions_sum": 17710,
+      "ibus_bytes_sum": 18208,
+      "dbus_bytes_sum": 10888,
+      "dma_bytes_sum": 480,
+      "speedup_vs_baseline_geomean": 1.3201589657285406,
+      "speedup_vs_baseline_sum": 1.2962815342774079
+    }
+  },
+  "regression_gate": {
+    "threshold": 1.05,
+    "reg_gt_5pct_count": 0,
+    "max_cand_over_base_ratio": 1.0095389507154213,
+    "worst_case": {
+      "ordinal": 448,
+      "id": "P2-MINI-12",
+      "base_cycles": 629,
+      "cand_cycles": 635
+    },
+    "passed": true
+  }
+}

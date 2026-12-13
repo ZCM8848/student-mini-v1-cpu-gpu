@@ -17,7 +17,8 @@ and are NOT modified.
 | file | content |
 |---|---|
 | `cpu_nano.json` | 13 NanoChat sessions × candidate gate-level: cycles, TTFT/TPOT/ITL, op_cycles, tokens, bit-identical check, speedup vs baseline gate |
-| `cpu_ops.json` | 1000-case operator regression × candidate gate-level (PASS **1000/1000**) + per-group speedup + regression gate |
+| `cpu.json` | 1000-case operator regression × candidate gate-level (PASS **1000/1000**, unified name matching other quadrants) |
+| `cpu_ops.json` | 1000-case operator regression × candidate gate-level (identical copy of `cpu.json`) |
 | `cand_gate_nano_all.jsonl` | raw 13-session gate transcript (per-session cycles/tokens/step_cycles/op_cycles/hidden) |
 | `cand_gate_ops_all.jsonl` | raw 1000-case operator gate transcript |
 | `cand_gate_sqrt5_walls.log` | 5× sqrt5 gate-level wall-clock runs |
@@ -32,10 +33,8 @@ and are NOT modified.
   moe_ffn: 272932}`.
 - **5× sqrt5 gate-level wall-clock**: `[399.50, 387.36, 388.85, 390.04, 390.18] s`,
   median `390.04 s` (hardware cycles identical across runs: 10,143,186).
-- **Speedup vs baseline gate**: E2E geomean **1.232×**; MoE-FFN **7.42×**
-  (the dot16 accelerator collapses P3 expert cycles).
-- **1000-case operator gate regression**: `1000/1000 PASS`, regression gate
-  (threshold 1.05) `passed = true`.
+- **Speedup vs baseline gate**: E2E total-cycle speedup **1.2319×** (`108,017,891 -> 87,682,353`); E2E geomean **1.2398×**; MoE-FFN **7.4195×** (`19,325,431 -> 2,604,677` cycles).
+- **1000-case operator gate regression**: `1000/1000 PASS` (`13,944,257` cycles total vs baseline `44,655,332`, `1.8515×` geomean / `3.2024×` sum; `p3_ok` `6.9737×` geomean), regression gate (threshold 1.05, matching 8-shard boundaries) `passed = true` (`reg_gt_5pct_count = 0`, worst `1.0095×` on `ord=448 P2-MINI-12`).
 
 ## Reproduce
 
@@ -52,14 +51,12 @@ python3 analyze_soc_grid.py \
 ```
 
 The candidate gate binary is `../scratch/Vcand_soc_gate` (linked from Verilator
-obj_dir `obj_cand_gate`, built from `cpu_soc_pincmp_v5_final.v`). The 13 sessions
-were sharded 0-1, 2-3, …, 12 across parallel `Vcand_soc_gate` runs with
-`+ROMDIR=../scratch/rom_cand_nano --dram ../scratch/soc_cand_nano.bin`.
+obj_dir `obj_cand_gate`, built from `cpu_soc_pincmp_v5_final.v`). For ops (1,000 cases), 8 shards matched `base_gate` boundaries (`0..125, ..., 875..1000`) with `+ROMDIR=../scratch/rom_cand_ops --dram ../scratch/inputs.bin` (matching 10-shard `cand_rtl` 0-cycle parity verified separately). For Nano (13 sessions), 13 parallel workers ran `+ROMDIR=../scratch/rom_cand_nano --dram ../scratch/nano_dram.bin` (with `--shard $s $((s+1))`, plus 5 runs of `--shard 12 13` for `sqrt5`).
 
 ## Boundary
 
 - Gate-level netlist = post-route `cpu_soc_pincmp_v5_final.v` (signoff_v5:
-  DRC 0, antenna 0, setup +0.303 ns, hold +0.238 ns). Behavioral ROM (1-cycle read)
+  DRC 0, antenna 0, setup +0.312 ns, hold +0.322 ns). Behavioral ROM (1-cycle read)
   and OpenRAM/SRAM models; not a timing-accurate standard-cell SDF annotation run.
 - 13 sessions = 12 frozen `sessions.json` questions + `根号5等于几？` (sqrt5).
 - `source/` read-only; all outputs written under `cpu_evidence/results/candidate/gate/`.

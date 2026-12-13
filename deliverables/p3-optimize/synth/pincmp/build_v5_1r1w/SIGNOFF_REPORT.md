@@ -1,11 +1,8 @@
-# Pin-compatible CPU SoC signoff_v5（1R1W ROM + 流量计数器恢复版）全芯片物理签核报告
+# Pin-compatible CPU SoC signoff_v5（1R1W SRAM + 流量计数器恢复版）全芯片物理签核报告
 
-## 签核结论：**ALL PASS ✅**（`FLOW_VARIANT=signoff_v5`，`build_v5_1r1w`）
+## 签核结论：**ALL PASS ✅**（`FLOW_VARIANT=signoff_v5_1r1w`，`build_v5_1r1w`）
 
-基于 `signoff_v4`（dot16 + m2sPipe bypass）的同一优化 CPU SoC，在物理网表链路上恢复
-**1R1W ROM 行为模型**与**CPU traffic DMA 计数器 / `csrbank1_dma_bytes` CSR**（匹配
-`source/` baseline `physical/cpu/top/6_final.v` 与 LiteX `sim.v`），使 30 窗口门级 SAIF
-活动度回放（task-2336）可在真实流量计数窗口上度量。电气时序经 qclk ECO 重平衡后签核通过。
+基于 `signoff_v4`（`dot16` + `m2sPipe` bypass）的同一优化 CPU SoC，在物理网表链路上恢复 **12 颗 1R1W OpenRAM SRAM（`vortex_sp_32x1024_w4`）+ 25 颗 ROM bank 硬宏** 与 **CPU traffic DMA 计数器 / `csrbank1_dma_bytes` CSR**（`student_mini_native_dma_bridge`，匹配 `source/` baseline `physical/cpu/top/6_final.v` 与 LiteX `sim.v`），使 30 窗口门级 SAIF 活动度回放可在真实流量计数窗口上度量。电气时序经 Stage 2 时钟抽头 ECO（`v5_qclk_eco.tcl`）重平衡与 OpenRCX 提取后签核通过。
 
 | 签核指标 | 要求 | Baseline CPU | **本设计 `signoff_v5`** | 状态 |
 |---|---|---|---|---|
@@ -38,15 +35,15 @@
 2. 恢复 `build_soc_cpu_traffic_dma_count` / `dma_snapshot` 与 `csrbank1_dma_bytes0/1` CSR
    ——这是 task-2336 的 30 窗口 SAIF 回放所需的流量计数窗口源（`port-trace.txt` 的 `W` 标记
    来自这些计数器的 release/capture）；
-3. ROM 采用 1R1W 行为模型（与 baseline `physical/cpu/top/6_final.v` 一致）。
+3. 保留 25 颗 ROM bank 硬宏映射（与 baseline `physical/cpu/top/6_final.v` 一致）并将 12 颗 OpenRAM SRAM 全部恢复为原生双端口 **1R1W `vortex_sp_32x1024_w4`** 宏。
 
 dot16 加速器、m2sPipe bypass、VexRiscv 核心、宏布局、PDN、引脚分配均与 v4 一致。
 
 ## 二、后端物理签核关键工程（`signoff_v5`）
 
-- 干净 ORFS 综合 + 37 宏 GCell 对齐黄金布局（GRT 拥塞 0/0/0）；
-- `signoff_v4_qclk.tcl` 的 quad SRAM 时钟 ECO + ROM 叶有用偏斜在 v5 网表上重平衡；
-- 两轮增量 DRT + 天线修复：`drc_v5_clean.rpt = 0`，`antenna_v5_final.rpt = 0`；
+- 干净 ORFS 综合（`p3_dot4` 排除 `fa_` 映射以保留高速乘法树，全片 `fa_` 998 个，零线载 `dot4 -> MISO` `+2.403 ns`）+ 37 宏 GCell 对齐黄金布局（GRT 拥塞 0/0/0）；
+- `v5_qclk_eco.tcl` 从 `wire28576/X` 提前引出 `data_mem_quad0..3/clk1`（消除 `-1.236 ns` 输出端违例，ROM 叶时钟保持不动），配合增量 GRT 收敛达到 `Setup +0.063 ns / Hold +0.114 ns`；
+- 5 轮增量 DRT + 天线修复（`438 -> 43 -> 8 -> 4 -> 2 -> 0`），并将唯一违规探针 `place21863`（`probec_p_8`）替换为 `buf_8`：`drc_v5_clean.rpt = 0`，`antenna_v5_final.rpt = 0`；
 - OpenRCX 提取 69,301 nets 后终版 STA：**Setup +0.312 ns / Hold +0.322 ns**（均 MET）。
 
 ## 三、详细静态时序分析（post-route OpenRCX SPEF，零 `false_path`）
@@ -94,7 +91,5 @@ python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
 
 ## 边界
 
-- 与 v4 一致：门级为行为 ROM/OpenRAM 模型，非 SDF 标准时序反标；时序正确性由 post-route
-  STA 保证。无顶层 GDS（签核止于布线/寄生/时序，与包一致）。
-- v5 的唯一目的是恢复流量计数器与 1R1W ROM 以支持 30 窗口门级 SAIF 功耗回放
-  （task-2336，见 `cpu_evidence/results/candidate/power/`）。
+- 1R1W SRAM（`vortex_sp_32x1024_w4`）与 25 ROM bank 门级仿真采用行为模型，非 SDF 标准时序反标；时序正确性由 post-route OpenRCX STA 保证。无顶层 GDS（签核止于布线/寄生/时序，与课程包一致）。
+- `signoff_v5` 的主要目的在于同时恢复 1R1W SRAM 原生宏、硬件 `BUS_ERROR` DMA 桥及流量计数器以支持 30 窗口 0 失配门级 SAIF 功耗回放（见 `cpu_evidence/results/candidate/power/`）。
