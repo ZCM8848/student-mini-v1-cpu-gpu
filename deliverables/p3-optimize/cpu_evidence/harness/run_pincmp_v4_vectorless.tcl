@@ -5,7 +5,7 @@
 # Corner: sky130_fd_sc_hd__tt_025C_1v80, 100 MHz, 0 false_path (clean sign-off SDC)
 set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4
+set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build
 
 set_thread_count 32

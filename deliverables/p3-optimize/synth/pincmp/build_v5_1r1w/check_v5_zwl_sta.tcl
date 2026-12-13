@@ -2,7 +2,7 @@ set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
 set v5   /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
 set orfs /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow
-set sram /mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4
+set sram /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 
 set_thread_count 32
 read_lef $plat/lef/sky130_fd_sc_hd.tlef

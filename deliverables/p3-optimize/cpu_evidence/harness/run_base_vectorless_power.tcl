@@ -1,7 +1,7 @@
 # Baseline Vectorless Power (source physical/cpu/top/6_final.v + .spef + .sdc)
 set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4
+set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 set base_dir  /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/base_gate
 set src_cpu   /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/physical/cpu/top
 

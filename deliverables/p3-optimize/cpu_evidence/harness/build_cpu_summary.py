@@ -190,7 +190,7 @@ def main():
             "python3": run_ver(["python3", "--version"]),
             "sky130_pdk_version": "c6d73a35f524070e85faff4a6a9eef49553ebc2b",
             "sky130_liberty": "/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
-            "openram_macro_lib": "deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib",
+            "openram_macro_lib": "deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib",
         },
     }
     (RES / "toolchain.json").write_text(json.dumps(toolchain, indent=2) + "\n")

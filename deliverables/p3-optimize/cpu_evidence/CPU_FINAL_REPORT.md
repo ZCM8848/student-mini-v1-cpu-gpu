@@ -210,7 +210,7 @@ python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/buil
 
 1. **门级仿真时序模型边界**：`Vbase_soc_gate` 与 `Vcand_soc_gate` 使用 Sky130 功能模型（`-DFUNCTIONAL -DUNIT_DELAY=`）及 ROM/OpenRAM 行为模型进行闭环逻辑与周期验证；实际签核时序约束由 OpenROAD OpenRCX 实测提取 SPEF + 3D STA（Setup `+0.312 ns` / Hold `+0.322 ns`）保证，未跑标准单元 SDF 时序反标仿真，且无顶层 GDS（与课程包边界一致）。
 2. **Macro 功耗模型边界**：由于 PDK 中 `vortex_sp_32x1024_w4_TT_1p8V_25C.lib` 存在 `1.9985e11` 异常 `internal_power` 组导致上游错报 `959 MW`，功耗分析时采用清洗掉该损坏分组的库（保留 0.422 mW 宏观漏电与所有引脚负载电容，stdcell 内部/开关/时钟树动态功耗按真实 SPEF 与 SAIF 翻转精确计算）。
-3. **跨平台范围边界**：`gpu-signoff/`、`gpu-hier-signoff/`、`synth/pincmp/build/`（`signoff_v4`）及 `evidence/phys/power.json`（仅 `p3_dot4` 局部 0.575 mW）均原样保留未改动。
+3. **跨平台范围边界**：`gpu-signoff/`、`synth/pincmp/build/`（`signoff_v4`）及 `evidence/phys/power.json`（仅 `p3_dot4` 局部 0.575 mW）均原样保留未改动；原实验性目录 `gpu-hier-signoff/` 已移除，CPU 侧对 OpenRAM 宏 `vortex_sp_32x1024_w4` 的引用已统一指向 `deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/`（SHA-256 逐字节一致）。
 
 ---
 

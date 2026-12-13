@@ -13,7 +13,7 @@ set latmap $orfs/platforms/sky130hd/cells_latch_hd.v
 set constr $orfs/objects/sky130hd/cpu_soc_pincmp/signoff_v4/abc.constr
 
 set lib_std  $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-set lib_sram /mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
+set lib_sram /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
 
 set slang_args [list -D SYNTHESIS --keep-hierarchy --compat=vcs --ignore-assertions \
     --top cpu_student_mini_physical_top_asic \

@@ -1,7 +1,7 @@
 # Candidate Signoff v5 1R1W Power Analysis: vectorless + 30-window SAIF (windows 1..30)
 set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
 set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-hier-signoff/openram/staged/vortex_sp_32x1024_w4
+set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
 set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
 set saif_dir  $::env(SAIF_DIR)
 
