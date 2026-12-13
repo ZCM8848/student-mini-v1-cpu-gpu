@@ -38,6 +38,17 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 
 30 道硬件 `BUS_ERROR` 用例全部触发真实 DMA 事务并回传 `status = 5`、`dma_bytes = 16`（探针探测 `probe_status = 0`、`probe_dma_bytes = 64`）。
 
+### 03.1 · `MINI-31/32/33` 硬件协议恢复闭环（RTL 90/90 & Gate 90/90 PASS）
+
+按 [SPEC.json](file:///mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/SPEC.json) 的 `protocol_interfaces` 要求，通过 [tb_full_soc_protocol.cpp](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/tb_full_soc_protocol.cpp) 与 [run_cpu_protocol_v5.py](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/run_cpu_protocol_v5.py) 在 `signoff_v5_1r1w` 候选 **RTL** 和 **门级网表** 上对全部 **90** 题协议/恢复用例（`P1/P2/P3 × MINI-31/32/33 × seeds 1..10`，目标记录置于 SDRAM slot 0）施加真实引脚级激励：
+
+| 协议子项 | 激励条件 | RTL (`candidate/rtl/cpu_protocol.json`) | 门级 (`candidate/gate/cpu_protocol.json`) |
+|---|---|---:|---:|
+| `MINI-31`（30 题） | UART `serial_source_ready` 按 `backpressure_seed` 以 `128/256` 概率随机拉低 | **30/30 PASS**（`stalled_cycles = 8,234`） | **30/30 PASS**（`stalled_cycles = 8,234`） |
+| `MINI-32`（30 题） | UART `serial_source_ready` 每输出字节保持低电平 `17` 周期 | **30/30 PASS**（`stalled_cycles = 141,440`） | **30/30 PASS**（`stalled_cycles = 141,440`） |
+| `MINI-33`（30 题） | 进入测试第 `2000` 周期拉起 `asic_reset_i` 16 周期，重启重跑 | **30/30 PASS**（`completions_before_reset = 0`） | **30/30 PASS**（`completions_before_reset = 0`） |
+| **合计** | `stability_violations = 0`，输出与黄金向量及参考记录逐比特一致 | **90/90 PASS** | **90/90 PASS** |
+
 ---
 
 ## 04 · CPU 和外设架构与物理约束
@@ -159,13 +170,13 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 - **0 失配 30 窗口门级 SAIF（`mismatched_cycles = 0`, `races = 0`, 覆盖率 `98.34%` [`233,741 / 237,686`]）**：
   - 全 30 窗口均值 **`195.93 mW`**（中位数 `193.50 mW`，范围 `192.00 – 202.00 mW`）；
   - 分算子清晰呈现功耗物理特性：`p1` 均值 **`192.90 mW`**（`23.24 uJ/op`）、`p2` 均值 **`193.50 mW`**（`22.95 uJ/op`）、**`p3`（激活 `dot16`）均值 `201.40 mW`**（`25.18 uJ/op`，相比 P3 缩短 6.97× 时间，单题总能耗反大幅下降 **82%**）。
-  - Nano `sqrt5` 单轮会话能耗：**`19.70 mJ`**（`19.6995 mJ` @ `100.54 ms`, `10,054,160` cyc）。
+  - Nano `sqrt5` 单轮会话能耗：**`19.70 mJ`**（`19.6995 mJ` @ `100.54 ms`, `10,054,160` cyc；含 EOS `1.7909 mJ/tok`，不含 EOS `1.9699 mJ/tok`；全部 13 会话逐题能耗见 [cpu_workload.json](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidate/power/cpu_workload.json)）。
 
 ---
 
 ## 13 · 能不能替换原版？（晋升门槛）
 
-根据 [candidates.json](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidates.json)，`signoff_v5_1r1w` 对 14 项晋升门控检查 **全部 PASS（14/14）**：包括 RTL 与门级 1,000/1,000 通过、RTL vs Gate 零周期差一致性、13/13 Nano 逐比特一致、RTL/Gate `reg_gt_5pct = 0`、Setup `+0.312 ns` / Hold `+0.322 ns` / `DRC = 0` / `ANT = 0` / `PDN PASS` / `false_path = 0`、SAIF `0 mismatch` 与 `98.34% > 90%` 覆盖率，以及 321 引脚完全替换兼容性。历史 `signoff_v4`（1RW SRAM 近似）保留于 `synth/pincmp/build/` 供溯源对照。
+根据 [candidates.json](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidates.json)，`signoff_v5_1r1w` 对 16 项晋升门控检查 **全部 PASS（16/16）**：包括 RTL 与门级 1,000/1,000 通过、RTL vs Gate 零周期差一致性、13/13 Nano 逐比特一致、RTL/Gate `reg_gt_5pct = 0`、**`MINI-31/32/33` RTL 90/90 & Gate 90/90 协议恢复通过**、Setup `+0.312 ns` / Hold `+0.322 ns` / `DRC = 0` / `ANT = 0` / `PDN PASS` / `false_path = 0`、SAIF `0 mismatch` 与 `98.34% > 90%` 覆盖率，以及 321 引脚完全替换兼容性。历史 `signoff_v4`（1RW SRAM 近似）保留于 `synth/pincmp/build/` 供溯源对照。
 
 ---
 
@@ -176,7 +187,7 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 | `optimization.cpu` 子项 | 规则阈值 | 本工作实测值 | 对应得分 |
 |---|---|---|---:|
 | `operator_gain` | ≥15% 得满分 3 | Gate 1000 题几何平均 **+85.15%** (`1.8515×`) | **3 / 3** |
-| `promotion` | 全部门槛通过且父链完整 PROMOTE 得 2 | `A0→A3→A4→signoff_v5_1r1w` 14/14 门全 PASS | **2 / 2** |
+| `promotion` | 全部门槛通过且父链完整 PROMOTE 得 2 | `A0→A3→A4→signoff_v5_1r1w` 16/16 门全 PASS | **2 / 2** |
 | `attribution` | 机理相符 + 消融对照排除替代解释得 2 | `A0..A4` Amdahl 消融 + `lastStagePc` 剖面完整 | **2 / 2** |
 | `nano_gain` | P3 完整会话 ≥10% 得 2 | Gate Nano E2E 几何平均 **+23.98%** (`1.2398×`, 总比 `1.2319×`) | **2 / 2** |
 | `side_effects` | 完整报告面积/功耗/能耗/流量/退化且达标得 1 | 面积 +1.17%, 0-mismatch 30-SAIF 195.93 mW, 0 退化 | **1 / 1** |
@@ -199,9 +210,8 @@ python3 -B /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/verify_release.py
 python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/verify_release.py
 (cd /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
 
-# 4. 重新聚合功耗与汇总 JSON
-python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/parse_v5_power.py
-python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/build_cpu_summary.py
+# 4. 干净克隆一键验证清单并从受跟踪 JSONL 重建 4 象限、功耗与汇总 JSON
+bash /mnt/hotmodels/SOC/deliverables/p3-optimize/reproduce.sh --verify-only
 ```
 
 ---
@@ -210,7 +220,10 @@ python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/buil
 
 1. **门级仿真时序模型边界**：`Vbase_soc_gate` 与 `Vcand_soc_gate` 使用 Sky130 功能模型（`-DFUNCTIONAL -DUNIT_DELAY=`）及 ROM/OpenRAM 行为模型进行闭环逻辑与周期验证；实际签核时序约束由 OpenROAD OpenRCX 实测提取 SPEF + 3D STA（Setup `+0.312 ns` / Hold `+0.322 ns`）保证，未跑标准单元 SDF 时序反标仿真，且无顶层 GDS（与课程包边界一致）。
 2. **Macro 功耗模型边界**：由于 PDK 中 `vortex_sp_32x1024_w4_TT_1p8V_25C.lib` 存在 `1.9985e11` 异常 `internal_power` 组导致上游错报 `959 MW`，功耗分析时采用清洗掉该损坏分组的库（保留 0.422 mW 宏观漏电与所有引脚负载电容，stdcell 内部/开关/时钟树动态功耗按真实 SPEF 与 SAIF 翻转精确计算）。
-3. **跨平台范围边界**：`gpu-signoff/`、`synth/pincmp/build/`（`signoff_v4`）及 `evidence/phys/power.json`（仅 `p3_dot4` 局部 0.575 mW）均原样保留未改动；原实验性目录 `gpu-hier-signoff/` 已移除，CPU 侧对 OpenRAM 宏 `vortex_sp_32x1024_w4` 的引用已统一指向 `deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/`（SHA-256 逐字节一致）。
+3. **自建基线 vs `source/` 冻结基线与跨交付口径说明**：
+   - CPU `baseline/gate`（`44,655,332` cyc）与 `baseline/rtl`（`39,462,786` cyc）均采用与 `candidate` 完全相同的 `riscv64-unknown-elf-gcc 13.2.0` 与闭环固件/SDRAM 架构从零编译以保证严格同口径对比；`source/student-mini-v1-cpu-gpu/data/records/cpu.jsonl` 中的冻结基线（约 `47.5M` cyc）使用的是原课程包预构建 BIOS 镜像。
+   - GPU 侧交付物对 `sqrt5` 的 3 份口径对应不同输入与插桩：`ask-1plus1-cpu-gpu/` 与 `gpu-signoff/rtl_verify/` 为 9-token 无问号 `"根号五等于几"`（`15,876,194` cyc）；`gpu_nano.json` 为 10-token 带问号 `"根号5等于几？"` 含逐 step 计时桩（`18,589,494` cyc）；`gpu_nano_13.json` 为 10-token 无计时桩门级回放（RTL `18,430,980` cyc / 门级 `18,434,861` checked cyc）。
+4. **跨平台范围边界**：`gpu-signoff/`、`synth/pincmp/build/`（`signoff_v4`）及 `evidence/phys/power.json`（仅 `p3_dot4` 局部 0.575 mW）均原样保留未改动；原实验性目录 `gpu-hier-signoff/` 已移除，CPU 侧对 OpenRAM 宏 `vortex_sp_32x1024_w4` 的引用已统一指向 `deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/`（SHA-256 逐字节一致）。
 
 ---
 

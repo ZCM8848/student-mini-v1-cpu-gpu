@@ -4,14 +4,33 @@
     "cpu_threads": 96,
     "os": "Linux 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64"
   },
+  "hardware_profile": {
+    "core": "VexRiscv",
+    "isa": "RV32IM",
+    "source_profile": "VexRiscv_Full_4k",
+    "cache_profile_kib": 4,
+    "clock_hz": 100000000,
+    "platform": "sky130hd"
+  },
   "tools": {
     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
     "yosys": "Yosys 0.69+117 (git sha1 e8db64c60-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
     "openroad": "26Q3-2130-g90e29809c3",
+    "opensta": "3.1.0",
+    "orfs_commit": "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000",
     "riscv_gcc": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
     "python3": "Python 3.13.13",
     "sky130_pdk_version": "c6d73a35f524070e85faff4a6a9eef49553ebc2b",
     "sky130_liberty": "/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
     "openram_macro_lib": "deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib"
+  },
+  "frozen_bindings_sha256": {
+    "SPEC.json": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20",
+    "vectors.jsonl": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "rubric.json": "cec54dce462d1fc81fac2325e11acec4166008a701577dd867f4e1db5dde885d",
+    "model-card.json": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+    "ptq.npz": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "frozen_cpu_jsonl": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
   }
 }

@@ -4,12 +4,14 @@ between final routed DEF and final post-route Verilog netlist (physical-only fil
 from __future__ import annotations
 
 from collections import Counter
+import os
 from pathlib import Path
 import re
 import sys
 
-DEF_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp.def")
-VERILOG_PATH = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
+DEF_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else (SOC_ROOT / "deliverables/gpu-signoff/build/gpu_vortex_pincmp.def")
+VERILOG_PATH = Path(sys.argv[2]) if len(sys.argv) > 2 else (SOC_ROOT / "deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v")
 
 PHYS_RE = re.compile(r"(__fill_|__tapvpwrvgnd_|__decap_|__diode_)")
 

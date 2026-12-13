@@ -11,10 +11,10 @@ import subprocess
 import sys
 import time
 
-SOC = Path("/mnt/hotmodels/SOC")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
 SRC_ROOT = SOC / "source/student-mini-v1-cpu-gpu/sources"
-TOOLDIR = Path("/home/soclab/tools/vortex-prefix")
-OCL_VENDORS = Path("/home/casey/nano-run/opencl/vendors")
+TOOLDIR = Path(os.environ.get("VORTEX_TOOLDIR", "/home/soclab/tools/vortex-prefix"))
+OCL_VENDORS = Path(os.environ.get("OCL_ICD_VENDORS", "/home/casey/nano-run/opencl/vendors"))
 
 DELIV = SOC / "deliverables/gpu-signoff"
 EVID = DELIV / "gpu_evidence"

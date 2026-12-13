@@ -185,6 +185,60 @@
       "ops_speedup_sum": null,
       "ops_p3_ok_speedup_geomean": null,
       "ops_regression_gate": null,
+      "ops_categories": {
+        "basic_01_12": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 15407917,
+          "cycles_avg": 42799.76944444444,
+          "cycles_geomean": 17941.96733256665,
+          "latency_us_avg": 427.99769444444445,
+          "instructions_sum": 6194788,
+          "ibus_bytes_sum": 8015008,
+          "dbus_bytes_sum": 1351526,
+          "dma_bytes_sum": 0
+        },
+        "numeric_13_24": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 18725013,
+          "cycles_avg": 52013.925,
+          "cycles_geomean": 31194.373933492916,
+          "latency_us_avg": 520.1392500000001,
+          "instructions_sum": 7458997,
+          "ibus_bytes_sum": 9860640,
+          "dbus_bytes_sum": 1618416,
+          "dma_bytes_sum": 0
+        },
+        "layout_invalid_25_30": {
+          "count": 180,
+          "passed": 180,
+          "failed": 0,
+          "cycles_sum": 207565,
+          "cycles_avg": 1153.138888888889,
+          "cycles_geomean": 1129.9610221254613,
+          "latency_us_avg": 11.53138888888889,
+          "instructions_sum": 92560,
+          "ibus_bytes_sum": 93472,
+          "dbus_bytes_sum": 50096,
+          "dma_bytes_sum": 480
+        },
+        "protocol_recovery_31_34": {
+          "count": 100,
+          "passed": 100,
+          "failed": 0,
+          "cycles_sum": 5122291,
+          "cycles_avg": 51222.91,
+          "cycles_geomean": 32041.178357271143,
+          "latency_us_avg": 512.2291,
+          "instructions_sum": 2097017,
+          "ibus_bytes_sum": 2584480,
+          "dbus_bytes_sum": 472968,
+          "dma_bytes_sum": 0
+        }
+      },
       "nano_sessions": 13,
       "nano_token_mismatches": 0,
       "nano_bit_identical": true,
@@ -221,6 +275,68 @@
         },
         "passed": true
       },
+      "ops_categories": {
+        "basic_01_12": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 5523276,
+          "cycles_avg": 15342.433333333332,
+          "cycles_geomean": 10229.278227521245,
+          "latency_us_avg": 153.42433333333332,
+          "instructions_sum": 2708025,
+          "ibus_bytes_sum": 1471008,
+          "dbus_bytes_sum": 952286,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 1.753981750569158,
+          "speedup_vs_baseline_sum": 2.789633724622851
+        },
+        "numeric_13_24": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 6268099,
+          "cycles_avg": 17411.38611111111,
+          "cycles_geomean": 17176.175331939474,
+          "latency_us_avg": 174.1138611111111,
+          "instructions_sum": 3030105,
+          "ibus_bytes_sum": 1705344,
+          "dbus_bytes_sum": 1113136,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 1.8161420299131603,
+          "speedup_vs_baseline_sum": 2.98735118893304
+        },
+        "layout_invalid_25_30": {
+          "count": 180,
+          "passed": 180,
+          "failed": 0,
+          "cycles_sum": 169301,
+          "cycles_avg": 940.5611111111111,
+          "cycles_geomean": 852.1192402265859,
+          "latency_us_avg": 9.405611111111112,
+          "instructions_sum": 69770,
+          "ibus_bytes_sum": 78016,
+          "dbus_bytes_sum": 44368,
+          "dma_bytes_sum": 480,
+          "speedup_vs_baseline_geomean": 1.3260597446725821,
+          "speedup_vs_baseline_sum": 1.2260116597066764
+        },
+        "protocol_recovery_31_34": {
+          "count": 100,
+          "passed": 100,
+          "failed": 0,
+          "cycles_sum": 1985442,
+          "cycles_avg": 19854.42,
+          "cycles_geomean": 18786.12188882723,
+          "latency_us_avg": 198.5442,
+          "instructions_sum": 992175,
+          "ibus_bytes_sum": 502848,
+          "dbus_bytes_sum": 340256,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 1.7055770502759855,
+          "speedup_vs_baseline_sum": 2.5799247724184338
+        }
+      },
       "nano_sessions": 13,
       "nano_token_mismatches": 0,
       "nano_bit_identical": true,
@@ -246,6 +362,60 @@
       "ops_speedup_sum": null,
       "ops_p3_ok_speedup_geomean": null,
       "ops_regression_gate": null,
+      "ops_categories": {
+        "basic_01_12": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 17431078,
+          "cycles_avg": 48419.66111111111,
+          "cycles_geomean": 19518.584381042823,
+          "latency_us_avg": 484.1966111111111,
+          "instructions_sum": 6194788,
+          "ibus_bytes_sum": 8014432,
+          "dbus_bytes_sum": 1350886,
+          "dma_bytes_sum": 0
+        },
+        "numeric_13_24": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 21216167,
+          "cycles_avg": 58933.79722222222,
+          "cycles_geomean": 34359.694474609154,
+          "latency_us_avg": 589.3379722222222,
+          "instructions_sum": 7458997,
+          "ibus_bytes_sum": 9860544,
+          "dbus_bytes_sum": 1618224,
+          "dma_bytes_sum": 0
+        },
+        "layout_invalid_25_30": {
+          "count": 180,
+          "passed": 180,
+          "failed": 0,
+          "cycles_sum": 232431,
+          "cycles_avg": 1291.2833333333333,
+          "cycles_geomean": 1262.6563570052879,
+          "latency_us_avg": 12.912833333333333,
+          "instructions_sum": 92560,
+          "ibus_bytes_sum": 93984,
+          "dbus_bytes_sum": 50096,
+          "dma_bytes_sum": 480
+        },
+        "protocol_recovery_31_34": {
+          "count": 100,
+          "passed": 100,
+          "failed": 0,
+          "cycles_sum": 5775656,
+          "cycles_avg": 57756.56,
+          "cycles_geomean": 35140.51668379704,
+          "latency_us_avg": 577.5656,
+          "instructions_sum": 2097017,
+          "ibus_bytes_sum": 2583616,
+          "dbus_bytes_sum": 472776,
+          "dma_bytes_sum": 0
+        }
+      },
       "nano_sessions": 13,
       "nano_token_mismatches": 0,
       "nano_bit_identical": true,
@@ -281,6 +451,68 @@
           "cand_cycles": 635
         },
         "passed": true
+      },
+      "ops_categories": {
+        "basic_01_12": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 5522085,
+          "cycles_avg": 15339.125,
+          "cycles_geomean": 10225.580348174595,
+          "latency_us_avg": 153.39125,
+          "instructions_sum": 2708025,
+          "ibus_bytes_sum": 1470144,
+          "dbus_bytes_sum": 951390,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 1.9087996687177897,
+          "speedup_vs_baseline_sum": 3.156611678378728
+        },
+        "numeric_13_24": {
+          "count": 360,
+          "passed": 360,
+          "failed": 0,
+          "cycles_sum": 6268433,
+          "cycles_avg": 17412.31388888889,
+          "cycles_geomean": 17176.843472013785,
+          "latency_us_avg": 174.1231388888889,
+          "instructions_sum": 3030105,
+          "ibus_bytes_sum": 1705504,
+          "dbus_bytes_sum": 1113392,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 2.0003497459001345,
+          "speedup_vs_baseline_sum": 3.384604573423693
+        },
+        "layout_invalid_25_30": {
+          "count": 180,
+          "passed": 180,
+          "failed": 0,
+          "cycles_sum": 169569,
+          "cycles_avg": 942.05,
+          "cycles_geomean": 851.0725690224643,
+          "latency_us_avg": 9.4205,
+          "instructions_sum": 69770,
+          "ibus_bytes_sum": 78368,
+          "dbus_bytes_sum": 44432,
+          "dma_bytes_sum": 480,
+          "speedup_vs_baseline_geomean": 1.4836059849227239,
+          "speedup_vs_baseline_sum": 1.3707163455584452
+        },
+        "protocol_recovery_31_34": {
+          "count": 100,
+          "passed": 100,
+          "failed": 0,
+          "cycles_sum": 1984170,
+          "cycles_avg": 19841.7,
+          "cycles_geomean": 18773.71882372342,
+          "latency_us_avg": 198.417,
+          "instructions_sum": 992175,
+          "ibus_bytes_sum": 500800,
+          "dbus_bytes_sum": 340096,
+          "dma_bytes_sum": 0,
+          "speedup_vs_baseline_geomean": 1.8717930642165392,
+          "speedup_vs_baseline_sum": 2.9108675163922446
+        }
       },
       "nano_sessions": 13,
       "nano_token_mismatches": 0,
@@ -370,6 +602,97 @@
     "pdn_vss": "PASS",
     "false_path_count": 0
   },
+  "protocol_qualification": {
+    "rtl": {
+      "schema_version": 1,
+      "platform": "cpu",
+      "variant": "signoff_v5_1r1w",
+      "stage": "rtl",
+      "status": "CPU_PROTOCOL_QUALIFICATION_PASS",
+      "interface": "CPU die UART result stream (serial_source valid/ready) and asic_reset_i; DFI is a fixed-latency PHY interface without handshake",
+      "target_slot": 0,
+      "reset_after_cycles": 2000,
+      "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+      "total": 90,
+      "passed": 90,
+      "failed": 0,
+      "total_stalled_cycles": 149674,
+      "total_stability_violations": 0,
+      "total_completions_before_reset": 0,
+      "wall_seconds": 0.598,
+      "by_case_type": {
+        "MINI-31": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 8234,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        },
+        "MINI-32": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 141440,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        },
+        "MINI-33": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 0,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        }
+      }
+    },
+    "gate": {
+      "schema_version": 1,
+      "platform": "cpu",
+      "variant": "signoff_v5_1r1w",
+      "stage": "gate",
+      "status": "CPU_PROTOCOL_QUALIFICATION_PASS",
+      "interface": "CPU die UART result stream (serial_source valid/ready) and asic_reset_i; DFI is a fixed-latency PHY interface without handshake",
+      "target_slot": 0,
+      "reset_after_cycles": 2000,
+      "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+      "total": 90,
+      "passed": 90,
+      "failed": 0,
+      "total_stalled_cycles": 149674,
+      "total_stability_violations": 0,
+      "total_completions_before_reset": 0,
+      "wall_seconds": 7.99,
+      "by_case_type": {
+        "MINI-31": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 8234,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        },
+        "MINI-32": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 141440,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        },
+        "MINI-33": {
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "stalled_cycles_sum": 0,
+          "stability_violations_sum": 0,
+          "completions_before_reset_sum": 0
+        }
+      }
+    }
+  },
+  "baseline_vs_frozen_source_note": "Closed-loop CPU baseline/gate (44,655,332 cycles) and baseline/rtl (39,462,786 cycles) were compiled from scratch with riscv64-unknown-elf-gcc 13.2.0 and identical firmware/SDRAM harness alongside candidate/gate (13,944,257 cycles) for strict apples-to-apples comparison, whereas source/student-mini-v1-cpu-gpu/data/records/cpu.jsonl used the frozen package BIOS build (~47.5M cycles).",
   "power": {
     "baseline_vectorless_mw": 163.0,
     "candidate_vectorless_mw": 189.0,

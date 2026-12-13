@@ -5,12 +5,14 @@ Every one of the 2,366 signal pins must match (name + layer + PLACED coordinate 
 from __future__ import annotations
 
 import gzip
+import os
 from pathlib import Path
 import re
 import sys
 
-BASELINE = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/physical/gpu/top/6_final.def.gz")
-TARGET = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp.def")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
+BASELINE = SOC_ROOT / "source/student-mini-v1-cpu-gpu/physical/gpu/top/6_final.def.gz"
+TARGET = Path(sys.argv[1]) if len(sys.argv) > 1 else (SOC_ROOT / "deliverables/gpu-signoff/build/gpu_vortex_pincmp.def")
 TOL_UM = 1.0
 
 

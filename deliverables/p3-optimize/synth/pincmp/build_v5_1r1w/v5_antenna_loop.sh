@@ -10,8 +10,9 @@ OUT_DRC="$3"
 OUT_ANT="$4"
 WORK_DIR="$5"
 
-OPENROAD=/home/soclab/.local/OpenROAD/bin/openroad
-ROUND_TCL=/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/v5_antenna_round.tcl
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+OPENROAD="${OPENROAD_BIN:-$(command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)}"
+ROUND_TCL="$SCRIPT_DIR/v5_antenna_round.tcl"
 
 mkdir -p "$WORK_DIR"
 

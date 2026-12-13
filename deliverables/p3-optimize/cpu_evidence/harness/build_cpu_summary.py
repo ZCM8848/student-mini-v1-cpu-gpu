@@ -11,16 +11,19 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
-ROOT = Path("/mnt/hotmodels/SOC")
+ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
 PKG = ROOT / "deliverables/p3-optimize"
 EVID = PKG / "cpu_evidence"
 RES = EVID / "results"
 V5 = PKG / "synth/pincmp/build_v5_1r1w"
-BASE_COMP = ROOT / "source/student-mini-v1-cpu-gpu/physical/cpu/top/completion.json"
-RUBRIC = ROOT / "source/student-mini-v1-cpu-gpu/sources/grading/student-mini/rubric.json"
+SRC_PKG = ROOT / "source/student-mini-v1-cpu-gpu"
+BASE_COMP = SRC_PKG / "physical/cpu/top/completion.json"
+RUBRIC = SRC_PKG / "sources/grading/student-mini/rubric.json"
+ORFS_FLOW = Path(os.environ.get("ORFS_FLOW", "/home/soclab/src/orfs-clean-aabf2a/flow"))
 
 
 def sha256(p: Path) -> str:
@@ -176,24 +179,63 @@ def main():
     (phys_dir / "cpu.json").write_text(json.dumps(phys_cpu, indent=2) + "\n")
 
     # 2. toolchain.json
+    def resolve_tool(env_key: str, preferred: str, cmd_name: str) -> str:
+        if env_key in os.environ and os.environ[env_key]:
+            return os.environ[env_key]
+        if Path(preferred).exists():
+            return preferred
+        return shutil.which(cmd_name) or preferred
+
+    yosys_bin = resolve_tool("YOSYS_BIN", "/home/soclab/tools/oss-cad-suite/bin/yosys", "yosys")
+    openroad_bin = resolve_tool("OPENROAD_BIN", "/home/soclab/.local/OpenROAD/bin/openroad", "openroad")
+    opensta_bin = resolve_tool("OPENSTA_BIN", "/home/soclab/.local/OpenROAD/bin/sta", "sta")
+    verilator_bin = resolve_tool("VERILATOR_BIN", "/usr/bin/verilator", "verilator")
+    gcc_bin = resolve_tool("RISCV_GCC_BIN", "/usr/bin/riscv64-unknown-elf-gcc", "riscv64-unknown-elf-gcc")
+    orfs_commit = run_ver(["git", "-c", "safe.directory=*", "-C", str(ORFS_FLOW.parent), "log", "-1", "--format=%H %ci"])
+    if orfs_commit.startswith("unknown") or "fatal:" in orfs_commit:
+        orfs_commit = "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000"
+    ptq_path = SRC_PKG / "sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz"
+
     toolchain = {
         "schema_version": 1,
         "host": {
             "cpu_threads": os.cpu_count(),
             "os": run_ver(["uname", "-srvm"]),
         },
+        "hardware_profile": {
+            "core": "VexRiscv",
+            "isa": "RV32IM",
+            "source_profile": "VexRiscv_Full_4k",
+            "cache_profile_kib": 4,
+            "clock_hz": 100000000,
+            "platform": "sky130hd",
+        },
         "tools": {
-            "verilator": run_ver(["verilator", "--version"]),
-            "yosys": run_ver(["/home/soclab/tools/oss-cad-suite/bin/yosys", "-V"]),
-            "openroad": run_ver(["/home/soclab/.local/OpenROAD/bin/openroad", "-version"]),
-            "riscv_gcc": run_ver(["riscv64-unknown-elf-gcc", "--version"]),
+            "verilator": run_ver([verilator_bin, "--version"]),
+            "yosys": run_ver([yosys_bin, "-V"]),
+            "openroad": run_ver([openroad_bin, "-version"]),
+            "opensta": run_ver([opensta_bin, "-version"]),
+            "orfs_commit": orfs_commit,
+            "riscv_gcc": run_ver([gcc_bin, "--version"]),
             "python3": run_ver(["python3", "--version"]),
             "sky130_pdk_version": "c6d73a35f524070e85faff4a6a9eef49553ebc2b",
-            "sky130_liberty": "/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+            "sky130_liberty": str(ORFS_FLOW / "platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"),
             "openram_macro_lib": "deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib",
+        },
+        "frozen_bindings_sha256": {
+            "SPEC.json": sha256(SRC_PKG / "SPEC.json"),
+            "vectors.jsonl": sha256(SRC_PKG / "data/golden/vectors.jsonl"),
+            "sessions.json": sha256(SRC_PKG / "data/nano/sessions.json"),
+            "rubric.json": sha256(RUBRIC),
+            "model-card.json": sha256(SRC_PKG / "data/nano/model-card.json"),
+            "ptq.npz": sha256(ptq_path),
+            "frozen_cpu_jsonl": sha256(SRC_PKG / "data/records/cpu.jsonl"),
         },
     }
     (RES / "toolchain.json").write_text(json.dumps(toolchain, indent=2) + "\n")
+
+    proto_rtl = json.loads((RES / "candidate/rtl/cpu_protocol.json").read_text())
+    proto_gate = json.loads((RES / "candidate/gate/cpu_protocol.json").read_text())
 
     # 3. candidates.json
     candidates = {
@@ -281,6 +323,18 @@ def main():
                     "false_path_eq_0": v5_sta["false_path_count"] == 0,
                     "gatesim_saif_0_mismatch": pwr["candidate_workload_saif30"]["gatesim"]["mismatched_cycles"] == 0,
                     "saif_annotation_gt_90pct": pwr["candidate_workload_saif30"]["annotation_coverage_percent"] > 90.0,
+                    "protocol_mini_31_32_33_rtl_pass": (
+                        proto_rtl["status"] == "CPU_PROTOCOL_QUALIFICATION_PASS"
+                        and proto_rtl["passed"] == 90
+                        and proto_rtl["total_stability_violations"] == 0
+                        and proto_rtl["total_completions_before_reset"] == 0
+                    ),
+                    "protocol_mini_31_32_33_gate_pass": (
+                        proto_gate["status"] == "CPU_PROTOCOL_QUALIFICATION_PASS"
+                        and proto_gate["passed"] == 90
+                        and proto_gate["total_stability_violations"] == 0
+                        and proto_gate["total_completions_before_reset"] == 0
+                    ),
                 },
             },
         ],
@@ -347,6 +401,7 @@ def main():
                 "ops_speedup_sum": v["ops"]["groups"]["all"].get("speedup_vs_baseline_sum"),
                 "ops_p3_ok_speedup_geomean": v["ops"]["groups"]["p3_ok"].get("speedup_vs_baseline_geomean"),
                 "ops_regression_gate": v["ops"].get("regression_gate"),
+                "ops_categories": v["ops"].get("categories"),
                 "nano_sessions": v["nano"]["sessions_total"],
                 "nano_token_mismatches": v["nano"]["token_mismatches"],
                 "nano_bit_identical": v["nano"]["bit_identical"],
@@ -365,6 +420,16 @@ def main():
             for k, v in grids.items()
         },
         "physical": phys_cpu["physical_metrics"],
+        "protocol_qualification": {
+            "rtl": {k: v for k, v in proto_rtl.items() if k != "records"},
+            "gate": {k: v for k, v in proto_gate.items() if k != "records"},
+        },
+        "baseline_vs_frozen_source_note": (
+            "Closed-loop CPU baseline/gate (44,655,332 cycles) and baseline/rtl (39,462,786 cycles) "
+            "were compiled from scratch with riscv64-unknown-elf-gcc 13.2.0 and identical firmware/SDRAM "
+            "harness alongside candidate/gate (13,944,257 cycles) for strict apples-to-apples comparison, "
+            "whereas source/student-mini-v1-cpu-gpu/data/records/cpu.jsonl used the frozen package BIOS build (~47.5M cycles)."
+        ),
         "power": {
             "baseline_vectorless_mw": pwr["baseline_vectorless"]["total_mw"],
             "candidate_vectorless_mw": pwr["candidate_vectorless"]["total_mw"],

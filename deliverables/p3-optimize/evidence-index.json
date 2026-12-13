@@ -8,8 +8,8 @@
     },
     {
       "path": "cpu_evidence/results/candidate/gate/EVIDENCE.md",
-      "sha256": "d05a339a714e3804819de560c73dc0d2cc27ed65b596bfe5707fc94258758780",
-      "bytes": 3931
+      "sha256": "8483d4c536cadafb685507c2d30ee3bae78918a3f3cdb49eec049165efc4fac2",
+      "bytes": 4436
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cand_gate_nano_all.jsonl",
@@ -33,13 +33,13 @@
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu_nano.json",
-      "sha256": "c34445cd0e1fd8f42896698fd0764425cce9135fe84fbf4aac03fbbfee50635f",
-      "bytes": 11964
+      "sha256": "f778dedce87d60f62a0ee0619348ea158b72e78b955507d37878d68133281375",
+      "bytes": 23149
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu_ops.json",
-      "sha256": "635295ea7e423a0bebcd88ebd50241ec87e35fb5a32863b79cb259a9104f27b2",
-      "bytes": 4335
+      "sha256": "c1e3cb0e5ad7625f62e9cb8191359a0d0ce2daf0c7558d2dd3d4347be9e92ef0",
+      "bytes": 6225
     },
     {
       "path": "cpu_evidence/results/candidate/power/EVIDENCE.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "cpu_evidence/results/candidate/power/cpu_workload.json",
-      "sha256": "349e4904daa76ada59387dc8a03e6eb7d74d90f7b1a00cbe3400a3d1707f9ab4",
-      "bytes": 44607
+      "sha256": "3944501852708d61a8a125dc4fccf0e15fa1fa3036218dba0c819718e6c1c9a4",
+      "bytes": 47551
     },
     {
       "path": "cpu_evidence/results/candidate/power/gatesim_prog_v5_summary.json",
@@ -243,33 +243,33 @@
     },
     {
       "path": "cpu_evidence/CPU_FINAL_REPORT.md",
-      "sha256": "0646715d40722247ef8ff2ab0296953495aa4db84b801eea6b63c32650e06c2e",
-      "bytes": 22741
+      "sha256": "d94d8b30aab262c9c3578207937c41c8ab83d772415a7ae12cc4ff4ebed685ae",
+      "bytes": 25404
     },
     {
       "path": "cpu_evidence/CPU_EVIDENCE_MANIFEST.sha256",
-      "sha256": "b9ec5c67a25c3beea21ffbfc94f3828bc864b6e47853361f16d26c4d88365253",
-      "bytes": 6159
+      "sha256": "ed95cfa881f3cff530d530c5d5434832ca840ab7ad9b109cc418bc3aaf9c08db",
+      "bytes": 7789
     },
     {
       "path": "cpu_evidence/harness/build_cpu_summary.py",
-      "sha256": "20b32c3ae18058afe0a98102f128b4a5dd1ca76773158cacb5c61e9cd8f62f8c",
-      "bytes": 21490
+      "sha256": "ab0a0c1d4d5be5bafb13b9224a8b70e2b14cf02737de95ebbdeef79c1bc6fa55",
+      "bytes": 25245
     },
     {
       "path": "cpu_evidence/results/toolchain.json",
-      "sha256": "9b4c2e681d6089d473d6b588e4bb2701927ec653c24cffa727aec891f3a36324",
-      "bytes": 821
+      "sha256": "798bb5a453e7cf50766ca986c6c14ae1edf3b1e2847019b5e72e0c727cbb963a",
+      "bytes": 1782
     },
     {
       "path": "cpu_evidence/results/candidates.json",
-      "sha256": "75bcefbd9e9757719a9c7be80a4dc497e402b304932da6859c81d4b4cbe75a1c",
-      "bytes": 2694
+      "sha256": "a98a844b034a16ac713a6a3fcaa986135788c05b70b770f1732b9355392ad915",
+      "bytes": 2793
     },
     {
       "path": "cpu_evidence/results/summary.json",
-      "sha256": "6c02b51e86b4c502da3113ebb61dd21cbb91babaf4c1171768d78dc3b217783f",
-      "bytes": 12599
+      "sha256": "87407b2cb7bd5a6f1c69ce25722820a33a414bb41d48fb0a1c12767a5e39fe0f",
+      "bytes": 23600
     },
     {
       "path": "cpu_evidence/results/candidate/physical/cpu.json",
@@ -278,13 +278,88 @@
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu.json",
-      "sha256": "635295ea7e423a0bebcd88ebd50241ec87e35fb5a32863b79cb259a9104f27b2",
-      "bytes": 4335
+      "sha256": "c1e3cb0e5ad7625f62e9cb8191359a0d0ce2daf0c7558d2dd3d4347be9e92ef0",
+      "bytes": 6225
     },
     {
       "path": "cpu_evidence/results/candidate/power/cpu_power.json",
-      "sha256": "5f544a8ee9a7b5271b3148f52846ffcf72ec0a3d2b6d1053f62376be2cd38cc2",
-      "bytes": 47925
+      "sha256": "b9c85d5f37c36f88d337cd2d53100087d22e6698f5e629acc4ee204cf308677c",
+      "bytes": 51156
+    },
+    {
+      "path": "cpu_evidence/harness/full_soc_tb_top_gate.sv",
+      "sha256": "b015ec627dddedf6a71967d3fdfcb026b2aecb73735ae263eddce6b8e4382520",
+      "bytes": 29638
+    },
+    {
+      "path": "cpu_evidence/harness/tb_full_soc_protocol.cpp",
+      "sha256": "37d265a0c19025e13b0836e4cd966862d4bdf421a32ebf257c9c1e744dc498c9",
+      "bytes": 7613
+    },
+    {
+      "path": "cpu_evidence/harness/run_cpu_protocol_v5.py",
+      "sha256": "841cecff1dd7be32a32ded9cc15f0f85b55abb154e8031474ee4abb6c10df65f",
+      "bytes": 14799
+    },
+    {
+      "path": "cpu_evidence/results/baseline/rtl/base_rtl_ops_all.jsonl",
+      "sha256": "9cb681fa495d523dd2b779fe9050ff6f74326a9a4462c6e38c3564fbf722f880",
+      "bytes": 211747
+    },
+    {
+      "path": "cpu_evidence/results/baseline/rtl/base_rtl_nano_all.jsonl",
+      "sha256": "ce93bded8cd9b4ea95b91f701d05df62ed346ee19e6fad87f3752487449af6a4",
+      "bytes": 5020
+    },
+    {
+      "path": "cpu_evidence/results/baseline/rtl/base_rtl_sqrt5_walls.log",
+      "sha256": "e72149171edb68c4e71a8d3ace397085b2935264730621a463647014ba7dd90b",
+      "bytes": 310
+    },
+    {
+      "path": "cpu_evidence/results/candidate/rtl/cand_rtl_ops_all.jsonl",
+      "sha256": "9e7b6288e895180552ecb76dd42106cf2130a0c66361bcdb1e3ca76509748bb3",
+      "bytes": 211129
+    },
+    {
+      "path": "cpu_evidence/results/candidate/rtl/cand_rtl_nano_all.jsonl",
+      "sha256": "693e240cbfbec0d5ac135a9a57a225f5d31c12b20ff2ade742ae3fd404daac2a",
+      "bytes": 5003
+    },
+    {
+      "path": "cpu_evidence/results/candidate/rtl/cand_rtl_sqrt5_walls.log",
+      "sha256": "553e5af5856aec3e87b043a807a568e0325cc3adecc13dd90d7291b9db4548c9",
+      "bytes": 310
+    },
+    {
+      "path": "cpu_evidence/results/candidate/rtl/cpu_protocol.json",
+      "sha256": "9ef7ea4e333c7c79a57f32b19eddb98e8c42266c49c01496faeb5948dfe97b44",
+      "bytes": 114837
+    },
+    {
+      "path": "cpu_evidence/results/baseline/gate/base_gate_ops_all.jsonl",
+      "sha256": "7d9594416794f5b7f25d2d94d79e1dbc506145288c3927c8329c8ce877804c44",
+      "bytes": 211779
+    },
+    {
+      "path": "cpu_evidence/results/baseline/gate/base_gate_nano_all.jsonl",
+      "sha256": "1a65382d999968cdf5fe8c0bba1d26d13a028c37e94bb565e983cdf9d920e3c2",
+      "bytes": 5051
+    },
+    {
+      "path": "cpu_evidence/results/baseline/gate/base_gate_sqrt5_walls.log",
+      "sha256": "f2ea025ad1509939827d4cb389f67ae223b7f1a349c818a5a56d46e13771a92f",
+      "bytes": 315
+    },
+    {
+      "path": "cpu_evidence/results/candidate/gate/cpu_protocol.json",
+      "sha256": "4870fcb3535d615fdfb7b257c2d53a8646481a767b6c32964fbe921ad8b4db69",
+      "bytes": 114833
+    },
+    {
+      "path": "cpu_evidence/results/baseline/power/base_vectorless_power.log",
+      "sha256": "d74c0d5fcc79d385a2c347585973608478febe430820a2890744e32573b703c2",
+      "bytes": 312689
     }
   ],
   "missing": [],

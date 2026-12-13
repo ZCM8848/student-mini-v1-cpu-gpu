@@ -2,12 +2,14 @@
 """Aggregate Step 2 (Core RTL 5-Config Ablation, PC Profiling, Core Nano & Wall-Clock)."""
 import json
 import math
+import os
 import statistics
 from pathlib import Path
 
-SCRATCH = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch")
-RESULTS = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results")
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+SCRATCH = SOC_ROOT / "deliverables/p3-optimize/cpu_evidence/scratch"
+RESULTS = SOC_ROOT / "deliverables/p3-optimize/cpu_evidence/results"
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 
 
 def geomean(vals):

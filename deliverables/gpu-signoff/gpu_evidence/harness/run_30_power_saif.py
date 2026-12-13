@@ -15,13 +15,14 @@ import subprocess
 import sys
 import time
 
-SOC = Path("/mnt/hotmodels/SOC")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
 SRC_ROOT = SOC / "source/student-mini-v1-cpu-gpu/sources"
 VECTORS = SOC / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
-TOOLDIR = Path("/home/soclab/tools/vortex-prefix")
-OCL_VENDORS = Path("/home/casey/nano-run/opencl/vendors")
-OPENROAD = Path("/home/soclab/.local/bin/openroad")
-STD_LIB = Path("/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
+TOOLDIR = Path(os.environ.get("VORTEX_TOOLDIR", "/home/soclab/tools/vortex-prefix"))
+OCL_VENDORS = Path(os.environ.get("OCL_ICD_VENDORS", "/home/casey/nano-run/opencl/vendors"))
+OPENROAD = Path(os.environ.get("OPENROAD_BIN", shutil.which("openroad") or "/home/soclab/.local/bin/openroad"))
+ORFS_FLOW = Path(os.environ.get("ORFS_FLOW", "/home/soclab/src/orfs-clean-aabf2a/flow"))
+STD_LIB = Path(os.environ.get("SKY130_LIB", str(ORFS_FLOW / "platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")))
 
 DELIV = SOC / "deliverables/gpu-signoff"
 EVID = DELIV / "gpu_evidence"

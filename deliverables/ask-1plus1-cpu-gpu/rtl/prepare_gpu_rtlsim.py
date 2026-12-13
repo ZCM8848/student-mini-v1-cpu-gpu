@@ -8,20 +8,23 @@ unchanged.
 """
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE / "gpu-rtlsim"
-SRC = Path(
+SRC = Path(os.environ.get(
+    "NATIVE_GPU_SRC",
     "/home/soclab/work/student-mini-v1-cpu-gpu-I3/branches/M-gpu/build/"
     "student-mini/native-gpu/"
-    "07971304e2711fcea05a88f2de7a1dbccb6835ad181c2a4f2c578f87f29114b7"
-)
-RT = Path(
+    "07971304e2711fcea05a88f2de7a1dbccb6835ad181c2a4f2c578f87f29114b7",
+))
+RT = Path(os.environ.get(
+    "GPU_RTLSIM_BUILD",
     "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/"
-    "7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7"
-)
+    "7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7",
+))
 IMAGE_HEADER = HERE / "image-sqrt5" / "student_mini_native_image.h"
 
 

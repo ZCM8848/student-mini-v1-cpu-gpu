@@ -1,16 +1,45 @@
 <!doctype html><html><head><meta charset="utf-8">
-<title>P3 Optimized Release Report</title>
-<style>body{font-family:monospace;margin:2em} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 8px}</style>
+<title>CPU P3 Optimized &amp; Signoff v5 Release Report</title>
+<style>body{font-family:monospace;margin:2em;max-width:1100px} table{border-collapse:collapse;margin:1em 0} td,th{border:1px solid #999;padding:4px 8px;text-align:left}</style>
 </head><body>
-<h1>student-mini-v1 CPU P3 Optimized — Release Report</h1>
-<p>Status: <b>COMPLETE</b></p>
-<h2>Gates</h2><table><tr><th>gate</th><th>status</th></tr><tr><td>p3-optimization</td><td>PASS</td></tr><tr><td>p3-bit-exact</td><td>PASS</td></tr><tr><td>p3-physical-dot4</td><td>PASS</td></tr><tr><td>p3-timing-clean</td><td>PASS</td></tr><tr><td>p3-rtl-real-soc</td><td>PASS</td></tr><tr><td>p3-power</td><td>PASS</td></tr><tr><td>release-package</td><td>PASS</td></tr></table>
-<h2>P3 cycle results (standalone VexRiscv RTL, 64 real vectors)</h2>
-<table><tr><th>variant</th><th>cyc/call</th><th>total cyc</th><th>reduction</th><th>status</th></tr><tr><td>baseline</td><td>48745</td><td>3119671</td><td>-</td><td>PASS-bit-exact</td></tr><tr><td>algo</td><td>13188</td><td>844029</td><td>73.0</td><td>PASS-bit-exact</td></tr><tr><td>circuit(algo+dot4)</td><td>12193</td><td>780354</td><td>75.0</td><td>PASS-bit-exact</td></tr></table>
-<h2>End-to-end (根号五等于几)</h2>
-<p>baseline 11692763 cyc (116.93 ms) →
-optimized 10087108 cyc (100.87 ms),
-↓ 13.7%, tokens bit-identical=True</p>
-<h2>Disclosures</h2><ul><li>full-cpu-soc-physical: baseline CPU SoC physical (source/, gate cpu-physical=PASS) reused unchanged; only the new dot4 block is physically designed here (synthesis netlist + OpenRAM macros for the full SoC top are not on this host)</li></ul>
-<p><small>source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)</small></p>
+<h1>student-mini-v1 CPU P3 Optimized (<code>signoff_v5_1r1w</code>) — Release Summary</h1>
+<p>Status: <b>COMPLETE</b> | RUBRIC_AUTO_CPU: <b>10 / 10</b> | Promotion Gates: <b>16 / 16 PASS</b></p>
+
+<h2>1. Physical Signoff (SKY130HD 100 MHz, OpenRCX SPEF, 0 false_path)</h2>
+<table>
+<tr><th>Metric</th><th>Baseline CPU (<code>source/</code>)</th><th>Candidate (<code>signoff_v5_1r1w</code>)</th></tr>
+<tr><td>Setup WNS / TNS</td><td>+0.0648 ns / 0.0</td><td><b>+0.3122 ns / 0.0</b></td></tr>
+<tr><td>Hold WNS / TNS</td><td>+0.3252 ns / 0.0</td><td><b>+0.3219 ns / 0.0</b></td></tr>
+<tr><td>DRC / Antenna / PDN</td><td>0 / 0 / VDD&amp;VSS PASS</td><td><b>0 / 0 / VDD&amp;VSS PASS</b></td></tr>
+<tr><td>Design Area / Macros</td><td>8,915,120 um^2 / 37 macros</td><td><b>9,019,202 um^2 (+1.17%) / 37 macros (12x 1R1W SRAM + 25x ROM)</b></td></tr>
+</table>
+
+<h2>2. 4-Quadrant 1,000-Case Operator Regression &amp; 52-Session Nano</h2>
+<table>
+<tr><th>Quadrant</th><th>Ops Pass</th><th>Ops Total Cycles</th><th>Ops Geomean Speedup</th><th>Nano Match</th><th>Nano Total Cycles</th></tr>
+<tr><td>baseline/rtl</td><td>1000/1000</td><td>39,462,786</td><td>1.0000x</td><td>13/13 (0 mismatch)</td><td>102,003,600</td></tr>
+<tr><td>candidate/rtl</td><td>1000/1000</td><td>13,946,118</td><td>1.6842x (p3_ok 6.0756x)</td><td>13/13 (0 mismatch)</td><td>87,668,173</td></tr>
+<tr><td>baseline/gate</td><td>1000/1000</td><td>44,655,332</td><td>1.0000x</td><td>13/13 (0 mismatch)</td><td>108,017,891</td></tr>
+<tr><td><b>candidate/gate</b></td><td><b>1000/1000</b></td><td><b>13,944,257</b></td><td><b>1.8515x (p3_ok 6.9737x)</b></td><td><b>13/13 (0 mismatch)</b></td><td><b>87,682,353 (E2E geomean 1.2398x)</b></td></tr>
+</table>
+<p><code>sqrt5</code> (Session 12) gate E2E: <b>100.54 ms</b> (10,054,160 cyc), 5-run wall median <b>390.04 s</b>, tokens bit-identical=True.</p>
+
+<h2>3. Hardware Protocol Qualification (MINI-31 / MINI-32 / MINI-33)</h2>
+<table>
+<tr><th>Stage</th><th>MINI-31 (Backpressure)</th><th>MINI-32 (17-cyc Hold)</th><th>MINI-33 (Mid-run asic_reset_i)</th><th>Violations / Pre-reset Completions</th></tr>
+<tr><td>candidate/rtl</td><td>30/30 PASS (stalled=8,234)</td><td>30/30 PASS (stalled=141,440)</td><td>30/30 PASS (reset_after=2000)</td><td><b>0 / 0</b></td></tr>
+<tr><td>candidate/gate</td><td>30/30 PASS (stalled=8,234)</td><td>30/30 PASS (stalled=141,440)</td><td>30/30 PASS (reset_after=2000)</td><td><b>0 / 0</b></td></tr>
+</table>
+
+<h2>4. Full-Chip Power &amp; Energy (Cleaned OpenRAM Liberty, tt 25C 1.8V)</h2>
+<ul>
+<li>Vectorless: Baseline <b>163.00 mW</b> → Candidate <b>189.00 mW</b></li>
+<li>0-mismatch 30-SAIF (541,444 cycles, 98.34% coverage): mean <b>195.93 mW</b> (range 192.00–202.00 mW); <code>sqrt5</code> energy <b>19.70 mJ</b></li>
+</ul>
+
+<h2>5. Boundaries &amp; Historical Traceability</h2>
+<ul>
+<li>Gate-level timing simulation uses functional cell models (<code>-DFUNCTIONAL -DUNIT_DELAY=</code>); timing closure is guaranteed by post-route OpenRCX SPEF + OpenROAD STA (+0.3122 ns setup / +0.3219 ns hold). No top-level CPU GDS is merged (matching the baseline package boundary).</li>
+<li>Early Phase-1 standalone RTL (64 vectors: 48,745 → 5,898 cyc) and dot4-only incremental artifacts remain in <code>evidence/</code> for historical traceability; full-chip verification is in <code>cpu_evidence/CPU_FINAL_REPORT.md</code>.</li>
+</ul>
 </body></html>

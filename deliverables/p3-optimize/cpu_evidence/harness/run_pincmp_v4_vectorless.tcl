@@ -3,16 +3,19 @@
 # Target: synth/pincmp/build/  (cpu_soc_pincmp, signoff_v4, ALL PASS)
 # Boundary: full CPU die = mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros
 # Corner: sky130_fd_sc_hd__tt_025C_1v80, 100 MHz, 0 false_path (clean sign-off SDC)
-set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
-set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build
+set repo_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] .. .. .. ..]]}]
+set orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat      $orfs_flow/platforms/sky130hd
+set p3_dir    $repo_root/deliverables/p3-optimize
+set mac       $p3_dir/synth/macros
+set sram_dir  $repo_root/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
+set build_dir $p3_dir/synth/pincmp/build
 
 set_thread_count 32
 
 # Liberty (std cells + cleaned SRAM + 25 ROM banks)
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/power_libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
+read_liberty $p3_dir/cpu_evidence/harness/power_libs/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
   read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
 }

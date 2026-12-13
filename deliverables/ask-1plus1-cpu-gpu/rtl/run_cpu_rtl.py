@@ -17,7 +17,8 @@ import sys
 import threading
 import time
 
-ROOT = Path("/home/casey/nano-run/sources")
+ROOT = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+VERILATOR_BIN = os.environ.get("COURSE_VERILATOR_BIN", "/home/soclab/tools/verilator-5.040/bin/verilator")
 OUT = Path(__file__).resolve().parent / "work-cpu"
 sys.path.insert(0, str(ROOT))
 from scripts.student_mini import sha
@@ -81,7 +82,7 @@ def main():
         (work/'heartbeat.json').write_text(json.dumps(dict(stage=stage,
             updated_at=datetime.now(timezone.utc).isoformat(), elapsed_seconds=time.monotonic()-started))+'\n')
     env = dict(os.environ, COURSE_ROOT=str(ROOT), COURSE_NATIVE_IMAGE_DIR=str(image_dir),
-        COURSE_VERILATOR_BIN='/home/soclab/tools/verilator-5.040/bin/verilator',
+        COURSE_VERILATOR_BIN=VERILATOR_BIN,
         MAKEFLAGS='-j2', PYTHONUNBUFFERED='1', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='')
     env.pop('COURSE_STUDENT_MINI', None)
     try:

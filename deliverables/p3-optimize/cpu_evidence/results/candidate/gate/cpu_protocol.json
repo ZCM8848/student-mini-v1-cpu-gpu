@@ -1,0 +1,4396 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "variant": "signoff_v5_1r1w",
+  "stage": "gate",
+  "status": "CPU_PROTOCOL_QUALIFICATION_PASS",
+  "interface": "CPU die UART result stream (serial_source valid/ready) and asic_reset_i; DFI is a fixed-latency PHY interface without handshake",
+  "target_slot": 0,
+  "reset_after_cycles": 2000,
+  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "total": 90,
+  "passed": 90,
+  "failed": 0,
+  "total_stalled_cycles": 149674,
+  "total_stability_violations": 0,
+  "total_completions_before_reset": 0,
+  "wall_seconds": 7.99,
+  "by_case_type": {
+    "MINI-31": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "stalled_cycles_sum": 8234,
+      "stability_violations_sum": 0,
+      "completions_before_reset_sum": 0
+    },
+    "MINI-32": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "stalled_cycles_sum": 141440,
+      "stability_violations_sum": 0,
+      "completions_before_reset_sum": 0
+    },
+    "MINI-33": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "stalled_cycles_sum": 0,
+      "stability_violations_sum": 0,
+      "completions_before_reset_sum": 0
+    }
+  },
+  "records": [
+    {
+      "ordinal": 300,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,1,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14529,
+      "instructions": 6153,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 300,
+        "prob256": 128,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 232,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23480,
+        "done": 1,
+        "wall_seconds": 1.318139
+      }
+    },
+    {
+      "ordinal": 301,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,2,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14577,
+      "instructions": 6155,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 301,
+        "prob256": 128,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 230,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23442,
+        "done": 1,
+        "wall_seconds": 2.105774
+      }
+    },
+    {
+      "ordinal": 302,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,3,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14575,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 302,
+        "prob256": 128,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 266,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23533,
+        "done": 1,
+        "wall_seconds": 1.236138
+      }
+    },
+    {
+      "ordinal": 303,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,4,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14521,
+      "instructions": 6165,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 303,
+        "prob256": 128,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 263,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23387,
+        "done": 1,
+        "wall_seconds": 2.216517
+      }
+    },
+    {
+      "ordinal": 304,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,5,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14547,
+      "instructions": 6142,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 304,
+        "prob256": 128,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 248,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23413,
+        "done": 1,
+        "wall_seconds": 1.701166
+      }
+    },
+    {
+      "ordinal": 305,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,6,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14584,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 305,
+        "prob256": 128,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 212,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23536,
+        "done": 1,
+        "wall_seconds": 1.159013
+      }
+    },
+    {
+      "ordinal": 306,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,7,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14507,
+      "instructions": 6135,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 306,
+        "prob256": 128,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 261,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23460,
+        "done": 1,
+        "wall_seconds": 1.609136
+      }
+    },
+    {
+      "ordinal": 307,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,8,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14661,
+      "instructions": 6167,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 307,
+        "prob256": 128,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 237,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23613,
+        "done": 1,
+        "wall_seconds": 1.549974
+      }
+    },
+    {
+      "ordinal": 308,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,9,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14634,
+      "instructions": 6174,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 308,
+        "prob256": 128,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 252,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23499,
+        "done": 1,
+        "wall_seconds": 1.260064
+      }
+    },
+    {
+      "ordinal": 309,
+      "case_id": "P1-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p1",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,10,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14644,
+      "instructions": 6151,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 309,
+        "prob256": 128,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 231,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23510,
+        "done": 1,
+        "wall_seconds": 1.223463
+      }
+    },
+    {
+      "ordinal": 310,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,1,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14529,
+      "instructions": 6153,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 310,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23506,
+        "done": 1,
+        "wall_seconds": 1.443893
+      }
+    },
+    {
+      "ordinal": 311,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,2,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14577,
+      "instructions": 6155,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 311,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23468,
+        "done": 1,
+        "wall_seconds": 1.742373
+      }
+    },
+    {
+      "ordinal": 312,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,3,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14575,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 312,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23552,
+        "done": 1,
+        "wall_seconds": 1.237645
+      }
+    },
+    {
+      "ordinal": 313,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,4,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14521,
+      "instructions": 6165,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 313,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23412,
+        "done": 1,
+        "wall_seconds": 2.343237
+      }
+    },
+    {
+      "ordinal": 314,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,5,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14547,
+      "instructions": 6142,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 314,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23438,
+        "done": 1,
+        "wall_seconds": 2.208516
+      }
+    },
+    {
+      "ordinal": 315,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,6,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14584,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 315,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23561,
+        "done": 1,
+        "wall_seconds": 1.284028
+      }
+    },
+    {
+      "ordinal": 316,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,7,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14507,
+      "instructions": 6135,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 316,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23484,
+        "done": 1,
+        "wall_seconds": 2.364592
+      }
+    },
+    {
+      "ordinal": 317,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,8,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14661,
+      "instructions": 6167,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 317,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23638,
+        "done": 1,
+        "wall_seconds": 2.01012
+      }
+    },
+    {
+      "ordinal": 318,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,9,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14634,
+      "instructions": 6174,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 318,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23525,
+        "done": 1,
+        "wall_seconds": 2.275087
+      }
+    },
+    {
+      "ordinal": 319,
+      "case_id": "P1-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p1",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,10,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14644,
+      "instructions": 6151,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 319,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4063,
+        "stability_violations": 0,
+        "accepted_bytes": 239,
+        "cycles": 23535,
+        "done": 1,
+        "wall_seconds": 1.275638
+      }
+    },
+    {
+      "ordinal": 320,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,1,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14469,
+      "instructions": 6153,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 320,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27970,
+        "done": 1,
+        "wall_seconds": 2.468851
+      }
+    },
+    {
+      "ordinal": 321,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,2,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14517,
+      "instructions": 6155,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 321,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27932,
+        "done": 1,
+        "wall_seconds": 1.512781
+      }
+    },
+    {
+      "ordinal": 322,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,3,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14515,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 322,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 28016,
+        "done": 1,
+        "wall_seconds": 1.530413
+      }
+    },
+    {
+      "ordinal": 323,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,4,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14461,
+      "instructions": 6165,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 323,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27876,
+        "done": 1,
+        "wall_seconds": 2.676737
+      }
+    },
+    {
+      "ordinal": 324,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,5,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14487,
+      "instructions": 6142,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 324,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27902,
+        "done": 1,
+        "wall_seconds": 1.775116
+      }
+    },
+    {
+      "ordinal": 325,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,6,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14524,
+      "instructions": 6137,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 325,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 28025,
+        "done": 1,
+        "wall_seconds": 2.579608
+      }
+    },
+    {
+      "ordinal": 326,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,7,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14438,
+      "instructions": 6135,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 326,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27939,
+        "done": 1,
+        "wall_seconds": 1.537193
+      }
+    },
+    {
+      "ordinal": 327,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,8,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14601,
+      "instructions": 6167,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 327,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 28102,
+        "done": 1,
+        "wall_seconds": 1.40334
+      }
+    },
+    {
+      "ordinal": 328,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,9,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14574,
+      "instructions": 6174,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 328,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27989,
+        "done": 1,
+        "wall_seconds": 2.607443
+      }
+    },
+    {
+      "ordinal": 329,
+      "case_id": "P1-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p1",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,10,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 14584,
+      "instructions": 6151,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 329,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 279,
+        "cycles": 27999,
+        "done": 1,
+        "wall_seconds": 2.008967
+      }
+    },
+    {
+      "ordinal": 630,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,1,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18248,
+      "instructions": 8339,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 630,
+        "prob256": 128,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 217,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26901,
+        "done": 1,
+        "wall_seconds": 2.516909
+      }
+    },
+    {
+      "ordinal": 631,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,2,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18115,
+      "instructions": 8372,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 631,
+        "prob256": 128,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 195,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26768,
+        "done": 1,
+        "wall_seconds": 1.482725
+      }
+    },
+    {
+      "ordinal": 632,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,3,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18233,
+      "instructions": 8386,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 632,
+        "prob256": 128,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 243,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26905,
+        "done": 1,
+        "wall_seconds": 1.997027
+      }
+    },
+    {
+      "ordinal": 633,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,4,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18017,
+      "instructions": 8289,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 633,
+        "prob256": 128,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 234,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26670,
+        "done": 1,
+        "wall_seconds": 1.610261
+      }
+    },
+    {
+      "ordinal": 634,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,5,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18155,
+      "instructions": 8338,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 634,
+        "prob256": 128,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 211,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26808,
+        "done": 1,
+        "wall_seconds": 1.3481
+      }
+    },
+    {
+      "ordinal": 635,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,6,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18187,
+      "instructions": 8304,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 635,
+        "prob256": 128,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 236,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26842,
+        "done": 1,
+        "wall_seconds": 1.93869
+      }
+    },
+    {
+      "ordinal": 636,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,7,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18144,
+      "instructions": 8427,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 636,
+        "prob256": 128,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 233,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26797,
+        "done": 1,
+        "wall_seconds": 1.481398
+      }
+    },
+    {
+      "ordinal": 637,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,8,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18231,
+      "instructions": 8417,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 637,
+        "prob256": 128,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 218,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26884,
+        "done": 1,
+        "wall_seconds": 1.905477
+      }
+    },
+    {
+      "ordinal": 638,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,9,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18193,
+      "instructions": 8373,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 638,
+        "prob256": 128,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 241,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26848,
+        "done": 1,
+        "wall_seconds": 1.355053
+      }
+    },
+    {
+      "ordinal": 639,
+      "case_id": "P2-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p2",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,10,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18204,
+      "instructions": 8382,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 639,
+        "prob256": 128,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 232,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26857,
+        "done": 1,
+        "wall_seconds": 1.722199
+      }
+    },
+    {
+      "ordinal": 640,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,1,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18248,
+      "instructions": 8339,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 640,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26927,
+        "done": 1,
+        "wall_seconds": 2.150061
+      }
+    },
+    {
+      "ordinal": 641,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,2,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18115,
+      "instructions": 8372,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 641,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26794,
+        "done": 1,
+        "wall_seconds": 1.823583
+      }
+    },
+    {
+      "ordinal": 642,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,3,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18233,
+      "instructions": 8386,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 642,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26931,
+        "done": 1,
+        "wall_seconds": 1.805036
+      }
+    },
+    {
+      "ordinal": 643,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,4,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18017,
+      "instructions": 8289,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 643,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26696,
+        "done": 1,
+        "wall_seconds": 1.470003
+      }
+    },
+    {
+      "ordinal": 644,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,5,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18155,
+      "instructions": 8338,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 644,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26834,
+        "done": 1,
+        "wall_seconds": 1.78526
+      }
+    },
+    {
+      "ordinal": 645,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,6,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18187,
+      "instructions": 8304,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 645,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26866,
+        "done": 1,
+        "wall_seconds": 2.494089
+      }
+    },
+    {
+      "ordinal": 646,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,7,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18144,
+      "instructions": 8427,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 646,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26823,
+        "done": 1,
+        "wall_seconds": 2.117942
+      }
+    },
+    {
+      "ordinal": 647,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,8,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18231,
+      "instructions": 8417,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 647,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26910,
+        "done": 1,
+        "wall_seconds": 1.339437
+      }
+    },
+    {
+      "ordinal": 648,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,9,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18193,
+      "instructions": 8373,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 648,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26872,
+        "done": 1,
+        "wall_seconds": 1.760876
+      }
+    },
+    {
+      "ordinal": 649,
+      "case_id": "P2-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p2",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,10,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18204,
+      "instructions": 8382,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 649,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 4012,
+        "stability_violations": 0,
+        "accepted_bytes": 236,
+        "cycles": 26883,
+        "done": 1,
+        "wall_seconds": 2.492618
+      }
+    },
+    {
+      "ordinal": 650,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,1,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18164,
+      "instructions": 8339,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 650,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31367,
+        "done": 1,
+        "wall_seconds": 2.316686
+      }
+    },
+    {
+      "ordinal": 651,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,2,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18031,
+      "instructions": 8372,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 651,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31234,
+        "done": 1,
+        "wall_seconds": 2.753816
+      }
+    },
+    {
+      "ordinal": 652,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,3,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18149,
+      "instructions": 8386,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 652,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31371,
+        "done": 1,
+        "wall_seconds": 2.905675
+      }
+    },
+    {
+      "ordinal": 653,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,4,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 17958,
+      "instructions": 8289,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 653,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31161,
+        "done": 1,
+        "wall_seconds": 2.534716
+      }
+    },
+    {
+      "ordinal": 654,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,5,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18092,
+      "instructions": 8338,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 654,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31295,
+        "done": 1,
+        "wall_seconds": 2.019833
+      }
+    },
+    {
+      "ordinal": 655,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,6,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18112,
+      "instructions": 8304,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 655,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31315,
+        "done": 1,
+        "wall_seconds": 2.632239
+      }
+    },
+    {
+      "ordinal": 656,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,7,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18060,
+      "instructions": 8427,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 656,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31263,
+        "done": 1,
+        "wall_seconds": 2.585658
+      }
+    },
+    {
+      "ordinal": 657,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,8,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18147,
+      "instructions": 8417,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 657,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31350,
+        "done": 1,
+        "wall_seconds": 2.52032
+      }
+    },
+    {
+      "ordinal": 658,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,9,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18118,
+      "instructions": 8373,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 658,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31321,
+        "done": 1,
+        "wall_seconds": 3.163872
+      }
+    },
+    {
+      "ordinal": 659,
+      "case_id": "P2-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p2",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,10,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 18120,
+      "instructions": 8382,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 659,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 276,
+        "cycles": 31323,
+        "done": 1,
+        "wall_seconds": 2.392698
+      }
+    },
+    {
+      "ordinal": 960,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,1,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22532,
+      "instructions": 10999,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 960,
+        "prob256": 128,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 341,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33450,
+        "done": 1,
+        "wall_seconds": 2.611491
+      }
+    },
+    {
+      "ordinal": 961,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,2,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22544,
+      "instructions": 11048,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 961,
+        "prob256": 128,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 315,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33463,
+        "done": 1,
+        "wall_seconds": 1.873549
+      }
+    },
+    {
+      "ordinal": 962,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,3,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22616,
+      "instructions": 11103,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 962,
+        "prob256": 128,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 372,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33553,
+        "done": 1,
+        "wall_seconds": 2.305086
+      }
+    },
+    {
+      "ordinal": 963,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,4,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22495,
+      "instructions": 11056,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 963,
+        "prob256": 128,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 376,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33433,
+        "done": 1,
+        "wall_seconds": 3.106458
+      }
+    },
+    {
+      "ordinal": 964,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,5,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22567,
+      "instructions": 11063,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 964,
+        "prob256": 128,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 348,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33486,
+        "done": 1,
+        "wall_seconds": 1.848442
+      }
+    },
+    {
+      "ordinal": 965,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,6,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22693,
+      "instructions": 11075,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 965,
+        "prob256": 128,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 349,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33613,
+        "done": 1,
+        "wall_seconds": 1.814128
+      }
+    },
+    {
+      "ordinal": 966,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,7,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22546,
+      "instructions": 11099,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 966,
+        "prob256": 128,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 385,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33465,
+        "done": 1,
+        "wall_seconds": 2.025661
+      }
+    },
+    {
+      "ordinal": 967,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,8,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22712,
+      "instructions": 11087,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 967,
+        "prob256": 128,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2550,
+        "lines_after_reset": 0,
+        "stalled_cycles": 349,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33626,
+        "done": 1,
+        "wall_seconds": 2.552609
+      }
+    },
+    {
+      "ordinal": 968,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,9,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22573,
+      "instructions": 11051,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 968,
+        "prob256": 128,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2552,
+        "lines_after_reset": 0,
+        "stalled_cycles": 331,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33491,
+        "done": 1,
+        "wall_seconds": 1.73748
+      }
+    },
+    {
+      "ordinal": 969,
+      "case_id": "P3-MINI-31",
+      "case_type": "MINI-31",
+      "operator": "p3",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0.5,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "128,10,0,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22556,
+      "instructions": 11064,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 969,
+        "prob256": 128,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2551,
+        "lines_after_reset": 0,
+        "stalled_cycles": 376,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33497,
+        "done": 1,
+        "wall_seconds": 2.811001
+      }
+    },
+    {
+      "ordinal": 970,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,1,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22532,
+      "instructions": 10999,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 970,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33476,
+        "done": 1,
+        "wall_seconds": 1.798058
+      }
+    },
+    {
+      "ordinal": 971,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,2,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22544,
+      "instructions": 11048,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 971,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33488,
+        "done": 1,
+        "wall_seconds": 1.772886
+      }
+    },
+    {
+      "ordinal": 972,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,3,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22616,
+      "instructions": 11103,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 972,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33579,
+        "done": 1,
+        "wall_seconds": 2.791134
+      }
+    },
+    {
+      "ordinal": 973,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,4,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22495,
+      "instructions": 11056,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 973,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33458,
+        "done": 1,
+        "wall_seconds": 2.874476
+      }
+    },
+    {
+      "ordinal": 974,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,5,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22567,
+      "instructions": 11063,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 974,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33511,
+        "done": 1,
+        "wall_seconds": 2.355821
+      }
+    },
+    {
+      "ordinal": 975,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,6,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22693,
+      "instructions": 11075,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 975,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33637,
+        "done": 1,
+        "wall_seconds": 2.390274
+      }
+    },
+    {
+      "ordinal": 976,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,7,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22546,
+      "instructions": 11099,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 976,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33490,
+        "done": 1,
+        "wall_seconds": 2.257726
+      }
+    },
+    {
+      "ordinal": 977,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,8,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22712,
+      "instructions": 11087,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 977,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33651,
+        "done": 1,
+        "wall_seconds": 2.713509
+      }
+    },
+    {
+      "ordinal": 978,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,9,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22573,
+      "instructions": 11051,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 978,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33517,
+        "done": 1,
+        "wall_seconds": 2.3926
+      }
+    },
+    {
+      "ordinal": 979,
+      "case_id": "P3-MINI-32",
+      "case_type": "MINI-32",
+      "operator": "p3",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 17,
+        "inject_dma_error": false,
+        "reset_and_reissue": false
+      },
+      "setting": "0,10,17,0",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22556,
+      "instructions": 11064,
+      "expected_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 979,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 17,
+        "reset_after": 0,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": -1,
+        "armed_cycle": 2568,
+        "lines_after_reset": 0,
+        "stalled_cycles": 6069,
+        "stability_violations": 0,
+        "accepted_bytes": 357,
+        "cycles": 33519,
+        "done": 1,
+        "wall_seconds": 2.447767
+      }
+    },
+    {
+      "ordinal": 980,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 1,
+      "protocol": {
+        "backpressure_seed": 1,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,1,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22444,
+      "instructions": 10999,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 980,
+        "prob256": 0,
+        "seed": 1,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37912,
+        "done": 1,
+        "wall_seconds": 3.120189
+      }
+    },
+    {
+      "ordinal": 981,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 2,
+      "protocol": {
+        "backpressure_seed": 2,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,2,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22465,
+      "instructions": 11048,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 981,
+        "prob256": 0,
+        "seed": 2,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37933,
+        "done": 1,
+        "wall_seconds": 2.688853
+      }
+    },
+    {
+      "ordinal": 982,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 3,
+      "protocol": {
+        "backpressure_seed": 3,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,3,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22550,
+      "instructions": 11103,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 982,
+        "prob256": 0,
+        "seed": 3,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 38037,
+        "done": 1,
+        "wall_seconds": 2.392247
+      }
+    },
+    {
+      "ordinal": 983,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 4,
+      "protocol": {
+        "backpressure_seed": 4,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,4,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22460,
+      "instructions": 11056,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 983,
+        "prob256": 0,
+        "seed": 4,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37947,
+        "done": 1,
+        "wall_seconds": 2.814131
+      }
+    },
+    {
+      "ordinal": 984,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 5,
+      "protocol": {
+        "backpressure_seed": 5,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,5,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22491,
+      "instructions": 11063,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 984,
+        "prob256": 0,
+        "seed": 5,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37959,
+        "done": 1,
+        "wall_seconds": 2.53619
+      }
+    },
+    {
+      "ordinal": 985,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 6,
+      "protocol": {
+        "backpressure_seed": 6,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,6,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22618,
+      "instructions": 11075,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 985,
+        "prob256": 0,
+        "seed": 6,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 38086,
+        "done": 1,
+        "wall_seconds": 2.654262
+      }
+    },
+    {
+      "ordinal": 986,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 7,
+      "protocol": {
+        "backpressure_seed": 7,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,7,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22480,
+      "instructions": 11099,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 986,
+        "prob256": 0,
+        "seed": 7,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37948,
+        "done": 1,
+        "wall_seconds": 3.113713
+      }
+    },
+    {
+      "ordinal": 987,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 8,
+      "protocol": {
+        "backpressure_seed": 8,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,8,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22637,
+      "instructions": 11087,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 987,
+        "prob256": 0,
+        "seed": 8,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 38100,
+        "done": 1,
+        "wall_seconds": 2.620451
+      }
+    },
+    {
+      "ordinal": 988,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 9,
+      "protocol": {
+        "backpressure_seed": 9,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,9,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22507,
+      "instructions": 11051,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 988,
+        "prob256": 0,
+        "seed": 9,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37975,
+        "done": 1,
+        "wall_seconds": 2.892094
+      }
+    },
+    {
+      "ordinal": 989,
+      "case_id": "P3-MINI-33",
+      "case_type": "MINI-33",
+      "operator": "p3",
+      "seed": 10,
+      "protocol": {
+        "backpressure_seed": 10,
+        "backpressure_probability": 0,
+        "response_hold_cycles": 0,
+        "inject_dma_error": false,
+        "reset_and_reissue": true
+      },
+      "setting": "0,10,0,2000",
+      "status": "PASS",
+      "numeric_match": true,
+      "ref_match": true,
+      "actual_status": "OK",
+      "cycles": 22496,
+      "instructions": 11064,
+      "expected_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "actual_events": [
+        "exactly-one-completion",
+        "no-spurious-pre-reset-completion",
+        "reissued-command-passes",
+        "stable-response-until-ready"
+      ],
+      "events": {
+        "target": 989,
+        "prob256": 0,
+        "seed": 10,
+        "hold": 0,
+        "reset_after": 2000,
+        "completions": 1,
+        "completions_before_reset": 0,
+        "reset_cycle": 4550,
+        "armed_cycle": 2550,
+        "lines_after_reset": 3,
+        "stalled_cycles": 0,
+        "stability_violations": 0,
+        "accepted_bytes": 397,
+        "cycles": 37983,
+        "done": 1,
+        "wall_seconds": 2.960465
+      }
+    }
+  ]
+}

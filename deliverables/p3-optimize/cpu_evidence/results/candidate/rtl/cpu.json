@@ -8,6 +8,68 @@
     "probe_dma_bytes": 64
   },
   "clock_hz": 100000000,
+  "categories": {
+    "basic_01_12": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 5523276,
+      "cycles_avg": 15342.433333333332,
+      "cycles_geomean": 10229.278227521245,
+      "latency_us_avg": 153.42433333333332,
+      "instructions_sum": 2708025,
+      "ibus_bytes_sum": 1471008,
+      "dbus_bytes_sum": 952286,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.753981750569158,
+      "speedup_vs_baseline_sum": 2.789633724622851
+    },
+    "numeric_13_24": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 6268099,
+      "cycles_avg": 17411.38611111111,
+      "cycles_geomean": 17176.175331939474,
+      "latency_us_avg": 174.1138611111111,
+      "instructions_sum": 3030105,
+      "ibus_bytes_sum": 1705344,
+      "dbus_bytes_sum": 1113136,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.8161420299131603,
+      "speedup_vs_baseline_sum": 2.98735118893304
+    },
+    "layout_invalid_25_30": {
+      "count": 180,
+      "passed": 180,
+      "failed": 0,
+      "cycles_sum": 169301,
+      "cycles_avg": 940.5611111111111,
+      "cycles_geomean": 852.1192402265859,
+      "latency_us_avg": 9.405611111111112,
+      "instructions_sum": 69770,
+      "ibus_bytes_sum": 78016,
+      "dbus_bytes_sum": 44368,
+      "dma_bytes_sum": 480,
+      "speedup_vs_baseline_geomean": 1.3260597446725821,
+      "speedup_vs_baseline_sum": 1.2260116597066764
+    },
+    "protocol_recovery_31_34": {
+      "count": 100,
+      "passed": 100,
+      "failed": 0,
+      "cycles_sum": 1985442,
+      "cycles_avg": 19854.42,
+      "cycles_geomean": 18786.12188882723,
+      "latency_us_avg": 198.5442,
+      "instructions_sum": 992175,
+      "ibus_bytes_sum": 502848,
+      "dbus_bytes_sum": 340256,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.7055770502759855,
+      "speedup_vs_baseline_sum": 2.5799247724184338
+    }
+  },
   "groups": {
     "all": {
       "count": 1000,

@@ -3,12 +3,14 @@
 import argparse
 import json
 import math
+import os
 import re
 import statistics
 from pathlib import Path
 
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
-SESSIONS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/nano/sessions.json")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
+SESSIONS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/nano/sessions.json"
 CLOCK_HZ = 100_000_000.0
 US_PER_CYC = 1e6 / CLOCK_HZ
 MS_PER_CYC = 1e3 / CLOCK_HZ
@@ -64,6 +66,7 @@ def summarize_ops(ops_path, base_ops_path=None):
     status_map = {0: "OK", 1: "BAD_DESCRIPTOR", 2: "BAD_LENGTH", 4: "NUMERIC_ERROR", 5: "BUS_ERROR"}
     passed = 0
     hw_bus_err = 0
+    row_passed = [False] * 1000
     for i in range(1000):
         r = rows[i]
         g = vecs[i]["golden"]
@@ -75,8 +78,47 @@ def summarize_ops(ops_path, base_ops_path=None):
         if got_st == exp_st and (exp_st != "OK" or (bits == g.get("output_bits", []) and sel_ok)):
             if exp_st != "BUS_ERROR" or r.get("dma_bytes", 0) > 0:
                 passed += 1
+                row_passed[i] = True
                 if exp_st == "BUS_ERROR":
                     hw_bus_err += 1
+
+    def case_no(i):
+        return int(vecs[i]["case"]["id"].split("-")[-1])
+
+    categories = {
+        "basic_01_12": [i for i in range(1000) if 1 <= case_no(i) <= 12],
+        "numeric_13_24": [i for i in range(1000) if 13 <= case_no(i) <= 24],
+        "layout_invalid_25_30": [i for i in range(1000) if 25 <= case_no(i) <= 30],
+        "protocol_recovery_31_34": [i for i in range(1000) if case_no(i) >= 31],
+    }
+
+    by_category = {}
+    for cname, idxs in categories.items():
+        cycs = [rows[i]["cycles"] for i in idxs]
+        inst = [rows[i]["instructions"] for i in idxs]
+        ibus = [rows[i]["ibus_bytes"] for i in idxs]
+        dbus = [rows[i]["dbus_bytes"] for i in idxs]
+        dma = [rows[i]["dma_bytes"] for i in idxs]
+        c_pass = sum(1 for i in idxs if row_passed[i])
+        entry = {
+            "count": len(idxs),
+            "passed": c_pass,
+            "failed": len(idxs) - c_pass,
+            "cycles_sum": sum(cycs),
+            "cycles_avg": sum(cycs) / len(cycs),
+            "cycles_geomean": geomean(cycs),
+            "latency_us_avg": (sum(cycs) / len(cycs)) * US_PER_CYC,
+            "instructions_sum": sum(inst),
+            "ibus_bytes_sum": sum(ibus),
+            "dbus_bytes_sum": sum(dbus),
+            "dma_bytes_sum": sum(dma),
+        }
+        if base_rows:
+            sp = [base_rows[i]["cycles"] / rows[i]["cycles"] for i in idxs]
+            b_sum = sum(base_rows[i]["cycles"] for i in idxs)
+            entry["speedup_vs_baseline_geomean"] = geomean(sp)
+            entry["speedup_vs_baseline_sum"] = b_sum / sum(cycs)
+        by_category[cname] = entry
 
     groups = {
         "all": list(range(1000)),
@@ -122,6 +164,7 @@ def summarize_ops(ops_path, base_ops_path=None):
         "hw_bus_error_cases": hw_bus_err,
         "dma_probe": probe,
         "clock_hz": int(CLOCK_HZ),
+        "categories": by_category,
         "groups": by_group,
     }
     if base_rows:
@@ -163,22 +206,38 @@ def summarize_nano(nano_path, wall_path, base_nano_path=None):
         cyc = r["cycles"]
         tot_cyc += cyc
         gen_tok = r["output_tokens"]
+        gen_tok_no_eos = gen_tok - (1 if r["tokens"] and r["tokens"][-1] == 4 else 0)
+        prompt_tok = int(r["prompt_tokens"])
+        prompt_tok_no_sp = max(0, prompt_tok - 3)
         tot_gen += gen_tok
         e2e_s = cyc / CLOCK_HZ
         s_out = {
             "session": i,
             "question": sess[i]["question"],
             "domain": sess[i]["domain"],
+            "input_tokens_with_special": prompt_tok,
+            "input_tokens_without_special": prompt_tok_no_sp,
             "tokens": r["tokens"],
             "token_match": r["tokens"] == sess[i]["tokens"],
             "gen_tokens": gen_tok,
+            "output_tokens_with_eos": gen_tok,
+            "output_tokens_without_eos": gen_tok_no_eos,
             "cycles": cyc,
             "e2e_ms": e2e_s * 1e3,
             "ttft_cycles": ttft_cyc,
             "ttft_ms": ttft_cyc * MS_PER_CYC,
             "tpot_cycles": tpot_cyc,
             "tpot_ms": tpot_cyc * MS_PER_CYC,
+            "step_cumulative_cycles": sc,
+            "itl_cycles": itls,
+            "itl_ms": [x * MS_PER_CYC for x in itls],
             "itl_avg_cycles": sum(itls) / len(itls) if itls else 0.0,
+            "itl_mean_ms": (sum(itls) / len(itls)) * MS_PER_CYC if itls else 0.0,
+            "itl_median_ms": statistics.median(itls) * MS_PER_CYC if itls else 0.0,
+            "itl_max_ms": max(itls) * MS_PER_CYC if itls else 0.0,
+            "prefill_tok_per_s": prompt_tok / (ttft_cyc / CLOCK_HZ),
+            "decode_tok_per_s": 1.0 / (tpot_cyc / CLOCK_HZ),
+            "output_tok_per_s": gen_tok / e2e_s,
             "tok_per_s": gen_tok / e2e_s,
             "instructions": r["instructions"],
             "ibus_bytes": r["ibus_bytes"],
@@ -209,6 +268,8 @@ def summarize_nano(nano_path, wall_path, base_nano_path=None):
             "total_cycles": tot_cyc,
             "total_e2e_ms": tot_s * 1e3,
             "total_gen_tokens": tot_gen,
+            "total_gen_tokens_with_eos": sum(s["output_tokens_with_eos"] for s in per_session),
+            "total_gen_tokens_without_eos": sum(s["output_tokens_without_eos"] for s in per_session),
             "throughput_tok_per_s": tot_gen / tot_s,
             "ttft_avg_ms": sum(s["ttft_ms"] for s in per_session) / 13.0,
             "tpot_avg_ms": sum(s["tpot_ms"] for s in per_session) / 13.0,
@@ -216,6 +277,7 @@ def summarize_nano(nano_path, wall_path, base_nano_path=None):
             "itl_p50_ms": all_itls_sorted[p50_idx] * MS_PER_CYC,
             "itl_p95_cycles": all_itls_sorted[p95_idx],
             "itl_p95_ms": all_itls_sorted[p95_idx] * MS_PER_CYC,
+            "itl_max_ms": all_itls_sorted[-1] * MS_PER_CYC if all_itls_sorted else 0.0,
             "total_instructions": sum(s["instructions"] for s in per_session),
             "total_ibus_bytes": sum(s["ibus_bytes"] for s in per_session),
             "total_dbus_bytes": sum(s["dbus_bytes"] for s in per_session),

@@ -11,14 +11,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SOURCE = Path("/home/casey/nano-run/sources")
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", HERE.parents[2])).resolve()
+SOURCE = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 EVIDENCE = HERE / "evidence"
 FAULT_LOGS = HERE / "fault-rtlsim/fault-cases"
 GPU_1000 = HERE / "gpu-1000/console.log"

@@ -8,6 +8,68 @@
     "probe_dma_bytes": 64
   },
   "clock_hz": 100000000,
+  "categories": {
+    "basic_01_12": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 5522085,
+      "cycles_avg": 15339.125,
+      "cycles_geomean": 10225.580348174595,
+      "latency_us_avg": 153.39125,
+      "instructions_sum": 2708025,
+      "ibus_bytes_sum": 1470144,
+      "dbus_bytes_sum": 951390,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.9087996687177897,
+      "speedup_vs_baseline_sum": 3.156611678378728
+    },
+    "numeric_13_24": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 6268433,
+      "cycles_avg": 17412.31388888889,
+      "cycles_geomean": 17176.843472013785,
+      "latency_us_avg": 174.1231388888889,
+      "instructions_sum": 3030105,
+      "ibus_bytes_sum": 1705504,
+      "dbus_bytes_sum": 1113392,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 2.0003497459001345,
+      "speedup_vs_baseline_sum": 3.384604573423693
+    },
+    "layout_invalid_25_30": {
+      "count": 180,
+      "passed": 180,
+      "failed": 0,
+      "cycles_sum": 169569,
+      "cycles_avg": 942.05,
+      "cycles_geomean": 851.0725690224643,
+      "latency_us_avg": 9.4205,
+      "instructions_sum": 69770,
+      "ibus_bytes_sum": 78368,
+      "dbus_bytes_sum": 44432,
+      "dma_bytes_sum": 480,
+      "speedup_vs_baseline_geomean": 1.4836059849227239,
+      "speedup_vs_baseline_sum": 1.3707163455584452
+    },
+    "protocol_recovery_31_34": {
+      "count": 100,
+      "passed": 100,
+      "failed": 0,
+      "cycles_sum": 1984170,
+      "cycles_avg": 19841.7,
+      "cycles_geomean": 18773.71882372342,
+      "latency_us_avg": 198.417,
+      "instructions_sum": 992175,
+      "ibus_bytes_sum": 500800,
+      "dbus_bytes_sum": 340096,
+      "dma_bytes_sum": 0,
+      "speedup_vs_baseline_geomean": 1.8717930642165392,
+      "speedup_vs_baseline_sum": 2.9108675163922446
+    }
+  },
   "groups": {
     "all": {
       "count": 1000,

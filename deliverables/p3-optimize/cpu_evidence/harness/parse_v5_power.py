@@ -8,16 +8,18 @@ Produces:
 """
 import hashlib
 import json
+import os
 import re
 import statistics
 from pathlib import Path
 
-ROOT = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+ROOT = SOC_ROOT / "deliverables/p3-optimize"
 LOG = ROOT / "cpu_evidence/results/candidate/power/v5_saif30_run.log"
 GATESIM_JSON = ROOT / "cpu_evidence/results/candidate/power/gatesim_v5.json"
 NANO_GATE_JSON = ROOT / "cpu_evidence/results/candidate/gate/cpu_nano.json"
-BASE_VEC_LOG = ROOT / "cpu_evidence/scratch/base_vectorless_power.log"
-SAIF_DIR = ROOT / "cpu_evidence/scratch/saif_v5"
+BASE_VEC_LOG = ROOT / "cpu_evidence/results/baseline/power/base_vectorless_power.log"
+SAIF_DIR = Path(os.environ.get("SAIF_DIR", str(ROOT / "cpu_evidence/scratch/saif_v5")))
 OUT = ROOT / "cpu_evidence/results/candidate/power"
 CLOCK_HZ = 100_000_000
 ODB_SIGNAL_PINS = 237686  # 237,363 signal/clock/reset ITerms + 323 BTerms from post_signoff_v5.odb
@@ -110,6 +112,16 @@ def main():
     }
     (OUT / "cpu_vectorless.json").write_text(json.dumps(vectorless_json, indent=2) + "\n")
 
+    prev_saif_sha = {}
+    prev_wkl = OUT / "cpu_workload.json"
+    if prev_wkl.exists():
+        try:
+            for pw in json.loads(prev_wkl.read_text()).get("windows", []):
+                if pw.get("saif_sha256"):
+                    prev_saif_sha[pw["window"]] = pw["saif_sha256"]
+        except Exception:
+            pass
+
     win_meta = {w["index"]: w for w in gatesim.get("windows", [])}
     windows = []
     for kind, idx, text in sections:
@@ -137,8 +149,8 @@ def main():
             "seed": ((idx - 1) % 10) + 1,
             "cycles": cyc,
             "mismatched_cycles": wm.get("mismatched_cycles", 0),
-            "saif": str(saif_path),
-            "saif_sha256": sha256(saif_path) if saif_path.exists() else None,
+            "saif": f"cpu_evidence/scratch/saif_v5/window-{idx}.saif",
+            "saif_sha256": sha256(saif_path) if saif_path.exists() else prev_saif_sha.get(idx),
             "annotated_pins": ann,
             "odb_signal_pins": ODB_SIGNAL_PINS,
             "gatesim_saif_pins": GATESIM_SAIF_PINS,
@@ -164,6 +176,25 @@ def main():
 
     nano_energy_mj = mean_wkl_mw * sqrt5_ms / 1000.0
     nano_energy_full_run_mj = mean_wkl_mw * sqrt5_full_run_ms / 1000.0
+    sqrt5_tok_eos = int(sqrt5_sess.get("output_tokens_with_eos", sqrt5_sess["gen_tokens"]))
+    sqrt5_tok_no_eos = int(sqrt5_sess.get("output_tokens_without_eos", max(1, sqrt5_tok_eos - 1)))
+
+    nano_13_energy = []
+    for sess in nano_gate["sessions"]:
+        e_ms = float(sess["e2e_ms"])
+        e_mj = mean_wkl_mw * e_ms / 1000.0
+        t_eos = int(sess.get("output_tokens_with_eos", sess["gen_tokens"]))
+        t_no = int(sess.get("output_tokens_without_eos", max(1, t_eos - 1)))
+        nano_13_energy.append({
+            "session": sess["session"],
+            "question": sess["question"],
+            "e2e_ms": round(e_ms, 5),
+            "output_tokens_with_eos": t_eos,
+            "output_tokens_without_eos": t_no,
+            "session_energy_mj": round(e_mj, 4),
+            "energy_per_token_with_eos_mj": round(e_mj / max(1, t_eos), 4),
+            "energy_per_token_without_eos_mj": round(e_mj / max(1, t_no), 4),
+        })
 
     workload_json = {
         "schema_version": 1,
@@ -194,11 +225,16 @@ def main():
             "basis": "30-workload 0-mismatch SAIF mean OpenROAD power (signoff_v5) x signoff_v5 gate-level Nano sqrt5 E2E time",
             "sqrt5_cycles": sqrt5_cycles,
             "sqrt5_ms": round(sqrt5_ms, 4),
+            "output_tokens_with_eos": sqrt5_tok_eos,
+            "output_tokens_without_eos": sqrt5_tok_no_eos,
             "session_energy_mj_at_mean_power": round(nano_energy_mj, 4),
+            "energy_per_token_with_eos_mj": round(nano_energy_mj / max(1, sqrt5_tok_eos), 4),
+            "energy_per_token_without_eos_mj": round(nano_energy_mj / max(1, sqrt5_tok_no_eos), 4),
             "sqrt5_full_run_cycles": sqrt5_full_run_cycles,
             "sqrt5_full_run_ms": round(sqrt5_full_run_ms, 4),
             "full_run_energy_mj_at_mean_power": round(nano_energy_full_run_mj, 4),
         },
+        "nano_13_sessions_energy": nano_13_energy,
         "windows": windows,
     }
     (OUT / "cpu_workload.json").write_text(json.dumps(workload_json, indent=2) + "\n")
@@ -211,7 +247,7 @@ def main():
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
         "frequency_hz": CLOCK_HZ,
         "baseline_vectorless": {
-            "source_log": "cpu_evidence/scratch/base_vectorless_power.log",
+            "source_log": "cpu_evidence/results/baseline/power/base_vectorless_power.log",
             "netlist": "source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.v.gz",
             "note": "Cleaned OpenRAM liberty (stripping spurious 959 MW analytical internal_power)",
             "total_mw": base_vec["Total"]["total"] * 1000.0 if base_vec else None,

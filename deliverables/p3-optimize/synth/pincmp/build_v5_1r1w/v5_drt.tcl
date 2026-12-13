@@ -1,5 +1,5 @@
 # Fresh-process 64-thread Detailed Route (no Liberty/STA overhead)
-set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
+set build_dir [file normalize [file dirname [info script]]]
 set_thread_count 64
 read_db $env(IN_ODB)
 if {![grt::have_routes]} { error "no global routing guides in $env(IN_ODB)" }

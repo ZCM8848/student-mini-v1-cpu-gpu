@@ -1,11 +1,13 @@
 yosys -import
 
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set src  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_designs/sky130hd/cpu_soc_pincmp/src
-set shrd /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/shared/rtl
-set v5   /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
-set orfs /home/soclab/src/orfs-clean-aabf2a/flow
+set repo_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] .. .. .. .. ..]]}]
+set orfs [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat $orfs/platforms/sky130hd
+set p3_dir $repo_root/deliverables/p3-optimize
+set mac  $p3_dir/synth/macros
+set src  $p3_dir/synth/orfs_designs/sky130hd/cpu_soc_pincmp/src
+set shrd $repo_root/source/student-mini-v1-cpu-gpu/sources/shared/rtl
+set v5   [file normalize [file dirname [info script]]]
 
 set kstone $orfs/platforms/common/lcu_kogge_stone.v
 set addmap $orfs/platforms/sky130hd/cells_adders_hd.v
@@ -13,7 +15,7 @@ set latmap $orfs/platforms/sky130hd/cells_latch_hd.v
 set constr $v5/abc.constr
 
 set lib_std  $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-set lib_sram /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
+set lib_sram $repo_root/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib
 
 set slang_args [list -D SYNTHESIS --keep-hierarchy --compat=vcs --ignore-assertions \
     --top cpu_student_mini_physical_top_asic \

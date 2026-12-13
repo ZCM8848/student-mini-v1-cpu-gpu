@@ -6,10 +6,12 @@ historical soc_macro_pincmp.v untouched):
   2. Restore build_soc_cpu_traffic_dma_count/dma_snapshot + csrbank1_dma_bytes0/1 CSRs
      (matching sim.v and source Baseline physical/cpu/top/6_final.v).
 """
+import os
 from pathlib import Path
 
-SRC = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/soc_macro_pincmp.v")
-DST = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/soc_macro_v5.v")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+SRC = SOC_ROOT / "deliverables/p3-optimize/synth/pincmp/soc_macro_pincmp.v"
+DST = SOC_ROOT / "deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/soc_macro_v5.v"
 
 
 def sub1(txt: str, old: str, new: str, tag: str) -> str:

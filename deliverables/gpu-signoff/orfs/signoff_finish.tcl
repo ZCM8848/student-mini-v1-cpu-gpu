@@ -2,8 +2,10 @@
 # filler placement, global_connect, antenna re-check (must be 0), PDN check (VDD/VSS),
 # pre-RCX ODB save, DEF/Verilog/SDC export, OpenRCX SPEF extraction, and clean-SDC STA.
 # Env: SIGNOFF_ODB, SIGNOFF_SDC, OUT_ODB, OUT_DEF, OUT_V, OUT_SDC, OUT_SPEF, OUT_ANT
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
+set repo_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] .. .. ..]]}]
+set orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat $orfs_flow/platforms/sky130hd
+set mac  $repo_root/deliverables/gpu-signoff/openram/staged
 
 set_thread_count 32
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

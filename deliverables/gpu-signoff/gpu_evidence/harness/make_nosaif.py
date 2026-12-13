@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate bit-exact gatesim_nosaif and gatesim_nosaif_readfirst (no SAIF tracking + hoisted buffers + identity-buffer collapse)."""
+import os
 from pathlib import Path
 import subprocess
 
-SRC = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/tools/gatesim/gatesim.cpp")
-OUT_H = Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/harness")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+SRC = SOC / "source/student-mini-v1-cpu-gpu/sources/tools/gatesim/gatesim.cpp"
+OUT_H = Path(__file__).resolve().parent
 
 
 def generate(readfirst: bool) -> str:

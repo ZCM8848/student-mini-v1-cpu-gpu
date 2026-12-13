@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import struct
 from pathlib import Path
 
-SRC = Path("/home/casey/nano-run/image-sqrt3")
+SRC = Path(os.environ.get("IMAGE_SQRT3_DIR", "/home/casey/nano-run/image-sqrt3"))
 DST = Path(__file__).resolve().parent / "image-sqrt5"
 QUESTION = "根号五等于几"
 PROMPT = [1, 2, 5, 5, 5, 92, 16, 27, 3]

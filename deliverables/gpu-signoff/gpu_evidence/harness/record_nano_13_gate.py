@@ -16,14 +16,14 @@ import json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-SOC = Path("/mnt/hotmodels/SOC")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
 SRC_ROOT = SOC / "source/student-mini-v1-cpu-gpu/sources"
 sys.path.insert(0, str(SRC_ROOT))
 from scripts.student_mini_gate_power import reset_release_cycle, trace_layout, write_qualifiers, gpu_rule  # noqa: E402
 SESSIONS_JSON = SOC / "source/student-mini-v1-cpu-gpu/data/nano/sessions.json"
 SELECTED_ROOT = SRC_ROOT / "build/student-mini/selected-native-image"
-TOOLDIR = Path("/home/soclab/tools/vortex-prefix")
-OCL_VENDORS = Path("/home/casey/nano-run/opencl/vendors")
+TOOLDIR = Path(os.environ.get("VORTEX_TOOLDIR", "/home/soclab/tools/vortex-prefix"))
+OCL_VENDORS = Path(os.environ.get("OCL_ICD_VENDORS", "/home/casey/nano-run/opencl/vendors"))
 
 DELIV = SOC / "deliverables/gpu-signoff"
 EVID = DELIV / "gpu_evidence"

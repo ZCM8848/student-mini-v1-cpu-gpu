@@ -8,6 +8,60 @@
     "probe_dma_bytes": 64
   },
   "clock_hz": 100000000,
+  "categories": {
+    "basic_01_12": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 15407917,
+      "cycles_avg": 42799.76944444444,
+      "cycles_geomean": 17941.96733256665,
+      "latency_us_avg": 427.99769444444445,
+      "instructions_sum": 6194788,
+      "ibus_bytes_sum": 8015008,
+      "dbus_bytes_sum": 1351526,
+      "dma_bytes_sum": 0
+    },
+    "numeric_13_24": {
+      "count": 360,
+      "passed": 360,
+      "failed": 0,
+      "cycles_sum": 18725013,
+      "cycles_avg": 52013.925,
+      "cycles_geomean": 31194.373933492916,
+      "latency_us_avg": 520.1392500000001,
+      "instructions_sum": 7458997,
+      "ibus_bytes_sum": 9860640,
+      "dbus_bytes_sum": 1618416,
+      "dma_bytes_sum": 0
+    },
+    "layout_invalid_25_30": {
+      "count": 180,
+      "passed": 180,
+      "failed": 0,
+      "cycles_sum": 207565,
+      "cycles_avg": 1153.138888888889,
+      "cycles_geomean": 1129.9610221254613,
+      "latency_us_avg": 11.53138888888889,
+      "instructions_sum": 92560,
+      "ibus_bytes_sum": 93472,
+      "dbus_bytes_sum": 50096,
+      "dma_bytes_sum": 480
+    },
+    "protocol_recovery_31_34": {
+      "count": 100,
+      "passed": 100,
+      "failed": 0,
+      "cycles_sum": 5122291,
+      "cycles_avg": 51222.91,
+      "cycles_geomean": 32041.178357271143,
+      "latency_us_avg": 512.2291,
+      "instructions_sum": 2097017,
+      "ibus_bytes_sum": 2584480,
+      "dbus_bytes_sum": 472968,
+      "dma_bytes_sum": 0
+    }
+  },
   "groups": {
     "all": {
       "count": 1000,

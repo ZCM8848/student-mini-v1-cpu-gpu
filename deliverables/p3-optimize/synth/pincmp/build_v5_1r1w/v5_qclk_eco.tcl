@@ -1,9 +1,12 @@
 # Signoff v5 1R1W Stage 2: Early clock-tap ECO for data_mem_quad0..3/clk1
-set plat      /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac       /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set sram_dir  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
-set build_dir /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w
-set rccal_tcl /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
+set repo_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] .. .. .. .. ..]]}]
+set orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat      $orfs_flow/platforms/sky130hd
+set p3_dir    $repo_root/deliverables/p3-optimize
+set mac       $p3_dir/synth/macros
+set sram_dir  $repo_root/deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4
+set build_dir [file normalize [file dirname [info script]]]
+set rccal_tcl $repo_root/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
 
 set_thread_count 64
 

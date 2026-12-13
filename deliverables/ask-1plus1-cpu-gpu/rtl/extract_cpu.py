@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path("/mnt/hotmodels/SOC/deliverables/ask-1plus1-cpu-gpu")
+ROOT = HERE.parent
+NANO_RUN_SOURCES = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+VERILATOR_BIN = os.environ.get("COURSE_VERILATOR_BIN", shutil.which("verilator") or "/home/soclab/tools/verilator-5.040/bin/verilator")
 IMAGE = ROOT / "rtl/image-sqrt5"
 EVIDENCE = ROOT / "rtl/evidence"
 WORK = ROOT / "rtl/work-cpu"
@@ -90,7 +93,7 @@ def main() -> None:
     RTL_SRC.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(sim_v, RTL_SRC / "sim.v")
     shutil.copyfile(
-        Path("/home/casey/nano-run/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v"),
+        NANO_RUN_SOURCES / "build/vexriscv-profiles/VexRiscv_Full_4k.v",
         RTL_SRC / "VexRiscv_Full_4k.v",
     )
     shutil.copyfile(run / "soc/gateware/build_sim.sh", RTL_SRC / "build_sim.sh")
@@ -107,7 +110,7 @@ def main() -> None:
     vexriscv = RTL_SRC / "VexRiscv_Full_4k.v"
     try:
         verilator = subprocess.check_output(
-            ["/home/soclab/tools/verilator-5.040/bin/verilator", "--version"],
+            [VERILATOR_BIN, "--version"],
             text=True,
             stderr=subprocess.STDOUT,
         ).strip()

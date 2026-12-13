@@ -82,7 +82,9 @@
         "pdn_pass": true,
         "false_path_eq_0": true,
         "gatesim_saif_0_mismatch": true,
-        "saif_annotation_gt_90pct": true
+        "saif_annotation_gt_90pct": true,
+        "protocol_mini_31_32_33_rtl_pass": true,
+        "protocol_mini_31_32_33_gate_pass": true
       }
     }
   ]

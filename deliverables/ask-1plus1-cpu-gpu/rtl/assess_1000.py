@@ -10,19 +10,20 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = Path("/home/casey/nano-run/sources")
-VECTORS = Path(
-    "/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
-)
-BASELINE = Path(
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", HERE.parents[2])).resolve()
+SOURCE = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
+BASELINE = Path(os.environ.get(
+    "BASELINE_INPUTS_BIN",
     "/home/casey/nano-run/baseline-inputs/"
-    "bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin"
-)
+    "bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+))
 CPU_WORK = HERE / "work-cpu-1000"
 GPU_LOG = HERE / "gpu-1000/console.log"
 EVIDENCE = HERE / "evidence"
@@ -154,7 +155,7 @@ def main() -> None:
         "vectors": str(VECTORS),
         "vectors_sha256": sha(VECTORS),
         "target": "Vortex RTLSIM (Verilator), 1 core / 2 warps / 4 threads",
-        "input_image": "/home/casey/nano-run/baseline-inputs/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin",
+        "input_image": str(BASELINE),
         "input_sha256": sha(BASELINE),
     }
     perf = re.search(r"^PERF: instrs=(\d+), cycles=(\d+), IPC=([0-9.]+)$", gpu_text, re.M)

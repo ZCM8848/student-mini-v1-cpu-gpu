@@ -17,8 +17,9 @@ and are NOT modified.
 | file | content |
 |---|---|
 | `cpu_nano.json` | 13 NanoChat sessions × candidate gate-level: cycles, TTFT/TPOT/ITL, op_cycles, tokens, bit-identical check, speedup vs baseline gate |
-| `cpu.json` | 1000-case operator regression × candidate gate-level (PASS **1000/1000**, unified name matching other quadrants) |
+| `cpu.json` | 1000-case operator regression × candidate gate-level (PASS **1000/1000**, unified name matching other quadrants, includes 4-category breakdown) |
 | `cpu_ops.json` | 1000-case operator regression × candidate gate-level (identical copy of `cpu.json`) |
+| `cpu_protocol.json` | 90-case MINI-31/32/33 hardware protocol qualification on `signoff_v5_1r1w` gate netlist (PASS **90/90**, `0` stability violations, `0` pre-reset completions) |
 | `cand_gate_nano_all.jsonl` | raw 13-session gate transcript (per-session cycles/tokens/step_cycles/op_cycles/hidden) |
 | `cand_gate_ops_all.jsonl` | raw 1000-case operator gate transcript |
 | `cand_gate_sqrt5_walls.log` | 5× sqrt5 gate-level wall-clock runs |
@@ -35,18 +36,19 @@ and are NOT modified.
   median `390.04 s` (hardware cycles identical across runs: 10,143,186).
 - **Speedup vs baseline gate**: E2E total-cycle speedup **1.2319×** (`108,017,891 -> 87,682,353`); E2E geomean **1.2398×**; MoE-FFN **7.4195×** (`19,325,431 -> 2,604,677` cycles).
 - **1000-case operator gate regression**: `1000/1000 PASS` (`13,944,257` cycles total vs baseline `44,655,332`, `1.8515×` geomean / `3.2024×` sum; `p3_ok` `6.9737×` geomean), regression gate (threshold 1.05, matching 8-shard boundaries) `passed = true` (`reg_gt_5pct_count = 0`, worst `1.0095×` on `ord=448 P2-MINI-12`).
+- **90-case MINI-31/32/33 gate protocol qualification**: `90/90 PASS` (`MINI-31` `30/30` `stalled=8,234`; `MINI-32` `30/30` `stalled=141,440`; `MINI-33` `30/30` `completions_before_reset=0`), `0` stability violations.
 
 ## Reproduce
 
 ```bash
 cd deliverables/p3-optimize/cpu_evidence/harness
-python3 analyze_soc_grid.py \
-  --ops  ../scratch/cand_gate_ops_all.jsonl \
-  --nano ../scratch/cand_gate_nano_all.jsonl \
-  --wall ../scratch/cand_gate_sqrt5_walls.log \
-  --base-ops  ../scratch/base_gate_ops_all.jsonl \
-  --base-nano ../scratch/base_gate_nano_all.jsonl \
-  --out-ops  ../results/candidate/gate/cpu_ops.json \
+python3 -B analyze_soc_grid.py \
+  --ops  ../results/candidate/gate/cand_gate_ops_all.jsonl \
+  --nano ../results/candidate/gate/cand_gate_nano_all.jsonl \
+  --wall ../results/candidate/gate/cand_gate_sqrt5_walls.log \
+  --base-ops  ../results/baseline/gate/base_gate_ops_all.jsonl \
+  --base-nano ../results/baseline/gate/base_gate_nano_all.jsonl \
+  --out-ops  ../results/candidate/gate/cpu.json \
   --out-nano ../results/candidate/gate/cpu_nano.json
 ```
 

@@ -12,7 +12,8 @@
     "release-package": true,
     "candidate-gate-nano": true,
     "fullchip-power-saif": true,
-    "signoff-v5": true
+    "signoff-v5": true,
+    "protocol-mini-31-32-33": true
   },
   "baselines": [
     {
@@ -189,11 +190,30 @@
     },
     "note": "v5 is timing-clean (post-route OpenRCX STA setup +0.312 / hold +0.322). The ZWL STA pre-placement check had unbuffered fanout -6.138 ns (while dot4->MISO passed at +2.403 ns); Stage 2 v5_qclk_eco.tcl (data_mem_quad clk1 tap) + OpenRCX resolved all paths cleanly."
   },
+  "protocol_qualification": {
+    "complete": true,
+    "variant": "signoff_v5_1r1w",
+    "interface": "CPU die UART result stream (serial_source valid/ready) and asic_reset_i; DFI has no handshake",
+    "rtl_passed": 90,
+    "rtl_total": 90,
+    "gate_passed": 90,
+    "gate_total": 90,
+    "total_stalled_cycles": 149674,
+    "total_stability_violations": 0,
+    "total_completions_before_reset": 0,
+    "evidence": {
+      "rtl": "cpu_evidence/results/candidate/rtl/cpu_protocol.json",
+      "gate": "cpu_evidence/results/candidate/gate/cpu_protocol.json",
+      "testbench": "cpu_evidence/harness/tb_full_soc_protocol.cpp",
+      "runner": "cpu_evidence/harness/run_cpu_protocol_v5.py"
+    }
+  },
   "disclosures": [
     "full-cpu-soc-physical-v5: the full-chip CPU SoC (pincmp signoff_v5_1r1w, cpu_soc_pincmp_v5, 67,302 logic+macro instances, 37 hard macros) is physically implemented and signed off (setup +0.312 / hold +0.322 ns, DRC 0, antenna 0); see signoff_v5 section.",
     "full-cpu-soc-power-v5: full-chip baseline vectorless (163.00 mW), candidate vectorless (189.00 mW), and 0-mismatch 30-window gate-level SAIF (mean 195.93 mW, coverage 98.34%, 541,444 checked / 0 mismatched cycles) power on signoff_v5; the earlier dot4-only default-activity estimate (0.575 mW) is retained as power_dot4_increment for traceability.",
     "candidate-gate-nano-v5: 13 Nano sessions + 5x sqrt5 gate-level timing on the signoff_v5 netlist (100.54 ms, bit-identical, E2E geomean 1.2398x / total 1.2319x), filling the previously-missing 4th quadrant; baseline 3 quadrants unchanged.",
-    "historical-dot4-only-release: the original 2026-11-20 release covered only the dot4 increment physically; full-chip physical + power + candidate-gate + unified rubric summaries were updated 2026-12-13."
+    "protocol-mini-31-32-33-v5: 90/90 RTL + 90/90 Gate MINI-31/32/33 protocol qualification (seeded UART backpressure, 17-cycle per-byte hold, mid-record asic_reset_i recovery) verified on signoff_v5_1r1w with 0 stability violations and 0 pre-reset completions.",
+    "historical-dot4-only-release: the original 2026-11-20 release covered only the dot4 increment physically; full-chip physical + power + candidate-gate + protocol + unified rubric summaries were completed 2026-12-13."
   ],
-  "baseline_reference": "source/student-mini-v1-cpu-gpu (CPU SoC hardware unchanged; gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS in baseline)"
+  "baseline_reference": "source/student-mini-v1-cpu-gpu (baseline gates cpu-records/cpu-physical/cpu-power/cpu-nano PASS; candidate modifies VexRiscv m2sPipe + dot16 + 1R1W SRAM + DMA bridge and is re-verified in signoff_v5_1r1w)"
 }

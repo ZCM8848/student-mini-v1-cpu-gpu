@@ -1,8 +1,10 @@
 # Read-only OpenRCX parasitic extraction + CLEAN ZERO-FALSE-PATH post-route sign-off STA
 # for flat full-chip GPU vortex_physical_top.
 # Env: SIGNOFF_ODB, SIGNOFF_SPEF, SIGNOFF_SDC (clean constraint.sdc)
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
+set repo_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] .. .. ..]]}]
+set orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat $orfs_flow/platforms/sky130hd
+set mac  $repo_root/deliverables/gpu-signoff/openram/staged
 
 set_thread_count 32
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

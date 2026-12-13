@@ -20,7 +20,8 @@ import sys
 import threading
 import time
 
-ROOT = Path("/home/casey/nano-run/sources")
+ROOT = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+VERILATOR_DIR = Path(os.environ.get("COURSE_VERILATOR_DIR", "/home/soclab/tools/verilator-5.040/bin"))
 OUT = Path(__file__).resolve().parent / "work-cpu-1000"
 sys.path.insert(0, str(ROOT))
 from scripts.student_mini import sha
@@ -98,7 +99,7 @@ def main():
     upstream = Path(litex.__file__).resolve().parent/'soc/software'
     paths += [upstream/'common.mak']
     paths += [p for p in (upstream/'bios').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-    paths += [Path('/home/soclab/tools/verilator-5.040/bin')/name for name in ('verilator','verilator_bin')]
+    paths += [VERILATOR_DIR/name for name in ('verilator','verilator_bin')]
     bindings = {str(p): sha(p) for p in paths if p.is_file()}
     identity = hashlib.sha256(json.dumps(bindings, sort_keys=True).encode()).hexdigest()
     work = OUT / identity
@@ -120,7 +121,7 @@ def main():
         (work/'heartbeat.json').write_text(json.dumps(dict(stage=stage,
             updated_at=datetime.now(timezone.utc).isoformat(), elapsed_seconds=time.monotonic()-started))+'\n')
     env = dict(os.environ, COURSE_ROOT=str(ROOT), COURSE_NATIVE_IMAGE_DIR=str(image_dir),
-        COURSE_VERILATOR_BIN='/home/soclab/tools/verilator-5.040/bin/verilator',
+        COURSE_VERILATOR_BIN=os.environ.get('COURSE_VERILATOR_BIN', str(VERILATOR_DIR / 'verilator')),
         MAKEFLAGS='-j2', PYTHONUNBUFFERED='1', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='')
     env = python_build_environment(env, sys.executable)
     env.pop('COURSE_STUDENT_MINI', None)

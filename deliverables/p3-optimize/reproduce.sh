@@ -1,57 +1,74 @@
 #!/usr/bin/env bash
-# Reproduce the P3 optimization measurement end-to-end.
-# Uses only workspace files + the documented work-package tools (absolute paths).
+# Reproduce and verify the CPU P3 optimization & signoff_v5_1r1w deliverable package.
+# Works on a clean clone without scratch/ intermediates.
+# Usage:
+#   bash reproduce.sh                 # default: --verify-only
+#   bash reproduce.sh --verify-only   # verify all SHA-256 manifests + regenerate summaries from tracked JSONL
+#   bash reproduce.sh --protocol      # also rebuild & run 90+90 MINI-31/32/33 RTL+Gate protocol tests
 set -euo pipefail
-cd "$(dirname "$0")"
 
-VRL=/home/soclab/tools/verilator-5.040/bin/verilator
-OR=/home/soclab/.local/bin/openroad
-PY=python3
+P3_DIR="$(cd "$(dirname "$0")" && pwd)"
+export SOC_ROOT="${SOC_ROOT:-$(cd "$P3_DIR/../.." && pwd)}"
+PY="${PYTHON_BIN:-python3}"
+H="$P3_DIR/cpu_evidence/harness"
+R="$P3_DIR/cpu_evidence/results"
 
-echo "==> 1. regenerate real P3 I/O vectors + weights (read-only on source/)"
-$PY tools/extract_vectors.py
-$PY tools/extract_weights.py
+MODE="${1:---verify-only}"
 
-echo "==> 2. build & measure isolated P3 (baseline / algo / circuit) on VexRiscv RTL"
-cd rtl
-for v in baseline algo circuit; do
-  rm -rf build/vobj-$v build/Vp3-$v build/firmware-$v.*
-  make run P3_IMPL=$v 2>&1 | grep "^SUMMARY" | sed "s/^/[$v] /"
-done
+echo "==> 1. Verify read-only source/ baseline package"
+"$PY" -B "$SOC_ROOT/source/student-mini-v1-cpu-gpu/verify_release.py"
 
-echo "==> 3. build & measure full sqrt5 generation (baseline / algo / circuit)"
-# one sim binary serves all (same RTL; tb models dot4 for all)
-test -f build/Vp3-baseline || make sim P3_IMPL=baseline
-for v in baseline algo circuit; do
-  rm -f build/full-$v.* build/full_*-$v.o build/start-$v.o
-  make full-firmware P3_IMPL=$v 2>&1 | grep "full firmware"
-  echo -n "[$v] "
-  build/Vp3-baseline build/full-$v.bin 2>&1 | grep "^SUMMARY"
-done
-cd ..
+echo "==> 2. Verify signoff_v5_1r1w physical & CPU evidence SHA-256 manifests"
+(cd "$P3_DIR/synth/pincmp/build_v5_1r1w" && sha256sum -c SIGNOFF_MANIFEST.sha256)
+(cd "$P3_DIR/cpu_evidence" && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
+"$PY" -B "$P3_DIR/verify_release.py"
 
-echo "==> 4. synthesise p3_dot4 (gate-level) and verify 100 MHz timing"
-cd synth
-yosys -s synth_dot4.ys >/dev/null 2>&1 || yosys -s synth_dot4.ys
-$OR -exit sta.tcl 2>&1 | grep -E "slack|wns|tns" | head
-cd ..
+if [[ "$MODE" == "--protocol" ]]; then
+  echo "==> 3. Run full MINI-31/32/33 protocol qualification (90 RTL + 90 Gate)"
+  "$PY" -B "$H/run_cpu_protocol_v5.py" --mode both
+elif [[ "$MODE" != "--verify-only" ]]; then
+  echo "Unknown option: $MODE (expected --verify-only or --protocol)" >&2
+  exit 2
+fi
 
-echo "==> 5. complete physical design (front-end ORFS synth + back-end OpenROAD + GDS)"
-YE=/home/soclab/tools/oss-cad-suite/bin/yosys
-FLOW=/home/soclab/src/orfs-clean-aabf2a/flow
-WH=$PWD/synth/orfs/work
-rm -rf $WH; mkdir -p $WH
-# front-end: ORFS synth (yosys 0.69) -> 1_synth.odb (with tie cells / special nets)
-make -C $FLOW synth DESIGN_CONFIG=$PWD/synth/orfs/config.mk WORK_HOME=$WH \
-    YOSYS_EXE=$YE OPENROAD_EXE=$OR -j1 2>&1 | tail -3
-# back-end: floorplan -> PDN -> place -> CTS -> route -> filler -> RCX -> STA -> DEF
-$OR -exit $PWD/synth/orfs/backend.tcl 2>&1 | tee $WH/backend.log | grep -E "DRT-0199|wns|tns|Design area|BACKEND_DONE" | tail -6
-# GDS via klayout def2stream (from 6_final.def produced by backend.tcl)
-klayout -zz -rd design_name=p3_dot4 -rd in_def=$WH/6_final.def \
-    -rd in_files="$FLOW/platforms/sky130hd/gds/sky130_fd_sc_hd.gds" \
-    -rd config_file= -rd seal_file= -rd out_file=$WH/6_final.gds \
-    -rd tech_file=$FLOW/platforms/sky130hd/sky130hd.lyt -rd layer_map= \
-    -rm $FLOW/util/def2stream.py 2>&1 | tail -3
-ls -la $WH/6_final.{def,sdc,spef,v,gds} $WH/completion.json
+echo "==> 4. Regenerate 4-quadrant CPU summaries from tracked raw JSONL evidence"
+"$PY" -B "$H/analyze_soc_grid.py" \
+  --ops "$R/baseline/rtl/base_rtl_ops_all.jsonl" \
+  --nano "$R/baseline/rtl/base_rtl_nano_all.jsonl" \
+  --wall "$R/baseline/rtl/base_rtl_sqrt5_walls.log" \
+  --out-ops "$R/baseline/rtl/cpu.json" \
+  --out-nano "$R/baseline/rtl/cpu_nano.json"
 
-echo "==> done. See evidence/SUMMARY.md and evidence/phys/physical-design.md"
+"$PY" -B "$H/analyze_soc_grid.py" \
+  --ops "$R/candidate/rtl/cand_rtl_ops_all.jsonl" \
+  --nano "$R/candidate/rtl/cand_rtl_nano_all.jsonl" \
+  --wall "$R/candidate/rtl/cand_rtl_sqrt5_walls.log" \
+  --base-ops "$R/baseline/rtl/base_rtl_ops_all.jsonl" \
+  --base-nano "$R/baseline/rtl/base_rtl_nano_all.jsonl" \
+  --out-ops "$R/candidate/rtl/cpu.json" \
+  --out-nano "$R/candidate/rtl/cpu_nano.json"
+
+"$PY" -B "$H/analyze_soc_grid.py" \
+  --ops "$R/baseline/gate/base_gate_ops_all.jsonl" \
+  --nano "$R/baseline/gate/base_gate_nano_all.jsonl" \
+  --wall "$R/baseline/gate/base_gate_sqrt5_walls.log" \
+  --out-ops "$R/baseline/gate/cpu.json" \
+  --out-nano "$R/baseline/gate/cpu_nano.json"
+
+"$PY" -B "$H/analyze_soc_grid.py" \
+  --ops "$R/candidate/gate/cand_gate_ops_all.jsonl" \
+  --nano "$R/candidate/gate/cand_gate_nano_all.jsonl" \
+  --wall "$R/candidate/gate/cand_gate_sqrt5_walls.log" \
+  --base-ops "$R/baseline/gate/base_gate_ops_all.jsonl" \
+  --base-nano "$R/baseline/gate/base_gate_nano_all.jsonl" \
+  --out-ops "$R/candidate/gate/cpu.json" \
+  --out-nano "$R/candidate/gate/cpu_nano.json"
+cp -f "$R/candidate/gate/cpu.json" "$R/candidate/gate/cpu_ops.json"
+
+echo "==> 5. Reparse vectorless & 30-SAIF power logs (clean-clone safe)"
+"$PY" -B "$H/parse_v5_power.py"
+
+echo "==> 6. Rebuild consolidated rubric/toolchain/candidates/summary JSONs"
+"$PY" -B "$H/build_cpu_summary.py"
+
+echo "==> Done. See cpu_evidence/CPU_FINAL_REPORT.md and cpu_evidence/results/summary.json"

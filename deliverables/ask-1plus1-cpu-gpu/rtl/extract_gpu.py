@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path("/mnt/hotmodels/SOC/deliverables/ask-1plus1-cpu-gpu")
+ROOT = HERE.parent
+RTLSIM_BUILD = Path(os.environ.get(
+    "GPU_RTLSIM_BUILD",
+    "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7",
+))
 IMAGE = ROOT / "rtl/image-sqrt5"
 GPU = ROOT / "rtl/gpu-rtlsim"
 EVIDENCE = ROOT / "rtl/evidence"
@@ -85,9 +90,9 @@ def main() -> None:
             "native_nano": str(GPU / "native_nano"),
             "native_nano_sha256": sha(GPU / "native_nano"),
             "native_nano_cu_sha256": sha(GPU / "native_nano.cu"),
-            "rtlsim_build": "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7",
-            "librtlsim_sha256": sha(Path("/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime/librtlsim.so")),
-            "libvortex_rtlsim_sha256": sha(Path("/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime/libvortex-rtlsim.so")),
+            "rtlsim_build": str(RTLSIM_BUILD),
+            "librtlsim_sha256": sha(RTLSIM_BUILD / "vortex-build/sw/runtime/librtlsim.so"),
+            "libvortex_rtlsim_sha256": sha(RTLSIM_BUILD / "vortex-build/sw/runtime/libvortex-rtlsim.so"),
             "driver": "VORTEX_DRIVER=rtlsim",
             "config": {"cores": 1, "warps": 2, "threads": 4, "l2": False},
         },

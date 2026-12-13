@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Verify closed-loop Full-SoC 1000-test JSONL output against source/data/golden/vectors.jsonl."""
 import json
+import os
 import sys
 from pathlib import Path
 
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 STATUS_MAP = {
     0: "OK",
     1: "BAD_DESCRIPTOR",

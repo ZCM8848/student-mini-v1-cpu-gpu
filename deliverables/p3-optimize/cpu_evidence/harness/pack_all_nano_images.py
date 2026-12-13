@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Pack shared base Nano DRAM image + 13 session prompt table for Full-SoC DRAM preload."""
 import json
+import os
 import struct
 from pathlib import Path
 
-SELECTED_DIR = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/build/student-mini/selected-native-image")
-SESSIONS_JSON = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/nano/sessions.json")
-OUT_BIN = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/scratch/nano_dram.bin")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+SELECTED_DIR = SOC_ROOT / "source/student-mini-v1-cpu-gpu/sources/build/student-mini/selected-native-image"
+SESSIONS_JSON = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/nano/sessions.json"
+OUT_BIN = SOC_ROOT / "deliverables/p3-optimize/cpu_evidence/scratch/nano_dram.bin"
 
 
 def main():

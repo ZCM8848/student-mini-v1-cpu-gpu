@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import time
 
-SOC = Path("/mnt/hotmodels/SOC")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
+VORTEX_SRC = Path(os.environ.get("VORTEX_SRC", "/home/soclab/src/vortex"))
+ORFS_FLOW = Path(os.environ.get("ORFS_FLOW", "/home/soclab/src/orfs-clean-aabf2a/flow"))
+TOOLDIR = Path(os.environ.get("VORTEX_TOOLDIR", "/home/soclab/tools/vortex-prefix"))
 SRC_PKG = SOC / "source/student-mini-v1-cpu-gpu"
 DELIV = SOC / "deliverables/gpu-signoff"
 EVID = DELIV / "gpu_evidence"
@@ -208,19 +213,26 @@ def main() -> int:
 
     # 5. Toolchain versions & frozen source SHA-256 bindings (toolchain.json)
     ptq_path = SRC_PKG / "sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz"
+    def resolve_tool(env_key: str, preferred: str, cmd_name: str) -> str:
+        if env_key in os.environ and os.environ[env_key]:
+            return os.environ[env_key]
+        if Path(preferred).exists():
+            return preferred
+        return shutil.which(cmd_name) or preferred
+
     tc_doc = {
         "schema_version": 1,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "measured_versions": {
-            "verilator": run_out(["/home/soclab/tools/vortex-prefix/verilator/bin/verilator", "--version"]),
-            "yosys": run_out(["/home/soclab/.local/yosys/bin/yosys", "-V"]),
-            "iverilog": run_out(["/home/soclab/tools/oss-cad-suite/bin/iverilog", "-V"]).splitlines()[0],
-            "openroad": run_out(["/home/soclab/.local/bin/openroad", "-version"]),
-            "opensta": run_out(["/home/soclab/.local/OpenROAD/bin/sta", "-version"]),
-            "orfs_commit": run_out(["git", "-c", "safe.directory=*", "-C", "/home/soclab/src/orfs-clean-aabf2a", "log", "-1", "--format=%H %ci"]),
-            "vortex_commit": run_out(["git", "-c", "safe.directory=*", "-C", "/home/soclab/src/vortex", "log", "-1", "--format=%H %ci"]),
-            "llvm_vortex": run_out(["/home/soclab/tools/vortex-prefix/llvm-vortex/bin/clang", "--version"]).splitlines()[0],
-            "riscv32_gcc": run_out(["/home/soclab/tools/vortex-prefix/riscv32-gnu-toolchain/bin/riscv32-unknown-elf-gcc", "--version"]).splitlines()[0],
+            "verilator": run_out([os.environ.get("VORTEX_VERILATOR_BIN", str(TOOLDIR / "verilator/bin/verilator")), "--version"]),
+            "yosys": run_out([resolve_tool("YOSYS_BIN", "/home/soclab/.local/yosys/bin/yosys", "yosys"), "-V"]),
+            "iverilog": run_out([resolve_tool("IVERILOG_BIN", "/home/soclab/tools/oss-cad-suite/bin/iverilog", "iverilog"), "-V"]).splitlines()[0],
+            "openroad": run_out([resolve_tool("OPENROAD_BIN", "/home/soclab/.local/bin/openroad", "openroad"), "-version"]),
+            "opensta": run_out([resolve_tool("OPENSTA_BIN", "/home/soclab/.local/OpenROAD/bin/sta", "sta"), "-version"]),
+            "orfs_commit": run_out(["git", "-c", "safe.directory=*", "-C", str(ORFS_FLOW.parent), "log", "-1", "--format=%H %ci"]),
+            "vortex_commit": run_out(["git", "-c", "safe.directory=*", "-C", str(VORTEX_SRC), "log", "-1", "--format=%H %ci"]),
+            "llvm_vortex": run_out([str(TOOLDIR / "llvm-vortex/bin/clang"), "--version"]).splitlines()[0],
+            "riscv32_gcc": run_out([str(TOOLDIR / "riscv32-gnu-toolchain/bin/riscv32-unknown-elf-gcc"), "--version"]).splitlines()[0],
             "python_system": run_out(["/usr/bin/python3", "--version"]),
             "python_conda": run_out(["python3", "--version"]),
             "os_pretty_name": run_out(["bash", "-c", ". /etc/os-release && echo \"$PRETTY_NAME\""]),
@@ -321,20 +333,20 @@ def main() -> int:
 
 | 评分维度（非优化） | 完成度 | 关键测量读数（主口径：100 MHz 硬件周期） | 原始证据文件 |
 |---|---|---|---|
-| **A.6.1 SPEC 合规与版本绑定** | ✅ 100% | INT8/INT32/Q5.11/Q1.15/FP32/BF16-RNE 逐位一致；全工具实测版本与 `SPEC.json`/`vectors.jsonl`/`sessions.json`/`ptq.npz` SHA-256 已绑定 | [`results/toolchain.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/toolchain.json) |
-| **A.6.2 算子正确性（RTL 1,000 题）** | ✅ 1000/1000 | 总计 **{rtl_gpu['groups']['all']['cycles_sum']:,}** 周期（`{rtl_gpu['groups']['all']['instructions_sum']:,}` 指令）；与冻结 `gpu.jsonl` 输出状态与数值 **1000/1000** 逐位一致（因独立从零编译未复用 `source/` 预构建产物，周期 `1.751 亿` vs 冻结 `1.794 亿`） | [`results/baseline/rtl/gpu.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/rtl/gpu.json) |
-| **A.6.2 算子正确性（布线后门级网表回放）** | ✅ 1000/1000 | 在终版签核扁平门级网表 [`gpu_vortex_pincmp_final.v`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v) 上逐周期比对 **{gate_gpu['total_checked_cycles']:,}** 周期（含各题复位至内核结束全周期；内核 MPM 周期 `{gate_gpu['total_rtl_cycles']:,}`）：**{gate_gpu['total_mismatched_cycles']} 不一致**，**{gate_gpu['total_races']} 竞争**（write-first 下 `{gate_gpu['total_macro_read_write_conflicts']:,}` 次同址读写冲突，0 次传出端口） | [`results/baseline/gate/gpu.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/gate/gpu.json) |
-| **A.6.3 & A.6.7 Nano 13 轮对话与 √5** | ✅ 13/13 | 12 冻结题 100% token/hidden/logits 比特一致；`根号5等于几？` 输出 `[67,69,84,97,90,56,71,51,82,8,4]`（`"我无法获知实时天气。"`），TTFT `{sq_rtl['ttft_ms']:.2f} ms`、TPOT `{sq_rtl['tpot_ms']:.2f} ms`、E2E `{sq_rtl['e2e_ms']:.2f} ms` | [`results/baseline/rtl/gpu_nano.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/rtl/gpu_nano.json) |
-| **Sec 06 第 2 页 √5 门级回放与冲突排查** | ✅ PASS | Write-first 运行记下 `{run_a['mismatched_cycles']}` 个不一致周期（总冲突 `{run_a['macro_read_write_conflicts']}` 次）；切换为匹配 RTL 模型的 Read-first 后在 **{run_b['checked_cycles']:,}** 周期上 **0 不一致、0 竞争** | [`results/baseline/gate/gpu_nano_sqrt5.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/gate/gpu_nano_sqrt5.json) |
-| **A.6.5 瓶颈剖析（SimX + 1000 题周期分布）** | ✅ PASS | P1/P2 中 `__udivdi3` 占 `55.6%–64.5%`；P3 占 1000 题总周期 **{prof.get('rtl_1000_cycle_share', {}).get('p3', {}).get('share_pct', 'N/A')}%**，核内由被内联的 64 位舍入/除法热循环主导 | [`results/baseline/profiling/gpu_profiling.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/profiling/gpu_profiling.json) |
-| **Sec 12 矢量无关与 30 负载 SAIF 签核功耗/能耗** | ✅ PASS | 矢量无关 `{vec_pow['total_mw']:.2f} mW`；30 负载门级 SAIF 覆盖率最低 **{wkl_pow['min_annotation_percent']:.2f}%**，平均功耗 **{mean_wkl_mw:.2f} mW**（范围 `{min_wkl_mw:.2f}–{max_wkl_mw:.2f} mW`），Nano √5 单轮能耗 `{nano_energy['session_energy_mj_at_mean_power']:.2f} mJ` | [`results/baseline/power/gpu_workload.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/power/gpu_workload.json) |
-| **物理签核汇总与不可变索引** | ✅ PASS | 100 MHz Setup `+{phys_doc['sta_openroad_post_fill_rcx']['setup_wns_ns']} ns` / Hold `+{phys_doc['sta_openroad_post_fill_rcx']['hold_wns_ns']} ns`，DRC 0，ANT 0，SPEF 0 警告 | [`results/baseline/physical/gpu.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/physical/gpu.json) |
+| **A.6.1 SPEC 合规与版本绑定** | ✅ 100% | INT8/INT32/Q5.11/Q1.15/FP32/BF16-RNE 逐位一致；全工具实测版本与 `SPEC.json`/`vectors.jsonl`/`sessions.json`/`ptq.npz` SHA-256 已绑定 | [`results/toolchain.json`](results/toolchain.json) |
+| **A.6.2 算子正确性（RTL 1,000 题）** | ✅ 1000/1000 | 总计 **{rtl_gpu['groups']['all']['cycles_sum']:,}** 周期（`{rtl_gpu['groups']['all']['instructions_sum']:,}` 指令）；与冻结 `gpu.jsonl` 输出状态与数值 **1000/1000** 逐位一致（因独立从零编译未复用 `source/` 预构建产物，周期 `1.751 亿` vs 冻结 `1.794 亿`） | [`results/baseline/rtl/gpu.json`](results/baseline/rtl/gpu.json) |
+| **A.6.2 算子正确性（布线后门级网表回放）** | ✅ 1000/1000 | 在终版签核扁平门级网表 [`gpu_vortex_pincmp_final.v`](../build/gpu_vortex_pincmp_final.v) 上逐周期比对 **{gate_gpu['total_checked_cycles']:,}** 周期（含各题复位至内核结束全周期；内核 MPM 周期 `{gate_gpu['total_rtl_cycles']:,}`）：**{gate_gpu['total_mismatched_cycles']} 不一致**，**{gate_gpu['total_races']} 竞争**（write-first 下 `{gate_gpu['total_macro_read_write_conflicts']:,}` 次同址读写冲突，0 次传出端口） | [`results/baseline/gate/gpu.json`](results/baseline/gate/gpu.json) |
+| **A.6.3 & A.6.7 Nano 13 轮对话与 √5** | ✅ 13/13 | 12 冻结题 100% token/hidden/logits 比特一致；`根号5等于几？` 输出 `[67,69,84,97,90,56,71,51,82,8,4]`（`"我无法获知实时天气。"`），TTFT `{sq_rtl['ttft_ms']:.2f} ms`、TPOT `{sq_rtl['tpot_ms']:.2f} ms`、E2E `{sq_rtl['e2e_ms']:.2f} ms` | [`results/baseline/rtl/gpu_nano.json`](results/baseline/rtl/gpu_nano.json) |
+| **Sec 06 第 2 页 √5 门级回放与冲突排查** | ✅ PASS | Write-first 运行记下 `{run_a['mismatched_cycles']}` 个不一致周期（总冲突 `{run_a['macro_read_write_conflicts']}` 次）；切换为匹配 RTL 模型的 Read-first 后在 **{run_b['checked_cycles']:,}** 周期上 **0 不一致、0 竞争** | [`results/baseline/gate/gpu_nano_sqrt5.json`](results/baseline/gate/gpu_nano_sqrt5.json) |
+| **A.6.5 瓶颈剖析（SimX + 1000 题周期分布）** | ✅ PASS | P1/P2 中 `__udivdi3` 占 `55.6%–64.5%`；P3 占 1000 题总周期 **{prof.get('rtl_1000_cycle_share', {}).get('p3', {}).get('share_pct', 'N/A')}%**，核内由被内联的 64 位舍入/除法热循环主导 | [`results/baseline/profiling/gpu_profiling.json`](results/baseline/profiling/gpu_profiling.json) |
+| **Sec 12 矢量无关与 30 负载 SAIF 签核功耗/能耗** | ✅ PASS | 矢量无关 `{vec_pow['total_mw']:.2f} mW`；30 负载门级 SAIF 覆盖率最低 **{wkl_pow['min_annotation_percent']:.2f}%**，平均功耗 **{mean_wkl_mw:.2f} mW**（范围 `{min_wkl_mw:.2f}–{max_wkl_mw:.2f} mW`），Nano √5 单轮能耗 `{nano_energy['session_energy_mj_at_mean_power']:.2f} mJ` | [`results/baseline/power/gpu_workload.json`](results/baseline/power/gpu_workload.json) |
+| **物理签核汇总与不可变索引** | ✅ PASS | 100 MHz Setup `+{phys_doc['sta_openroad_post_fill_rcx']['setup_wns_ns']} ns` / Hold `+{phys_doc['sta_openroad_post_fill_rcx']['hold_wns_ns']} ns`，DRC 0，ANT 0，SPEF 0 警告 | [`results/baseline/physical/gpu.json`](results/baseline/physical/gpu.json) |
 
 ---
 
 ## 二、1,000 题四分类与按算子统计（RTL & 布线后门级网表逐周期回放）
 
-- **门级网表**：[`gpu_vortex_pincmp_final.v`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/build/gpu_vortex_pincmp_final.v)（`426,928` 逻辑+宏单元 + `51,983` `diode_2` + `37` OpenRAM 模型，扁平全芯片单顶层 `vortex_physical_top`）
+- **门级网表**：[`gpu_vortex_pincmp_final.v`](../build/gpu_vortex_pincmp_final.v)（`426,928` 逻辑+宏单元 + `51,983` `diode_2` + `37` OpenRAM 模型，扁平全芯片单顶层 `vortex_physical_top`）
 
 | 题库四分类 | 题数 | RTL 通过 | 门级通过 | 门级比对周期数 | 不一致 / 竞争 | 同址读写冲突数 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -344,7 +356,7 @@ def main() -> int:
 | 协议与恢复 (`31–34`) | {c_p['questions']} ({c_p['cases']}×10) | {c_p['questions']}/{c_p['questions']} | {c_p['passed']}/{c_p['questions']} | {c_p['checked_cycles_sum']:,} | {c_p['mismatched_cycles_sum']} / {c_p['races_sum']} | {c_p['macro_read_write_conflicts_sum']:,} |
 | **合计** | **1,000** | **1000/1000** | **1000/1000** | **{gate_gpu['total_checked_cycles']:,}** | **{gate_gpu['total_mismatched_cycles']} / {gate_gpu['total_races']}** | **{gate_gpu['total_macro_read_write_conflicts']:,}** |
 
-- **按算子与 MPM 访存流量**（来源：[`results/baseline/rtl/gpu.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/rtl/gpu.json)）：
+- **按算子与 MPM 访存流量**（来源：[`results/baseline/rtl/gpu.json`](results/baseline/rtl/gpu.json)）：
   - `P1`（330 题）：总周期 `{rtl_gpu['groups']['p1']['cycles_sum']:,}`，几何平均 `{rtl_gpu['groups']['p1']['cycles_geomean']:.1f}`，DCache `{rtl_gpu['groups']['p1']['cache_bytes_sum']:,} B`，DMA `{rtl_gpu['groups']['p1']['dma_bytes_sum']:,} B`
   - `P2`（340 题）：总周期 `{rtl_gpu['groups']['p2']['cycles_sum']:,}`，几何平均 `{rtl_gpu['groups']['p2']['cycles_geomean']:.1f}`，DCache `{rtl_gpu['groups']['p2']['cache_bytes_sum']:,} B`，DMA `{rtl_gpu['groups']['p2']['dma_bytes_sum']:,} B`
   - `P3`（330 题）：总周期 `{rtl_gpu['groups']['p3']['cycles_sum']:,}`，几何平均 `{rtl_gpu['groups']['p3']['cycles_geomean']:.1f}`，DCache `{rtl_gpu['groups']['p3']['cache_bytes_sum']:,} B`，DMA `{rtl_gpu['groups']['p3']['dma_bytes_sum']:,} B`
@@ -362,14 +374,14 @@ def main() -> int:
   - **主机仿真墙钟（辅口径，非芯片性能）**：`根号5等于几？` 连续 5 次独立 RTL 仿真中位耗时 `{nano_rtl['sqrt5_wall_clock_5runs_s']['median']:.2f} s`（5 次：`{nano_rtl['sqrt5_wall_clock_5runs_s']['runs']}`）。
 - **门级回放与同周期同址读写冲突（Sec 06 第 2 页复现）**：
   - 同一份签核网表与 `{t_info['cycles']:,}` 周期轨迹：
-    - 默认 `write-first`（[`gatesim`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/harness/gatesim)）：触发 `{run_a['macro_read_write_conflicts']}` 次冲突，首处不一致发生在 cycle `{run_a['first_mismatch_cycle']}`，累计 `{run_a['mismatched_cycles']}` 周期不一致；
-    - 仅改用匹配 RTL OpenRAM 行为语义的 `read-first`（[`gatesim_readfirst`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/harness/gatesim_readfirst)）：**`{run_b['checked_cycles']:,}` 周期 `0` 不一致、`0` 竞争**。
+    - 默认 `write-first`（[`gatesim`](harness/gatesim)）：触发 `{run_a['macro_read_write_conflicts']}` 次冲突，首处不一致发生在 cycle `{run_a['first_mismatch_cycle']}`，累计 `{run_a['mismatched_cycles']}` 周期不一致；
+    - 仅改用匹配 RTL OpenRAM 行为语义的 `read-first`（[`gatesim_readfirst`](harness/gatesim_readfirst)）：**`{run_b['checked_cycles']:,}` 周期 `0` 不一致、`0` 竞争**。
 
 ---
 
 ## 四、签核后门级 SAIF 功耗与能耗（OpenROAD + OpenRCX SPEF · tt 25°C 1.8V）
 
-- **矢量无关基准功耗**：[`gpu_vectorless.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/baseline/power/gpu_vectorless.json) → 动态 `{vec_pow['dynamic_mw']:.2f} mW` + 静态漏电 `{vec_pow['leakage_mw']:.4f} mW` = **`{vec_pow['total_mw']:.2f} mW`**
+- **矢量无关基准功耗**：[`gpu_vectorless.json`](results/baseline/power/gpu_vectorless.json) → 动态 `{vec_pow['dynamic_mw']:.2f} mW` + 静态漏电 `{vec_pow['leakage_mw']:.4f} mW` = **`{vec_pow['total_mw']:.2f} mW`**
 - **30 负载真实 SAIF 功耗与能耗**（`TOP/vortex_physical_top`，`1,552,112` 引脚标注覆盖率 **100.00%**，移除了 OpenRAM 库异常的 `3e10..2e11` `internal_power` 组并保留漏电与引脚电容）：
   - `P1-MINI-01`（10 种子均值）：功耗 `{wkl_pow['by_operator']['p1']['mean_total_mw']:.2f} mW`，MINI-01 平均每次 `{wkl_pow['by_operator']['p1']['mean_rtl_energy_mj']:.3f} mJ`（全 330 题均周期估算 `{op_energy_1000['p1']['mean_energy_mj_per_op']:.3f} mJ/op`）
   - `P2-MINI-01`（10 种子均值）：功耗 `{wkl_pow['by_operator']['p2']['mean_total_mw']:.2f} mW`，MINI-01 平均每次 `{wkl_pow['by_operator']['p2']['mean_rtl_energy_mj']:.3f} mJ`（全 340 题均周期估算 `{op_energy_1000['p2']['mean_energy_mj_per_op']:.3f} mJ/op`）
@@ -380,7 +392,7 @@ def main() -> int:
 
 ## 五、证据索引与完整性校验
 
-所有主证据 JSON、脚本及本报告均已记录于 [`EVIDENCE_MANIFEST.sha256`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/EVIDENCE_MANIFEST.sha256)，执行 `sha256sum -c EVIDENCE_MANIFEST.sha256` 全部通过；总汇总文件为 [`results/summary.json`](file:///mnt/hotmodels/SOC/deliverables/gpu-signoff/gpu_evidence/results/summary.json)。
+所有主证据 JSON、脚本及本报告均已记录于 [`EVIDENCE_MANIFEST.sha256`](EVIDENCE_MANIFEST.sha256)，执行 `sha256sum -c EVIDENCE_MANIFEST.sha256` 全部通过；总汇总文件为 [`results/summary.json`](results/summary.json)。
 """
     report_path = EVID / "GPU_EVIDENCE_REPORT.md"
     report_path.write_text(report_md, encoding="utf-8")
