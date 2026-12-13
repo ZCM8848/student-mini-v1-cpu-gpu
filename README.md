@@ -1,0 +1,83 @@
+# student-mini-v1 CPU & GPU SoC 完整验收仓库
+
+本仓库为 `student-mini-v1-cpu-gpu`（NanoChat MoE 异构 SoC，SKY130HD 100 MHz）完整验收与物理签核交付工程：
+
+- **只读原则**：`source/` 目录全程保持只读未改动（课程基线及自动评分基准）。
+- **CPU 主线（`deliverables/p3-optimize/`）**：围绕 VexRiscv RV32IM 的 NanoChat P3 专家算子与全芯片微架构优化，完成 **`signoff_v5_1r1w`**（Native 1R1W SRAM + `student_mini_native_dma_bridge` 硬件总线故障保护）全芯片无违例 100 MHz 物理签核、4 象限 4,000 次算子回归、52 会话 Nano 端到端闭环验证与 0-mismatch 30-SAIF 实测功耗分析。
+- **GPU 基线（`deliverables/gpu-signoff/`）**：在严格保持未修改原版 `vortex_physical_top`（2,062/2,062 寄存器阵列全同，0 处功能修改）前提下，完成 4 种全尺寸 OpenRAM 硬宏生成、100 MHz **`signoff_v3 + inc4`** 全芯片物理签核、1,000 条全算子 RTL/门级 0 失配联合仿真、13 会话 Nano 门级验证与 30-SAIF 实测功耗。
+
+---
+
+## 核心验收指标总览
+
+| 维度 | CPU 终版优化态（`signoff_v5_1r1w`） | GPU 未修改基线签核（`signoff_v3 + inc4`） |
+|---|---|---|
+| **工艺与目标频率** | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） |
+| **时序签核（OpenRCX SPEF）** | Setup WNS **+0.3122 ns** / Hold WNS **+0.3219 ns** / TNS **0.0** | Setup WNS **+0.0459 ns** / Hold WNS **+0.0623 ns** / TNS **0.0** |
+| **物理规则与供电** | DRC **0** / Antenna **0** / PDN VDD & VSS **PASS** / 面积 9,019,202 um^2 (38%) | DRC **0** / Antenna **0** / Recovery & Removal **0 违例** / KLayout GDS 合并完成 |
+| **1,000 题算子回归** | **4,000 / 4,000 PASS**（4 象限）；门级总加速 geomean **1.8515x**（`p3_ok` **6.9737x**，无 >5% 回退） | RTL **1,000 / 1,000 PASS**；门级 **1,000 / 1,000 PASS**（178,531,625 周期，0 失配，0 竞争） |
+| **Nano 端到端闭环** | **52 / 52 PASS**（比特一致）；门级 E2E geomean **1.2398x**（总量 **1.2319x**，MoE-FFN **7.4195x**）；`sqrt5` **100.54 ms** | RTL **13 / 13** & 门级 **13 / 13** 比特一致；`sqrt5` RTL **185.89 ms**，门级 18,434,861 周期 0 失配 |
+| **实测功耗与能耗** | 30-SAIF 均值 **195.93 mW**（覆盖率 98.34%，0 失配），`sqrt5` **19.70 mJ**；无向量 **188.92 mW**（基线 163.00 mW） | 30-SAIF 均值 **1,304.98 mW**（100.0% 覆盖率），`sqrt5` **242.59 mJ**；无向量 **1,381.48 mW** |
+| **自动化评分 / 清单状态** | `RUBRIC_AUTO_CPU = 10 / 10`；全清单 0 异常 | 全清单 0 异常 |
+
+---
+
+## 目录导航
+
+```text
+SOC/
+├── README.md                                  # 本文件：项目总览与验收复现入口
+├── source/                                    # [只读] 原始课程包、黄金向量、自动校验器与物理基线
+└── deliverables/
+    ├── README.md                              # 交付目录总索引
+    ├── ask-1plus1-cpu-gpu/                    # 第一阶段：NanoChat 功能/RTL/1,000 题基线对齐（1+1 & 根号五）
+    ├── p3-optimize/                           # CPU 主线优化、signoff_v5_1r1w 物理签核与 4 象限证据
+    │   ├── README.md                          # P3 优化总览与阶段演进（含 Phase-1 / 签核对比）
+    │   ├── cpu_evidence/                      # CPU 终版报告、4 象限明细、0-mismatch 功耗与脚本
+    │   │   ├── README.md                      # CPU 最终验收证据指南
+    │   │   └── CPU_FINAL_REPORT.md            # CPU 终版完整验收报告
+    │   └── synth/pincmp/build_v5_1r1w/        # signoff_v5_1r1w 100 MHz 签核产物与自包含脚本
+    └── gpu-signoff/                           # GPU 未修改架构全芯片物理签核与门级证据
+        ├── README.md                          # GPU 签核目录说明与复现命令
+        ├── SIGNOFF_REPORT.md                  # GPU 全芯片物理签核报告
+        ├── build/                             # GPU 签核终版 DEF/GDS/SPEF/SDC/V 与 post_signoff_final.odb.gz
+        ├── openram/staged/                    # 4 种全尺寸 OpenRAM 硬宏（v/lef/lib/gds，CPU/GPU 共用）
+        └── gpu_evidence/                      # GPU 1,000 题门级回放、13 会话 Nano 与 30-SAIF 功耗证据
+```
+
+---
+
+## 新环境拉取与一键一致性校验
+
+> 请始终使用 `python3 -B` 运行 Python 脚本，避免向只读 `source/` 写入 `__pycache__`。
+
+### 1. 拉取 Git LFS 大文件并还原 GPU 签核 ODB
+
+因 `deliverables/gpu-signoff/build/post_signoff_final.odb` 原始体积为 2.54 GiB（超过 GitHub LFS 单文件 2 GB 限制），仓库内以 470 MB 的 `post_signoff_final.odb.gz` 存放在 LFS 中，全新克隆后请先还原：
+
+```bash
+git lfs pull
+gzip -dk deliverables/gpu-signoff/build/post_signoff_final.odb.gz
+```
+
+### 2. 校验全部 SHA-256 清单与课程包完整性
+
+```bash
+# 1) CPU v5 物理签核 17 项核心产物
+(cd deliverables/p3-optimize/synth/pincmp/build_v5_1r1w && sha256sum -c SIGNOFF_MANIFEST.sha256)
+
+# 2) CPU 终版 60 项验收证据
+(cd deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
+
+# 3) p3-optimize 交付包 105 项清单 + 57 项索引
+python3 -B deliverables/p3-optimize/verify_release.py
+
+# 4) GPU 物理签核 20 项产物（需先完成上一步 gzip -dk）
+(cd deliverables/gpu-signoff && sha256sum -c build/SIGNOFF_MANIFEST.sha256)
+
+# 5) GPU 32 项门级/功耗证据
+(cd deliverables/gpu-signoff/gpu_evidence && sha256sum -c EVIDENCE_MANIFEST.sha256)
+
+# 6) 只读 source/ 课程包核验（应输出 problem_count: 0）
+python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
+```
