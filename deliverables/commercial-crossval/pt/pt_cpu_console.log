@@ -1,0 +1,262 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version S-2021.06-SP3 for linux64 - Oct 19, 2021 
+
+                    Copyright (c) 1988 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+###############################################################################
+# PrimeTime STA signoff v4 - CPU SoC sky130_fd_sc_hd (explicit .db link_path)
+###############################################################################
+set ROOT    "/home/stu3/Desktop/commercial-signoff"
+/home/stu3/Desktop/commercial-signoff
+set DBDIR   "$ROOT/pdk/db"
+/home/stu3/Desktop/commercial-signoff/pdk/db
+set NETLIST "$ROOT/inputs/cpu/cpu_soc_pincmp_v5_final.v"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5_final.v
+set SPEF    "$ROOT/inputs/cpu/cpu_soc_pincmp_v5.spef"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5.spef
+set SDC_RAW "$ROOT/inputs/cpu/cpu_soc_pincmp_v5.sdc"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5.sdc
+set SDC     "$ROOT/inputs/cpu/cpu_soc_pincmp_v5.pt.sdc"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5.pt.sdc
+set OUT     "$ROOT/pt"
+/home/stu3/Desktop/commercial-signoff/pt
+file mkdir $OUT
+set_app_var sh_continue_on_error true
+true
+set_host_options -max_cores 8
+Information: The max_cores limit for the local (current) process has been modified by 4 to 8. (CMCR-103)
+1
+# sanitize SDC (drop current_design line)
+set fi [open $SDC_RAW r]; set fo [open $SDC w]
+file35
+while {[gets $fi line] >= 0} {
+  if {[string match "current_design*" [string trim $line]]} { continue }
+  puts $fo $line
+}
+close $fi; close $fo
+# explicit .db link_path (compiled by lc_shell; avoids PT read_lib/LC child)
+set link_path "*"
+*
+foreach db [lsort [glob -nocomplain $DBDIR/*.db]] { append link_path " $db" }
+read_verilog $NETLIST
+1
+current_design cpu_student_mini_physical_top_asic
+Information: current_design won't return any data before link (DES-071)
+link_design
+Loading verilog file '/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5_final.v'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/sky130_fd_sc_hd__tt_025C_1v80.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_32x256_w1_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_14.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_dp_80x64_w4_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_23.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_32x1024_w4_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_64x128_w8_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_21.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_17.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_15.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_12.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_11.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_00.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_01.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_07.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_03.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_06.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_04.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_05.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_20.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_02.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_24.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_22.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_10.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_19.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_18.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_16.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_08.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_13.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_09.db'
+Linking design cpu_student_mini_physical_top_asic...
+Information: 236 (55.14%) library cells are unused in library sky130_fd_sc_hd__tt_025C_1v80..... (LNK-045)
+Information: 1 (100.00%) library cells are unused in library vortex_dp_80x64_w4_TT_1p8V_25C_lib..... (LNK-045)
+Information: 1 (100.00%) library cells are unused in library vortex_sp_32x256_w1_TT_1p8V_25C_lib..... (LNK-045)
+Information: 1 (100.00%) library cells are unused in library vortex_sp_64x128_w8_TT_1p8V_25C_lib..... (LNK-045)
+Information: total 239 library cells are unused (LNK-046)
+Design 'cpu_student_mini_physical_top_asic' was successfully linked.
+Information: There are 67624 leaf cells, ports, hiers and 69322 nets in the design (LNK-047)
+1
+read_sdc $SDC
+
+Reading SDC version 2.1...
+1
+1
+set_propagated_clock [get_clocks core_clock]
+1
+read_parasitics -format SPEF $SPEF
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+update_timing -full
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[21]$_DFF_P_/CLK-->Q (min rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[21]$_DFF_P_/CLK-->Q (max rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[25]$_DFF_P_/CLK-->Q (min rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[25]$_DFF_P_/CLK-->Q (max rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[24]$_DFF_P_/CLK-->Q (min rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[23]$_DFF_P_/CLK-->Q (min rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[26]$_DFF_P_/CLK-->Q (min rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[26]$_DFF_P_/CLK-->Q (max rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[23]$_DFF_P_/CLK-->Q (max rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__dfxtp_4) VexRiscv.iBusWishbone_DAT_MISO_regNext[24]$_DFF_P_/CLK-->Q (max rising & falling rising_edge) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place24753/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place24753/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25234/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25234/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25238/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25238/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25300/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25300/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25304/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25304/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25310/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25310/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25312/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25312/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25316/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25308/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25308/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25316/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25326/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25328/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25326/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25330/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25328/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25330/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25351/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25351/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25374/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25374/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25376/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25376/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25573/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25573/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_4) place27043/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_4) place27043/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25262/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25262/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25254/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25254/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25243/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25243/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_4) place27322/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_4) place27322/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6250/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6250/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6255/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6255/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25211/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25211/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place26028/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place26028/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) rebuffer28634/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) rebuffer28634/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place24752/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place24752/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25222/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25222/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25233/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25233/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25275/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25285/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25285/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place25275/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25295/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25307/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25307/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25303/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25289/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25289/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25303/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25295/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25331/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25331/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25335/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25335/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25340/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_16) place25340/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27315/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27315/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27319/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27319/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27378/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) place27378/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6249/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6254/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6254/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6249/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6264/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6259/A-->X (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6259/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__buf_12) wire6264/A-->X (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Note - message 'RC-009' limit (100) exceeded.  Remainder will be suppressed.
+1
+redirect $OUT/global.rpt      { report_global_timing }
+redirect $OUT/setup.rpt       { report_timing -delay_type max -max_paths 20 -nworst 1 -sort_by slack -slack_lesser_than 100 -path_type full }
+redirect $OUT/hold.rpt        { report_timing -delay_type min -max_paths 20 -nworst 1 -sort_by slack -slack_lesser_than 100 -path_type full }
+redirect $OUT/clock_qor.rpt   { report_clock_timing -type summary }
+redirect $OUT/constraints.rpt { report_constraint -all_violators -max_delay -min_delay }
+set su [get_attribute [get_timing_paths -delay_type max -max_paths 1 -nworst 1] slack]
+0.385294
+set ho [get_attribute [get_timing_paths -delay_type min -max_paths 1 -nworst 1] slack]
+0.278770
+puts "PT_RESULT SETUP_WNS=$su HOLD_WNS=$ho"
+PT_RESULT SETUP_WNS=0.385294 HOLD_WNS=0.278770
+puts "PT_DONE reports in $OUT"
+PT_DONE reports in /home/stu3/Desktop/commercial-signoff/pt
+exit
+Information: Defining new variable 'DBDIR'. (CMD-041)
+Information: Defining new variable 'db'. (CMD-041)
+Information: Defining new variable 'fi'. (CMD-041)
+Information: Defining new variable 'fo'. (CMD-041)
+Information: Defining new variable 'ho'. (CMD-041)
+Information: Defining new variable 'SDC_RAW'. (CMD-041)
+Information: Defining new variable 'su'. (CMD-041)
+Information: Defining new variable 'ROOT'. (CMD-041)
+Information: Defining new variable 'SPEF'. (CMD-041)
+Information: Defining new variable 'line'. (CMD-041)
+Information: Defining new variable 'NETLIST'. (CMD-041)
+Information: Defining new variable 'OUT'. (CMD-041)
+Information: Defining new variable 'SDC'. (CMD-041)
+Suppressed Messages Summary:
+Id          Severity      Occurrences   Suppressed
+-------------------------------------------------------------------------------
+PARA-124    Error               19157        19057
+PARA-044    Error                3943         3843
+PARA-040    Warning            102657       102557
+PARA-043    Warning              6338         6238
+RC-009      Warning               520          420
+Total 5 types of messages are suppressed
+
+Timing updates: 1 (0 implicit, 1 explicit) (0 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 2880.48 MB
+CPU usage for this session: 48 seconds 
+Elapsed time for this session: 23 seconds
+Elapsed time spent in memory sampling: 0 seconds
+Diagnostics summary: 1 error, 103 warnings, 23 informationals
+
+Thank you for using pt_shell!

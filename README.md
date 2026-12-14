@@ -28,7 +28,7 @@
 SOC/
 ├── README.md                                  # 本文件：项目总览与验收复现入口
 ├── source/                                    # [只读] 原始课程包、黄金向量、自动校验器与物理基线
-├── visualizations/                            # 论文/答辩级实验与可视化套件（34 图 SVG+PNG、15 项实验、11 张对比表与 gallery.html）
+├── visualizations/                            # 论文/答辩级实验与可视化套件（35 图 SVG+PNG、16 项实验、12 张对比表与 gallery.html）
 └── deliverables/
     ├── README.md                              # 交付目录总索引
     ├── ask-1plus1-cpu-gpu/                    # 第一阶段：NanoChat 功能/RTL/1,000 题基线对齐（1+1 & 根号五）
@@ -38,12 +38,13 @@ SOC/
     │   │   ├── README.md                      # CPU 最终验收证据指南
     │   │   └── CPU_FINAL_REPORT.md            # CPU 终版完整验收报告
     │   └── synth/pincmp/build_v5_1r1w/        # signoff_v5_1r1w 100 MHz 签核产物与自包含脚本
-    └── gpu-signoff/                           # GPU 未修改架构全芯片物理签核与门级证据
-        ├── README.md                          # GPU 签核目录说明与复现命令
-        ├── SIGNOFF_REPORT.md                  # GPU 全芯片物理签核报告
-        ├── build/                             # GPU 签核终版 DEF/GDS/SPEF/SDC/V 与 post_signoff_final.odb.gz
-        ├── openram/staged/                    # 4 种全尺寸 OpenRAM 硬宏（v/lef/lib/gds，CPU/GPU 共用）
-        └── gpu_evidence/                      # GPU 1,000 题门级回放、13 会话 Nano 与 30-SAIF 功耗证据
+    ├── gpu-signoff/                           # GPU 未修改架构全芯片物理签核与门级证据
+    │   ├── README.md                          # GPU 签核目录说明与复现命令
+    │   ├── SIGNOFF_REPORT.md                  # GPU 全芯片物理签核报告
+    │   ├── build/                             # GPU 签核终版 DEF/GDS/SPEF/SDC/V 与 post_signoff_final.odb.gz
+    │   ├── openram/staged/                    # 4 种全尺寸 OpenRAM 硬宏（v/lef/lib/gds，CPU/GPU 共用）
+    │   └── gpu_evidence/                      # GPU 1,000 题门级回放、13 会话 Nano 与 30-SAIF 功耗证据
+    └── commercial-crossval/                   # 商业 EDA 独立交叉验证（PrimeTime + Formality + Conformal + VCS）
 ```
 
 ---
@@ -81,6 +82,9 @@ python3 -B deliverables/p3-optimize/verify_release.py
 
 # 6) 只读 source/ 课程包核验（应输出 problem_count: 0）
 python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
+
+# 7) 商业 EDA 独立交叉验证 38 项原始日志与报告
+(cd deliverables/commercial-crossval && sha256sum -c COMMERCIAL_MANIFEST.sha256)
 ```
 
 ### 3. Windows / WSL 跨平台换行符（CRLF/LF）注意事项

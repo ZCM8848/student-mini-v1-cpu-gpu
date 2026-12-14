@@ -1,0 +1,33 @@
+Warning : License for product VCSRuntime_Net(724) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+Warning : License for product VCSMXRunTime_Net(774) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 14 13:24 2026
+Doing SDF annotation ...... Done
+                   6 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=xxxxxx dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                  16 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000000 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  26 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000000 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  36 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000001 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  46 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000010 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  56 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000011 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  66 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000100 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  76 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000101 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  86 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000110 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                  96 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=000111 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+                 106 Reading tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro  addr1=001000 dout1=00000000000000000000000000000000000000000000000000000000000000000000000000000000
+X_DETECTED t=125000 busy=x rsp_valid=0 cmd_ready=1
+VCS_SIM_DONE t=2023000 busy_o=x host_rsp_valid_o=0 host_cmd_ready_o=1 xcount=1
+$finish called from file "tb_gate_gpu.v", line 67.
+$finish at simulation time              2023000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2023000 ps
+CPU Time:      1.820 seconds;       Data structure size: 131.4Mb
+Mon Dec 14 13:24:08 2026

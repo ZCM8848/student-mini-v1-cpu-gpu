@@ -1,0 +1,1242 @@
+{
+  "sta_comparison": {
+    "cpu_opensta": {
+      "setup_wns_ns": 0.31216718982227437,
+      "setup_tns_ns": 0.0,
+      "hold_wns_ns": 0.32191183962961184,
+      "hold_tns_ns": 0.0,
+      "top_setup_paths": [
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.cycles_snapshot_q[42]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.09
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[40]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.09
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.cycles_snapshot_q[40]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.09
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.cycles_snapshot_q[45]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.09
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[48]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.09
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[46]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[44]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[41]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[42]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[43]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[40]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[45]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.cycles_q[42]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[44]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.cycles_q[46]$_DFF_PP0_/RESET_B",
+          "slack_ns": 5.1
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad3/wmask0[0]",
+          "slack_ns": 0.31
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad0/wmask0[0]",
+          "slack_ns": 0.31
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad2/wmask0[0]",
+          "slack_ns": 0.33
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad3/csb0",
+          "slack_ns": 0.38
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad3/wmask0[3]",
+          "slack_ns": 0.42
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "build_soc_cpu_traffic_ibus_count[63]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.42
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad2/wmask0[3]",
+          "slack_ns": 0.43
+        },
+        {
+          "start": "VexRiscv.dataCache_1.stageB_waysHitsBeforeInvalidate$_DFFE_PN_/Q",
+          "end": "bank_05/address[2]",
+          "slack_ns": 0.43
+        },
+        {
+          "start": "sram_0_0/dout1[4]",
+          "end": "VexRiscv.dBusWishbone_DAT_MISO_regNext[4]$_DFF_P_/D",
+          "slack_ns": 0.44
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad3/wmask0[1]",
+          "slack_ns": 0.44
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "build_soc_cpu_traffic_dbus_count[51]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.45
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "build_soc_cpu_traffic_dbus_count[63]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.45
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "build_soc_cpu_traffic_ibus_count[57]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.46
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "build_soc_cpu_traffic_dbus_count[45]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.46
+        },
+        {
+          "start": "_73544_/Q",
+          "end": "data_mem_quad3/wmask0[2]",
+          "slack_ns": 0.48
+        }
+      ],
+      "top_hold_paths": [
+        {
+          "start": "asic_reset_i",
+          "end": "litex_wishbone_csr_bridge.wb_dat_r_o[2]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.61
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.rsp_data_q[2]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.61
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_wishbone_csr_bridge.wb_dat_r_o[1]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.61
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.rsp_data_q[1]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.61
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "student_mini_native_dma_bridge.u_native.rdata_q[6]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.header_q[6]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "student_mini_native_dma_bridge.u_native.rdata_q[15]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.header_q[10]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "accelerator_shell.u_csr.rsp_valid_q$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_wishbone_csr_bridge.state_q[3]$_DFF_PP0_/RESET_B",
+          "slack_ns": 1.62
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.header_q[8]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.63
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.header_q[1]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.63
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.reserved_q[11]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.64
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "litex_descriptor_engine.reserved_q[4]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.64
+        },
+        {
+          "start": "asic_reset_i",
+          "end": "student_mini_native_dma_bridge.u_native.rdata_q[10]$_DFFE_PP0P_/RESET_B",
+          "slack_ns": 1.64
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/D",
+          "slack_ns": 0.32
+        },
+        {
+          "start": "build_soc_cpu_traffic_ibus_count[52]$_SDFFE_PP0P_/Q",
+          "end": "build_soc_cpu_traffic_ibus_snapshot[52]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.33
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_MUL_HH[0]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_MUL_HH[0]$_DFFE_PN_/D",
+          "slack_ns": 0.33
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/D",
+          "slack_ns": 0.33
+        },
+        {
+          "start": "build_soc_cpu_traffic_ibus_count[51]$_SDFFE_PP0P_/Q",
+          "end": "build_soc_cpu_traffic_ibus_snapshot[51]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.34
+        },
+        {
+          "start": "build_soc_cpu_traffic_dbus_count[20]$_SDFFE_PP0P_/Q",
+          "end": "build_soc_cpu_traffic_dbus_snapshot[20]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.35
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_MUL_HH[11]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_MUL_HH[11]$_DFFE_PN_/D",
+          "slack_ns": 0.36
+        },
+        {
+          "start": "build_soc_cpu_traffic_dbus_count[21]$_SDFFE_PP0P_/Q",
+          "end": "build_soc_cpu_traffic_dbus_snapshot[21]$_SDFFE_PP0P_/D",
+          "slack_ns": 0.37
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_PC[11]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_PC[11]$_DFFE_PP_/D",
+          "slack_ns": 0.39
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_PC[9]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_PC[9]$_DFFE_PP_/D",
+          "slack_ns": 0.39
+        },
+        {
+          "start": "build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/Q",
+          "end": "build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/D",
+          "slack_ns": 0.4
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_PC[18]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_PC[18]$_DFFE_PP_/D",
+          "slack_ns": 0.41
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_PC[15]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_PC[15]$_DFFE_PP_/D",
+          "slack_ns": 0.41
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_PC[30]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_PC[30]$_DFFE_PP_/D",
+          "slack_ns": 0.41
+        },
+        {
+          "start": "VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[24]$_DFFE_PN_/Q",
+          "end": "VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[24]$_DFFE_PN_/D",
+          "slack_ns": 0.41
+        },
+        {
+          "start": "Macro",
+          "end": "37",
+          "slack_ns": 7806058.91
+        },
+        {
+          "start": "Buffer",
+          "end": "2669",
+          "slack_ns": 10244.83
+        },
+        {
+          "start": "Inverter",
+          "end": "1248",
+          "slack_ns": 4967.26
+        },
+        {
+          "start": "Total",
+          "end": "1776103",
+          "slack_ns": 21078939.91
+        }
+      ]
+    },
+    "cpu_primetime": {
+      "setup_wns_ns": 0.385294,
+      "hold_wns_ns": 0.27877,
+      "msg_counts": {
+        "PARA-124": 19157,
+        "PARA-044": 3943,
+        "PARA-040": 102657,
+        "PARA-043": 6338,
+        "RC-009": 520
+      },
+      "max_mem_mb": 2880.48,
+      "cpu_seconds": 48,
+      "elapsed_seconds": 23,
+      "setup_tns": 0.0,
+      "setup_viol_num": 0,
+      "hold_tns": 0.0,
+      "hold_viol_num": 0,
+      "clock_qor": {
+        "max_setup_skew_ns": 1.93,
+        "max_hold_skew_ns": 2.71,
+        "max_active_trans_ns": 0.54
+      },
+      "top20_setup_rc": {
+        "and_nodes": 636,
+        "H_nodes": 8,
+        "star_nodes": 0
+      },
+      "top20_hold_rc": {
+        "and_nodes": 56,
+        "H_nodes": 17,
+        "star_nodes": 0
+      },
+      "opensta_top1_path_in_pt": {
+        "start": "_73544_",
+        "end": "data_mem_quad3",
+        "slack_ns": 0.4,
+        "rc_annotated_nodes": 36,
+        "lumped_H_nodes": 0,
+        "unannotated_star_nodes": 0
+      },
+      "pt_top1_path": {
+        "start": "sram_0_0/clk1",
+        "end": "VexRiscv.dBusWishbone_DAT_MISO_regNext[4]$_DFF_P_",
+        "slack_ns": 0.39,
+        "rc_annotated_nodes": 12,
+        "lumped_H_nodes": 2,
+        "unannotated_star_nodes": 0
+      }
+    },
+    "gpu_opensta": {
+      "setup_wns_ns": 0.045872640318038935,
+      "setup_tns_ns": 0.0,
+      "hold_wns_ns": 0.06230927061786911,
+      "hold_tns_ns": 0.0,
+      "top_setup_paths": [
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_/D",
+          "slack_ns": 0.05
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[26]$_DFFE_PP_/D",
+          "slack_ns": 0.13
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.g_out_reg.data_out_r[92]$_DFFE_PP_/D",
+          "slack_ns": 0.17
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[35]$_DFFE_PP_/D",
+          "slack_ns": 0.19
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[10]$_DFFE_PP_/D",
+          "slack_ns": 0.19
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s1.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0N_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[6]",
+          "slack_ns": 0.2
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s1.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0N_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[6]",
+          "slack_ns": 0.22
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[10]$_DFFE_PP_/D",
+          "slack_ns": 0.23
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[18]$_DFFE_PP_/D",
+          "slack_ns": 0.24
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.g_out_reg.data_out_r[109]$_DFFE_PP_/D",
+          "slack_ns": 0.25
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[47]$_DFFE_PP_/D",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[29]$_DFFE_PP_/D",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[29]$_DFFE_PP_/D",
+          "slack_ns": 0.29
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[43]$_DFFE_PP_/D",
+          "slack_ns": 0.29
+        },
+        {
+          "start": "rst_ni",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[47]$_DFFE_PP_/D",
+          "slack_ns": 0.29
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/Q",
+          "end": "host_cmd_ready_o",
+          "slack_ns": 4.01
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.scheduler.cta_dispatcher.usable_slots_r[1]$_SDFF_PP1_/Q",
+          "end": "busy_o",
+          "slack_ns": 4.24
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.core_rsp_xbar.g_fallback.xbar_switch.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[1].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_rst$_SDFFE_PN0P_/Q",
+          "end": "mem_rsp_ready_o[1]",
+          "slack_ns": 5.67
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[0].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.valid_in_r$_SDFFE_PN1P_/Q",
+          "end": "mem_rsp_ready_o[0]",
+          "slack_ns": 6.32
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[267]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[267]",
+          "slack_ns": 8.4
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[137]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[649]",
+          "slack_ns": 8.41
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[228]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[740]",
+          "slack_ns": 8.44
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[266]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[266]",
+          "slack_ns": 8.47
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[223]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[735]",
+          "slack_ns": 8.48
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[275]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[275]",
+          "slack_ns": 8.49
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_addr_q[2]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_addr_o[28]",
+          "slack_ns": 8.49
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[301]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[813]",
+          "slack_ns": 8.49
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[268]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[268]",
+          "slack_ns": 8.51
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[258]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[258]",
+          "slack_ns": 8.51
+        },
+        {
+          "start": "g_memory_adapter[0].adapter.req_data_q[260]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[260]",
+          "slack_ns": 8.52
+        }
+      ],
+      "top_hold_paths": [
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[61]$_DFFE_PN_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/din0[57]",
+          "slack_ns": 0.06
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_/DE",
+          "slack_ns": 0.07
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_/DE",
+          "slack_ns": 0.08
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][185]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/D",
+          "slack_ns": 0.09
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/addr0[0]",
+          "slack_ns": 0.09
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_/DE",
+          "slack_ns": 0.11
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][426]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][426]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][426]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][426]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][169]$_DFFE_PP_/DE",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][87]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][87]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][87]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q",
+          "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][87]$_DFFE_PP_/D",
+          "slack_ns": 0.12
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_rw_q$_SDFFE_PN0P_/Q",
+          "end": "mem_req_rw_o[1]",
+          "slack_ns": 0.2
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[237]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[749]",
+          "slack_ns": 0.21
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[5]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[517]",
+          "slack_ns": 0.26
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[123]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[635]",
+          "slack_ns": 0.26
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[115]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[627]",
+          "slack_ns": 0.27
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[152]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[664]",
+          "slack_ns": 0.27
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[334]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[846]",
+          "slack_ns": 0.27
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[71]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[583]",
+          "slack_ns": 0.27
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[122]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[634]",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[113]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[625]",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[333]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[845]",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[136]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[648]",
+          "slack_ns": 0.28
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[3]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[515]",
+          "slack_ns": 0.29
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[72]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[584]",
+          "slack_ns": 0.29
+        },
+        {
+          "start": "g_memory_adapter[1].adapter.req_data_q[117]$_SDFFE_PN0P_/Q",
+          "end": "mem_req_data_o[629]",
+          "slack_ns": 0.3
+        }
+      ]
+    },
+    "gpu_primetime": {
+      "setup_wns_ns": -0.101818,
+      "hold_wns_ns": -0.17669,
+      "msg_counts": {
+        "PARA-124": 0,
+        "PARA-044": 0,
+        "PARA-040": 629944,
+        "PARA-043": 0,
+        "RC-009": 2117
+      },
+      "max_mem_mb": 4668.37,
+      "cpu_seconds": 269,
+      "elapsed_seconds": 51,
+      "setup_tns": -0.12,
+      "setup_viol_num": 2,
+      "hold_tns": -0.26,
+      "hold_viol_num": 4,
+      "clock_qor": {
+        "max_setup_skew_ns": 2.98,
+        "max_hold_skew_ns": 3.89,
+        "max_active_trans_ns": 0.81
+      },
+      "top20_setup_rc": {
+        "and_nodes": 513,
+        "H_nodes": 0,
+        "star_nodes": 0
+      },
+      "top20_hold_rc": {
+        "and_nodes": 95,
+        "H_nodes": 0,
+        "star_nodes": 0
+      },
+      "pt_top1_setup_path": {
+        "start": "rst_ni",
+        "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_",
+        "slack_ns": -0.1,
+        "rc_annotated_nodes": 24,
+        "lumped_H_nodes": 0,
+        "unannotated_star_nodes": 0
+      },
+      "pt_top1_hold_path": {
+        "start": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_",
+        "end": "core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "slack_ns": -0.18,
+        "rc_annotated_nodes": 14,
+        "lumped_H_nodes": 0,
+        "unannotated_star_nodes": 0
+      }
+    },
+    "cpu_delta_pt_minus_opensta_ns": {
+      "setup_wns": 0.0731,
+      "hold_wns": -0.0431
+    },
+    "gpu_delta_pt_minus_opensta_ns": {
+      "setup_wns": -0.1477,
+      "hold_wns": -0.239
+    },
+    "matched_paths": [
+      {
+        "chip": "CPU",
+        "type": "setup",
+        "label": "_73544_ -> data_mem_quad3",
+        "opensta_ns": 0.31,
+        "pt_ns": 0.4,
+        "pt_rc_nodes": 36,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "setup",
+        "label": "_73544_ -> data_mem_quad0",
+        "opensta_ns": 0.31,
+        "pt_ns": 0.43,
+        "pt_rc_nodes": 33,
+        "pt_H_nodes": 2
+      },
+      {
+        "chip": "CPU",
+        "type": "setup",
+        "label": "_73544_ -> data_mem_quad2",
+        "opensta_ns": 0.33,
+        "pt_ns": 0.47,
+        "pt_rc_nodes": 36,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "setup",
+        "label": "stageB_waysHitsBeforeInvalidate$_DFFE_PN_ -> bank_05",
+        "opensta_ns": 0.43,
+        "pt_ns": 0.41,
+        "pt_rc_nodes": 16,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "setup",
+        "label": "sram_0_0 -> dBusWishbone_DAT_MISO_regNext[4]",
+        "opensta_ns": 0.44,
+        "pt_ns": 0.39,
+        "pt_rc_nodes": 12,
+        "pt_H_nodes": 2
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_ -> memory_to_writeBack_MEMORY_STORE_DATA_RF[21]",
+        "opensta_ns": 0.32,
+        "pt_ns": 0.36,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_MUL_HH[0]$_DFFE_PN_ -> memory_to_writeBack_MUL_HH[0]",
+        "opensta_ns": 0.33,
+        "pt_ns": 0.36,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_ -> memory_to_writeBack_MEMORY_STORE_DATA_RF[22]",
+        "opensta_ns": 0.33,
+        "pt_ns": 0.36,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "build_soc_cpu_traffic_dbus_count[20]$_SDFFE_PP0P_ -> build_soc_cpu_traffic_dbus_snapshot[20]$_SDFFE_PP0P_",
+        "opensta_ns": 0.35,
+        "pt_ns": 0.34,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_MUL_HH[11]$_DFFE_PN_ -> memory_to_writeBack_MUL_HH[11]",
+        "opensta_ns": 0.36,
+        "pt_ns": 0.39,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "build_soc_cpu_traffic_dbus_count[21]$_SDFFE_PP0P_ -> build_soc_cpu_traffic_dbus_snapshot[21]$_SDFFE_PP0P_",
+        "opensta_ns": 0.37,
+        "pt_ns": 0.36,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_PC[11]$_DFFE_PN_ -> memory_to_writeBack_PC[11]",
+        "opensta_ns": 0.39,
+        "pt_ns": 0.38,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "execute_to_memory_PC[9]$_DFFE_PN_ -> memory_to_writeBack_PC[9]",
+        "opensta_ns": 0.39,
+        "pt_ns": 0.39,
+        "pt_rc_nodes": 2,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "CPU",
+        "type": "hold",
+        "label": "build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_ -> build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_",
+        "opensta_ns": 0.4,
+        "pt_ns": 0.4,
+        "pt_rc_nodes": 3,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[26]",
+        "opensta_ns": 0.05,
+        "pt_ns": -0.1,
+        "pt_rc_nodes": 24,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[26]",
+        "opensta_ns": 0.13,
+        "pt_ns": -0.02,
+        "pt_rc_nodes": 24,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[92]",
+        "opensta_ns": 0.17,
+        "pt_ns": 0.07,
+        "pt_rc_nodes": 22,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[35]",
+        "opensta_ns": 0.19,
+        "pt_ns": 0.07,
+        "pt_rc_nodes": 29,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[10]",
+        "opensta_ns": 0.19,
+        "pt_ns": 0.06,
+        "pt_rc_nodes": 26,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "pipe_rst$_SDFFE_PN0N_ -> u_macro",
+        "opensta_ns": 0.2,
+        "pt_ns": 0.2,
+        "pt_rc_nodes": 22,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[10]",
+        "opensta_ns": 0.23,
+        "pt_ns": 0.1,
+        "pt_rc_nodes": 26,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[18]",
+        "opensta_ns": 0.24,
+        "pt_ns": 0.12,
+        "pt_rc_nodes": 26,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[109]",
+        "opensta_ns": 0.25,
+        "pt_ns": 0.14,
+        "pt_rc_nodes": 19,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[47]",
+        "opensta_ns": 0.28,
+        "pt_ns": 0.14,
+        "pt_rc_nodes": 30,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> data_out_r[29]",
+        "opensta_ns": 0.28,
+        "pt_ns": 0.13,
+        "pt_rc_nodes": 27,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[29]",
+        "opensta_ns": 0.29,
+        "pt_ns": 0.14,
+        "pt_rc_nodes": 27,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[43]",
+        "opensta_ns": 0.29,
+        "pt_ns": 0.17,
+        "pt_rc_nodes": 29,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "setup",
+        "label": "rst_ni -> buffer_r[47]",
+        "opensta_ns": 0.29,
+        "pt_ns": 0.16,
+        "pt_rc_nodes": 30,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "pipe_free[98]$_DFFE_PN_ -> u_macro",
+        "opensta_ns": 0.06,
+        "pt_ns": -0.18,
+        "pt_rc_nodes": 14,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "wr_ptr_r[2]$_SDFF_PN0_ -> ram[9][111]",
+        "opensta_ns": 0.07,
+        "pt_ns": -0.04,
+        "pt_rc_nodes": 5,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "wr_ptr_r[2]$_SDFF_PN0_ -> ram[9][167]",
+        "opensta_ns": 0.08,
+        "pt_ns": -0.03,
+        "pt_rc_nodes": 5,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "ram[0][185]$_DFFE_PP_ -> data_out_r[185]",
+        "opensta_ns": 0.09,
+        "pt_ns": 0.02,
+        "pt_rc_nodes": 6,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "wr_ptr_r[2]$_SDFF_PN0_ -> ram[9][117]",
+        "opensta_ns": 0.11,
+        "pt_ns": -0.01,
+        "pt_rc_nodes": 5,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[430]$_DFFE_PP_ -> ram[3][426]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 3,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[430]$_DFFE_PP_ -> ram[1][426]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 3,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[430]$_DFFE_PP_ -> ram[2][426]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 3,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[430]$_DFFE_PP_ -> ram[0][426]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 3,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "wr_ptr_r[2]$_SDFF_PN0_ -> ram[9][169]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.01,
+        "pt_rc_nodes": 5,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[91]$_DFFE_PP_ -> ram[2][87]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[91]$_DFFE_PP_ -> ram[3][87]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[91]$_DFFE_PP_ -> ram[1][87]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      },
+      {
+        "chip": "GPU",
+        "type": "hold",
+        "label": "data_out_r[91]$_DFFE_PP_ -> ram[0][87]",
+        "opensta_ns": 0.12,
+        "pt_ns": 0.05,
+        "pt_rc_nodes": 4,
+        "pt_H_nodes": 0
+      }
+    ]
+  },
+  "formal_equivalence": {
+    "formality_cpu": {
+      "tool": "Synopsys Formality S-2021.06-SP3",
+      "scope": "CPU Gate-vs-Gate (soc_pincmp_v5_mapped.v vs cpu_soc_pincmp_v5_final.v)",
+      "passing_bbpin": 970,
+      "passing_port": 180,
+      "passing_dff": 16107,
+      "passing_total": 17257,
+      "failing_bbpin": 20,
+      "failing_total": 20,
+      "unverified_bbpin": 30,
+      "unverified_total": 30,
+      "aborted_points": 0,
+      "not_compared_const_dff": 3,
+      "not_compared_unread_dff": 63,
+      "failed_points_sample": [
+        "bank_00/VDD",
+        "bank_01/VDD",
+        "bank_02/VDD",
+        "bank_03/VDD",
+        "bank_04/VDD",
+        "bank_05/VDD",
+        "bank_06/VDD",
+        "bank_07/VDD",
+        "bank_08/VDD",
+        "bank_09/VDD",
+        "bank_10/VDD",
+        "bank_11/VDD",
+        "bank_12/VDD",
+        "bank_13/VDD",
+        "bank_14/VDD",
+        "bank_15/VDD",
+        "bank_16/VDD",
+        "bank_17/VDD",
+        "bank_18/VDD",
+        "bank_19/VDD"
+      ],
+      "functional_failures": 0,
+      "pg_pin_artifact_total": 50,
+      "max_mem_mb": 920.0,
+      "elapsed_seconds": 62
+    },
+    "conformal_cpu": {
+      "tool": "Cadence Conformal LEC 20.20-p100",
+      "scope": "CPU Gate-vs-Gate (soc_pincmp_v5_mapped.v vs cpu_soc_pincmp_v5_final.v)",
+      "equivalent_po": 180,
+      "equivalent_dff": 16110,
+      "equivalent_bbox": 37,
+      "equivalent_total": 16327,
+      "non_equivalent": 0,
+      "aborted": 0,
+      "symmetric_unreachable_dff": 63,
+      "undriven_rom_pg_pins_in_rtl": 50,
+      "max_mem_mb": 346.75,
+      "elapsed_seconds": 101
+    }
+  },
+  "simulation": {
+    "vcs_rtl_cpu_baseline": {
+      "tool": "Synopsys VCS 2020.12 (RTL)",
+      "scope": "CPU Baseline RTL (sim.v CourseSimSoC, excludes P3 dot4)",
+      "status": 0,
+      "token_count": 11,
+      "cycles": 11080339,
+      "instructions": 7156935,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "golden_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "tokens_match": true,
+      "complete_marker": true
+    },
+    "vcs_gate_gpu_sdf_sanity": {
+      "tool": "Synopsys VCS R-2020.12-SP2-1 + PT SDF v3.0",
+      "scope": "GPU Post-Route Netlist (426,928 cells, 395 MB SDF) — 200-cycle idle connectivity sanity",
+      "sdf_annotated": true,
+      "sim_time_ps": 2023000,
+      "busy_o_at_done": "x",
+      "host_rsp_valid_o": "0",
+      "host_cmd_ready_o": "1",
+      "mem_mb": 131.4,
+      "cpu_seconds": 1.82,
+      "is_functional_regression": false
+    }
+  },
+  "curation_notes": {
+    "manifest_verified_files": 38,
+    "excluded_tools": "Cadence Innovus / Tempus excluded: missing 'genus' on EDA server blocked all timing, and Innovus verify_drc emitted un-disambiguated PG/LEF artifacts (CPU 324 / GPU 25).",
+    "erratum_fixed": "Corrected original draft claim on GPU PT SPEF: pt_gpu_console.log shows PARA-124=0, PARA-044=0, and 100% full '&' RC annotation on all Top-20 setup (513/513) & hold (95/95) nodes."
+  }
+}

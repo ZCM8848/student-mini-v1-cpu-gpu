@@ -1,4 +1,4 @@
-% Auto-generated from experiments/exp1..exp15 JSON datasets by visualizations/scripts/export_report_tables.py
+% Auto-generated from experiments/exp1..exp16 JSON datasets by visualizations/scripts/export_report_tables.py
 
 % Requires: \usepackage{booktabs}
 
@@ -195,6 +195,24 @@
     4 KB D-Cache CPI 拐点 & d=16..48 命中工作集 (<4 KB) & d=64 CPI=2.48 → d=256 CPI=2.71 (MAC/拍仍升至 0.366) \\
     HCI 交互感知与阅读流速 & Nielsen 100ms 线 / 极速阅读 18 tok/s & TTFT 23.3 ms (快 4.29$\times$) · 104.9 tok/s (快 5.83$\times$) \\
     CR2032 / 500mAh 电池可执行轮数 & GPU: 12.7k / 35.6k (10问/h 73.3天) & CPU v5: 152.8k / 428.4k (10问/h 142.9天) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 12 · 商业 EDA 独立交叉验证对照总表（Synopsys + Cadence vs OpenROAD/OpenSTA）}
+  \label{tab:commercial_crossval}
+  \begin{tabular}{lllll}
+    \toprule
+    \textbf{验证维度} & \textbf{测试对象} & \textbf{商业工具与版本} & \textbf{开源签核基线} & \textbf{商业复核实测与审计边界} \\
+    \midrule
+    100 MHz STA (CPU) & cpu\_soc\_pincmp\_v5\_final & Synopsys PrimeTime S-2021.06-SP3 & OpenSTA Setup +0.312 / Hold +0.322 ns (TNS 0) & Setup +0.385 / Hold +0.279 ns (TNS 0, 均 MET); \#1 \_73544\_->quad3 全 '\&' (+0.40ns); 局部 PARA-124=19,157 \\
+    100 MHz STA (GPU) & vortex\_physical\_top (未修改基线) & Synopsys PrimeTime S-2021.06-SP3 & OpenSTA Setup +0.046 / Hold +0.062 ns (TNS 0) & Setup -0.102 (TNS -0.12) / Hold -0.177 ns (TNS -0.26); 同关键路径; 实查 PARA-124=0 (Top-20 100\% '\&') \\
+    门级形式等价 (Synopsys) & CPU mapped vs final & Synopsys Formality S-2021.06-SP3 & Yosys/ORFS ECO + 1R1W 流 & 17,257 功能点全通过 (16,107 DFF+970 BBPin+180 Port), 0 功能失败; 20+30 均为 ROM PG 引脚伪影 \\
+    门级形式等价 (Cadence) & CPU mapped vs final & Cadence Conformal LEC 20.20 & 同上 (双商业互验) & 16,327/16,327 可达点 Equivalent (16,110 DFF+180 PO+37 BBOX), 0 Non-eq, 0 Abort \\
+    RTL / SDF 商业仿真 & CPU Baseline / GPU Gate & Synopsys VCS 2020.12 + PT SDF & Verilator 0-mismatch 闭环 & CPU Baseline sim.v sqrt5 11/11 token (11,080,339 拍逐位一致); GPU 426k 门 395MB SDF 编译反标 200 拍 Sanity 退出 0 \\
+    物理 P\&R 尝试 (剔除) & CPU \& GPU DEF & Cadence Innovus/Tempus 21.1 & OpenROAD DRC=0 / Ant=0 & 未纳入主结论: EDA 服务器缺 genus 阻塞全部时序，且 Innovus DRC 324/25 系 DEF USE POWER 与 LEF 口径伪影 \\
     \bottomrule
   \end{tabular}
 \end{table}

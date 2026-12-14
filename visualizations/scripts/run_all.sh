@@ -31,7 +31,7 @@ P9=$!
 
 wait "$P6" "$P7" "$P8" "$P9"
 
-echo "==> Running hardware-depth & out-of-the-box experiments Wave 3 (exp10-exp15)"
+echo "==> Running hardware-depth & out-of-the-box experiments Wave 3 (exp10-exp16)"
 "${PY}" -B "${SCRIPT_DIR}/exp10_power_grid_irdrop.py" &
 P10=$!
 "${PY}" -B "${SCRIPT_DIR}/exp11_cpu_gds_and_area_breakdown.py" &
@@ -44,10 +44,12 @@ P13=$!
 P14=$!
 "${PY}" -B "${SCRIPT_DIR}/exp15_edge_battery_hci.py" &
 P15=$!
+"${PY}" -B "${SCRIPT_DIR}/exp16_commercial_crossval.py" &
+P16=$!
 
-wait "$P10" "$P11" "$P12" "$P13" "$P14" "$P15"
+wait "$P10" "$P11" "$P12" "$P13" "$P14" "$P15" "$P16"
 
-echo "==> Generating 34 publication figures (Group A-J) in parallel"
+echo "==> Generating 35 publication figures (Group A-K) in parallel"
 "${PY}" -B "${SCRIPT_DIR}/plot_group_a_perf.py" &
 GA=$!
 "${PY}" -B "${SCRIPT_DIR}/plot_group_b_llm.py" &
@@ -68,10 +70,12 @@ GH=$!
 GI=$!
 "${PY}" -B "${SCRIPT_DIR}/plot_group_j_dna_scaling_edge.py" &
 GJ=$!
+"${PY}" -B "${SCRIPT_DIR}/plot_group_k_commercial.py" &
+GK=$!
 
-wait "$GA" "$GB" "$GC" "$GD" "$GE" "$GF" "$GG" "$GH" "$GI" "$GJ"
+wait "$GA" "$GB" "$GC" "$GD" "$GE" "$GF" "$GG" "$GH" "$GI" "$GJ" "$GK"
 
-echo "==> Exporting Markdown/LaTeX tables (11 tables), building gallery & verifying 68 image outputs"
+echo "==> Exporting Markdown/LaTeX tables (12 tables), building gallery & verifying 70 image outputs"
 "${PY}" -B "${SCRIPT_DIR}/export_report_tables.py"
 "${PY}" -B "${SCRIPT_DIR}/build_gallery.py"
 echo "ALL_VISUALIZATIONS_DONE"

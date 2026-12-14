@@ -63,6 +63,9 @@ FIGURES = [
         ("fig33_hidden_dim_scaling_dcache", "图 33 · 隐藏维度扩展定律 (Scaling Law) 与 4 KB D-Cache 缓存拐点相图", "自编译裸机 RV32IM 微基准扫描 d=16..256，揭示 d>64 (4 KB D-Cache 墙) 后的 CPI 演化与 dot16 边际增效。"),
         ("fig34_edge_hci_and_battery_autonomy", "图 34 · 边缘产品级落地换算：人类交互响应红线 (HCI) 与纽扣/穿戴电池续航推演", "23.3 ms TTFT 快过 Nielsen 100 ms 线 4.3×，104.9 tok/s 超极速阅读 5.8×；500 mAh 电池可运行 42.8 万轮对话。"),
     ]),
+    ("Group K · 商业 EDA 独立交叉验证（Synopsys + Cadence）", [
+        ("fig35_commercial_crossval", "图 35 · 独立商业 EDA 交叉验证：Synopsys + Cadence vs OpenROAD/OpenSTA", "PrimeTime 42 条同路径相关性（CPU +0.385/+0.279 ns MET；实查 GPU PARA-124=0），Formality(17,257)+Conformal(16,327) 双商业等价与 VCS 黄金复现。"),
+    ]),
 ]
 
 
@@ -106,7 +109,7 @@ def main() -> None:
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<title>SOC 最终交付独立评测与可视化图库 (34 Figures)</title>
+<title>SOC 最终交付独立评测与可视化图库 (35 Figures)</title>
 <style>
   body {{ font-family: "Noto Sans CJK SC", "DejaVu Sans", system-ui, sans-serif; background: #faf9f5; color: #1e1d1a; margin: 0; padding: 28px 36px; }}
   header {{ border-bottom: 2px solid #dfd9cc; padding-bottom: 16px; margin-bottom: 24px; }}
@@ -129,7 +132,7 @@ def main() -> None:
 <body>
 <header>
   <h1>SOC 最终交付独立评测与可视化图库（CPU signoff_v5_1r1w &amp; GPU gpu_vortex_pincmp）</h1>
-  <p class="sub">全部 34 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（15 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
+  <p class="sub">全部 35 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（16 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
   <div class="kpis">
     <div class="kpi"><strong>{e1["cpu_gate_vs_base"]["all"]["geomean_speedup"]:.2f}×</strong>1000 题门级总提速 (P3 {e1["cpu_gate_vs_base"]["p3"]["geomean_speedup"]:.2f}×)</div>
     <div class="kpi"><strong>{e2["headline"]["cpu_gate_e2e_geomean_speedup"]:.2f}×</strong>Nano 13 会话 E2E 提速</div>
@@ -144,7 +147,7 @@ def main() -> None:
 """
     out = VIZ_ROOT / "gallery.html"
     out.write_text(page)
-    print(f"Verified 34/34 SVG+PNG pairs and wrote {out}")
+    print(f"Verified 35/35 SVG+PNG pairs and wrote {out}")
 
 
 if __name__ == "__main__":

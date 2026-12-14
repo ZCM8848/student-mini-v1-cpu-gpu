@@ -1,0 +1,40 @@
+****************************************
+Report : clock timing
+	-type summary
+Design : cpu_student_mini_physical_top_asic
+Version: S-2021.06-SP3
+Date   : Mon Dec 14 12:14:28 2026
+****************************************
+
+  Clock: core_clock                                            
+----------------------------------------------------------------------------
+  Maximum setup launch latency:
+      VexRiscv.IBusCachedPlugin_cache.lineLoader_wordIndex[0]$_SDFFE_PP0P_/CLK
+                                                               3.53    rp-+
+
+  Minimum setup capture latency:
+      data_mem_quad2/clk1                                      0.76    rp-+
+
+  Minimum hold launch latency:
+      data_mem_quad2/clk1                                      0.75    fp-+
+
+  Maximum hold capture latency:
+      VexRiscv.IBusCachedPlugin_cache.lineLoader_wordIndex[0]$_SDFFE_PP0P_/CLK
+                                                               3.53    rp-+
+
+  Maximum active transition:
+      VexRiscv.RegFilePlugin_regFile_0/clk0                    0.54    rp-+
+
+  Minimum active transition:
+      VexRiscv.iBusWishbone_DAT_MISO_regNext[8]$_DFF_P_/CLK    0.03    rp-+
+
+  Maximum setup skew:
+      builder_grant$_SDFF_PP0_/CLK                                     rp-+
+      data_mem_quad2/clk1                                      1.93    rp-+
+
+  Maximum hold skew:
+      data_mem_quad2/clk1                                              fp-+
+      VexRiscv.iBusWishbone_DAT_MISO_regNext[5]$_DFF_P_/CLK    2.71    rp-+
+----------------------------------------------------------------------------
+
+1

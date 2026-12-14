@@ -1,0 +1,15 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+	-max_delay
+	-min_delay
+Design : cpu_student_mini_physical_top_asic
+Version: S-2021.06-SP3
+Date   : Mon Dec 14 12:14:28 2026
+****************************************
+
+
+
+
+1

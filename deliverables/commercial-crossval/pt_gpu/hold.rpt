@@ -1,0 +1,750 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 100.00
+	-max_paths 20
+	-sort_by slack
+Design : vortex_physical_top
+Version: S-2021.06-SP3
+Date   : Mon Dec 14 12:22:06 2026
+****************************************
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire124800/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.16       5.16
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.16 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[98]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.46 &     5.62 f
+  wire21313/X (sky130_fd_sc_hd__buf_12)                   0.21 &     5.83 f
+  wire82238/X (sky130_fd_sc_hd__buf_12)                   0.18 &     6.01 f
+  wire21312/X (sky130_fd_sc_hd__buf_12)                   0.37 &     6.38 f
+  wire21311/X (sky130_fd_sc_hd__buf_12)                   0.13 &     6.50 f
+  wire21310/X (sky130_fd_sc_hd__buf_12)                   0.16 &     6.66 f
+  load_slew21308/X (sky130_fd_sc_hd__buf_16)              0.45 &     7.11 f
+  wire21306/X (sky130_fd_sc_hd__buf_16)                   0.22 &     7.33 f
+  wire21305/X (sky130_fd_sc_hd__buf_12)                   0.21 &     7.53 f
+  wire21301/X (sky130_fd_sc_hd__clkbuf_1)                 0.20 &     7.73 f
+  wire81370/X (sky130_fd_sc_hd__clkdlybuf4s50_1)          0.45 &     8.18 f
+  wire122272/X (sky130_fd_sc_hd__clkdlybuf4s50_1)         0.43 &     8.61 f
+  i4h_b5/X (sky130_fd_sc_hd__dlymetal6s2s_1)              0.16 &     8.77 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/addr0[0] (vortex_sp_64x128_w8)
+                                                          0.00 &     8.77 f
+  data arrival time                                                  8.77
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        9.01       9.01
+  clock reconvergence pessimism                          -0.00       9.01
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk0 (vortex_sp_64x128_w8)
+                                                                     9.01 r
+  library hold time                                      -0.06       8.95
+  data required time                                                 8.95
+  ------------------------------------------------------------------------------
+  data required time                                                 8.95
+  data arrival time                                                 -8.77
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.18
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.22       5.22
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       5.22 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.43 &     5.65 r
+  _394502_/X (sky130_fd_sc_hd__or3_1)                     0.34 &     5.98 r
+  _394503_/Y (sky130_fd_sc_hd__nor2_4)                    0.17 &     6.15 f
+  place91010/X (sky130_fd_sc_hd__buf_12)                  0.25 &     6.40 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.08 &     6.48 f
+  data arrival time                                                  6.48
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.75       6.75
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.22       6.52
+  data required time                                                 6.52
+  ------------------------------------------------------------------------------
+  data required time                                                 6.52
+  data arrival time                                                 -6.48
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.22       5.22
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       5.22 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.43 &     5.65 r
+  _394502_/X (sky130_fd_sc_hd__or3_1)                     0.34 &     5.98 r
+  _394503_/Y (sky130_fd_sc_hd__nor2_4)                    0.17 &     6.15 f
+  place91010/X (sky130_fd_sc_hd__buf_12)                  0.25 &     6.40 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.08 &     6.48 f
+  data arrival time                                                  6.48
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.74       6.74
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.23       6.51
+  data required time                                                 6.51
+  ------------------------------------------------------------------------------
+  data required time                                                 6.51
+  data arrival time                                                 -6.48
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.03
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.22       5.22
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       5.22 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.43 &     5.65 r
+  _394502_/X (sky130_fd_sc_hd__or3_1)                     0.34 &     5.98 r
+  _394503_/Y (sky130_fd_sc_hd__nor2_4)                    0.17 &     6.15 f
+  place91010/X (sky130_fd_sc_hd__buf_12)                  0.25 &     6.40 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.09 &     6.49 f
+  data arrival time                                                  6.49
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.72       6.72
+  clock reconvergence pessimism                          -0.00       6.72
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.72 r
+  library hold time                                      -0.22       6.49
+  data required time                                                 6.49
+  ------------------------------------------------------------------------------
+  data required time                                                 6.49
+  data arrival time                                                 -6.49
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.01
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][169]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.22       5.22
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       5.22 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.wr_ptr_r[2]$_SDFF_PN0_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.43 &     5.65 r
+  _394502_/X (sky130_fd_sc_hd__or3_1)                     0.34 &     5.98 r
+  _394503_/Y (sky130_fd_sc_hd__nor2_4)                    0.17 &     6.15 f
+  place91010/X (sky130_fd_sc_hd__buf_12)                  0.25 &     6.40 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][169]$_DFFE_PP_/DE (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.07 &     6.47 f
+  data arrival time                                                  6.47
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.69
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][169]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.69 r
+  library hold time                                      -0.22       6.47
+  data required time                                                 6.47
+  ------------------------------------------------------------------------------
+  data required time                                                 6.47
+  data arrival time                                                 -6.47
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][185]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.20       5.20
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][185]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.20 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][185]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.31 &     5.52 r
+  _261955_/X (sky130_fd_sc_hd__mux4_2)                    0.21 &     5.73 r
+  hold125734/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.53 &     6.27 r
+  _261956_/X (sky130_fd_sc_hd__mux2_2)                    0.24 &     6.51 r
+  i4h_b16/X (sky130_fd_sc_hd__dlymetal6s2s_1)             0.13 &     6.64 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.64 r
+  data arrival time                                                  6.64
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.73       6.73
+  clock reconvergence pessimism                          -0.00       6.73
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.73 r
+  library hold time                                      -0.11       6.62
+  data required time                                                 6.62
+  ------------------------------------------------------------------------------
+  data required time                                                 6.62
+  data arrival time                                                 -6.64
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[102]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire124800/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.13       5.13
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[102]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.13 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[102]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.44 &     5.58 f
+  hold126469/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.63 &     6.21 f
+  max_cap21447/X (sky130_fd_sc_hd__buf_12)                0.17 &     6.38 f
+  wire21446/X (sky130_fd_sc_hd__buf_12)                   0.33 &     6.71 f
+  wire21445/X (sky130_fd_sc_hd__buf_12)                   0.15 &     6.86 f
+  wire21427/X (sky130_fd_sc_hd__clkbuf_1)                 0.34 &     7.20 f
+  wire81600/X (sky130_fd_sc_hd__clkdlybuf4s50_1)          0.42 &     7.61 f
+  wire122796/X (sky130_fd_sc_hd__clkdlybuf4s50_1)         0.43 &     8.04 f
+  i4h_b4/X (sky130_fd_sc_hd__dlymetal6s2s_1)              0.16 &     8.20 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/addr0[4] (vortex_sp_64x128_w8)
+                                                          0.00 &     8.20 f
+  data arrival time                                                  8.20
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.21       8.21
+  clock reconvergence pessimism                          -0.00       8.21
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk0 (vortex_sp_64x128_w8)
+                                                                     8.21 r
+  library hold time                                      -0.06       8.15
+  data required time                                                 8.15
+  ------------------------------------------------------------------------------
+  data required time                                                 8.15
+  data arrival time                                                 -8.20
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][426]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.19       5.19
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.19 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.53 &     5.72 f
+  hold125770/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.78 &     6.50 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.01 &     6.50 f
+  data arrival time                                                  6.50
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.69
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][426]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.69 r
+  library hold time                                      -0.23       6.45
+  data required time                                                 6.45
+  ------------------------------------------------------------------------------
+  data required time                                                 6.45
+  data arrival time                                                 -6.50
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][87]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.34       5.34
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.34 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.36 &     5.70 f
+  hold125918/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.58 &     6.28 f
+  place112222/X (sky130_fd_sc_hd__buf_4)                  0.24 &     6.53 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.05 &     6.57 f
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.74       6.74
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][87]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.22       6.52
+  data required time                                                 6.52
+  ------------------------------------------------------------------------------
+  data required time                                                 6.52
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][87]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.34       5.34
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.34 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.36 &     5.70 f
+  hold125918/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.58 &     6.28 f
+  place112222/X (sky130_fd_sc_hd__buf_4)                  0.24 &     6.53 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.05 &     6.57 f
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.74       6.74
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][87]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.22       6.52
+  data required time                                                 6.52
+  ------------------------------------------------------------------------------
+  data required time                                                 6.52
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][87]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.34       5.34
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.34 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.36 &     5.70 f
+  hold125918/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.58 &     6.28 f
+  place112222/X (sky130_fd_sc_hd__buf_4)                  0.24 &     6.53 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.05 &     6.57 f
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.74       6.74
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][87]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.22       6.52
+  data required time                                                 6.52
+  ------------------------------------------------------------------------------
+  data required time                                                 6.52
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][87]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.34       5.34
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.34 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[91]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.36 &     5.70 f
+  hold125918/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.58 &     6.28 f
+  place112222/X (sky130_fd_sc_hd__buf_4)                  0.24 &     6.53 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][87]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.05 &     6.57 f
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.74       6.74
+  clock reconvergence pessimism                          -0.00       6.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][87]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.74 r
+  library hold time                                      -0.22       6.52
+  data required time                                                 6.52
+  ------------------------------------------------------------------------------
+  data required time                                                 6.52
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][426]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.19       5.19
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.19 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.53 &     5.72 f
+  hold125770/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.78 &     6.50 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.01 &     6.50 f
+  data arrival time                                                  6.50
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][426]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.23       6.45
+  data required time                                                 6.45
+  ------------------------------------------------------------------------------
+  data required time                                                 6.45
+  data arrival time                                                 -6.50
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][426]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.19       5.19
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.19 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.53 &     5.72 f
+  hold125770/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.78 &     6.50 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.50 f
+  data arrival time                                                  6.50
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][426]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.23       6.45
+  data required time                                                 6.45
+  ------------------------------------------------------------------------------
+  data required time                                                 6.45
+  data arrival time                                                 -6.50
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][426]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.19       5.19
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.19 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[430]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.53 &     5.72 f
+  hold125770/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.78 &     6.50 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][426]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.01 &     6.50 f
+  data arrival time                                                  6.50
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][426]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.23       6.45
+  data required time                                                 6.45
+  ------------------------------------------------------------------------------
+  data required time                                                 6.45
+  data arrival time                                                 -6.50
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][300]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.23       5.23
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.23 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.58 &     5.80 r
+  hold125726/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.76 &     6.57 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][300]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.57 r
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.68       6.68
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][300]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.17       6.51
+  data required time                                                 6.51
+  ------------------------------------------------------------------------------
+  data required time                                                 6.51
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.06
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][300]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.23       5.23
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.23 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.58 &     5.80 r
+  hold125726/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.76 &     6.57 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][300]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.57 r
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.68       6.68
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[1][300]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.17       6.51
+  data required time                                                 6.51
+  ------------------------------------------------------------------------------
+  data required time                                                 6.51
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.06
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][300]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.23       5.23
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.23 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[304]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.58 &     5.80 r
+  hold125726/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.76 &     6.57 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][300]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.57 r
+  data arrival time                                                  6.57
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.68       6.68
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[0][300]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.17       6.51
+  data required time                                                 6.51
+  ------------------------------------------------------------------------------
+  data required time                                                 6.51
+  data arrival time                                                 -6.57
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.06
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][196]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.20       5.20
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.20 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.56 &     5.76 r
+  hold125679/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.75 &     6.51 r
+  i4h_b11/X (sky130_fd_sc_hd__dlymetal6s2s_1)             0.15 &     6.66 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][196]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.66 r
+  data arrival time                                                  6.66
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[3][196]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.11       6.58
+  data required time                                                 6.58
+  ------------------------------------------------------------------------------
+  data required time                                                 6.58
+  data arrival time                                                 -6.66
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.08
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][196]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        5.20       5.20
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       5.20 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_mem_bus_if[0].g_i0.mem_arb.g_rsp_select.rsp_switch.g_out_buf[1].out_buf.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[200]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.56 &     5.76 r
+  hold125679/X (sky130_fd_sc_hd__dlygate4sd3_1)           0.75 &     6.51 r
+  i4h_b12/X (sky130_fd_sc_hd__dlymetal6s2s_1)             0.15 &     6.66 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][196]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     6.66 r
+  data arrival time                                                  6.66
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        6.69       6.69
+  clock reconvergence pessimism                          -0.00       6.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_mem_rsp_queue[0].mem_rsp_queue.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[2][196]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     6.68 r
+  library hold time                                      -0.11       6.58
+  data required time                                                 6.58
+  ------------------------------------------------------------------------------
+  data required time                                                 6.58
+  data arrival time                                                 -6.66
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.08
+
+Warning: report_timing has satisfied the max_paths criteria. There are 245963 further endpoints which have paths of interest with slack less than   100.00 that were not considered when generating this report. (UITE-502)
+
+1

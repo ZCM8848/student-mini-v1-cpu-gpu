@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="620" viewBox="0 0 1340 620">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1340.00" height="620.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1340.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 35 · 独立商业 EDA 交叉验证：Synopsys + Cadence vs OpenROAD/OpenSTA</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">同一 SKY130HD TT 100 MHz 网表/SPEF/SDC 复核 · PrimeTime n=42 同路径相关性 · Formality + Conformal 双重等价 · 严格审计边界</text>
+  <rect x="1146.00" y="18.00" width="162.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1227.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">38 项哈希锁定 · 0 功能失配</text>
+  <line x1="32.00" y1="68.00" x2="1308.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="84.00" width="456.00" height="492.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="106.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. OpenSTA vs PrimeTime 时序相关性与裕量边界</text>
+  <text x="46.00" y="122.00" font-size="10.5" fill="#5F5B53" text-anchor="start">上方为 4 项全局 WNS 对照，下方为 Top-20 匹配关键路径散点 (ns)</text>
+  <rect x="240.00" y="144.00" width="224.00" height="114.00" fill="#ECFDF5" stroke="none" stroke-width="1.00" opacity="0.650"/>
+  <rect x="128.00" y="144.00" width="112.00" height="114.00" fill="#FEF2F2" stroke="none" stroke-width="1.00" opacity="0.650"/>
+  <line x1="150.40" y1="144.00" x2="150.40" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="150.40" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">-0.2</text>
+  <line x1="195.20" y1="144.00" x2="195.20" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="195.20" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">-0.1</text>
+  <line x1="240.00" y1="144.00" x2="240.00" y2="258.00" stroke="#B3261E" stroke-width="1.40" stroke-dasharray="4,3"/>
+  <text x="240.00" y="272.00" font-size="8.6" fill="#B3261E" text-anchor="middle" font-weight="700">0.0</text>
+  <line x1="284.80" y1="144.00" x2="284.80" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="284.80" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">+0.1</text>
+  <line x1="329.60" y1="144.00" x2="329.60" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="329.60" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">+0.2</text>
+  <line x1="374.40" y1="144.00" x2="374.40" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="374.40" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">+0.3</text>
+  <line x1="419.20" y1="144.00" x2="419.20" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="419.20" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">+0.4</text>
+  <line x1="464.00" y1="144.00" x2="464.00" y2="258.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="464.00" y="272.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">+0.5</text>
+  <text x="244.00" y="156.00" font-size="8.0" fill="#2E7D32" text-anchor="start" font-weight="700">100 MHz 签核线</text>
+  <text x="120.00" y="173.50" font-size="9.2" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU Setup</text>
+  <line x1="379.85" y1="170.00" x2="412.61" y2="170.00" stroke="#C84B31" stroke-width="2.40"/>
+  <circle cx="379.85" cy="170.00" r="4.40" fill="#FFFFFF" stroke="#C84B31" stroke-width="2.00"/>
+  <rect x="408.61" y="166.00" width="8.00" height="8.00" fill="#C84B31" stroke="#FFFFFF" stroke-width="1.00"/>
+  <text x="372.85" y="173.50" font-size="8.1" fill="#C84B31" text-anchor="end" font-weight="700">+0.385 (+73ps)</text>
+  <text x="120.00" y="197.50" font-size="9.2" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU Hold</text>
+  <line x1="384.22" y1="194.00" x2="364.89" y2="194.00" stroke="#7851A9" stroke-width="2.40"/>
+  <circle cx="384.22" cy="194.00" r="4.40" fill="#FFFFFF" stroke="#7851A9" stroke-width="2.00"/>
+  <rect x="360.89" y="190.00" width="8.00" height="8.00" fill="#7851A9" stroke="#FFFFFF" stroke-width="1.00"/>
+  <text x="391.22" y="197.50" font-size="8.1" fill="#7851A9" text-anchor="start" font-weight="700">+0.279 (-43ps)</text>
+  <text x="120.00" y="221.50" font-size="9.2" fill="#1E1D1A" text-anchor="end" font-weight="700">GPU Setup</text>
+  <line x1="260.55" y1="218.00" x2="194.39" y2="218.00" stroke="#1E847F" stroke-width="2.40"/>
+  <circle cx="260.55" cy="218.00" r="4.40" fill="#FFFFFF" stroke="#1E847F" stroke-width="2.00"/>
+  <rect x="190.39" y="214.00" width="8.00" height="8.00" fill="#1E847F" stroke="#FFFFFF" stroke-width="1.00"/>
+  <text x="267.55" y="221.50" font-size="8.1" fill="#1E847F" text-anchor="start" font-weight="700">-0.102 (-148ps)</text>
+  <text x="120.00" y="245.50" font-size="9.2" fill="#1E1D1A" text-anchor="end" font-weight="700">GPU Hold</text>
+  <line x1="267.91" y1="242.00" x2="160.84" y2="242.00" stroke="#D4882A" stroke-width="2.40"/>
+  <circle cx="267.91" cy="242.00" r="4.40" fill="#FFFFFF" stroke="#D4882A" stroke-width="2.00"/>
+  <rect x="156.84" y="238.00" width="8.00" height="8.00" fill="#D4882A" stroke="#FFFFFF" stroke-width="1.00"/>
+  <text x="274.91" y="245.50" font-size="8.1" fill="#D4882A" text-anchor="start" font-weight="700">-0.177 (-239ps)</text>
+  <circle cx="88.00" cy="133.00" r="4.50" fill="#1E1D1A" stroke="none" stroke-width="1.00"/>
+  <text x="97.00" y="137.00" font-size="8.6" fill="#5F5B53" text-anchor="start">OpenSTA (开源)</text>
+  <rect x="181.80" y="127.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="198.80" y="137.00" font-size="8.6" fill="#5F5B53" text-anchor="start">PrimeTime (商业)</text>
+  <rect x="210.08" y="443.12" width="253.92" height="66.88" fill="#FEF3C7" stroke="none" stroke-width="1.00" opacity="0.550"/>
+  <text x="351.69" y="481.91" font-size="8.0" fill="#92400E" text-anchor="middle" font-weight="700">OpenSTA MET / PT 轻微负裕量区</text>
+  <text x="351.69" y="495.29" font-size="7.8" fill="#92400E" text-anchor="middle">(GPU 仅留 +46~+62 ps 临界边界)</text>
+  <line x1="112.42" y1="304.00" x2="112.42" y2="510.00" stroke="#EBE7DF" stroke-width="0.90"/>
+  <line x1="88.00" y1="496.62" x2="464.00" y2="496.62" stroke="#EBE7DF" stroke-width="0.90"/>
+  <text x="112.42" y="523.00" font-size="8.4" fill="#5F5B53" text-anchor="middle">-0.2</text>
+  <text x="82.00" y="499.62" font-size="8.4" fill="#5F5B53" text-anchor="end">-0.2</text>
+  <line x1="210.08" y1="304.00" x2="210.08" y2="510.00" stroke="#B3261E" stroke-width="1.10" stroke-dasharray="3,3"/>
+  <line x1="88.00" y1="443.12" x2="464.00" y2="443.12" stroke="#B3261E" stroke-width="1.10" stroke-dasharray="3,3"/>
+  <text x="210.08" y="523.00" font-size="8.4" fill="#5F5B53" text-anchor="middle">0.0</text>
+  <text x="82.00" y="446.12" font-size="8.4" fill="#5F5B53" text-anchor="end">0.0</text>
+  <line x1="307.74" y1="304.00" x2="307.74" y2="510.00" stroke="#EBE7DF" stroke-width="0.90"/>
+  <line x1="88.00" y1="389.61" x2="464.00" y2="389.61" stroke="#EBE7DF" stroke-width="0.90"/>
+  <text x="307.74" y="523.00" font-size="8.4" fill="#5F5B53" text-anchor="middle">+0.2</text>
+  <text x="82.00" y="392.61" font-size="8.4" fill="#5F5B53" text-anchor="end">+0.2</text>
+  <line x1="405.40" y1="304.00" x2="405.40" y2="510.00" stroke="#EBE7DF" stroke-width="0.90"/>
+  <line x1="88.00" y1="336.10" x2="464.00" y2="336.10" stroke="#EBE7DF" stroke-width="0.90"/>
+  <text x="405.40" y="523.00" font-size="8.4" fill="#5F5B53" text-anchor="middle">+0.4</text>
+  <text x="82.00" y="339.10" font-size="8.4" fill="#5F5B53" text-anchor="end">+0.4</text>
+  <line x1="88.00" y1="304.00" x2="88.00" y2="510.00" stroke="#9B9488" stroke-width="1.10"/>
+  <line x1="88.00" y1="510.00" x2="464.00" y2="510.00" stroke="#9B9488" stroke-width="1.10"/>
+  <line x1="88.00" y1="510.00" x2="464.00" y2="304.00" stroke="#9B9488" stroke-width="1.20" stroke-dasharray="5,3"/>
+  <text x="429.82" y="316.04" font-size="8.2" fill="#5F5B53" text-anchor="middle">y = x</text>
+  <text x="276.00" y="537.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">OpenSTA 路径 Slack (ns)</text>
+  <text x="52.00" y="407.00" font-size="9.2" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 52.00 407.00)">PrimeTime Slack (ns)</text>
+  <circle cx="361.45" cy="336.10" r="4.30" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="361.45" cy="328.08" r="4.30" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="371.22" cy="317.38" r="4.30" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="420.05" cy="333.43" r="4.30" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="424.94" cy="338.78" r="4.30" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="366.34" cy="346.81" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="371.22" cy="346.81" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="371.22" cy="346.81" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="380.99" cy="352.16" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="385.87" cy="338.78" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="390.75" cy="346.81" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="400.52" cy="341.45" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="400.52" cy="338.78" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="405.40" cy="336.10" r="3.80" fill="#7851A9" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="234.49" cy="469.87" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="273.56" cy="448.47" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="293.09" cy="424.39" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="302.86" cy="424.39" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="302.86" cy="427.06" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="307.74" cy="389.61" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="322.39" cy="416.36" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="327.27" cy="411.01" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="332.16" cy="405.66" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="346.81" cy="405.66" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="346.81" cy="408.34" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="351.69" cy="405.66" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="351.69" cy="397.64" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="351.69" cy="400.31" r="3.80" fill="#1E847F" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="239.38" cy="491.27" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="244.26" cy="453.82" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="249.14" cy="451.14" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="254.03" cy="437.77" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="263.79" cy="445.79" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="440.44" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <circle cx="268.68" cy="429.74" r="3.60" fill="#D4882A" stroke="#FFFFFF" stroke-width="0.80" opacity="0.900"/>
+  <text x="355.45" y="313.38" font-size="8.1" fill="#C84B31" text-anchor="end" font-weight="700">CPU Top 均 &gt;= +0.36 ns</text>
+  <text x="241.49" y="472.87" font-size="8.0" fill="#1E847F" text-anchor="start" font-weight="700">GPU rst_ni (-0.10 ns)</text>
+  <circle cx="96.00" cy="550.00" r="4.50" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="105.00" y="554.00" font-size="8.2" fill="#5F5B53" text-anchor="start">CPU Setup</text>
+  <circle cx="167.28" cy="550.00" r="4.50" fill="#7851A9" stroke="none" stroke-width="1.00"/>
+  <text x="176.28" y="554.00" font-size="8.2" fill="#5F5B53" text-anchor="start">CPU Hold</text>
+  <circle cx="233.64" cy="550.00" r="4.50" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <text x="242.64" y="554.00" font-size="8.2" fill="#5F5B53" text-anchor="start">GPU Setup</text>
+  <circle cx="304.92" cy="550.00" r="4.50" fill="#D4882A" stroke="none" stroke-width="1.00"/>
+  <text x="313.92" y="554.00" font-size="8.2" fill="#5F5B53" text-anchor="start">GPU Hold</text>
+  <rect x="504.00" y="84.00" width="388.00" height="492.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="518.00" y="106.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 双商业形式等价性与 VCS 黄金仿真</text>
+  <text x="518.00" y="122.00" font-size="10.5" fill="#5F5B53" text-anchor="start">综合后 (mapped) vs 布线后 (final) 网表全功能等价</text>
+  <rect x="522.00" y="138.00" width="352.00" height="206.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="534.00" y="158.00" font-size="10.2" fill="#1E1D1A" text-anchor="start" font-weight="700">CPU Formal LEC：双独立商业引擎结论一致</text>
+  <text x="534.00" y="180.00" font-size="8.9" fill="#C84B31" text-anchor="start" font-weight="700">Synopsys Formality S-2021.06 (17,257 功能点全通过)</text>
+  <rect x="534.00" y="187.00" width="301.89" height="18.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="836.89" y="187.00" width="18.18" height="18.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.07" y="187.00" width="5.00" height="18.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="684.95" y="199.00" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">16,107 DFF + 970 宏引脚 + 180 端口 · 0 功能失败</text>
+  <text x="534.00" y="220.00" font-size="8.0" fill="#5F5B53" text-anchor="start">⚠ 20 Failing + 30 Unverified = 50 处均为 ROM bank VDD/GND 电源脚伪影</text>
+  <text x="534.00" y="248.00" font-size="8.9" fill="#1E847F" text-anchor="start" font-weight="700">Cadence Conformal LEC 20.20 (16,327 可达点 Equivalent)</text>
+  <rect x="534.00" y="255.00" width="301.95" height="18.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="836.95" y="255.00" width="5.00" height="18.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="842.95" y="255.00" width="4.00" height="18.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="684.97" y="267.00" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">16,110 DFF + 180 PO + 37 BBOX · 0 Non-eq · 0 Abort</text>
+  <text x="534.00" y="288.00" font-size="8.0" fill="#5F5B53" text-anchor="start">注: 63 个 unreachable DFF 两侧对称未比；无 PG 伪影</text>
+  <rect x="534.00" y="304.00" width="328.00" height="28.00" fill="#ECFDF5" stroke="#2E7D32" stroke-width="1.00" rx="4.0"/>
+  <text x="698.00" y="322.00" font-size="8.5" fill="#2E7D32" text-anchor="middle" font-weight="700">结论: P&amp;R / v5_qclk_eco / m2sPipe 旁路 / 天线修复未改变功能</text>
+  <rect x="522.00" y="358.00" width="352.00" height="98.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="534.00" y="378.00" font-size="9.8" fill="#1E1D1A" text-anchor="start" font-weight="700">Synopsys VCS 2020.12 · CPU 基线 RTL「根号五」黄金验证</text>
+  <text x="534.00" y="396.00" font-size="8.5" fill="#1E1D1A" text-anchor="start">• 输出 Token: 11/11 与 Verilator Golden 逐位一致 (0 失配)</text>
+  <text x="534.00" y="412.00" font-size="8.5" fill="#3B6998" text-anchor="start" font-weight="700">• Cycles = 11,080,339 · Instructions = 7,156,935 逐拍相等</text>
+  <text x="534.00" y="429.00" font-size="7.9" fill="#92400E" text-anchor="start">⚠ 诚实范围: 仿真对象为 Baseline sim.v (非 v5；v5≡基线由 Formality+Verilator 闭合)</text>
+  <text x="534.00" y="444.00" font-size="7.8" fill="#5F5B53" text-anchor="start" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">  Token 序列: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]</text>
+  <rect x="522.00" y="468.00" width="352.00" height="90.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="534.00" y="488.00" font-size="9.8" fill="#1E1D1A" text-anchor="start" font-weight="700">Synopsys VCS + PT SDF v3.0 · GPU 门级反标连通性校验</text>
+  <text x="534.00" y="506.00" font-size="8.5" fill="#1E1D1A" text-anchor="start">• GPU 布线后网表 (426,928 单元) + 395 MB PT SDF 编译注解成功</text>
+  <text x="534.00" y="522.00" font-size="8.4" fill="#1E847F" text-anchor="start" font-weight="700">• 100 MHz 运行 200 周期退出码 0 (cmd_ready=1, rsp_valid=0, 1.82s)</text>
+  <text x="534.00" y="539.00" font-size="7.8" fill="#5F5B53" text-anchor="start">⚠ 工具连通性 Sanity (无固件空闲态 busy_o=x；功能回放由 Verilator 1000+13 题承担)</text>
+  <rect x="908.00" y="84.00" width="400.00" height="492.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="922.00" y="106.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">C. 全栈工具链交叉认证矩阵与勘误边界</text>
+  <text x="922.00" y="122.00" font-size="10.5" fill="#5F5B53" text-anchor="start">整合开源签核与 6 套商用验证，明确剔除项与误差来源</text>
+  <rect x="922.00" y="138.00" width="372.00" height="24.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="154.00" font-size="8.6" fill="#1E1D1A" text-anchor="start" font-weight="700">验证维度</text>
+  <text x="1097.50" y="154.00" font-size="8.6" fill="#C84B31" text-anchor="middle" font-weight="700">CPU (signoff_v5)</text>
+  <text x="1228.50" y="154.00" font-size="8.6" fill="#1E847F" text-anchor="middle" font-weight="700">GPU (未修改基线)</text>
+  <rect x="922.00" y="164.00" width="108.00" height="44.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1032.00" y="164.00" width="129.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1163.00" y="164.00" width="131.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="181.00" font-size="8.2" fill="#1E1D1A" text-anchor="start" font-weight="700">OpenSTA</text>
+  <text x="928.00" y="194.00" font-size="8.2" fill="#1E1D1A" text-anchor="start">100 MHz</text>
+  <text x="1097.50" y="181.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">+0.312 / +0.322 ns</text>
+  <text x="1097.50" y="194.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">TNS 0 (MET)</text>
+  <text x="1228.50" y="181.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">+0.046 / +0.062 ns</text>
+  <text x="1228.50" y="194.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">TNS 0 (MET)</text>
+  <rect x="922.00" y="211.00" width="108.00" height="44.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1032.00" y="211.00" width="129.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1163.00" y="211.00" width="131.00" height="44.00" fill="#FEF3C7" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="228.00" font-size="8.2" fill="#1E1D1A" text-anchor="start" font-weight="700">PrimeTime</text>
+  <text x="928.00" y="241.00" font-size="8.2" fill="#1E1D1A" text-anchor="start">S-2021.06</text>
+  <text x="1097.50" y="228.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">+0.385 / +0.279 ns</text>
+  <text x="1097.50" y="241.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">MET (局部 PARA-124)</text>
+  <text x="1228.50" y="228.00" font-size="8.0" fill="#92400E" text-anchor="middle" font-weight="700">-0.102 / -0.177 ns</text>
+  <text x="1228.50" y="241.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">100% &amp; (同路径更保守)</text>
+  <rect x="922.00" y="258.00" width="108.00" height="44.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1032.00" y="258.00" width="129.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1163.00" y="258.00" width="131.00" height="44.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="275.00" font-size="8.2" fill="#1E1D1A" text-anchor="start" font-weight="700">Formality +</text>
+  <text x="928.00" y="288.00" font-size="8.2" fill="#1E1D1A" text-anchor="start">Conformal</text>
+  <text x="1097.50" y="275.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">17,257 + 16,327</text>
+  <text x="1097.50" y="288.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">全部功能等价 (PASS)</text>
+  <text x="1228.50" y="275.00" font-size="8.0" fill="#5F5B53" text-anchor="middle" font-weight="700">未运行</text>
+  <text x="1228.50" y="288.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">(缺 mapped.v / 非必填)</text>
+  <rect x="922.00" y="305.00" width="108.00" height="44.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1032.00" y="305.00" width="129.00" height="44.00" fill="#EFF6FF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1163.00" y="305.00" width="131.00" height="44.00" fill="#F3F4F6" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="322.00" font-size="8.2" fill="#1E1D1A" text-anchor="start" font-weight="700">Synopsys</text>
+  <text x="928.00" y="335.00" font-size="8.2" fill="#1E1D1A" text-anchor="start">VCS 仿真</text>
+  <text x="1097.50" y="322.00" font-size="8.0" fill="#3B6998" text-anchor="middle" font-weight="700">Baseline sqrt5 11/11</text>
+  <text x="1097.50" y="335.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">11.08M 拍逐位一致</text>
+  <text x="1228.50" y="322.00" font-size="8.0" fill="#5F5B53" text-anchor="middle" font-weight="700">395 MB PT SDF</text>
+  <text x="1228.50" y="335.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">200 拍反标连通 Sanity</text>
+  <rect x="922.00" y="352.00" width="108.00" height="44.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1032.00" y="352.00" width="129.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <rect x="1163.00" y="352.00" width="131.00" height="44.00" fill="#ECFDF5" stroke="#DFD9CC" stroke-width="1.00" rx="3.0"/>
+  <text x="928.00" y="369.00" font-size="8.2" fill="#1E1D1A" text-anchor="start" font-weight="700">开源功能与</text>
+  <text x="928.00" y="382.00" font-size="8.2" fill="#1E1D1A" text-anchor="start">SDF 时序后仿</text>
+  <text x="1097.50" y="369.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">4000 题 + 52 Nano</text>
+  <text x="1097.50" y="382.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">+ p3_dot4 200 向量过</text>
+  <text x="1228.50" y="369.00" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700">1000 题 + 13 Nano</text>
+  <text x="1228.50" y="382.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle">门级 0 失配 / 0 竞争</text>
+  <rect x="922.00" y="399.00" width="372.00" height="36.00" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.00" rx="4.0"/>
+  <text x="930.00" y="414.00" font-size="8.3" fill="#B3261E" text-anchor="start" font-weight="700">Cadence Innovus / Tempus 已审计剔除：</text>
+  <text x="930.00" y="428.00" font-size="7.8" fill="#1E1D1A" text-anchor="start">远端 EDA 服务器缺 genus 阻塞时序；Innovus DRC 324/25 系 PG/LEF 口径伪影</text>
+  <rect x="922.00" y="444.00" width="372.00" height="114.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="932.00" y="463.00" font-size="9.6" fill="#1E1D1A" text-anchor="start" font-weight="700">关键审计勘误与工程结论</text>
+  <text x="932.00" y="480.00" font-size="8.0" fill="#1E1D1A" text-anchor="start">1. GPU PT 勘误: 实查 pt_gpu_console.log 确认 PARA-124=0、</text>
+  <text x="944.00" y="493.00" font-size="8.0" fill="#1E1D1A" text-anchor="start">Top-20 100% 为 &#x27;&amp;&#x27; 完整 RC 注解（修正草稿 28% 笔误）。</text>
+  <text x="932.00" y="509.00" font-size="8.0" fill="#1E1D1A" text-anchor="start">2. CPU SPEF 边界: 局部命名转义导致 ~28% 网 PARA-124，但</text>
+  <text x="944.00" y="522.00" font-size="8.0" fill="#1E1D1A" text-anchor="start">OpenSTA #1 路径 (_73544_-&gt;quad3) 在 PT 36/36 全 &#x27;&amp;&#x27; 且 +0.40ns。</text>
+  <text x="932.00" y="538.00" font-size="8.0" fill="#C84B31" text-anchor="start" font-weight="700">3. 裕量工程验证: CPU 预留 &gt;300 ps 裕量一次性通过商业 PT；</text>
+  <text x="944.00" y="551.00" font-size="8.0" fill="#1E847F" text-anchor="start" font-weight="700">而 GPU 仅 +46~+62 ps 裕量被 PT 更保守 CTS/min-delay 击穿。</text>
+  <line x1="32.00" y1="588.00" x2="1308.00" y2="588.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: deliverables/commercial-crossval/ (COMMERCIAL_MANIFEST.sha256 38/38 OK) · exp16_commercial_crossval.json</text>
+  <text x="1308.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

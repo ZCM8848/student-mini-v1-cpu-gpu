@@ -1,0 +1,54 @@
+                         Chronologic VCS (TM)
+      Version R-2020.12-SP2-1_Full64 -- Mon Dec 14 14:46:29 2026
+
+                    Copyright (c) 1991 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Warning : License for product VCSCompiler_Net(722) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+Parsing design file 'inputs/cpu_rtl/sim.v'
+Parsing design file 'inputs/cpu_rtl/VexRiscv_Full_4k.v'
+Parsing design file 'inputs/cpu_rtl/course_csr.sv'
+Parsing design file 'inputs/cpu_rtl/litex_wishbone_csr_bridge.sv'
+Parsing design file 'inputs/cpu_rtl/litex_descriptor_engine.sv'
+Parsing design file 'inputs/cpu_rtl/litex_native_dma_bridge.sv'
+Parsing design file 'inputs/cpu_rtl/student_mini_native_dma_bridge.sv'
+Parsing design file 'inputs/cpu_rtl/accelerator_shell.sv'
+Parsing design file 'vcs_rtl/tb_rtl_sqrt5.v'
+Top Level Modules:
+       tb_rtl_sqrt5
+TimeScale is 1 ns / 1 ps
+
+Warning-[PCWM-W] Port connection width mismatch
+inputs/cpu_rtl/sim.v, 10072
+"litex_wishbone_csr_bridge litex_wishbone_csr_bridge( .clk_i (sys_clk_1),  .csr_rdata_i (build_soc_csr_rdata),  .csr_req_ready_i (build_soc_csr_req_ready),  .csr_rsp_valid_i (build_soc_csr_rsp_valid),  .rst_ni ((~sys_rst)),  .wb_adr_i (build_soc_wb_adr),  .wb_cyc_i (build_soc_wb_cyc),  .wb_dat_w_i (build_soc_wb_dat_w),  .wb_sel_i (build_soc_wb_sel),  .wb_stb_i (build_soc_wb_stb),  .wb_we_i (build_soc_wb_we),  .csr_addr_o (build_soc_csr_addr),  .csr_req_valid_o (build_soc_csr_req_valid),  .csr_rsp_ready_o (build_soc_csr_rsp_ready),  .csr_wdata_o (build_soc_csr_wdata),  .csr_write_o (build_soc_csr_write),  .wb_ack_o (build_soc_wb_ack),  .wb_dat_r_o (build_soc_wb_dat_r),  .wb_err_o (build_soc_wb_err));"
+  The following 28-bit expression is connected to 30-bit port "wb_adr_i" of 
+  module "litex_wishbone_csr_bridge", instance "litex_wishbone_csr_bridge".
+  Expression: build_soc_wb_adr
+  Instantiated module defined at: 
+  "inputs/cpu_rtl/litex_wishbone_csr_bridge.sv", 3
+  Use +lint=PCWM for more details.
+
+Starting vcs inline pass...
+
+8 modules and 0 UDP read.
+recompiling module tb_rtl_sqrt5
+	However, due to incremental compilation, only 1 module needs to be compiled. 
+Warning : License for product VCSCompiler_Net(722) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+ld -shared  -Bsymbolic   -o .//../vcs_rtl/simv_sqrt5.daidir//_cuarc0.so objs/amcQw_d.o 
+rm -f _cuarc0.so
+if [ -x ../vcs_rtl/simv_sqrt5 ]; then chmod a-x ../vcs_rtl/simv_sqrt5; fi
+g++  -o ../vcs_rtl/simv_sqrt5      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_sqrt5.daidir -Wl,-rpath=./simv_sqrt5.daidir -Wl,-rpath=/eda/synopsys_2021/vcs/2020.12/linux64/lib -L/eda/synopsys_2021/vcs/2020.12/linux64/lib  -Wl,-rpath-link=./     _107840_archive_1.so _prev_archive_1.so _cuarc0.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o           -lnuma -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /eda/synopsys_2021/vcs/2020.12/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   /eda/synopsys_2021/vcs/2020.12/linux64/lib/vcs_save_restore_new.o /eda/synopsys_2021/verdi/S-2021.09/share/PLI/VCS/LINUX64/pli.a -ldl  -lc -lm -lpthread -ldl 
+../vcs_rtl/simv_sqrt5 up to date
+CPU time: 1.967 seconds to compile + .376 seconds to elab + .236 seconds to link

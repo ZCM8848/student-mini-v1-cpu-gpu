@@ -1,0 +1,378 @@
+                         Chronologic VCS (TM)
+      Version R-2020.12-SP2-1_Full64 -- Mon Dec 14 13:21:05 2026
+
+                    Copyright (c) 1991 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Cannot connect to the license server.
+The connect() system call failed.
+Make sure that your SNPSLMD_LICENSE_FILE is pointing to the right 
+location and that the license server is up.
+Retrying request.....
+
+[Mon Dec 14 13:21:25] Queuing for License ......
+Waiting to acquire VCSCompiler_Net license in 10.0 minutes...
+
+ HIT CTRL-C to exit
+Warning : License for product VCSCompiler_Net(722) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+Resuming simulation
+Parsing design file '../inputs/gpu/gpu_vortex_pincmp_final.v'
+Parsing design file '../pdk/sky130/libs.ref/sky130_fd_sc_hd/verilog/primitives.v.esc'
+Parsing design file '../pdk/sky130/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v.esc'
+Parsing design file '../pdk/macros_v/vortex_sp_32x1024_w4.v'
+Parsing design file '../pdk/macros_v/vortex_sp_32x256_w1.v'
+Parsing design file '../pdk/macros_v/vortex_sp_64x128_w8.v'
+Parsing design file '../pdk/macros_v/vortex_dp_80x64_w4.v'
+Parsing design file 'tb_gate_gpu.v'
+Top Level Modules:
+       sky130_ef_sc_hd__decap_12
+       sky130_ef_sc_hd__decap_20_12
+       sky130_ef_sc_hd__decap_40_12
+       sky130_ef_sc_hd__decap_60_12
+       sky130_ef_sc_hd__decap_80_12
+       sky130_ef_sc_hd__fill_2
+       sky130_ef_sc_hd__fill_4
+       sky130_ef_sc_hd__fill_8
+       sky130_ef_sc_hd__fill_12
+       sky130_fd_sc_hd__a2bb2o_2
+       sky130_fd_sc_hd__a2bb2o_4
+       sky130_fd_sc_hd__a2bb2oi_2
+       sky130_fd_sc_hd__a2bb2oi_4
+       sky130_fd_sc_hd__a21bo_1
+       sky130_fd_sc_hd__a21bo_4
+       sky130_fd_sc_hd__a22oi_4
+       sky130_fd_sc_hd__a31o_1
+       sky130_fd_sc_hd__a32o_4
+       sky130_fd_sc_hd__a32oi_4
+       sky130_fd_sc_hd__a41o_2
+       sky130_fd_sc_hd__a221o_4
+       sky130_fd_sc_hd__a311o_2
+       sky130_fd_sc_hd__a311o_4
+       sky130_fd_sc_hd__a2111o_2
+       sky130_fd_sc_hd__a2111o_4
+       sky130_fd_sc_hd__and2b_2
+       sky130_fd_sc_hd__and2b_4
+       sky130_fd_sc_hd__and3b_4
+       sky130_fd_sc_hd__and4b_2
+       sky130_fd_sc_hd__and4b_4
+       sky130_fd_sc_hd__and4bb_2
+       sky130_fd_sc_hd__and4bb_4
+       sky130_fd_sc_hd__bufbuf_8
+       sky130_fd_sc_hd__bufbuf_16
+       sky130_fd_sc_hd__bufinv_8
+       sky130_fd_sc_hd__clkdlybuf4s18_2
+       sky130_fd_sc_hd__clkdlybuf4s25_2
+       sky130_fd_sc_hd__clkinvlp_2
+       sky130_fd_sc_hd__decap_3
+       sky130_fd_sc_hd__decap_4
+       sky130_fd_sc_hd__decap_6
+       sky130_fd_sc_hd__decap_8
+       sky130_fd_sc_hd__decap_12
+       sky130_fd_sc_hd__dfbbn_1
+       sky130_fd_sc_hd__dfbbn_2
+       sky130_fd_sc_hd__dfbbp_1
+       sky130_fd_sc_hd__dfrbp_1
+       sky130_fd_sc_hd__dfrbp_2
+       sky130_fd_sc_hd__dfrtn_1
+       sky130_fd_sc_hd__dfrtp_1
+       sky130_fd_sc_hd__dfrtp_2
+       sky130_fd_sc_hd__dfrtp_4
+       sky130_fd_sc_hd__dfsbp_1
+       sky130_fd_sc_hd__dfsbp_2
+       sky130_fd_sc_hd__dfstp_1
+       sky130_fd_sc_hd__dfstp_2
+       sky130_fd_sc_hd__dfstp_4
+       sky130_fd_sc_hd__dfxbp_1
+       sky130_fd_sc_hd__dfxbp_2
+       sky130_fd_sc_hd__dlclkp_1
+       sky130_fd_sc_hd__dlclkp_2
+       sky130_fd_sc_hd__dlclkp_4
+       sky130_fd_sc_hd__dlrbn_1
+       sky130_fd_sc_hd__dlrbn_2
+       sky130_fd_sc_hd__dlrbp_1
+       sky130_fd_sc_hd__dlrbp_2
+       sky130_fd_sc_hd__dlrtn_1
+       sky130_fd_sc_hd__dlrtn_2
+       sky130_fd_sc_hd__dlrtn_4
+       sky130_fd_sc_hd__dlrtp_1
+       sky130_fd_sc_hd__dlrtp_2
+       sky130_fd_sc_hd__dlrtp_4
+       sky130_fd_sc_hd__dlxbn_1
+       sky130_fd_sc_hd__dlxbn_2
+       sky130_fd_sc_hd__dlxbp_1
+       sky130_fd_sc_hd__dlxtn_1
+       sky130_fd_sc_hd__dlxtn_2
+       sky130_fd_sc_hd__dlxtn_4
+       sky130_fd_sc_hd__dlxtp_1
+       sky130_fd_sc_hd__dlygate4sd1_1
+       sky130_fd_sc_hd__dlygate4sd2_1
+       sky130_fd_sc_hd__dlymetal6s6s_1
+       sky130_fd_sc_hd__ebufn_1
+       sky130_fd_sc_hd__ebufn_2
+       sky130_fd_sc_hd__ebufn_4
+       sky130_fd_sc_hd__ebufn_8
+       sky130_fd_sc_hd__edfxbp_1
+       sky130_fd_sc_hd__einvn_0
+       sky130_fd_sc_hd__einvn_1
+       sky130_fd_sc_hd__einvn_2
+       sky130_fd_sc_hd__einvn_4
+       sky130_fd_sc_hd__einvn_8
+       sky130_fd_sc_hd__einvp_1
+       sky130_fd_sc_hd__einvp_2
+       sky130_fd_sc_hd__einvp_4
+       sky130_fd_sc_hd__einvp_8
+       sky130_fd_sc_hd__fa_4
+       sky130_fd_sc_hd__fah_1
+       sky130_fd_sc_hd__fahcin_1
+       sky130_fd_sc_hd__fahcon_1
+       sky130_fd_sc_hd__fill_1
+       sky130_fd_sc_hd__fill_2
+       sky130_fd_sc_hd__fill_4
+       sky130_fd_sc_hd__fill_8
+       sky130_fd_sc_hd__inv_12
+       sky130_fd_sc_hd__lpflow_bleeder_1
+       sky130_fd_sc_hd__lpflow_clkbufkapwr_1
+       sky130_fd_sc_hd__lpflow_clkbufkapwr_2
+       sky130_fd_sc_hd__lpflow_clkbufkapwr_4
+       sky130_fd_sc_hd__lpflow_clkbufkapwr_8
+       sky130_fd_sc_hd__lpflow_clkbufkapwr_16
+       sky130_fd_sc_hd__lpflow_clkinvkapwr_1
+       sky130_fd_sc_hd__lpflow_clkinvkapwr_2
+       sky130_fd_sc_hd__lpflow_clkinvkapwr_4
+       sky130_fd_sc_hd__lpflow_clkinvkapwr_8
+       sky130_fd_sc_hd__lpflow_clkinvkapwr_16
+       sky130_fd_sc_hd__lpflow_decapkapwr_3
+       sky130_fd_sc_hd__lpflow_decapkapwr_4
+       sky130_fd_sc_hd__lpflow_decapkapwr_6
+       sky130_fd_sc_hd__lpflow_decapkapwr_8
+       sky130_fd_sc_hd__lpflow_decapkapwr_12
+       sky130_fd_sc_hd__lpflow_inputiso0n_1
+       sky130_fd_sc_hd__lpflow_inputiso0p_1
+       sky130_fd_sc_hd__lpflow_inputiso1n_1
+       sky130_fd_sc_hd__lpflow_inputiso1p_1
+       sky130_fd_sc_hd__lpflow_inputisolatch_1
+       sky130_fd_sc_hd__lpflow_isobufsrc_1
+       sky130_fd_sc_hd__lpflow_isobufsrc_2
+       sky130_fd_sc_hd__lpflow_isobufsrc_4
+       sky130_fd_sc_hd__lpflow_isobufsrc_8
+       sky130_fd_sc_hd__lpflow_isobufsrc_16
+       sky130_fd_sc_hd__lpflow_isobufsrckapwr_16
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2
+       sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4
+       sky130_fd_sc_hd__macro_sparecell
+       sky130_fd_sc_hd__maj3_2
+       sky130_fd_sc_hd__maj3_4
+       sky130_fd_sc_hd__mux4_1
+       sky130_fd_sc_hd__nand3b_2
+       sky130_fd_sc_hd__nand3b_4
+       sky130_fd_sc_hd__nand4b_2
+       sky130_fd_sc_hd__nand4b_4
+       sky130_fd_sc_hd__o2bb2a_2
+       sky130_fd_sc_hd__o2bb2a_4
+       sky130_fd_sc_hd__o2bb2ai_2
+       sky130_fd_sc_hd__o2bb2ai_4
+       sky130_fd_sc_hd__o21ba_1
+       sky130_fd_sc_hd__o22a_2
+       sky130_fd_sc_hd__o22a_4
+       sky130_fd_sc_hd__o31a_2
+       sky130_fd_sc_hd__o32a_2
+       sky130_fd_sc_hd__o32a_4
+       sky130_fd_sc_hd__o32ai_2
+       sky130_fd_sc_hd__o32ai_4
+       sky130_fd_sc_hd__o41a_4
+       sky130_fd_sc_hd__o211a_2
+       sky130_fd_sc_hd__o211ai_2
+       sky130_fd_sc_hd__o211ai_4
+       sky130_fd_sc_hd__o221a_1
+       sky130_fd_sc_hd__o311a_2
+       sky130_fd_sc_hd__o311a_4
+       sky130_fd_sc_hd__o2111a_2
+       sky130_fd_sc_hd__o2111a_4
+       sky130_fd_sc_hd__or2b_2
+       sky130_fd_sc_hd__or2b_4
+       sky130_fd_sc_hd__or3b_4
+       sky130_fd_sc_hd__or4bb_2
+       sky130_fd_sc_hd__or4bb_4
+       sky130_fd_sc_hd__probe_p_8
+       sky130_fd_sc_hd__probec_p_8
+       sky130_fd_sc_hd__sdfbbn_1
+       sky130_fd_sc_hd__sdfbbn_2
+       sky130_fd_sc_hd__sdfbbp_1
+       sky130_fd_sc_hd__sdfrbp_1
+       sky130_fd_sc_hd__sdfrbp_2
+       sky130_fd_sc_hd__sdfrtn_1
+       sky130_fd_sc_hd__sdfrtp_1
+       sky130_fd_sc_hd__sdfrtp_2
+       sky130_fd_sc_hd__sdfrtp_4
+       sky130_fd_sc_hd__sdfsbp_1
+       sky130_fd_sc_hd__sdfsbp_2
+       sky130_fd_sc_hd__sdfstp_1
+       sky130_fd_sc_hd__sdfstp_2
+       sky130_fd_sc_hd__sdfstp_4
+       sky130_fd_sc_hd__sdfxbp_1
+       sky130_fd_sc_hd__sdfxbp_2
+       sky130_fd_sc_hd__sdfxtp_1
+       sky130_fd_sc_hd__sdfxtp_2
+       sky130_fd_sc_hd__sdfxtp_4
+       sky130_fd_sc_hd__sdlclkp_1
+       sky130_fd_sc_hd__sdlclkp_2
+       sky130_fd_sc_hd__sdlclkp_4
+       sky130_fd_sc_hd__sedfxbp_1
+       sky130_fd_sc_hd__sedfxbp_2
+       sky130_fd_sc_hd__sedfxtp_1
+       sky130_fd_sc_hd__sedfxtp_2
+       sky130_fd_sc_hd__sedfxtp_4
+       sky130_fd_sc_hd__tap_1
+       sky130_fd_sc_hd__tap_2
+       sky130_fd_sc_hd__tapvgnd2_1
+       sky130_fd_sc_hd__tapvgnd_1
+       sky130_fd_sc_hd__tapvpwrvgnd_1
+       sky130_fd_sc_hd__xnor3_2
+       sky130_fd_sc_hd__xnor3_4
+       sky130_fd_sc_hd__xor3_1
+       sky130_fd_sc_hd__xor3_2
+       sky130_fd_sc_hd__xor3_4
+       tb_gate_gpu
+TimeScale is 1 ns / 1 ps
+
+   ***   $sdf_annotate() version 1.2R
+   ***    SDF file: "/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf"
+   ***    Annotation scope: tb_gate_gpu.dut
+   ***    No MTM selection argument specified
+   ***    No SCALE FACTORS argument specified
+   ***    No SCALE TYPE argument specified
+   ***    MTM selection defaulted to "TOOL_CONTROL":
+               (+typdelays compiled, TYPICAL delays selected)
+   ***    SCALE FACTORS defaulted to "1.0:1.0:1.0":
+   ***    SCALE TYPE defaulted to: "FROM_MTM"
+   ***    Turnoff delay: "FROM_FILE"
+   ***    Approximation (mipd) policy: "MAXIMUM"
+
+   ***    SDF annotation begin: Mon Dec 14 13:22:07 2026
+
+
+SDF Info: +pulse_r/100, +pulse_e/100 in effect
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234570
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234571
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234572
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234573
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234574
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234575
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234576
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234577
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234578
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+All future warnings not reported; use +sdfverbose to report them.
+
+Warning-[SDFCOM_IANE] IOPATH Annotation Not Enabled
+/home/stu3/Desktop/commercial-signoff/vcs/gpu_vortex_pincmp.sdf, 1234579
+module: vortex_sp_64x128_w8, "instance: tb_gate_gpu.dut.\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro "
+  SDF Warning: Cannot find matching IOPATH in the corresponding instance and 
+  module.
+  Please make sure that specify block exists and IOPATH annotation is not 
+  disabled in configuration file.
+
+
+          Total errors: 0
+          Total warnings: 7042
+   ***    SDF annotation completed: Mon Dec 14 13:22:24 2026
+
+
+Starting vcs inline pass...
+452 modules and 10 UDPs read.
+	However, due to incremental compilation, no re-compilation is necessary.
+Warning : License for product VCSCompiler_Net(722) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+ld -shared  -Bsymbolic   -o .//../simv_gpu.daidir//_cuarc0.so objs/amcQw_d.o 
+rm -f _cuarc0.so
+if [ -x ../simv_gpu ]; then chmod a-x ../simv_gpu; fi
+g++  -o ../simv_gpu      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_gpu.daidir -Wl,-rpath=./simv_gpu.daidir -Wl,-rpath=/eda/synopsys_2021/vcs/2020.12/linux64/lib -L/eda/synopsys_2021/vcs/2020.12/linux64/lib  -Wl,-rpath-link=./     _60564_archive_1.so _prev_archive_1.so _cuarc0.so objs/udps/cLMVz.o objs/udps/fTB9z.o objs/udps/tQYGI.o objs/udps/YQI85.o objs/udps/A18re.o objs/udps/qgmQv.o objs/udps/uW8WT.o objs/udps/NyrWV.o objs/udps/bNnRR.o objs/udps/WRKMB.o  SIM_l.o       rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o           -lnuma -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /eda/synopsys_2021/vcs/2020.12/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   /eda/synopsys_2021/vcs/2020.12/linux64/lib/vcs_save_restore_new.o /eda/synopsys_2021/verdi/S-2021.09/share/PLI/VCS/LINUX64/pli.a -ldl  -lc -lm -lpthread -ldl 
+../simv_gpu up to date
+CPU time: 64.176 seconds to compile + 15.378 seconds to elab + 1.037 seconds to link

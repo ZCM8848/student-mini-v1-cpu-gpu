@@ -1,0 +1,729 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 100.00
+	-max_paths 20
+	-sort_by slack
+Design : cpu_student_mini_physical_top_asic
+Version: S-2021.06-SP3
+Date   : Mon Dec 14 12:14:28 2026
+****************************************
+
+
+  Startpoint: builder_litedramcore_new_master_rdata_valid8$_SDFF_PP0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: builder_litedramcore_new_master_rdata_valid9$_SDFF_PP0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.63       2.63
+  builder_litedramcore_new_master_rdata_valid8$_SDFF_PP0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.63 r
+  builder_litedramcore_new_master_rdata_valid8$_SDFF_PP0_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.29       2.92 f
+  _42998_/Y (sky130_fd_sc_hd__nor2b_1)                    0.13 H     3.05 f
+  builder_litedramcore_new_master_rdata_valid9$_SDFF_PP0_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.05 f
+  data arrival time                                                  3.05
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.83       2.83
+  clock reconvergence pessimism                          -0.00       2.83
+  builder_litedramcore_new_master_rdata_valid9$_SDFF_PP0_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.83 r
+  library hold time                                      -0.05       2.78
+  data required time                                                 2.78
+  ------------------------------------------------------------------------------
+  data required time                                                 2.78
+  data arrival time                                                 -3.05
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[27]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[27]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.65       2.65
+  build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[27]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.65 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[27]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.31 &     2.96 f
+  _48545_/Y (sky130_fd_sc_hd__nand2_1)                    0.08 &     3.04 r
+  _48546_/Y (sky130_fd_sc_hd__a21oi_1)                    0.07 &     3.11 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[27]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.11 f
+  data arrival time                                                  3.11
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.87       2.87
+  clock reconvergence pessimism                          -0.00       2.87
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[27]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.87 r
+  library hold time                                      -0.05       2.82
+  data required time                                                 2.82
+  ------------------------------------------------------------------------------
+  data required time                                                 2.82
+  data arrival time                                                 -3.11
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.29
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[29]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[29]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.65       2.65
+  build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[29]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.65 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_converter_converter_source_payload_data[29]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.31 &     2.96 f
+  _48553_/Y (sky130_fd_sc_hd__nand2_1)                    0.09 &     3.05 r
+  _48554_/Y (sky130_fd_sc_hd__a21oi_1)                    0.07 &     3.12 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[29]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.12 f
+  data arrival time                                                  3.12
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.87       2.87
+  clock reconvergence pessimism                          -0.00       2.87
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_data[29]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.87 r
+  library hold time                                      -0.05       2.82
+  data required time                                                 2.82
+  ------------------------------------------------------------------------------
+  data required time                                                 2.82
+  data arrival time                                                 -3.12
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+  Startpoint: build_soc_cpu_traffic_dbus_count[20]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_cpu_traffic_dbus_snapshot[20]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.74       2.74
+  build_soc_cpu_traffic_dbus_count[20]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.74 r
+  build_soc_cpu_traffic_dbus_count[20]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.36 &     3.10 f
+  _49099_/Y (sky130_fd_sc_hd__nand2_1)                    0.09 &     3.18 r
+  _49101_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.24 f
+  build_soc_cpu_traffic_dbus_snapshot[20]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.24 f
+  data arrival time                                                  3.24
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.94       2.94
+  clock reconvergence pessimism                          -0.00       2.94
+  build_soc_cpu_traffic_dbus_snapshot[20]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.94 r
+  library hold time                                      -0.05       2.90
+  data required time                                                 2.90
+  ------------------------------------------------------------------------------
+  data required time                                                 2.90
+  data arrival time                                                 -3.24
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.64       2.64
+  VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.64 r
+  VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.31 &     2.95 r
+  VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.95 r
+  data arrival time                                                  2.95
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.70       2.70
+  clock reconvergence pessimism                          -0.00       2.70
+  VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[21]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.70 r
+  library hold time                                      -0.11       2.59
+  data required time                                                 2.59
+  ------------------------------------------------------------------------------
+  data required time                                                 2.59
+  data arrival time                                                 -2.95
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: build_soc_cpu_traffic_dbus_count[21]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_cpu_traffic_dbus_snapshot[21]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.74       2.74
+  build_soc_cpu_traffic_dbus_count[21]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.74 r
+  build_soc_cpu_traffic_dbus_count[21]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.35 &     3.09 f
+  _49102_/Y (sky130_fd_sc_hd__nand2_1)                    0.09 &     3.18 r
+  _49105_/Y (sky130_fd_sc_hd__a21oi_1)                    0.07 &     3.25 f
+  build_soc_cpu_traffic_dbus_snapshot[21]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.25 f
+  data arrival time                                                  3.25
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.94       2.94
+  clock reconvergence pessimism                          -0.00       2.94
+  build_soc_cpu_traffic_dbus_snapshot[21]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.94 r
+  library hold time                                      -0.05       2.89
+  data required time                                                 2.89
+  ------------------------------------------------------------------------------
+  data required time                                                 2.89
+  data arrival time                                                 -3.25
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: VexRiscv.execute_to_memory_MUL_HH[0]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_MUL_HH[0]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.60       2.60
+  VexRiscv.execute_to_memory_MUL_HH[0]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.60 r
+  VexRiscv.execute_to_memory_MUL_HH[0]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.31 &     2.91 r
+  VexRiscv.memory_to_writeBack_MUL_HH[0]$_DFFE_PN_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.91 r
+  data arrival time                                                  2.91
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.66       2.66
+  clock reconvergence pessimism                          -0.00       2.66
+  VexRiscv.memory_to_writeBack_MUL_HH[0]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.66 r
+  library hold time                                      -0.11       2.55
+  data required time                                                 2.55
+  ------------------------------------------------------------------------------
+  data required time                                                 2.55
+  data arrival time                                                 -2.91
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.64       2.64
+  VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.64 r
+  VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.32 &     2.95 r
+  VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.95 r
+  data arrival time                                                  2.95
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.70       2.70
+  clock reconvergence pessimism                          -0.00       2.70
+  VexRiscv.memory_to_writeBack_MEMORY_STORE_DATA_RF[22]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.70 r
+  library hold time                                      -0.11       2.59
+  data required time                                                 2.59
+  ------------------------------------------------------------------------------
+  data required time                                                 2.59
+  data arrival time                                                 -2.95
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: VexRiscv.execute_to_memory_PC[11]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_PC[11]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.55       2.55
+  VexRiscv.execute_to_memory_PC[11]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.55 r
+  VexRiscv.execute_to_memory_PC[11]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.32 &     2.87 r
+  VexRiscv.memory_to_writeBack_PC[11]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.87 r
+  data arrival time                                                  2.87
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.60       2.60
+  clock reconvergence pessimism                          -0.00       2.60
+  VexRiscv.memory_to_writeBack_PC[11]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.60 r
+  library hold time                                      -0.11       2.49
+  data required time                                                 2.49
+  ------------------------------------------------------------------------------
+  data required time                                                 2.49
+  data arrival time                                                 -2.87
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.38
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[9]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.61       2.61
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.61 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25494/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.05 f
+  _48426_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.12 r
+  _48427_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.18 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[9]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.18 f
+  data arrival time                                                  3.18
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.84       2.84
+  clock reconvergence pessimism                          -0.00       2.84
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[9]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.84 r
+  library hold time                                      -0.05       2.79
+  data required time                                                 2.79
+  ------------------------------------------------------------------------------
+  data required time                                                 2.79
+  data arrival time                                                 -3.18
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.39
+
+
+  Startpoint: VexRiscv.execute_to_memory_PC[9]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_PC[9]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.59       2.59
+  VexRiscv.execute_to_memory_PC[9]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.59 r
+  VexRiscv.execute_to_memory_PC[9]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.31 &     2.90 r
+  VexRiscv.memory_to_writeBack_PC[9]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.90 r
+  data arrival time                                                  2.90
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.61       2.61
+  clock reconvergence pessimism                          -0.00       2.61
+  VexRiscv.memory_to_writeBack_PC[9]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.61 r
+  library hold time                                      -0.11       2.51
+  data required time                                                 2.51
+  ------------------------------------------------------------------------------
+  data required time                                                 2.51
+  data arrival time                                                 -2.90
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.39
+
+
+  Startpoint: VexRiscv.execute_to_memory_MUL_HH[11]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: VexRiscv.memory_to_writeBack_MUL_HH[11]$_DFFE_PN_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.62       2.62
+  VexRiscv.execute_to_memory_MUL_HH[11]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       2.62 r
+  VexRiscv.execute_to_memory_MUL_HH[11]$_DFFE_PN_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.33 &     2.95 r
+  VexRiscv.memory_to_writeBack_MUL_HH[11]$_DFFE_PN_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &     2.95 r
+  data arrival time                                                  2.95
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.66       2.66
+  clock reconvergence pessimism                          -0.00       2.66
+  VexRiscv.memory_to_writeBack_MUL_HH[11]$_DFFE_PN_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                     2.66 r
+  library hold time                                      -0.11       2.55
+  data required time                                                 2.55
+  ------------------------------------------------------------------------------
+  data required time                                                 2.55
+  data arrival time                                                 -2.95
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.39
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[7]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[5]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.62       2.62
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[7]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.62 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[7]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.93 f
+  place25491/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.06 f
+  _48410_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.13 r
+  _48411_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.19 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[5]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.19 f
+  data arrival time                                                  3.19
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.84       2.84
+  clock reconvergence pessimism                          -0.00       2.84
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[5]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.84 r
+  library hold time                                      -0.05       2.79
+  data required time                                                 2.79
+  ------------------------------------------------------------------------------
+  data required time                                                 2.79
+  data arrival time                                                 -3.19
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[10]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.61       2.61
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.61 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[11]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25494/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.05 f
+  _48429_/Y (sky130_fd_sc_hd__nand3_1)                    0.08 H     3.13 r
+  _48430_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.19 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[10]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.19 f
+  data arrival time                                                  3.19
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.84       2.84
+  clock reconvergence pessimism                          -0.00       2.84
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[10]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.84 r
+  library hold time                                      -0.05       2.79
+  data required time                                                 2.79
+  ------------------------------------------------------------------------------
+  data required time                                                 2.79
+  data arrival time                                                 -3.19
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.65       2.65
+  build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00       2.65 r
+  build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.32 &     2.97 f
+  _50046_/Y (sky130_fd_sc_hd__nand2_1)                    0.05 &     3.02 r
+  build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.02 r
+  data arrival time                                                  3.02
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.65       2.65
+  clock reconvergence pessimism                          -0.00       2.65
+  build_soc_coursesimsoc_sdram_timer_count1[0]$_SDFF_PP1_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.65 r
+  library hold time                                      -0.03       2.62
+  data required time                                                 2.62
+  ------------------------------------------------------------------------------
+  data required time                                                 2.62
+  data arrival time                                                 -3.02
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[12]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.62       2.62
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.62 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25493/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.06 f
+  _48437_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.12 r
+  _48438_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.18 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[12]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.18 f
+  data arrival time                                                  3.18
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.83       2.83
+  clock reconvergence pessimism                          -0.00       2.83
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[12]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.83 r
+  library hold time                                      -0.05       2.78
+  data required time                                                 2.78
+  ------------------------------------------------------------------------------
+  data required time                                                 2.78
+  data arrival time                                                 -3.18
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[14]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.62       2.62
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.62 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25493/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.06 f
+  _48443_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.12 r
+  _48444_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.18 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[14]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.18 f
+  data arrival time                                                  3.18
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.83       2.83
+  clock reconvergence pessimism                          -0.00       2.83
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[14]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.83 r
+  library hold time                                      -0.05       2.78
+  data required time                                                 2.78
+  ------------------------------------------------------------------------------
+  data required time                                                 2.78
+  data arrival time                                                 -3.18
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[1]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.61       2.61
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.61 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25492/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.05 f
+  _48395_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.12 r
+  _48398_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.18 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[1]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.18 f
+  data arrival time                                                  3.18
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.83       2.83
+  clock reconvergence pessimism                          -0.00       2.83
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[1]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.83 r
+  library hold time                                      -0.05       2.78
+  data required time                                                 2.78
+  ------------------------------------------------------------------------------
+  data required time                                                 2.78
+  data arrival time                                                 -3.18
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[13]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.62       2.62
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.62 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[12]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25493/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.06 f
+  _48440_/Y (sky130_fd_sc_hd__nand3_1)                    0.07 H     3.13 r
+  _48441_/Y (sky130_fd_sc_hd__a21oi_1)                    0.06 &     3.19 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[13]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.19 f
+  data arrival time                                                  3.19
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.83       2.83
+  clock reconvergence pessimism                          -0.00       2.83
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[13]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.83 r
+  library hold time                                      -0.05       2.78
+  data required time                                                 2.78
+  ------------------------------------------------------------------------------
+  data required time                                                 2.78
+  data arrival time                                                 -3.19
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.40
+
+
+  Startpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[2]$_SDFFE_PP0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: wire28576/X
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.61       2.61
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.00       2.61 r
+  build_soc_uncached_port_litedramnativeportconverter_wdata_sel[3]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+                                                          0.31 &     2.92 f
+  place25492/X (sky130_fd_sc_hd__buf_4)                   0.13 H     3.05 f
+  _48400_/Y (sky130_fd_sc_hd__nand3_1)                    0.08 H     3.13 r
+  _48401_/Y (sky130_fd_sc_hd__a21oi_1)                    0.07 &     3.20 f
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[2]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     3.20 f
+  data arrival time                                                  3.20
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        2.84       2.84
+  clock reconvergence pessimism                          -0.00       2.84
+  build_soc_uncached_port_litedramnativeportconverter_wdata_buffer_pipe_valid_source_payload_we[2]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     2.84 r
+  library hold time                                      -0.05       2.79
+  data required time                                                 2.79
+  ------------------------------------------------------------------------------
+  data required time                                                 2.79
+  data arrival time                                                 -3.20
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+Warning: report_timing has satisfied the max_paths criteria. There are 30652 further endpoints which have paths of interest with slack less than   100.00 that were not considered when generating this report. (UITE-502)
+
+1

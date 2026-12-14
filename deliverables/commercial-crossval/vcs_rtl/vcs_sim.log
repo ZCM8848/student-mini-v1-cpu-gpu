@@ -1,0 +1,16 @@
+Warning : License for product VCSRuntime_Net(724) will expire within 18 days, on: 31-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 14 14:46 2026
+VCS_MATCH_COMPLETE t=168593405000 cycles=16859341 bytes=16989
+VCS_SIM_DONE t=168643405000 cycles=16864340 bytes=16989
+$finish called from file "vcs_rtl/tb_rtl_sqrt5.v", line 64.
+$finish at simulation time         168643405000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 168643405000 ps
+CPU Time:    689.540 seconds;       Data structure size:   0.3Mb
+Mon Dec 14 14:58:24 2026

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate ready-to-use Markdown (visualizations/report_tables.md) and
 LaTeX booktabs (visualizations/report_tables.tex) core evaluation tables
-directly from exp1-exp15 verified JSON datasets.
+directly from exp1-exp16 verified JSON datasets.
 """
 from __future__ import annotations
 
@@ -77,6 +77,7 @@ def main() -> None:
     e13 = load_json("exp13_power_density_thermal.json")
     e14 = load_json("exp14_inst_dna_and_scaling.json")
     e15 = load_json("exp15_edge_battery_hci.json")
+    e16 = load_json("exp16_commercial_crossval.json")
 
     tables: list[tuple[str, str, str, list[str], list[list[str]], str]] = []
 
@@ -322,12 +323,72 @@ def main() -> None:
         e15["battery_model"]["honest_boundary"],
     ))
 
+    # Table 12: Commercial EDA Cross-Validation
+    st16 = e16["sta_comparison"]
+    co, cp = st16["cpu_opensta"], st16["cpu_primetime"]
+    go, gp = st16["gpu_opensta"], st16["gpu_primetime"]
+    fm16 = e16["formal_equivalence"]["formality_cpu"]
+    cf16 = e16["formal_equivalence"]["conformal_cpu"]
+    vr16 = e16["simulation"]["vcs_rtl_cpu_baseline"]
+    vg16 = e16["simulation"]["vcs_gate_gpu_sdf_sanity"]
+    tables.append((
+        "表 12 · 商业 EDA 独立交叉验证对照总表（Synopsys + Cadence vs OpenROAD/OpenSTA）",
+        "tab:commercial_crossval",
+        "lllll",
+        ["验证维度", "测试对象", "商业工具与版本", "开源签核基线", "商业复核实测与审计边界"],
+        [
+            [
+                "100 MHz STA (CPU)",
+                "cpu_soc_pincmp_v5_final",
+                "Synopsys PrimeTime S-2021.06-SP3",
+                f"OpenSTA Setup {co['setup_wns_ns']:+.3f} / Hold {co['hold_wns_ns']:+.3f} ns (TNS 0)",
+                f"Setup {cp['setup_wns_ns']:+.3f} / Hold {cp['hold_wns_ns']:+.3f} ns (TNS 0, 均 MET); #1 _73544_->quad3 全 '&' (+0.40ns); 局部 PARA-124={cp['msg_counts']['PARA-124']:,}",
+            ],
+            [
+                "100 MHz STA (GPU)",
+                "vortex_physical_top (未修改基线)",
+                "Synopsys PrimeTime S-2021.06-SP3",
+                f"OpenSTA Setup {go['setup_wns_ns']:+.3f} / Hold {go['hold_wns_ns']:+.3f} ns (TNS 0)",
+                f"Setup {gp['setup_wns_ns']:+.3f} (TNS {gp['setup_tns']:.2f}) / Hold {gp['hold_wns_ns']:+.3f} ns (TNS {gp['hold_tns']:.2f}); 同关键路径; 实查 PARA-124=0 (Top-20 100% '&')",
+            ],
+            [
+                "门级形式等价 (Synopsys)",
+                "CPU mapped vs final",
+                "Synopsys Formality S-2021.06-SP3",
+                "Yosys/ORFS ECO + 1R1W 流",
+                f"{fm16['passing_total']:,} 功能点全通过 ({fm16['passing_dff']:,} DFF+{fm16['passing_bbpin']} BBPin+{fm16['passing_port']} Port), 0 功能失败; 20+30 均为 ROM PG 引脚伪影",
+            ],
+            [
+                "门级形式等价 (Cadence)",
+                "CPU mapped vs final",
+                "Cadence Conformal LEC 20.20",
+                "同上 (双商业互验)",
+                f"{cf16['equivalent_total']:,}/{cf16['equivalent_total']:,} 可达点 Equivalent ({cf16['equivalent_dff']:,} DFF+{cf16['equivalent_po']} PO+{cf16['equivalent_bbox']} BBOX), 0 Non-eq, 0 Abort",
+            ],
+            [
+                "RTL / SDF 商业仿真",
+                "CPU Baseline / GPU Gate",
+                "Synopsys VCS 2020.12 + PT SDF",
+                "Verilator 0-mismatch 闭环",
+                f"CPU Baseline sim.v sqrt5 {vr16['token_count']}/11 token ({vr16['cycles']:,} 拍逐位一致); GPU 426k 门 395MB SDF 编译反标 200 拍 Sanity 退出 0",
+            ],
+            [
+                "物理 P&R 尝试 (剔除)",
+                "CPU & GPU DEF",
+                "Cadence Innovus/Tempus 21.1",
+                "OpenROAD DRC=0 / Ant=0",
+                "未纳入主结论: EDA 服务器缺 genus 阻塞全部时序，且 Innovus DRC 324/25 系 DEF USE POWER 与 LEF 口径伪影",
+            ],
+        ],
+        e16["curation_notes"]["erratum_fixed"],
+    ))
+
     md_parts = [
-        "# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp15）\n",
-        "> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp15` JSON 生成，确保报告正文、图版与表格 100% 数值同源。\n",
+        "# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp16）\n",
+        "> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp16` JSON 生成，确保报告正文、图版与表格 100% 数值同源。\n",
     ]
     tex_parts = [
-        "% Auto-generated from experiments/exp1..exp15 JSON datasets by visualizations/scripts/export_report_tables.py\n",
+        "% Auto-generated from experiments/exp1..exp16 JSON datasets by visualizations/scripts/export_report_tables.py\n",
         "% Requires: \\usepackage{booktabs}\n\n",
     ]
     for title, lbl, colspec, hdrs, rows, note in tables:

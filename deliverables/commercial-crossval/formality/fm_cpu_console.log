@@ -1,0 +1,299 @@
+
+                                 Formality (R)
+
+               Version S-2021.06-SP3 for linux64 - Oct 13, 2021 
+
+                    Copyright (c) 1988 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Build: 7301720
+Hostname: vm002
+Current time: Mon Dec 14 12:36:03 2026
+
+Loading db file '/eda/synopsys_2021/fm/S-2021.06-SP3/libraries/syn/gtech.db'
+
+Script: formality/run_fm_cpu.tcl
+
+###############################################################################
+# Formality gate-vs-gate equivalence - CPU SoC
+# Golden (reference)  : soc_pincmp_v5_mapped.v  (post-synthesis, pre-route)
+# Revised (impl)      : cpu_soc_pincmp_v5_final.v (post-route + ECO + antenna)
+# Proves P&R / v5_qclk_eco / m2sPipe bypass / antenna repair preserved logic
+###############################################################################
+set ROOT "/home/stu3/Desktop/commercial-signoff"
+/home/stu3/Desktop/commercial-signoff
+set DBDIR "$ROOT/pdk/db"
+/home/stu3/Desktop/commercial-signoff/pdk/db
+set MAPPED "$ROOT/inputs/cpu/soc_pincmp_v5_mapped.v"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/soc_pincmp_v5_mapped.v
+set FINAL  "$ROOT/inputs/cpu/cpu_soc_pincmp_v5_final.v"
+/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5_final.v
+set OUT    "$ROOT/formality"
+/home/stu3/Desktop/commercial-signoff/formality
+file mkdir $OUT
+set_app_var sh_continue_on_error true
+true
+# ignore power/ground pins (avoids spurious VDD/VSS compare-point failures on macros)
+catch { set_app_var hdlin_ignore_pg_pins true }
+Error: Variable 'hdlin_ignore_pg_pins' is not an application variable. Using Tcl global variable. (CMD-104)
+0
+catch { set_app_var verification_ignore_pg_pins true }
+Error: Variable 'verification_ignore_pg_pins' is not an application variable. Using Tcl global variable. (CMD-104)
+0
+catch { set_app_var svf_ignore_pg_pins true }
+Error: Variable 'svf_ignore_pg_pins' is not an application variable. Using Tcl global variable. (CMD-104)
+0
+# cell libraries (shared by both netlists)
+foreach db [lsort [glob -nocomplain $DBDIR/*.db]] { read_db $db }
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/sky130_fd_sc_hd__tt_025C_1v80.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_00.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_01.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_02.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_03.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_04.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_05.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_06.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_07.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_08.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_09.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_10.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_11.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_12.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_13.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_14.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_15.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_16.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_17.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_18.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_19.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_20.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_21.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_22.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_23.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/student_mini_cpu_rom_bank_24.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_dp_80x64_w4_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_32x1024_w4_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_32x256_w1_TT_1p8V_25C_lib.db'
+Loading db file '/home/stu3/Desktop/commercial-signoff/pdk/db/vortex_sp_64x128_w8_TT_1p8V_25C_lib.db'
+read_verilog -r $MAPPED
+No target library specified, default is WORK
+Loading verilog file '/home/stu3/Desktop/commercial-signoff/inputs/cpu/soc_pincmp_v5_mapped.v'
+Current container set to 'r'
+1
+set_top r:/WORK/cpu_student_mini_physical_top_asic
+Setting top design to 'r:/WORK/cpu_student_mini_physical_top_asic'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  406 unlinked power cell(s) with unread pg pins.
+Warning:  69 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'r:/WORK/cpu_student_mini_physical_top_asic'
+Reference design set to 'r:/WORK/cpu_student_mini_physical_top_asic'
+1
+read_verilog -i $FINAL
+No target library specified, default is WORK
+Loading verilog file '/home/stu3/Desktop/commercial-signoff/inputs/cpu/cpu_soc_pincmp_v5_final.v'
+Current container set to 'i'
+1
+set_top i:/WORK/cpu_student_mini_physical_top_asic
+Setting top design to 'i:/WORK/cpu_student_mini_physical_top_asic'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  406 unlinked power cell(s) with unread pg pins.
+Warning:  69 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/cpu_student_mini_physical_top_asic'
+Implementation design set to 'i:/WORK/cpu_student_mini_physical_top_asic'
+1
+match
+Reference design is 'r:/WORK/cpu_student_mini_physical_top_asic'
+Implementation design is 'i:/WORK/cpu_student_mini_physical_top_asic'
+    Info:  Detected netlists in reference and implementation designs.
+           Starting fast netlist verification mode.
+Status:  Checking designs...
+    Warning: Design r:/VORTEX_SP_32X1024_W4_TT_1P8V_25C_LIB/vortex_sp_32x1024_w4 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_00/student_mini_cpu_rom_bank_00 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_01/student_mini_cpu_rom_bank_01 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_02/student_mini_cpu_rom_bank_02 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_03/student_mini_cpu_rom_bank_03 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_04/student_mini_cpu_rom_bank_04 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_05/student_mini_cpu_rom_bank_05 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_06/student_mini_cpu_rom_bank_06 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_07/student_mini_cpu_rom_bank_07 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_08/student_mini_cpu_rom_bank_08 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_09/student_mini_cpu_rom_bank_09 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_10/student_mini_cpu_rom_bank_10 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_11/student_mini_cpu_rom_bank_11 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_12/student_mini_cpu_rom_bank_12 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_13/student_mini_cpu_rom_bank_13 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_14/student_mini_cpu_rom_bank_14 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_15/student_mini_cpu_rom_bank_15 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_16/student_mini_cpu_rom_bank_16 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_17/student_mini_cpu_rom_bank_17 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_18/student_mini_cpu_rom_bank_18 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_19/student_mini_cpu_rom_bank_19 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_20/student_mini_cpu_rom_bank_20 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_21/student_mini_cpu_rom_bank_21 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_22/student_mini_cpu_rom_bank_22 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_23/student_mini_cpu_rom_bank_23 is a black box and there are cells referencing it (FM-160)
+    Warning: Design r:/STUDENT_MINI_CPU_ROM_BANK_24/student_mini_cpu_rom_bank_24 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/VORTEX_SP_32X1024_W4_TT_1P8V_25C_LIB/vortex_sp_32x1024_w4 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_00/student_mini_cpu_rom_bank_00 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_01/student_mini_cpu_rom_bank_01 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_02/student_mini_cpu_rom_bank_02 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_03/student_mini_cpu_rom_bank_03 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_04/student_mini_cpu_rom_bank_04 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_05/student_mini_cpu_rom_bank_05 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_06/student_mini_cpu_rom_bank_06 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_07/student_mini_cpu_rom_bank_07 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_08/student_mini_cpu_rom_bank_08 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_09/student_mini_cpu_rom_bank_09 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_10/student_mini_cpu_rom_bank_10 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_11/student_mini_cpu_rom_bank_11 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_12/student_mini_cpu_rom_bank_12 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_13/student_mini_cpu_rom_bank_13 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_14/student_mini_cpu_rom_bank_14 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_15/student_mini_cpu_rom_bank_15 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_16/student_mini_cpu_rom_bank_16 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_17/student_mini_cpu_rom_bank_17 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_18/student_mini_cpu_rom_bank_18 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_19/student_mini_cpu_rom_bank_19 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_20/student_mini_cpu_rom_bank_20 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_21/student_mini_cpu_rom_bank_21 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_22/student_mini_cpu_rom_bank_22 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_23/student_mini_cpu_rom_bank_23 is a black box and there are cells referencing it (FM-160)
+    Warning: Design i:/STUDENT_MINI_CPU_ROM_BANK_24/student_mini_cpu_rom_bank_24 is a black box and there are cells referencing it (FM-160)
+    Warning: 50 (50) undriven nets found in reference (implementation) design; see formality.log for list (FM-399)
+    Warning: 37 (37) black-box references found in reference (implementation) design; see formality.log for list (FM-182)
+Status:  Building verification models...
+Status:  Matching...
+    Info:  Matching results from fast netlist verification mode may
+           change during the verification step.
+    
+*********************************** Matching Results ***********************************    
+ 17310 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 1305 Matched primary inputs, black-box outputs    
+ 50(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+----------------------------------------------------------------------------------------    
+Unmatched Objects                                                        REF        IMPL    
+----------------------------------------------------------------------------------------    
+ Cut-points (Cut)                                                         50           0    
+****************************************************************************************
+
+1
+redirect $OUT/match.rpt { report_match }
+puts "MATCH_DONE"
+MATCH_DONE
+set result [verify]
+Reference design is 'r:/WORK/cpu_student_mini_physical_top_asic'
+Implementation design is 'i:/WORK/cpu_student_mini_physical_top_asic'
+    
+****************************************************************************************
+
+Status:  Verifying...
+    Info:  Exiting fast netlist verification mode. Verification progress reports
+           may restart at a point which is less than the last reported value.
+    Info:  Constant registers have been identified that were initialized by some objects that were assumed to toggle.
+           For more info use commands: report_potentially_constant_registers  and report_init_toggle_objects
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 17307 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 1305 Matched primary inputs, black-box outputs    
+ 50(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+----------------------------------------------------------------------------------------    
+Unmatched Objects                                                        REF        IMPL    
+----------------------------------------------------------------------------------------    
+ Cut-points (Cut)                                                         50           0    
+****************************************************************************************
+
+Status:  Verifying...
+    Compare point bank_00/VDD failed (is not equivalent)
+    Compare point bank_01/VDD failed (is not equivalent)
+    Compare point bank_02/VDD failed (is not equivalent)
+    Compare point bank_03/VDD failed (is not equivalent)
+    Compare point bank_04/VDD failed (is not equivalent)
+    Compare point bank_05/VDD failed (is not equivalent)
+    Compare point bank_06/VDD failed (is not equivalent)
+    Compare point bank_07/VDD failed (is not equivalent)
+    Compare point bank_08/VDD failed (is not equivalent)
+    Compare point bank_09/VDD failed (is not equivalent)
+    Compare point bank_10/VDD failed (is not equivalent)
+    Compare point bank_11/VDD failed (is not equivalent)
+    Compare point bank_12/VDD failed (is not equivalent)
+    Compare point bank_13/VDD failed (is not equivalent)
+    Compare point bank_14/VDD failed (is not equivalent)
+    Compare point bank_15/VDD failed (is not equivalent)
+    Compare point bank_16/VDD failed (is not equivalent)
+    Compare point bank_17/VDD failed (is not equivalent)
+    Compare point bank_18/VDD failed (is not equivalent)
+    Compare point bank_19/VDD failed (is not equivalent)
+
+
+********************************* Verification Results *********************************
+Verification FAILED
+   ATTENTION: 20 failing compare points have unmatched undriven signals in their
+                reference fan-in.  To report such failing points, use
+                "report_failing_points -inputs unmatched -inputs undriven".
+              To read about undriven signal handling, use
+                "man verification_set_undriven_signals".
+----------------------------------------------------------------------------------------
+ Reference design: r:/WORK/cpu_student_mini_physical_top_asic
+ Implementation design: i:/WORK/cpu_student_mini_physical_top_asic
+ 17257 Passing compare points
+ 20 Failing compare points (20 matched, 0 unmatched)
+ 0 Aborted compare points
+ 30 Unverified compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)         970       0       0       0     180   16107       0   17257
+Failing (not equivalent)      20       0       0       0       0       0       0      20
+Unverified                    30       0       0       0       0       0       0      30
+Not Compared
+  Constant reg                                                         3       0       3
+  Unread                       0       0       0       0       0      63       0      63
+****************************************************************************************
+Info:  Try the analyze_points command to see if Formality can determine potential
+causes, or suggest next steps for a FAILED or INCONCLUSIVE verification.
+See the man page for analyze_points usage and options.
+Info:  Formality Guide Files (SVF) can improve verification success by automating setup.
+0
+puts "VERIFY_RESULT=$result"
+VERIFY_RESULT=0
+redirect $OUT/verify.rpt { report_verify -summary }
+Error: Errors detected during redirect
+	Use error_info for more info. (CMD-013)
+exit
+
+Maximum memory usage for this session: 920 MB
+CPU usage for this session: 52.12 seconds ( 0.01 hours )
+Current time: Mon Dec 14 12:36:54 2026
+Elapsed time: 62 seconds ( 0.02 hours )
+
+Thank you for using Formality (R)!
