@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 8 · CPU 消融实验（A0→A4）与 Amdahl 超可加协同归因</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">隔离验证 m2sPipe 旁路、dot16 定制指令与软件去浮点量化各自贡献，证明为何两者缺一不可</text>
+  <rect x="1002.00" y="18.00" width="146.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1075.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Rubric 优化归因 2/2</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="580.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 五档消融阶梯（裸机核 RTL · 零等待 SRAM）</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">仅开硬件 dot16 (A2) 仅加速 1.07×，因为 P3 被软件浮点与缩放阻塞；A4 合力达 5.54×</text>
+  <line x1="98.00" y1="442.00" x2="590.00" y2="442.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="446.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0.0×</text>
+  <line x1="98.00" y1="395.23" x2="590.00" y2="395.23" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="399.23" font-size="10.5" fill="#5F5B53" text-anchor="end">1.0×</text>
+  <line x1="98.00" y1="348.45" x2="590.00" y2="348.45" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="352.45" font-size="10.5" fill="#5F5B53" text-anchor="end">2.0×</text>
+  <line x1="98.00" y1="301.68" x2="590.00" y2="301.68" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="305.68" font-size="10.5" fill="#5F5B53" text-anchor="end">3.0×</text>
+  <line x1="98.00" y1="254.90" x2="590.00" y2="254.90" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="258.90" font-size="10.5" fill="#5F5B53" text-anchor="end">4.0×</text>
+  <line x1="98.00" y1="208.13" x2="590.00" y2="208.13" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="212.13" font-size="10.5" fill="#5F5B53" text-anchor="end">5.0×</text>
+  <line x1="98.00" y1="161.35" x2="590.00" y2="161.35" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="165.35" font-size="10.5" fill="#5F5B53" text-anchor="end">6.0×</text>
+  <line x1="98.00" y1="152.00" x2="98.00" y2="442.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="442.00" x2="590.00" y2="442.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="297.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 297.00)">相对 A0 加速比 (×)</text>
+  <rect x="120.00" y="395.23" width="30.00" height="46.77" fill="#8C867C" stroke="#8C867C" stroke-width="1.20" rx="3.0" opacity="0.450"/>
+  <rect x="154.00" y="395.23" width="30.00" height="46.77" fill="#8C867C" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.950"/>
+  <text x="135.00" y="390.23" font-size="9.2" fill="#8C867C" text-anchor="middle" font-weight="700">1.00×</text>
+  <text x="169.00" y="390.23" font-size="9.2" fill="#8C867C" text-anchor="middle" font-weight="700">1.00×</text>
+  <text x="152.00" y="458.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A0</text>
+  <text x="152.00" y="472.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">基线核+基线SW</text>
+  <rect x="216.00" y="395.12" width="30.00" height="46.88" fill="#7F9AB8" stroke="#7F9AB8" stroke-width="1.20" rx="3.0" opacity="0.450"/>
+  <rect x="250.00" y="395.18" width="30.00" height="46.82" fill="#7F9AB8" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.950"/>
+  <text x="231.00" y="390.12" font-size="9.2" fill="#7F9AB8" text-anchor="middle" font-weight="700">1.00×</text>
+  <text x="265.00" y="390.18" font-size="9.2" fill="#7F9AB8" text-anchor="middle" font-weight="700">1.00×</text>
+  <text x="248.00" y="458.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A1</text>
+  <text x="248.00" y="472.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">仅m2s旁路</text>
+  <rect x="312.00" y="393.08" width="30.00" height="48.92" fill="#D4882A" stroke="#D4882A" stroke-width="1.20" rx="3.0" opacity="0.450"/>
+  <rect x="346.00" y="391.95" width="30.00" height="50.05" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.950"/>
+  <text x="327.00" y="388.08" font-size="9.2" fill="#D4882A" text-anchor="middle" font-weight="700">1.05×</text>
+  <text x="361.00" y="386.95" font-size="9.2" fill="#D4882A" text-anchor="middle" font-weight="700">1.07×</text>
+  <text x="344.00" y="458.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A2</text>
+  <text x="344.00" y="472.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">+dot16(旧SW)</text>
+  <rect x="408.00" y="378.10" width="30.00" height="63.90" fill="#3B6998" stroke="#3B6998" stroke-width="1.20" rx="3.0" opacity="0.450"/>
+  <rect x="442.00" y="291.63" width="30.00" height="150.37" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.950"/>
+  <text x="423.00" y="373.10" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">1.37×</text>
+  <text x="457.00" y="286.63" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">3.21×</text>
+  <text x="440.00" y="458.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A3</text>
+  <text x="440.00" y="472.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">仅纯SW(无dot16)</text>
+  <rect x="504.00" y="369.07" width="30.00" height="72.93" fill="#C84B31" stroke="#C84B31" stroke-width="1.20" rx="3.0" opacity="0.450"/>
+  <rect x="538.00" y="183.06" width="30.00" height="258.94" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.950"/>
+  <text x="519.00" y="364.07" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">1.56×</text>
+  <text x="553.00" y="178.06" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">5.54×</text>
+  <text x="536.00" y="458.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A4</text>
+  <text x="536.00" y="472.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">SW+dot16完整体</text>
+  <rect x="98.00" y="128.00" width="12.00" height="12.00" fill="#9BB5D0" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="115.00" y="138.00" font-size="10.2" fill="#5F5B53" text-anchor="start">浅柱: All-1000 Geomean</text>
+  <rect x="263.56" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="280.56" y="138.00" font-size="10.2" fill="#5F5B53" text-anchor="start">深柱: P3 正常用例提速</text>
+  <rect x="628.00" y="86.00" width="520.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="642.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. P3-OK (250 题) 超可加协同：硬件仅在消除软件瓶颈后释放</text>
+  <text x="642.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">朴素相乘 A2(1.07×) × A3(3.21×) = 3.44×，而实测 A4 达 5.54×（余 42% MAC 占比被释放）</text>
+  <line x1="698.00" y1="438.00" x2="1126.00" y2="438.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="442.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0M</text>
+  <line x1="698.00" y1="386.00" x2="1126.00" y2="386.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="390.00" font-size="10.5" fill="#5F5B53" text-anchor="end">5M</text>
+  <line x1="698.00" y1="334.00" x2="1126.00" y2="334.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="338.00" font-size="10.5" fill="#5F5B53" text-anchor="end">10M</text>
+  <line x1="698.00" y1="282.00" x2="1126.00" y2="282.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="286.00" font-size="10.5" fill="#5F5B53" text-anchor="end">15M</text>
+  <line x1="698.00" y1="230.00" x2="1126.00" y2="230.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="234.00" font-size="10.5" fill="#5F5B53" text-anchor="end">20M</text>
+  <line x1="698.00" y1="178.00" x2="1126.00" y2="178.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="690.00" y="182.00" font-size="10.5" fill="#5F5B53" text-anchor="end">25M</text>
+  <line x1="698.00" y1="152.00" x2="698.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="698.00" y1="438.00" x2="1126.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="654.00" y="295.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 654.00 295.00)">P3-OK (250 题) 总周期 (M Cycles)</text>
+  <rect x="721.00" y="175.38" width="46.00" height="262.62" fill="#8C867C" stroke="#8C867C" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="744.00" y="157.38" font-size="9.8" fill="#8C867C" text-anchor="middle" font-weight="700">25.25M</text>
+  <text x="744.00" y="169.38" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">(1.00×)</text>
+  <text x="744.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A0</text>
+  <text x="744.00" y="468.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">基线</text>
+  <rect x="805.00" y="192.57" width="46.00" height="245.43" fill="#D4882A" stroke="#D4882A" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="828.00" y="174.57" font-size="9.8" fill="#D4882A" text-anchor="middle" font-weight="700">23.60M</text>
+  <text x="828.00" y="186.57" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">(1.07×)</text>
+  <text x="828.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A2</text>
+  <text x="828.00" y="468.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">+dot16</text>
+  <rect x="889.00" y="356.31" width="46.00" height="81.69" fill="#3B6998" stroke="#3B6998" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="912.00" y="338.31" font-size="9.8" fill="#3B6998" text-anchor="middle" font-weight="700">7.85M</text>
+  <text x="912.00" y="350.31" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">(3.21×)</text>
+  <text x="912.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A3</text>
+  <text x="912.00" y="468.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">仅SW</text>
+  <rect x="973.00" y="361.66" width="46.00" height="76.34" fill="#FFFFFF" stroke="#7851A9" stroke-width="2.00" rx="3.0" opacity="0.920" stroke-dasharray="4,3"/>
+  <text x="996.00" y="343.66" font-size="9.8" fill="#7851A9" text-anchor="middle" font-weight="700">7.34M</text>
+  <text x="996.00" y="355.66" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">(3.44×)</text>
+  <text x="996.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A2×A3</text>
+  <text x="996.00" y="468.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">朴素预期</text>
+  <rect x="1057.00" y="390.56" width="46.00" height="47.44" fill="#C84B31" stroke="#C84B31" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1080.00" y="372.56" font-size="9.8" fill="#C84B31" text-anchor="middle" font-weight="700">4.56M</text>
+  <text x="1080.00" y="384.56" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">(5.54×)</text>
+  <text x="1080.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">A4</text>
+  <text x="1080.00" y="468.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">实测合力</text>
+  <rect x="646.00" y="488.00" width="484.00" height="22.00" fill="#FFF6F4" stroke="#DFD9CC" stroke-width="1.00" rx="4.0"/>
+  <text x="888.00" y="503.00" font-size="9.8" fill="#C84B31" text-anchor="middle" font-weight="700">硬件 dot16 在 SW 优化后的边际放大: +7% (A0→A2) 跃升至 +72.2% (A3→A4, 119,840 次加速调用)</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp3_arch_ablation.json (cpu_ablation.json A0–A4 全集验证)</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

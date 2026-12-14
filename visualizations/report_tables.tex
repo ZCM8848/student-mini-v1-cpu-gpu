@@ -1,0 +1,200 @@
+% Auto-generated from experiments/exp1..exp15 JSON datasets by visualizations/scripts/export_report_tables.py
+
+% Requires: \usepackage{booktabs}
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 1 · 项目核心交付 KPI 总览 (最终 GitHub main 产物实测)}
+  \label{tab:headline_kpi}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{评估维度} & \textbf{CPU 基线} & \textbf{CPU 候选 v5} & \textbf{对比结论} \\
+    \midrule
+    1000 题算子门级几何平均提速 & 1.00$\times$ & 1.85$\times$ (P3 5.56$\times$) & 总周期 -68.8\% (0/1000 失配) \\
+    13 会话 NanoChat E2E (100 MHz) & 1080.2 ms & 876.8 ms & 1.24$\times$ Geomean / 104.9 tok/s \\
+    30-SAIF 同口径平均功耗 & 181.7 mW & 195.9 mW & +7.8\% 功率换高提速 \\
+    13 会话总能耗 / 每 Token 能耗 & 196.3 mJ (2.133 mJ/tok) & 171.8 mJ (1.867 mJ/tok) & 能耗 -12.5\%, EDP -28.9\% \\
+    加速硬件面积开销 (p3\_dot4) & 0 $\mu$m² (无硬件加速) & 79,516 $\mu$m² (13,892 门) & 仅占裸片 0.33\% (有效逻辑 8.02\%) \\
+    物理签核 \& 静态 IR-Drop & DRC/Ant=0 (23.92 mm²) & DRC/Ant/LVS/PDN=0 & C4 0.46 mV / 8-Pad WB 23.36 mV \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 2 · 1000 题算子库 RTL 与门级加速比及 95\% Bootstrap 置信区间}
+  \label{tab:ops_1000}
+  \begin{tabular}{lrrrrlr}
+    \toprule
+    \textbf{测试切片} & \textbf{题数} & \textbf{RTL Geomean} & \textbf{Gate Geomean} & \textbf{Gate 95\% CI} & \textbf{门级总周期 (Base->Cand)} & \textbf{总周期比} \\
+    \midrule
+    全部 1000 题 & 1000 & 1.684$\times$ & 1.852$\times$ & [1.759, 1.951] & 44,655,332 -> 13,944,257 & 3.20$\times$ \\
+    P1 (Attention QK) & 330 & 0.993$\times$ & 1.080$\times$ & [1.077, 1.082] & 4,332,583 -> 4,034,937 & 1.07$\times$ \\
+    P2 (Attention AV) & 340 & 0.996$\times$ & 1.076$\times$ & [1.072, 1.078] & 5,192,290 -> 4,844,563 & 1.07$\times$ \\
+    P3 (MoE FFN + SiLU) & 330 & 4.908$\times$ & 5.558$\times$ & [5.317, 5.820] & 35,130,459 -> 5,064,757 & 6.94$\times$ \\
+    Basic (01-12) & 360 & 1.754$\times$ & 1.909$\times$ & [1.746, 2.086] & 17,431,078 -> 5,522,085 & 3.16$\times$ \\
+    Numeric (13-24) & 360 & 1.816$\times$ & 2.000$\times$ & [1.823, 2.197] & 21,216,167 -> 6,268,433 & 3.38$\times$ \\
+    Layout Invalid (25-30) & 180 & 1.326$\times$ & 1.484$\times$ & [1.399, 1.581] & 232,431 -> 169,569 & 1.37$\times$ \\
+    Protocol (31-34) & 100 & 1.706$\times$ & 1.872$\times$ & [1.613, 2.213] & 5,775,656 -> 1,984,170 & 2.91$\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 3 · 13 会话 NanoChat LLM 服务级指标汇总 (100 MHz 硬件时间口径)}
+  \label{tab:nano_llm}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    \textbf{执行平台} & \textbf{总 E2E (ms)} & \textbf{TTFT p50/p95 (ms)} & \textbf{TPOT p50/p95 (ms)} & \textbf{ITL p50/p95 (ms)} & \textbf{Prefill p50 (tok/s)} & \textbf{输出吞吐 含/去EOS} \\
+    \midrule
+    CPU 基线 (RTL) & 1020.04 & 29.11 / 42.00 & 7.17 / 8.10 & 7.44 / 8.64 & 240.8 & 90.2 (77.4) \\
+    CPU 候选 (RTL) & 876.68 & 23.30 / 33.45 & 6.43 / 7.38 & 6.71 / 7.94 & 301.3 & 104.9 (90.1) \\
+    CPU 基线 (Gate) & 1080.18 & 31.13 / 44.96 & 7.56 / 8.49 & 7.83 / 9.04 & 225.3 & 85.2 (73.1) \\
+    CPU 候选 v5 (Gate) & 876.82 & 23.30 / 33.46 & 6.43 / 7.38 & 6.71 / 7.94 & 301.1 & 104.9 (90.1) \\
+    GPU 签核参考 (RTL) & 1582.07 & 46.03 / 67.71 & 10.83 / 12.14 & 11.26 / 12.92 & 152.4 & 58.2 (49.9) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 4 · 完整 2^3 正交全因子 RTL 消融实测数据 (8/8 全角 · 0 失配)}
+  \label{tab:factorial_2x3}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    \textbf{配置角} & \textbf{(F1,F2,F3)} & \textbf{All-1k 总周期} & \textbf{P3 总周期} & \textbf{总周期比} & \textbf{Geomean} & \textbf{对比 A0 失配} \\
+    \midrule
+    A0 (000) & (0,0,0) & 33,121,895 & 25,177,028 & 1.000$\times$ & 1.000$\times$ & 0/1000 \\
+    A1 (100) & (1,0,0) & 33,080,535 & 25,150,258 & 1.001$\times$ & 1.002$\times$ & 0/1000 \\
+    C010 & (0,1,0) & 31,421,522 & 23,586,429 & 1.054$\times$ & 1.043$\times$ & 0/1000 \\
+    A2 (110) & (1,1,0) & 31,375,501 & 23,555,045 & 1.056$\times$ & 1.046$\times$ & 0/1000 \\
+    A3 (001) & (0,0,1) & 15,688,958 & 8,118,279 & 2.111$\times$ & 1.366$\times$ & 0/1000 \\
+    C101 & (1,0,1) & 15,644,149 & 8,089,199 & 2.117$\times$ & 1.370$\times$ & 0/1000 \\
+    C011 & (0,1,1) & 12,435,806 & 4,937,526 & 2.663$\times$ & 1.552$\times$ & 0/1000 \\
+    A4 (111) & (1,1,1) & 12,373,443 & 4,890,697 & 2.677$\times$ & 1.559$\times$ & 0/1000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 5 · 双芯片 PPA Pareto 与系统复合优值 (Nano 13 会话实测口径)}
+  \label{tab:ppa_fom}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    \textbf{设计变体} & \textbf{功耗(mW)} & \textbf{面积(mm2)} & \textbf{总能耗(mJ)} & \textbf{mJ/tok} & \textbf{tok/J (tok/s/W)} & \textbf{tok/s/mm2} & \textbf{EDP(mJ·ms)} & \textbf{EDAP} \\
+    \midrule
+    CPU 基线 Gate (Frozen SAIF) & 181.70 & 23.92 & 196.27 & 2.133 & 468.7 & 3.56 & 212,009.4 & 5,071,264 \\
+    CPU 候选 v5 Gate (30-SAIF) & 195.93 & 23.92 & 171.80 & 1.867 & 535.5 & 4.39 & 150,637.3 & 3,603,245 \\
+    GPU 签核 (30-SAIF) & 1304.98 & 54.76 & 2064.56 & 22.441 & 44.6 & 1.06 & 3,266,272.1 & 178,861,058 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 6 · 物理版图、线长、静态 IR-Drop 与模块级硅片面积精算表}
+  \label{tab:physical_area_irdrop}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{物理指标} & \textbf{CPU 候选 v5 (signoff\_v5\_1r1w)} & \textbf{GPU 参考芯片 (gpu\_vortex\_pincmp)} \\
+    \midrule
+    裸片尺寸与面积 & 5.2 x 4.6 mm (23.92 mm2) & 7.4 x 7.4 mm (54.76 mm2) \\
+    硬核宏总数 (OpenRAM + ROM) & 37 颗 (12 SRAM + 25 ROM = 7.81 mm2) & 37 颗 (32/64/80b SRAM = 15.13 mm2) \\
+    有效标准单元 (含 CTS/逻辑/缓存) & 0.991 mm2 (4.1\% Die) & 1.30 mm2 (30\% 利用率域) \\
+    独立 p3\_dot4 加速模块面积 & 79,516.3 $\mu$m² (13,892 门, 0.33\% Die) & 不适用 \\
+    天线二极管 (Antenna Diodes) & 3,943 颗 (9,867 $\mu$m²) & 全跨层跳线 0 天线 \\
+    总线长与通孔数 & 6.7511 m (562,107 vias) & 49.86 m (4,225,563 vias) \\
+    签核违例 (DRC/Ant/LVS/PDN) & 0 / 0 / PASS / PASS & 0 / 0 / PASS / PASS \\
+    静态 IR-Drop (C4 / 8-Pad WB) & C4 0.462 mV / 8-Pad 23.36 mV & PDN 连通性 PASS (未跑 PDNSim 电压) \\
+    EM 峰值支路电流 (PDNSim) & 2535.0 $\mu$A (均值 30.00 $\mu$A) & — \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 7 · CPU 候选 v5 多角 PVT 静态时序灵敏度与极限主频 (Fmax)}
+  \label{tab:multicorner_sta}
+  \begin{tabular}{lrrrrrl}
+    \toprule
+    \textbf{PVT Corner} & \textbf{Setup WNS (ns)} & \textbf{Setup TNS (ns)} & \textbf{Hold WNS (ns)} & \textbf{Hold TNS (ns)} & \textbf{Fmax (MHz)} & \textbf{100 MHz 状态} \\
+    \midrule
+    tt\_025C\_1v80 & +0.3122 & +0.00 & +0.3219 & +0.00 & 103.22 & MET (>=100 MHz) \\
+    tt\_100C\_1v80 & +0.3745 & +0.00 & +0.3476 & +0.00 & 103.89 & MET (>=100 MHz) \\
+    ss\_100C\_1v60 & -9.3815 & -91310.33 & +0.7149 & +0.00 & 51.60 & Slow-Corner Derated \\
+    ss\_n40C\_1v60 & -11.7808 & -136862.12 & +0.6106 & +0.00 & 45.91 & Slow-Corner Derated \\
+    ff\_n40C\_1v76 & +1.2626 & +0.00 & +0.2150 & +0.00 & 114.45 & MET (>=100 MHz) \\
+    ff\_100C\_1v95 & +1.6717 & +0.00 & +0.2188 & +0.00 & 120.07 & MET (>=100 MHz) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 8 · 跨层级协议资格与 SDF 时序反标验证矩阵}
+  \label{tab:verification_matrix}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{验证项目} & \textbf{测试方法与规模} & \textbf{实测结果} & \textbf{关键技术指标} \\
+    \midrule
+    CPU 1000 题 RTL vs Gate 一致性 & P0-P3 全覆盖 & 1000/1000 PASS (0 失配) & 最小单题比 0.9906$\times$ \\
+    CPU MINI-31/32/33 协议与异步复位 & RTL \& Gate 闭环 & 90/90 RTL + 90/90 Gate PASS & 17 拍 UART 反压 hold · 149,674 停顿全等 \\
+    NanoChat 13 会话 RTL/Gate/GPU 对齐 & Bit-identical 校验 & 13/13 PASS (0 token 失配) & 含 sqrt(5) 诚实拒答一致 \\
+    全芯片 Post-RCX SDF 规模统计 & OpenROAD write\_sdf & 67,301 Cell 块 & 159,978 IOPATH (max 2.711ns), 167,260 RCX \\
+    p3\_dot4 时序反标仿真 (-gspecify -Tmax) & 13,892 门 (Yosys SKY130HD TT + OpenSTA write\_sdf) & 200/200 PASS, 0 X-prop & 建立时间 4.313–5.713 ns (<10.0 ns @100MHz) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 9 · 原位热替换引脚一致性与 200 mm 晶圆制造经济学}
+  \label{tab:pin_wafer_econ}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{评估项} & \textbf{CPU 基线 / 候选 v5 (同封装)} & \textbf{GPU 签核参考} \\
+    \midrule
+    裸片尺寸与面积增量 & 5.2 $\times$ 4.6 mm (23.92 mm², Δ=0.00\%) & 7.4 $\times$ 7.4 mm (54.76 mm², 2.29$\times$) \\
+    信号引脚兼容核验 (vs 冻结 DEF) & 321/321 匹配 · Δd\_max=0.0020 $\mu$m · 失配 0 & 独立芯片引脚 \\
+    200 mm 晶圆 Gross DPW & 1127 颗/片 (利用率 91.2\%) & 483 颗/片 (利用率 89.48\%) \\
+    Murphy 良品数 @ D0=0.20 /cm² & 1074.6 颗 (良率 95.35\%) & 433.3 颗 (良率 89.72\%) \\
+    单位硅成本吞吐效率 & 基线 85.2 → v5 104.9 tok/s/CostUnit & 23.4 (CPU v5 领先 4.47$\times$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 10 · 全芯片 2D 功率密度与 QFN-48 稳态热场分布 (电-功-热闭环)}
+  \label{tab:power_thermal}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{物理场指标} & \textbf{CPU 候选 v5 实测} & \textbf{口径与参考对比} \\
+    \midrule
+    统计实例总数 / SAIF 总功耗 & 1,760,156 实例 · 195.93 mW & 归一化自 OpenROAD sta::instance\_power \\
+    全片平均功率密度 & 8.19 mW/mm² & GPU 为 23.83 mW/mm² (高 2.91$\times$) \\
+    50 $\mu$m 瓦片功率密度分位 & P95=66.2 · P99=110.1 · Peak=319.9 mW/mm² & 峰值瓦片中心 (2625, 925) $\mu$m \\
+    稳态片温 (QFN-48 θ\_JA=35°C/W) & T\_avg=31.86°C · T\_max=32.35°C & 相对 25°C 环境 +ΔT=7.35°C，片内梯度 0.84°C \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 11 · RV32IM 指令 DNA、维度 Scaling Law 与边缘产品续航}
+  \label{tab:dna_scaling_edge}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{深度/产品维度} & \textbf{基线 / 参考对照} & \textbf{CPU 候选 v5 实测表现} \\
+    \midrule
+    P3 指令 DNA: 软浮点占比 (330 题) & A0: 71.7\% (18,119,173 拍) & A4: 10.2\% (509,700 拍, 骤降 97.2\%) \\
+    隐藏维度 Scaling (d=16 / 64 / 256) & 对比 FP32 标量基准 (全部 0 失配) & 9.51$\times$ / 5.99$\times$ / 4.94$\times$ (dot16 边际 3.06→4.32$\times$) \\
+    4 KB D-Cache CPI 拐点 & d=16..48 命中工作集 (<4 KB) & d=64 CPI=2.48 → d=256 CPI=2.71 (MAC/拍仍升至 0.366) \\
+    HCI 交互感知与阅读流速 & Nielsen 100ms 线 / 极速阅读 18 tok/s & TTFT 23.3 ms (快 4.29$\times$) · 104.9 tok/s (快 5.83$\times$) \\
+    CR2032 / 500mAh 电池可执行轮数 & GPU: 12.7k / 35.6k (10问/h 73.3天) & CPU v5: 152.8k / 428.4k (10问/h 142.9天) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

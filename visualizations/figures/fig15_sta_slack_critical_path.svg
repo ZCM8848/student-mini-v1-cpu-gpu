@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 15 · Post-RCX 静态时序裕量分布、真实关键路径拆解与双芯片签核对比</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">基于最终 post_signoff_v5.odb + OpenRCX SPEF 实测前 1,000 条核心时钟路径（TT @100 MHz，0 违例）</text>
+  <rect x="882.00" y="18.00" width="266.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1015.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Setup +0.312ns · Hold +0.322ns</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="550.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. Top-1,000 最关键端点 Setup / Hold Slack 分布 (ns)</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">最坏建立裕量 +0.312 ns、最坏保持裕量 +0.322 ns，无任何负裕量路径</text>
+  <line x1="98.00" y1="438.00" x2="558.00" y2="438.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="442.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0</text>
+  <line x1="98.00" y1="369.03" x2="558.00" y2="369.03" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="373.03" font-size="10.5" fill="#5F5B53" text-anchor="end">200</text>
+  <line x1="98.00" y1="300.07" x2="558.00" y2="300.07" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="304.07" font-size="10.5" fill="#5F5B53" text-anchor="end">400</text>
+  <line x1="98.00" y1="231.10" x2="558.00" y2="231.10" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="235.10" font-size="10.5" fill="#5F5B53" text-anchor="end">600</text>
+  <line x1="98.00" y1="162.14" x2="558.00" y2="162.14" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="166.14" font-size="10.5" fill="#5F5B53" text-anchor="end">800</text>
+  <line x1="98.00" y1="152.00" x2="98.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="438.00" x2="558.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="295.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 295.00)">端点数量 (Endpoints)</text>
+  <text x="98.00" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.25</text>
+  <rect x="129.20" y="436.97" width="10.93" height="1.03" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="142.12" y="436.28" width="10.93" height="1.72" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="157.95" y="437.66" width="10.93" height="0.34" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="170.88" y="436.28" width="10.93" height="1.72" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="155.50" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.35</text>
+  <rect x="186.70" y="435.93" width="10.93" height="2.07" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="199.62" y="404.90" width="10.93" height="33.10" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="215.45" y="435.24" width="10.93" height="2.76" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="228.38" y="191.45" width="10.93" height="246.55" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="213.00" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.45</text>
+  <rect x="244.20" y="431.79" width="10.93" height="6.21" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="257.12" y="376.28" width="10.93" height="61.72" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="272.95" y="430.76" width="10.93" height="7.24" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="270.50" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.55</text>
+  <rect x="301.70" y="416.28" width="10.93" height="21.72" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="330.45" y="410.07" width="10.93" height="27.93" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="328.00" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.65</text>
+  <rect x="359.20" y="397.31" width="10.93" height="40.69" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="387.95" y="360.07" width="10.93" height="77.93" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="385.50" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.75</text>
+  <rect x="416.70" y="294.21" width="10.93" height="143.79" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <rect x="445.45" y="424.90" width="10.93" height="13.10" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.5" opacity="0.880"/>
+  <text x="443.00" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.85</text>
+  <text x="500.50" y="453.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">0.95</text>
+  <text x="328.00" y="470.00" font-size="10.5" fill="#5F5B53" text-anchor="middle">时序裕量 Slack (ns · 全部 &gt; 0.31 ns MET)</text>
+  <rect x="98.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="115.00" y="138.00" font-size="9.8" fill="#5F5B53" text-anchor="start">Setup (Top-1k Worst, min +0.31 ns)</text>
+  <rect x="332.92" y="128.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="349.92" y="138.00" font-size="9.8" fill="#5F5B53" text-anchor="start">Hold (Top-1k Worst, min +0.32 ns)</text>
+  <rect x="598.00" y="86.00" width="550.00" height="224.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="612.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 最关键 Setup 路径逐级延迟拆分 (12.27 ns 到达时间)</text>
+  <text x="612.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">起点 _73544_/Q → 多级 MUX/组合逻辑/长距驱动 → 终点 SRAM data_mem_quad3/wmask0[0]</text>
+  <rect x="622.00" y="152.00" width="133.38" height="32.00" fill="#7C8B99" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="688.69" y="172.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">3.26ns</text>
+  <rect x="755.38" y="152.00" width="14.32" height="32.00" fill="#7851A9" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <rect x="769.70" y="152.00" width="174.29" height="32.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="856.84" y="172.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">4.26ns</text>
+  <rect x="943.98" y="152.00" width="146.06" height="32.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="1017.01" y="172.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">3.57ns</text>
+  <rect x="1090.04" y="152.00" width="32.73" height="32.00" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="622.00" y="204.00" font-size="10.0" fill="#1E1D1A" text-anchor="start" font-weight="700">Data Arrival = 12.27 ns  |  Required (10.00 + Capture 2.68 - Setup 0.10) = 12.58 ns  |  Slack = +0.312 ns</text>
+  <rect x="622.00" y="219.00" width="11.00" height="11.00" fill="#7C8B99" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="638.00" y="229.00" font-size="9.6" fill="#5F5B53" text-anchor="start">发射时钟树: 3.26 ns (26.6%)</text>
+  <rect x="794.00" y="219.00" width="11.00" height="11.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="810.00" y="229.00" font-size="9.6" fill="#5F5B53" text-anchor="start">FF Clk→Q: 0.35 ns (2.9%)</text>
+  <rect x="966.00" y="219.00" width="11.00" height="11.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="982.00" y="229.00" font-size="9.6" fill="#5F5B53" text-anchor="start">逻辑门 (MUX/NAND等): 4.26 ns (34.7%)</text>
+  <rect x="622.00" y="241.00" width="11.00" height="11.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="638.00" y="251.00" font-size="9.6" fill="#5F5B53" text-anchor="start">驱动/绕线 Buffer: 3.57 ns (29.1%)</text>
+  <rect x="794.00" y="241.00" width="11.00" height="11.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="810.00" y="251.00" font-size="9.6" fill="#5F5B53" text-anchor="start">RCX 金属线延迟: 0.80 ns (6.5%)</text>
+  <rect x="598.00" y="324.00" width="550.00" height="190.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="612.00" y="346.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">C. 双芯片 100 MHz 签核时序裕量 (Post-Fill RCX SPEF)</text>
+  <text x="612.00" y="362.00" font-size="10.5" fill="#5F5B53" text-anchor="start">双芯片均在无任何伪路径免除 (set_false_path=0) 下闭环达成 Setup/Hold 全正裕量</text>
+  <text x="786.00" y="394.00" font-size="10.2" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU 候选 v5 Setup WNS</text>
+  <rect x="794.00" y="384.00" width="240.00" height="15.00" fill="#EBE7DF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <rect x="794.00" y="384.00" width="187.30" height="15.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="989.30" y="395.00" font-size="9.8" fill="#C84B31" text-anchor="start" font-weight="700">+0.3122 ns (TNS=0)</text>
+  <text x="786.00" y="422.00" font-size="10.2" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU 候选 v5 Hold WNS</text>
+  <rect x="794.00" y="412.00" width="240.00" height="15.00" fill="#EBE7DF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <rect x="794.00" y="412.00" width="193.15" height="15.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="995.15" y="423.00" font-size="9.8" fill="#3B6998" text-anchor="start" font-weight="700">+0.3219 ns (TNS=0)</text>
+  <text x="786.00" y="450.00" font-size="10.2" fill="#1E1D1A" text-anchor="end" font-weight="700">GPU 整芯片 Setup WNS</text>
+  <rect x="794.00" y="440.00" width="240.00" height="15.00" fill="#EBE7DF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <rect x="794.00" y="440.00" width="27.54" height="15.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="829.54" y="451.00" font-size="9.8" fill="#1E847F" text-anchor="start" font-weight="700">+0.0459 ns (TNS=0)</text>
+  <text x="786.00" y="478.00" font-size="10.2" fill="#1E1D1A" text-anchor="end" font-weight="700">GPU 整芯片 Hold WNS</text>
+  <rect x="794.00" y="468.00" width="240.00" height="15.00" fill="#EBE7DF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <rect x="794.00" y="468.00" width="37.38" height="15.00" fill="#52A89C" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="839.38" y="479.00" font-size="9.8" fill="#52A89C" text-anchor="start" font-weight="700">+0.0623 ns (TNS=0)</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp5_physical_sta.json (OpenROAD 26Q3 Post-RCX SPEF 实测)</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="620.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 5 · 13 段 NanoChat 真实会话逐题 E2E 时延构成与提速对比</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">13 段独立闭环对话（含 92 输出 token）· 拆分为 Prefill (TTFT) + Decode 阶段 · CPU 候选门级 100% 一致</text>
+  <rect x="970.00" y="18.00" width="178.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1059.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Nano E2E 几何平均 1.24×</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="760.00" height="486.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 13 个会话逐问耗时拆分：CPU 基线门级 vs CPU 候选门级 vs GPU RTL</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">每组三条柱：上=CPU 基线(G)、中=CPU 候选(G)、下=GPU RTL；浅段=TTFT Prefill，深段=Decode</text>
+  <line x1="180.00" y1="146.00" x2="180.00" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="180.00" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">0 ms</text>
+  <line x1="279.54" y1="146.00" x2="279.54" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="279.54" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">40 ms</text>
+  <line x1="379.08" y1="146.00" x2="379.08" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="379.08" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">80 ms</text>
+  <line x1="478.62" y1="146.00" x2="478.62" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="478.62" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">120 ms</text>
+  <line x1="578.16" y1="146.00" x2="578.16" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="578.16" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">160 ms</text>
+  <line x1="677.70" y1="146.00" x2="677.70" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="677.70" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">200 ms</text>
+  <text x="172.00" y="162.89" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S00 你好呀</text>
+  <rect x="180.00" y="149.00" width="67.27" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="247.27" y="149.00" width="53.10" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="157.20" width="50.42" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="230.42" y="157.20" width="44.61" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="165.40" width="99.29" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="279.29" y="165.40" width="76.82" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="361.11" y="164.00" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -21.1%</text>
+  <text x="172.00" y="193.04" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S01 早上好</text>
+  <rect x="180.00" y="179.15" width="67.17" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="247.17" y="179.15" width="53.12" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="187.35" width="50.38" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="230.38" y="187.35" width="44.62" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="195.55" width="99.04" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="279.04" y="195.55" width="76.73" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="360.76" y="194.15" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -21.0%</text>
+  <text x="172.00" y="223.19" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S02 嗨</text>
+  <rect x="180.00" y="209.31" width="47.11" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="227.11" y="209.31" width="50.58" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="217.51" width="35.62" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="215.62" y="217.51" width="42.03" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="225.71" width="69.02" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="249.02" y="225.71" width="73.30" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="327.33" y="224.31" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -20.5%</text>
+  <text x="172.00" y="253.35" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S03 你叫什么</text>
+  <rect x="180.00" y="239.46" width="77.32" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="257.32" y="239.46" width="112.78" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="247.66" width="57.85" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="237.85" y="247.66" width="95.95" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="255.86" width="114.54" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="294.54" y="255.86" width="161.57" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="461.11" y="254.46" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -19.1%</text>
+  <text x="172.00" y="283.50" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S04 你是谁呀</text>
+  <rect x="180.00" y="269.62" width="77.45" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="257.45" y="269.62" width="112.74" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="277.82" width="57.99" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="237.99" y="277.82" width="95.86" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="286.02" width="114.32" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="294.32" y="286.02" width="161.60" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="460.92" y="284.62" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -19.1%</text>
+  <text x="172.00" y="313.66" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S05 介绍自己</text>
+  <rect x="180.00" y="299.77" width="77.43" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="257.43" y="299.77" width="112.82" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="307.97" width="57.97" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="237.97" y="307.97" width="95.98" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="316.17" width="114.28" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="294.28" y="316.17" width="161.72" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="460.99" y="314.77" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -19.1%</text>
+  <text x="172.00" y="343.81" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S06 今天天气怎么样？</text>
+  <rect x="180.00" y="329.92" width="117.93" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="297.93" y="329.92" width="213.94" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="338.12" width="87.78" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="267.78" y="338.12" width="186.35" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="346.32" width="177.09" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="357.09" y="346.32" width="305.05" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="667.14" y="344.92" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -17.4%</text>
+  <text x="172.00" y="373.96" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S07 今天会下雨吗？</text>
+  <rect x="180.00" y="360.08" width="107.70" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="287.70" y="360.08" width="209.57" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="368.28" width="80.14" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="260.14" y="368.28" width="181.88" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="376.48" width="161.94" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="341.94" y="376.48" width="299.39" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="646.33" y="375.08" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -17.4%</text>
+  <text x="172.00" y="404.12" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S08 现在冷不冷？</text>
+  <rect x="180.00" y="390.23" width="97.70" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="277.70" y="390.23" width="205.65" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="398.43" width="72.80" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="252.80" y="398.43" width="177.76" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="406.63" width="145.43" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="325.43" y="406.63" width="292.62" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="623.05" y="405.23" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -17.4%</text>
+  <text x="172.00" y="434.27" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S09 一加一等于几？</text>
+  <rect x="180.00" y="420.38" width="107.67" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="287.67" y="420.38" width="78.78" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="428.58" width="80.20" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="260.20" y="428.58" width="67.69" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="436.78" width="162.34" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="342.34" y="436.78" width="112.91" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="460.25" y="435.38" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -20.7%</text>
+  <text x="172.00" y="464.42" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S10 1+1是多少？</text>
+  <rect x="180.00" y="450.54" width="107.86" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="287.86" y="450.54" width="78.67" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="458.74" width="80.25" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="260.25" y="458.74" width="67.55" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="466.94" width="162.75" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="342.75" y="466.94" width="113.09" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="460.84" y="465.54" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -20.8%</text>
+  <text x="172.00" y="494.58" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S11 一加一？</text>
+  <rect x="180.00" y="480.69" width="77.39" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="257.39" y="480.69" width="73.40" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="488.89" width="57.92" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="237.92" y="488.89" width="62.16" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="497.09" width="114.31" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="294.31" y="497.09" width="105.19" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="404.50" y="495.69" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -20.4%</text>
+  <text x="172.00" y="524.73" font-size="9.8" fill="#1E1D1A" text-anchor="end" font-weight="600">S12 根号5等于几？</text>
+  <rect x="180.00" y="510.85" width="97.63" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="277.63" y="510.85" width="205.22" height="6.80" fill="#3B6998" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="519.05" width="72.71" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="252.71" y="519.05" width="177.49" height="6.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <rect x="180.00" y="527.25" width="162.54" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.450"/>
+  <rect x="342.54" y="527.25" width="300.05" height="6.80" fill="#1E847F" stroke="none" stroke-width="1.00" rx="1.0" opacity="0.920"/>
+  <text x="647.60" y="525.85" font-size="8.8" fill="#C84B31" text-anchor="start" font-weight="600">CPU -17.4%</text>
+  <rect x="180.00" y="124.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="197.00" y="134.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 基线 (G)</text>
+  <rect x="283.00" y="124.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="300.00" y="134.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 候选 (G)</text>
+  <rect x="386.00" y="124.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="403.00" y="134.00" font-size="10.0" fill="#5F5B53" text-anchor="start">GPU RTL</text>
+  <rect x="808.00" y="86.00" width="340.00" height="486.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="822.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 逐会话端到端加速比</text>
+  <text x="822.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">虚线为 1.240× 几何平均提速线；MoE FFN 算子内部达 7.42× 提速</text>
+  <line x1="856.00" y1="146.00" x2="856.00" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="856.00" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">0.0×</text>
+  <line x1="921.27" y1="146.00" x2="921.27" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="921.27" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">0.5×</text>
+  <line x1="986.54" y1="146.00" x2="986.54" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="986.54" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">1.0×</text>
+  <line x1="1051.81" y1="146.00" x2="1051.81" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1051.81" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">1.5×</text>
+  <line x1="1117.08" y1="146.00" x2="1117.08" y2="538.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1117.08" y="553.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">2.0×</text>
+  <line x1="1017.84" y1="146.00" x2="1017.84" y2="538.00" stroke="#C84B31" stroke-width="1.20" stroke-dasharray="4,3"/>
+  <rect x="983.84" y="555.00" width="68.00" height="16.00" fill="#FFF6F4" stroke="#C84B31" stroke-width="0.80" rx="3.0"/>
+  <text x="1017.84" y="567.00" font-size="9.0" fill="#C84B31" text-anchor="middle" font-weight="700">GM 1.24×</text>
+  <text x="850.00" y="162.89" font-size="9.5" fill="#5F5B53" text-anchor="end">S00</text>
+  <rect x="856.00" y="151.00" width="165.35" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="162.00" width="241.91" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1101.91" y="169.00" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.27× | 1.85×</text>
+  <text x="850.00" y="193.04" font-size="9.5" fill="#5F5B53" text-anchor="end">S01</text>
+  <rect x="856.00" y="181.15" width="165.27" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="192.15" width="241.50" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1101.50" y="199.15" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.27× | 1.85×</text>
+  <text x="850.00" y="223.19" font-size="9.5" fill="#5F5B53" text-anchor="end">S02</text>
+  <rect x="856.00" y="211.31" width="164.23" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="222.31" width="239.25" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1099.25" y="229.31" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.26× | 1.83×</text>
+  <text x="850.00" y="253.35" font-size="9.5" fill="#5F5B53" text-anchor="end">S03</text>
+  <rect x="856.00" y="241.46" width="161.36" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="252.46" width="234.37" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1094.37" y="259.46" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.24× | 1.80×</text>
+  <text x="850.00" y="283.50" font-size="9.5" fill="#5F5B53" text-anchor="end">S04</text>
+  <rect x="856.00" y="271.62" width="161.37" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="282.62" width="234.12" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1094.12" y="289.62" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.24× | 1.79×</text>
+  <text x="850.00" y="313.66" font-size="9.5" fill="#5F5B53" text-anchor="end">S05</text>
+  <rect x="856.00" y="301.77" width="161.32" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="312.77" width="234.03" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1094.03" y="319.77" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.24× | 1.79×</text>
+  <text x="850.00" y="343.81" font-size="9.5" fill="#5F5B53" text-anchor="end">S06</text>
+  <rect x="856.00" y="331.92" width="158.03" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="342.92" width="229.59" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1089.59" y="349.92" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.21× | 1.76×</text>
+  <text x="850.00" y="373.96" font-size="9.5" fill="#5F5B53" text-anchor="end">S07</text>
+  <rect x="856.00" y="362.08" width="158.07" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="373.08" width="229.84" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1089.84" y="380.08" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.21× | 1.76×</text>
+  <text x="850.00" y="404.12" font-size="9.5" fill="#5F5B53" text-anchor="end">S08</text>
+  <rect x="856.00" y="392.23" width="158.04" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="403.23" width="228.22" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1088.22" y="410.23" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.21× | 1.75×</text>
+  <text x="850.00" y="434.27" font-size="9.5" fill="#5F5B53" text-anchor="end">S09</text>
+  <rect x="856.00" y="422.38" width="164.57" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="433.38" width="242.96" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1102.96" y="440.38" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.26× | 1.86×</text>
+  <text x="850.00" y="464.42" font-size="9.5" fill="#5F5B53" text-anchor="end">S10</text>
+  <rect x="856.00" y="452.54" width="164.75" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="463.54" width="243.64" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1103.64" y="470.54" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.26× | 1.87×</text>
+  <text x="850.00" y="494.58" font-size="9.5" fill="#5F5B53" text-anchor="end">S11</text>
+  <rect x="856.00" y="482.69" width="163.92" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="493.69" width="238.61" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1098.61" y="500.69" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.26× | 1.83×</text>
+  <text x="850.00" y="524.73" font-size="9.5" fill="#5F5B53" text-anchor="end">S12</text>
+  <rect x="856.00" y="512.85" width="158.00" height="8.50" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <rect x="856.00" y="523.85" width="241.35" height="8.50" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.750"/>
+  <text x="1101.35" y="530.85" font-size="8.5" fill="#1E1D1A" text-anchor="start">1.21× | 1.85×</text>
+  <rect x="856.00" y="124.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="873.00" y="134.00" font-size="9.8" fill="#5F5B53" text-anchor="start">vs CPU 基线</text>
+  <rect x="951.76" y="124.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="968.76" y="134.00" font-size="9.8" fill="#5F5B53" text-anchor="start">vs GPU RTL</text>
+  <line x1="32.00" y1="588.00" x2="1148.00" y2="588.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp2_nano_llm.json (cpu_evidence &amp; gpu_evidence 13-session NanoChat)</text>
+  <text x="1148.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

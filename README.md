@@ -28,6 +28,7 @@
 SOC/
 ├── README.md                                  # 本文件：项目总览与验收复现入口
 ├── source/                                    # [只读] 原始课程包、黄金向量、自动校验器与物理基线
+├── visualizations/                            # 论文/答辩级实验与可视化套件（34 图 SVG+PNG、15 项实验、11 张对比表与 gallery.html）
 └── deliverables/
     ├── README.md                              # 交付目录总索引
     ├── ask-1plus1-cpu-gpu/                    # 第一阶段：NanoChat 功能/RTL/1,000 题基线对齐（1+1 & 根号五）
@@ -69,7 +70,7 @@ gzip -dk deliverables/gpu-signoff/build/post_signoff_final.odb.gz
 # 2) CPU 终版 60 项验收证据
 (cd deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
 
-# 3) p3-optimize 交付包 105 项清单 + 57 项索引
+# 3) p3-optimize 交付包 120 项清单 + 72 项索引（自动兼容 Windows CRLF 换行回退；加 --strict 要求原始字节严格一致）
 python3 -B deliverables/p3-optimize/verify_release.py
 
 # 4) GPU 物理签核 20 项产物（需先完成上一步 gzip -dk）
@@ -81,3 +82,14 @@ python3 -B deliverables/p3-optimize/verify_release.py
 # 6) 只读 source/ 课程包核验（应输出 problem_count: 0）
 python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
 ```
+
+### 3. Windows / WSL 跨平台换行符（CRLF/LF）注意事项
+
+- 仓库根目录 [`.gitattributes`](.gitattributes) 已统一配置：对可移植交付文本与可视化产物强制 `eol=lf`，同时对只读课程包 `source/**`（含原包自带的原始 CRLF 文件）及 2 份未改动 GPU RTL 原件标记 `-text` 原字节保留。因此无论在 Linux、WSL 还是开启 `core.autocrlf=true` 的 Windows Git 环境下全新克隆，SHA-256 校验均可直接通过。
+- 若您此前在旧提交或默认 `core.autocrlf=true` 的 Windows 目录（含 WSL 访问 `/mnt/c/...`）下检出过工作区，建议先归一化换行符后再校验：
+  ```bash
+  git config core.autocrlf false
+  git rm --cached -r .
+  git reset --hard HEAD
+  ```
+- 此外，`deliverables/p3-optimize/verify_release.py` 在检测到 CRLF 文本文件时会自动执行安全的 LF 归一化回退校验并给出提示；如需关闭回退、强制原始字节逐位比对，请追加 `--strict`。

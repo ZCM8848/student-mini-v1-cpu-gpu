@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 3 · 四类测试矩阵与 CPU MINI-31/32/33 协议握手/复位恢复资格验证</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">覆盖基础、数值边界、非法布局及 UART 反压 + 异步复位全类别 · 双平台零失败</text>
+  <rect x="978.00" y="18.00" width="170.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1063.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Rubric 算子正确性 16/16</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="610.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 四类测试集均通过与平均时延（1000 题分四大类）</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">每类 100% 通过；布局/非法输入与边界条件等异常路径无一超时或退化</text>
+  <line x1="98.00" y1="438.00" x2="624.00" y2="438.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="442.00" font-size="10.5" fill="#5F5B53" text-anchor="end">1.0×</text>
+  <line x1="98.00" y1="356.29" x2="624.00" y2="356.29" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="360.29" font-size="10.5" fill="#5F5B53" text-anchor="end">1.5×</text>
+  <line x1="98.00" y1="274.57" x2="624.00" y2="274.57" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="278.57" font-size="10.5" fill="#5F5B53" text-anchor="end">2.0×</text>
+  <line x1="98.00" y1="192.86" x2="624.00" y2="192.86" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="196.86" font-size="10.5" fill="#5F5B53" text-anchor="end">2.5×</text>
+  <line x1="98.00" y1="152.00" x2="98.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="438.00" x2="624.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="295.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 295.00)">CPU 门级几何平均提速 (×)</text>
+  <rect x="139.00" y="289.48" width="54.00" height="148.52" fill="#C84B31" stroke="none" stroke-width="1.00" rx="4.0" opacity="0.900"/>
+  <line x1="166.00" y1="260.50" x2="166.00" y2="316.02" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="160.00" y1="260.50" x2="172.00" y2="260.50" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="160.00" y1="316.02" x2="172.00" y2="316.02" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="166.00" y="253.50" font-size="11.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.91×</text>
+  <text x="166.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">基础功能</text>
+  <text x="166.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">(01-12, 360)</text>
+  <text x="166.00" y="483.00" font-size="9.2" fill="#3B6998" text-anchor="middle">CPU 484→153 µs</text>
+  <text x="166.00" y="496.00" font-size="9.2" fill="#1E847F" text-anchor="middle">GPU 1910 µs</text>
+  <rect x="269.00" y="274.51" width="54.00" height="163.49" fill="#C84B31" stroke="none" stroke-width="1.00" rx="4.0" opacity="0.900"/>
+  <line x1="296.00" y1="242.34" x2="296.00" y2="303.44" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="290.00" y1="242.34" x2="302.00" y2="242.34" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="290.00" y1="303.44" x2="302.00" y2="303.44" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="296.00" y="235.34" font-size="11.0" fill="#C84B31" text-anchor="middle" font-weight="700">2.00×</text>
+  <text x="296.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">数值边界</text>
+  <text x="296.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">(13-24, 360)</text>
+  <text x="296.00" y="483.00" font-size="9.2" fill="#3B6998" text-anchor="middle">CPU 589→174 µs</text>
+  <text x="296.00" y="496.00" font-size="9.2" fill="#1E847F" text-anchor="middle">GPU 2177 µs</text>
+  <rect x="399.00" y="358.96" width="54.00" height="79.04" fill="#C84B31" stroke="none" stroke-width="1.00" rx="4.0" opacity="0.900"/>
+  <line x1="426.00" y1="343.07" x2="426.00" y2="372.83" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="420.00" y1="343.07" x2="432.00" y2="343.07" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="420.00" y1="372.83" x2="432.00" y2="372.83" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="426.00" y="336.07" font-size="11.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.48×</text>
+  <text x="426.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">布局/非法</text>
+  <text x="426.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">(25-30, 180)</text>
+  <text x="426.00" y="483.00" font-size="9.2" fill="#3B6998" text-anchor="middle">CPU 13→9 µs</text>
+  <text x="426.00" y="496.00" font-size="9.2" fill="#1E847F" text-anchor="middle">GPU 271 µs</text>
+  <rect x="529.00" y="295.52" width="54.00" height="142.48" fill="#C84B31" stroke="none" stroke-width="1.00" rx="4.0" opacity="0.900"/>
+  <line x1="556.00" y1="239.70" x2="556.00" y2="337.90" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="550.00" y1="239.70" x2="562.00" y2="239.70" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="550.00" y1="337.90" x2="562.00" y2="337.90" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="556.00" y="232.70" font-size="11.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.87×</text>
+  <text x="556.00" y="454.00" font-size="10.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">协议/恢复</text>
+  <text x="556.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">(31-34, 100)</text>
+  <text x="556.00" y="483.00" font-size="9.2" fill="#3B6998" text-anchor="middle">CPU 578→198 µs</text>
+  <text x="556.00" y="496.00" font-size="9.2" fill="#1E847F" text-anchor="middle">GPU 2313 µs</text>
+  <rect x="658.00" y="86.00" width="490.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="672.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. CPU 协议与复位资格验证 (MINI-31 / 32 / 33)</text>
+  <text x="672.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">signoff_v5 RTL 与门级网表均以 90/90 通过，RTL-Gate 停顿拍数 100% 一致</text>
+  <rect x="676.00" y="148.00" width="454.00" height="100.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <rect x="676.00" y="148.00" width="6.00" height="100.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="694.00" y="172.00" font-size="12.5" fill="#1E1D1A" text-anchor="start" font-weight="700">MINI-31 · UART 随机反压</text>
+  <text x="694.00" y="190.00" font-size="10.0" fill="#5F5B53" text-anchor="start">serial_source ready 随机拉低，校验 valid/payload 稳定性</text>
+  <rect x="694.00" y="202.00" width="420.00" height="34.00" fill="#FAF9F5" stroke="#EBE7DF" stroke-width="1.00" rx="4.0"/>
+  <text x="706.00" y="223.00" font-size="10.5" fill="#2E7D32" text-anchor="start" font-weight="700">RTL: 30/30 PASS   |   Gate: 30/30 PASS</text>
+  <text x="1104.00" y="223.00" font-size="10.0" fill="#5F5B53" text-anchor="end">停顿 8,234 拍 · 违例 0</text>
+  <rect x="676.00" y="262.00" width="454.00" height="100.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <rect x="676.00" y="262.00" width="6.00" height="100.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="694.00" y="286.00" font-size="12.5" fill="#1E1D1A" text-anchor="start" font-weight="700">MINI-32 · 17 拍逐字节持压</text>
+  <text x="694.00" y="304.00" font-size="10.0" fill="#5F5B53" text-anchor="start">每字节反压保持 17 个周期，校验深压缓冲与流控不丢包</text>
+  <rect x="694.00" y="316.00" width="420.00" height="34.00" fill="#FAF9F5" stroke="#EBE7DF" stroke-width="1.00" rx="4.0"/>
+  <text x="706.00" y="337.00" font-size="10.5" fill="#2E7D32" text-anchor="start" font-weight="700">RTL: 30/30 PASS   |   Gate: 30/30 PASS</text>
+  <text x="1104.00" y="337.00" font-size="10.0" fill="#5F5B53" text-anchor="end">停顿 141,440 拍 · 违例 0</text>
+  <rect x="676.00" y="376.00" width="454.00" height="100.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <rect x="676.00" y="376.00" width="6.00" height="100.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="694.00" y="400.00" font-size="12.5" fill="#1E1D1A" text-anchor="start" font-weight="700">MINI-33 · 第 2000 拍异步复位</text>
+  <text x="694.00" y="418.00" font-size="10.0" fill="#5F5B53" text-anchor="start">执行中途注入 asic_reset_i 20 拍后恢复并重跑校验全匹配</text>
+  <rect x="694.00" y="430.00" width="420.00" height="34.00" fill="#FAF9F5" stroke="#EBE7DF" stroke-width="1.00" rx="4.0"/>
+  <text x="706.00" y="451.00" font-size="10.5" fill="#2E7D32" text-anchor="start" font-weight="700">RTL: 30/30 PASS   |   Gate: 30/30 PASS</text>
+  <text x="1104.00" y="451.00" font-size="10.0" fill="#5F5B53" text-anchor="end">复位前误完成 0 · 违例 0</text>
+  <rect x="676.00" y="488.00" width="454.00" height="20.00" fill="#EDF7ED" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="903.00" y="502.00" font-size="10.0" fill="#2E7D32" text-anchor="middle" font-weight="700">合计: RTL 90/90 PASS · Gate 90/90 PASS · 累计受控停顿 149,674 拍</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp1_ops_stats.json; cpu_evidence/results/candidate/{rtl,gate}/cpu_protocol.json</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

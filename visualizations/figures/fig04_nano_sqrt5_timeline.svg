@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="580" viewBox="0 0 1180 580">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="580.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 4 ·「根号五等于几？」对齐时间轴与硬件时间 vs 仿真墙钟分离</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">四种执行模式（CPU RTL/Gate、GPU RTL/Gate）生成 100% 逐位一致的诚实拒答 · 严守硬件周期计量口径</text>
+  <rect x="978.00" y="18.00" width="170.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1063.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Nano 正确性与真实性 10/10</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="670.00" height="446.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. √5 会话 11 Token 对齐输出时间轴（硬件毫秒 @100 MHz）</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">横轴为物理硬件时间 (ms)；每个竖标代表 1 个生成 token 落盘时刻（首个为 TTFT，第 11 个为 EOS）</text>
+  <line x1="186.00" y1="152.00" x2="186.00" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="186.00" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">0</text>
+  <line x1="243.89" y1="152.00" x2="243.89" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="243.89" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">30</text>
+  <line x1="301.77" y1="152.00" x2="301.77" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="301.77" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">60</text>
+  <line x1="359.66" y1="152.00" x2="359.66" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="359.66" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">90</text>
+  <line x1="417.55" y1="152.00" x2="417.55" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="417.55" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">120</text>
+  <line x1="475.43" y1="152.00" x2="475.43" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="475.43" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">150</text>
+  <line x1="533.32" y1="152.00" x2="533.32" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="533.32" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">180</text>
+  <line x1="591.21" y1="152.00" x2="591.21" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="591.21" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">210</text>
+  <line x1="649.09" y1="152.00" x2="649.09" y2="468.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="649.09" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">240</text>
+  <text x="433.50" y="502.00" font-size="11.0" fill="#5F5B53" text-anchor="middle">硬件执行时间 (ms @100 MHz)</text>
+  <text x="176.00" y="188.86" font-size="11.0" fill="#C84B31" text-anchor="end" font-weight="700">CPU 候选门级 (v5)</text>
+  <rect x="186.00" y="173.86" width="56.38" height="22.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.350"/>
+  <rect x="242.38" y="173.86" width="137.62" height="22.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <line x1="242.38" y1="169.86" x2="242.38" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="254.60" y1="169.86" x2="254.60" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="267.22" y1="169.86" x2="267.22" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="280.12" y1="169.86" x2="280.12" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="293.32" y1="169.86" x2="293.32" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="306.94" y1="169.86" x2="306.94" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="320.86" y1="169.86" x2="320.86" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="335.13" y1="169.86" x2="335.13" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="349.75" y1="169.86" x2="349.75" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="364.69" y1="169.86" x2="364.69" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="380.00" y1="169.86" x2="380.00" y2="199.86" stroke="#1E1D1A" stroke-width="1.10"/>
+  <text x="388.00" y="188.86" font-size="10.0" fill="#C84B31" text-anchor="start" font-weight="700">100.5 ms (TTFT 29.2)</text>
+  <text x="176.00" y="252.06" font-size="11.0" fill="#D4882A" text-anchor="end" font-weight="700">CPU 候选 RTL</text>
+  <rect x="186.00" y="237.06" width="56.35" height="22.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.350"/>
+  <rect x="242.35" y="237.06" width="137.62" height="22.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <line x1="242.35" y1="233.06" x2="242.35" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="254.58" y1="233.06" x2="254.58" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="267.19" y1="233.06" x2="267.19" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="280.09" y1="233.06" x2="280.09" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="293.29" y1="233.06" x2="293.29" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="306.91" y1="233.06" x2="306.91" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="320.83" y1="233.06" x2="320.83" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="335.10" y1="233.06" x2="335.10" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="349.72" y1="233.06" x2="349.72" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="364.66" y1="233.06" x2="364.66" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="379.97" y1="233.06" x2="379.97" y2="263.06" stroke="#1E1D1A" stroke-width="1.10"/>
+  <text x="387.97" y="252.06" font-size="10.0" fill="#D4882A" text-anchor="start" font-weight="700">100.5 ms (TTFT 29.2)</text>
+  <text x="176.00" y="315.26" font-size="11.0" fill="#3B6998" text-anchor="end" font-weight="700">CPU 基线门级</text>
+  <rect x="186.00" y="300.26" width="75.70" height="22.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.350"/>
+  <rect x="261.70" y="300.26" width="159.12" height="22.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <line x1="261.70" y1="296.26" x2="261.70" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="276.12" y1="296.26" x2="276.12" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="290.91" y1="296.26" x2="290.91" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="305.97" y1="296.26" x2="305.97" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="321.33" y1="296.26" x2="321.33" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="337.09" y1="296.26" x2="337.09" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="353.16" y1="296.26" x2="353.16" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="369.56" y1="296.26" x2="369.56" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="386.32" y1="296.26" x2="386.32" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="403.39" y1="296.26" x2="403.39" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="420.82" y1="296.26" x2="420.82" y2="326.26" stroke="#1E1D1A" stroke-width="1.10"/>
+  <text x="428.83" y="315.26" font-size="10.0" fill="#3B6998" text-anchor="start" font-weight="700">121.7 ms (TTFT 39.2)</text>
+  <text x="176.00" y="378.46" font-size="11.0" fill="#6D8EB5" text-anchor="end" font-weight="700">CPU 基线 RTL</text>
+  <rect x="186.00" y="363.46" width="70.75" height="22.00" fill="#6D8EB5" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.350"/>
+  <rect x="256.75" y="363.46" width="151.57" height="22.00" fill="#6D8EB5" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <line x1="256.75" y1="359.46" x2="256.75" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="270.42" y1="359.46" x2="270.42" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="284.46" y1="359.46" x2="284.46" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="298.79" y1="359.46" x2="298.79" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="313.40" y1="359.46" x2="313.40" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="328.41" y1="359.46" x2="328.41" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="343.72" y1="359.46" x2="343.72" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="359.36" y1="359.46" x2="359.36" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="375.35" y1="359.46" x2="375.35" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="391.66" y1="359.46" x2="391.66" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="408.31" y1="359.46" x2="408.31" y2="389.46" stroke="#1E1D1A" stroke-width="1.10"/>
+  <text x="416.32" y="378.46" font-size="10.0" fill="#6D8EB5" text-anchor="start" font-weight="700">115.2 ms (TTFT 36.7)</text>
+  <text x="176.00" y="441.66" font-size="11.0" fill="#1E847F" text-anchor="end" font-weight="700">GPU 基线 RTL</text>
+  <rect x="186.00" y="426.66" width="126.04" height="22.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.350"/>
+  <rect x="312.04" y="426.66" width="232.66" height="22.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <line x1="312.04" y1="422.66" x2="312.04" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="333.23" y1="422.66" x2="333.23" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="354.91" y1="422.66" x2="354.91" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="377.06" y1="422.66" x2="377.06" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="399.58" y1="422.66" x2="399.58" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="422.59" y1="422.66" x2="422.59" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="446.06" y1="422.66" x2="446.06" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="469.98" y1="422.66" x2="469.98" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="494.47" y1="422.66" x2="494.47" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="519.32" y1="422.66" x2="519.32" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <line x1="544.70" y1="422.66" x2="544.70" y2="452.66" stroke="#1E1D1A" stroke-width="1.10"/>
+  <text x="552.70" y="441.66" font-size="10.0" fill="#1E847F" text-anchor="start" font-weight="700">185.9 ms (TTFT 65.3)</text>
+  <rect x="186.00" y="128.00" width="12.00" height="12.00" fill="#C9A59B" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="203.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">浅色段: Prefill (TTFT)</text>
+  <rect x="347.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="364.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">深色段: Decode (10 步)</text>
+  <line x1="506.00" y1="134.00" x2="524.00" y2="134.00" stroke="#1E1D1A" stroke-width="2.40"/>
+  <text x="529.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">竖线: Token 输出时刻</text>
+  <rect x="50.00" y="488.00" width="634.00" height="32.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="5.0"/>
+  <text x="62.00" y="508.00" font-size="10.0" fill="#5F5B53" text-anchor="start">输出 Token [67,69,84,97,90,56,71,51,82,8,4] →「我无法获知实时天气。」(112 词表缺“根/号/5”→ 诚实拒答，不编造)</text>
+  <rect x="718.00" y="86.00" width="430.00" height="446.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="732.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 硬件时间 vs 仿真宿主墙钟对比（5 次实测）</text>
+  <text x="732.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">门级仿真是全芯片信号级模拟，墙钟达数百秒，但对应物理芯片时间仅 0.10 s</text>
+  <line x1="864.38" y1="160.00" x2="864.38" y2="450.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="864.38" y="466.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">0.1s</text>
+  <line x1="928.76" y1="160.00" x2="928.76" y2="450.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="928.76" y="466.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">1s</text>
+  <line x1="993.14" y1="160.00" x2="993.14" y2="450.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="993.14" y="466.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">10s</text>
+  <line x1="1057.52" y1="160.00" x2="1057.52" y2="450.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1057.52" y="466.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">100s</text>
+  <line x1="1121.90" y1="160.00" x2="1121.90" y2="450.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1121.90" y="466.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">1000s</text>
+  <text x="986.00" y="484.00" font-size="10.5" fill="#5F5B53" text-anchor="middle">时间 (秒，对数刻度)</text>
+  <text x="837.00" y="193.00" font-size="10.5" fill="#D4882A" text-anchor="end" font-weight="700">CPU Cand RTL</text>
+  <rect x="845.00" y="178.00" width="19.53" height="9.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="869.53" y="186.00" font-size="9.0" fill="#D4882A" text-anchor="start" font-weight="600">HW 100.5ms</text>
+  <rect x="845.00" y="191.00" width="158.38" height="9.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="1008.38" y="199.00" font-size="9.0" fill="#5F5B53" text-anchor="start">Wall 14.4s</text>
+  <text x="837.00" y="251.00" font-size="10.5" fill="#3B6998" text-anchor="end" font-weight="700">CPU Base RTL</text>
+  <rect x="845.00" y="236.00" width="23.34" height="9.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="873.34" y="244.00" font-size="9.0" fill="#3B6998" text-anchor="start" font-weight="600">HW 115.2ms</text>
+  <rect x="845.00" y="249.00" width="161.87" height="9.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="1011.87" y="257.00" font-size="9.0" fill="#5F5B53" text-anchor="start">Wall 16.3s</text>
+  <text x="837.00" y="309.00" font-size="10.5" fill="#C84B31" text-anchor="end" font-weight="700">CPU Cand Gate</text>
+  <rect x="845.00" y="294.00" width="19.53" height="9.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="869.53" y="302.00" font-size="9.0" fill="#C84B31" text-anchor="start" font-weight="600">HW 100.5ms</text>
+  <rect x="845.00" y="307.00" width="250.58" height="9.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="1100.58" y="315.00" font-size="9.0" fill="#5F5B53" text-anchor="start">Wall 390.0s</text>
+  <text x="837.00" y="367.00" font-size="10.5" fill="#2B4C7E" text-anchor="end" font-weight="700">CPU Base Gate</text>
+  <rect x="845.00" y="352.00" width="24.87" height="9.00" fill="#2B4C7E" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="874.87" y="360.00" font-size="9.0" fill="#2B4C7E" text-anchor="start" font-weight="600">HW 121.7ms</text>
+  <rect x="845.00" y="365.00" width="258.94" height="9.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="1108.94" y="373.00" font-size="9.0" fill="#5F5B53" text-anchor="start">Wall 526.1s</text>
+  <text x="837.00" y="425.00" font-size="10.5" fill="#1E847F" text-anchor="end" font-weight="700">GPU Base RTL</text>
+  <rect x="845.00" y="410.00" width="36.72" height="9.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="886.72" y="418.00" font-size="9.0" fill="#1E847F" text-anchor="start" font-weight="600">HW 185.9ms</text>
+  <rect x="845.00" y="423.00" width="253.22" height="9.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="1103.22" y="431.00" font-size="9.0" fill="#5F5B53" text-anchor="start">Wall 428.7s</text>
+  <rect x="825.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="842.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">硬件真实耗时 (ms)</text>
+  <rect x="950.00" y="128.00" width="12.00" height="12.00" fill="#8C867C" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="967.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">仿真宿主墙钟 (s)</text>
+  <line x1="32.00" y1="548.00" x2="1148.00" y2="548.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="566.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp2_nano_llm.json (sqrt5_aligned, cpu_evidence &amp; gpu_evidence sqrt5_wall_clock_5runs_s)</text>
+  <text x="1148.00" y="566.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

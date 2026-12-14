@@ -1,3 +1,29 @@
+# Force LF line endings for all text files across platforms (Windows/WSL/macOS/Linux)
+# so SHA-256 verification manifests stay consistent even when core.autocrlf=true.
+* text=auto eol=lf
+
+# Preserve exact byte-for-byte content (including original CRLF files) in read-only course baseline
+# and unmodified GPU RTL copies hashed by release manifests.
+source/** -text
+deliverables/gpu-signoff/rtl/gpu_status_command_adapter.sv -text
+deliverables/gpu-signoff/rtl/vortex_physical_top.sv -text
+
+# Explicit binary formats (never apply EOL conversion)
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.pdf -text
+*.gz -text
+*.npz -text
+*.bin -text
+*.elf -text
+*.o -text
+*.a -text
+*.so -text
+*.zip -text
+*.tar -text
+
+# Git LFS tracked large physical/netlist/simulation artifacts
 *.gds filter=lfs diff=lfs merge=lfs -text
 *.def filter=lfs diff=lfs merge=lfs -text
 *.spef filter=lfs diff=lfs merge=lfs -text

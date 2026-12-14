@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="620" viewBox="0 0 1220 620">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1220.00" height="620.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1220.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 19 · CPU 软硬件协同微架构拓扑与 P3 算子数据流优化对比</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">基于真实 signoff_v5_1r1w 物理顶层与 p3_dot4 (0xF0001000) / VexRiscv (m2sPipe Bypass) / 1R1W SRAM 绘制</text>
+  <rect x="1068.00" y="18.00" width="120.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1128.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">原理架构与协同机理</text>
+  <line x1="32.00" y1="68.00" x2="1188.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="1156.00" height="266.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. CPU 优化 SoC (signoff_v5_1r1w) 微架构与引脚兼容拓扑</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">在不改变外部 DFI/UART 顶层接口 (Pin-Compat 100%) 下，旁路 VexRiscv 取指气泡并挂载 Wishbone 16-MAC 加速单元</text>
+  <rect x="56.00" y="144.00" width="290.00" height="142.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="2.00" rx="8.0"/>
+  <rect x="56.00" y="144.00" width="290.00" height="26.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="6.0"/>
+  <text x="201.00" y="162.00" font-size="11.0" fill="#FFFFFF" text-anchor="middle" font-weight="700">VexRiscv RV32IM Core (m2sPipe Bypass)</text>
+  <rect x="72.00" y="182.00" width="258.00" height="34.00" fill="#EEF4FA" stroke="#3B6998" stroke-width="1.00" rx="4.0"/>
+  <text x="201.00" y="198.00" font-size="10.0" fill="#3B6998" text-anchor="middle" font-weight="700">✓ 旁路 s2mPipe_rValid/rData 气泡</text>
+  <text x="201.00" y="211.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">I-Cache 4KB (Way 归整) + D-Cache 4KB</text>
+  <rect x="72.00" y="224.00" width="122.00" height="48.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="4.0"/>
+  <text x="133.00" y="244.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">iBus Wishbone</text>
+  <text x="133.00" y="259.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">取指带宽直通</text>
+  <rect x="208.00" y="224.00" width="122.00" height="48.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="4.0"/>
+  <text x="269.00" y="244.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">dBus Wishbone</text>
+  <text x="269.00" y="259.00" font-size="8.8" fill="#C84B31" text-anchor="middle" font-weight="600">0xF0001000 拦截</text>
+  <rect x="386.00" y="144.00" width="150.00" height="142.00" fill="#FFF8EB" stroke="#D4882A" stroke-width="1.80" rx="8.0"/>
+  <text x="461.00" y="168.00" font-size="11.0" fill="#D4882A" text-anchor="middle" font-weight="700">Wishbone 地址译码</text>
+  <text x="461.00" y="186.00" font-size="10.5" fill="#D4882A" text-anchor="middle" font-weight="700">与 MMIO/DMA 桥</text>
+  <line x1="398.00" y1="198.00" x2="524.00" y2="198.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <text x="461.00" y="218.00" font-size="9.5" fill="#C84B31" text-anchor="middle" font-weight="700">dot4_sel 零等待旁路</text>
+  <text x="461.00" y="234.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">(掩蔽外部总线干扰)</text>
+  <text x="461.00" y="256.00" font-size="9.5" fill="#2E7D32" text-anchor="middle" font-weight="700">DMA Bridge 恢复</text>
+  <text x="461.00" y="272.00" font-size="8.8" fill="#5F5B53" text-anchor="middle">0xF0000818 dma_bytes</text>
+  <line x1="346.00" y1="200.00" x2="386.00" y2="200.00" stroke="#3B6998" stroke-width="2.00" marker-end="url(#arrow-base)"/>
+  <line x1="346.00" y1="248.00" x2="386.00" y2="248.00" stroke="#C84B31" stroke-width="2.00" marker-end="url(#arrow-cand)"/>
+  <rect x="580.00" y="140.00" width="330.00" height="96.00" fill="#FFF5F3" stroke="#C84B31" stroke-width="2.00" rx="8.0"/>
+  <rect x="580.00" y="140.00" width="330.00" height="24.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="6.0"/>
+  <text x="745.00" y="156.00" font-size="10.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">p3_dot4 (dot16) 硬件加速单元 @0xF0001000</text>
+  <text x="594.00" y="182.00" font-size="9.5" fill="#1E1D1A" text-anchor="start">• 写 0x00..0C: 预锁存 A[0..3] (16×INT8 激活，可跨块复用)</text>
+  <text x="594.00" y="200.00" font-size="9.5" fill="#1E1D1A" text-anchor="start">• 写 0x10..1C: 加载 B[0..3] (16×INT8 权重，4 次写事务)</text>
+  <text x="594.00" y="218.00" font-size="9.5" fill="#C84B31" text-anchor="start" font-weight="700">• 读 0x20: 16 路并行 INT8 乘法 + 4 级加法树，组合零等待输出</text>
+  <line x1="536.00" y1="186.00" x2="580.00" y2="186.00" stroke="#C84B31" stroke-width="2.00" marker-end="url(#arrow-cand)"/>
+  <rect x="580.00" y="248.00" width="330.00" height="56.00" fill="#EFF7F6" stroke="#1E847F" stroke-width="1.80" rx="8.0"/>
+  <text x="745.00" y="270.00" font-size="9.8" fill="#1E847F" text-anchor="middle" font-weight="700">存储与硬核宏: 12× vortex_sp_32x1024_w4 (原生 1R1W) + 25× ROM 宏</text>
+  <text x="745.00" y="290.00" font-size="9.2" fill="#5F5B53" text-anchor="middle">消除 v4 1RW 端口退化 · 100% 物理签核封装对准</text>
+  <line x1="536.00" y1="274.00" x2="580.00" y2="274.00" stroke="#1E847F" stroke-width="2.00" marker-end="url(#arrow-dark)"/>
+  <rect x="948.00" y="140.00" width="216.00" height="164.00" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.80" rx="8.0"/>
+  <text x="1056.00" y="164.00" font-size="11.0" fill="#2E7D32" text-anchor="middle" font-weight="700">顶层封装引脚边界</text>
+  <text x="1056.00" y="180.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">(与冻结基线 100% 兼容)</text>
+  <text x="960.00" y="202.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">• LiteDRAM DFI 128-bit</text>
+  <text x="960.00" y="219.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">• UART Sink / Source</text>
+  <text x="960.00" y="236.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">  (valid / ready 反压流控)</text>
+  <text x="960.00" y="253.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">• sys_clk (100 MHz)</text>
+  <text x="960.00" y="270.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">• asic_reset_i (异步复位)</text>
+  <text x="960.00" y="287.00" font-size="9.4" fill="#1E1D1A" text-anchor="start">• sim_trace / 功耗监测边界</text>
+  <line x1="910.00" y1="274.00" x2="948.00" y2="274.00" stroke="#2E7D32" stroke-width="1.80" marker-end="url(#arrow-dark)"/>
+  <text x="56.00" y="332.00" font-size="10.5" fill="#C84B31" text-anchor="start" font-weight="700">关键定量收益: 总线流量降 75.8%（23.86 → 5.76 MB）· 指令数降 56.4% · P3 算子门级周期压减 85.6%（5.56×）</text>
+  <rect x="32.00" y="366.00" width="1156.00" height="204.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="388.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. P3 MoE FFN 算子执行数据流对比：为什么软件去浮点与硬件 dot16 呈超可加协同？</text>
+  <text x="46.00" y="404.00" font-size="10.5" fill="#5F5B53" text-anchor="start">基线每轮内积被软浮点 __mulsf3/__divsf3 与 Q5.11/Q22 缩放函数占据 &gt;55% 时间；协同后变成“整数加载 → 5 拍 16-MAC → 定点位移”</text>
+  <text x="52.00" y="434.00" font-size="10.5" fill="#3B6998" text-anchor="start" font-weight="700">基线 P3 路径</text>
+  <text x="52.00" y="450.00" font-size="9.5" fill="#5F5B53" text-anchor="start">(62% 软浮点开销)</text>
+  <rect x="186.00" y="412.00" width="126.00" height="52.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.60" rx="6.0"/>
+  <rect x="186.00" y="412.00" width="126.00" height="6.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="249.00" y="434.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">1. 读取 INT8</text>
+  <text x="249.00" y="450.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle">标量逐个解包</text>
+  <line x1="312.00" y1="438.00" x2="332.00" y2="438.00" stroke="#9B9488" stroke-width="1.50" marker-end="url(#arrow-dark)"/>
+  <rect x="334.00" y="412.00" width="156.00" height="52.00" fill="#FFFFFF" stroke="#8A6D3B" stroke-width="1.60" rx="6.0"/>
+  <rect x="334.00" y="412.00" width="156.00" height="6.00" fill="#8A6D3B" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="412.00" y="434.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">2. INT8→FP32</text>
+  <text x="412.00" y="450.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle">软件浮点乘法</text>
+  <line x1="490.00" y1="438.00" x2="510.00" y2="438.00" stroke="#9B9488" stroke-width="1.50" marker-end="url(#arrow-dark)"/>
+  <rect x="512.00" y="412.00" width="160.00" height="52.00" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.60" rx="6.0"/>
+  <rect x="512.00" y="412.00" width="160.00" height="6.00" fill="#B3261E" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="592.00" y="434.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">3. 软浮点除法</text>
+  <text x="592.00" y="450.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle">与比较 (__gtsf2)</text>
+  <line x1="672.00" y1="438.00" x2="692.00" y2="438.00" stroke="#9B9488" stroke-width="1.50" marker-end="url(#arrow-dark)"/>
+  <rect x="694.00" y="412.00" width="156.00" height="52.00" fill="#FFFFFF" stroke="#D4882A" stroke-width="1.60" rx="6.0"/>
+  <rect x="694.00" y="412.00" width="156.00" height="6.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="772.00" y="434.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">4. scale_to_q5_11</text>
+  <text x="772.00" y="450.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle">软件定点缩放</text>
+  <line x1="850.00" y1="438.00" x2="870.00" y2="438.00" stroke="#9B9488" stroke-width="1.50" marker-end="url(#arrow-dark)"/>
+  <rect x="872.00" y="412.00" width="156.00" height="52.00" fill="#FFFFFF" stroke="#7851A9" stroke-width="1.60" rx="6.0"/>
+  <rect x="872.00" y="412.00" width="156.00" height="6.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="950.00" y="434.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">5. q22_requantize</text>
+  <text x="950.00" y="450.00" font-size="9.5" fill="#1E1D1A" text-anchor="middle">SiLU + INT8 写回</text>
+  <text x="1078.00" y="442.00" font-size="11.0" fill="#3B6998" text-anchor="start" font-weight="700">106.5k 拍/题</text>
+  <text x="52.00" y="514.00" font-size="10.5" fill="#C84B31" text-anchor="start" font-weight="700">协同 P3 路径</text>
+  <text x="52.00" y="530.00" font-size="9.5" fill="#C84B31" text-anchor="start">(SW S1-S7 + dot16)</text>
+  <rect x="186.00" y="492.00" width="146.00" height="52.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.60" rx="6.0"/>
+  <rect x="186.00" y="492.00" width="146.00" height="6.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="259.00" y="514.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">1. 预装 A[0..3]</text>
+  <text x="259.00" y="530.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">4×32bit 整数包</text>
+  <line x1="332.00" y1="518.00" x2="354.00" y2="518.00" stroke="#C84B31" stroke-width="1.80" marker-end="url(#arrow-cand)"/>
+  <rect x="356.00" y="492.00" width="198.00" height="52.00" fill="#FFFDF9" stroke="#C84B31" stroke-width="2.00" rx="6.0"/>
+  <rect x="356.00" y="492.00" width="198.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="455.00" y="514.00" font-size="9.8" fill="#C84B31" text-anchor="middle" font-weight="700">2. 写入 B[0..3] + 读 0x20</text>
+  <text x="455.00" y="530.00" font-size="9.8" fill="#C84B31" text-anchor="middle" font-weight="700">5 次事务算 16-MAC</text>
+  <line x1="554.00" y1="518.00" x2="576.00" y2="518.00" stroke="#C84B31" stroke-width="1.80" marker-end="url(#arrow-cand)"/>
+  <rect x="578.00" y="492.00" width="178.00" height="52.00" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.60" rx="6.0"/>
+  <rect x="578.00" y="492.00" width="178.00" height="6.00" fill="#2E7D32" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="667.00" y="514.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">3. 全整数定点移位</text>
+  <text x="667.00" y="530.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">查表 SiLU (零浮点)</text>
+  <line x1="756.00" y1="518.00" x2="778.00" y2="518.00" stroke="#C84B31" stroke-width="1.80" marker-end="url(#arrow-cand)"/>
+  <rect x="780.00" y="492.00" width="146.00" height="52.00" fill="#FFFFFF" stroke="#1E847F" stroke-width="1.60" rx="6.0"/>
+  <rect x="780.00" y="492.00" width="146.00" height="6.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="853.00" y="514.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">4. INT8 饱和写回</text>
+  <text x="853.00" y="530.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">门级 0-mismatch</text>
+  <rect x="956.00" y="497.00" width="214.00" height="42.00" fill="#EAF6EC" stroke="#2E7D32" stroke-width="1.00" rx="6.0"/>
+  <text x="1063.00" y="514.00" font-size="10.2" fill="#2E7D32" text-anchor="middle" font-weight="700">15.3k 拍/题 (门级实测)</text>
+  <text x="1063.00" y="530.00" font-size="9.3" fill="#C84B31" text-anchor="middle" font-weight="700">Geomean 5.56× · 流量 -89.5%</text>
+  <line x1="32.00" y1="588.00" x2="1188.00" y2="588.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: deliverables/p3-optimize/synth/p3_dot4.v, soc_macro_pincmp.v, physical/cpu.json &amp; cpu_profiling.json</text>
+  <text x="1188.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

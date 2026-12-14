@@ -1,0 +1,9824 @@
+{
+  "schema_version": 1,
+  "pin_compatibility": {
+    "baseline_die_um": [
+      0.0,
+      0.0,
+      5200.0,
+      4600.0
+    ],
+    "candidate_die_um": [
+      0.0,
+      0.0,
+      5200.0,
+      4600.0
+    ],
+    "die_area_delta_pct": 0.0,
+    "baseline_signal_pins": 321,
+    "candidate_signal_pins": 321,
+    "matched_pins": 321,
+    "missing_pins": 0,
+    "extra_pins": 0,
+    "max_euclidean_delta_um": 0.002,
+    "max_dx_um": 0.0,
+    "max_dy_um": 0.002,
+    "layer_mismatches": 0,
+    "direction_mismatches": 0,
+    "domain_counts": {
+      "Clk/Reset": 2,
+      "DFI Addr/Ctrl": 23,
+      "DFI Data (128b)": 275,
+      "UART/Stream": 20,
+      "Debug/Trace/Ctrl": 1
+    },
+    "edge_counts": {
+      "S": 318,
+      "N": 2,
+      "E": 1
+    },
+    "layer_counts": {
+      "met2": 320,
+      "met3": 1
+    },
+    "pins": [
+      {
+        "name": "asic_reset_i",
+        "domain": "Clk/Reset",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2902.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_act_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "N",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3813.63,
+        "y_um": 4599.757,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[0]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2878.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[10]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2762.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[11]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2763.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[12]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2872.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[1]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2841.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[2]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2854.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[3]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2891.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[4]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2827.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[5]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2889.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[6]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2874.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[7]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2809.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[8]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2817.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_address[9]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2800.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_bank[0]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2831.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_bank[1]",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2877.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_cas_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2851.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_cke",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2764.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_cs_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2793.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_odt",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2771.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_ras_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2845.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[0]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2604.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[100]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2654.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[101]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2665.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[102]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2674.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[103]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2691.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[104]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2670.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[105]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2689.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[106]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2690.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[107]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2671.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[108]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2692.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[109]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2693.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[10]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2591.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[110]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2672.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[111]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2701.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[112]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2703.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[113]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2702.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[114]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2676.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[115]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2704.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[116]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2705.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[117]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2678.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[118]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2673.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[119]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2650.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[11]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2598.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[120]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2649.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[121]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2614.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[122]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2615.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[123]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2644.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[124]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2621.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[125]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2641.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[126]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2616.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[127]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2612.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[12]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2599.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[13]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2595.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[14]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2597.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[15]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2594.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[16]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2592.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[17]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2582.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[18]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2596.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[19]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2593.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[1]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2587.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[20]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2600.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[21]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2601.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[22]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2601.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[23]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2605.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[24]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2603.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[25]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2602.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[26]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2606.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[27]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2608.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[28]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2607.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[29]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2610.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[2]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2583.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[30]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2609.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[31]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2613.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[32]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2617.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[33]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2619.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[34]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2618.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[35]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2624.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[36]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2647.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[37]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2627.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[38]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2642.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[39]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2670.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[3]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2584.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[40]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2643.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[41]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2682.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[42]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2666.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[43]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2663.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[44]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2680.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[45]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2669.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[46]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2685.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[47]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2659.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[48]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2682.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[49]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2668.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[4]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2586.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[50]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2579.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[51]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2658.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[52]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2684.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[53]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2653.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[54]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2628.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[55]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2659.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[56]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2611.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[57]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2630.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[58]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2631.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[59]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2636.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[5]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2590.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[60]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2638.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[61]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2634.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[62]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2635.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[63]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2633.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[64]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2639.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[65]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2645.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[66]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2647.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[67]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2651.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[68]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2655.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[69]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2662.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[6]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2585.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[70]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2675.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[71]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2688.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[72]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2646.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[73]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2657.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[74]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2677.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[75]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2648.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[76]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2687.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[77]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2686.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[78]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2693.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[79]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2679.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[7]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2589.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[80]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2667.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[81]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2581.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[82]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2664.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[83]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2683.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[84]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2681.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[85]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2660.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[86]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2661.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[87]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2625.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[88]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2656.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[89]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2626.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[8]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2590.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[90]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2622.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[91]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2623.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[92]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2613.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[93]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2629.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[94]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2632.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[95]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2637.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[96]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2620.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[97]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2624.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[98]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2636.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[99]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2652.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata[9]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2588.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata_en",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2812.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_rddata_valid",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2640.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_reset_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2785.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_we_n",
+        "domain": "DFI Addr/Ctrl",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2834.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[0]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2738.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[100]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2855.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[101]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2849.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[102]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2770.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[103]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2784.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[104]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2794.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[105]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2796.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[106]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2795.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[107]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2779.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[108]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2791.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[109]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2782.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[10]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2861.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[110]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2788.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[111]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2801.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[112]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2786.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[113]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2781.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[114]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2780.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[115]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2773.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[116]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2772.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[117]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2785.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[118]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2769.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[119]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2765.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[11]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2895.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[120]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2787.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[121]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2790.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[122]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2869.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[123]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2867.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[124]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2873.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[125]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2894.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[126]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2892.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[127]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2885.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[12]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2883.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[13]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2828.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[14]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2837.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[15]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2830.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[16]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2823.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[17]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2901.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[18]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2839.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[19]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2890.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[1]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2821.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[20]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2840.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[21]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2846.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[22]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2811.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[23]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2802.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[24]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2774.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[25]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2776.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[26]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2777.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[27]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2778.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[28]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2774.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[29]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2766.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[2]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2844.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[30]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2767.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[31]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2768.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[32]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2822.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[33]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2842.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[34]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2789.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[35]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2813.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[36]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2896.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[37]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2775.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[38]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2783.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[39]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2804.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[3]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2854.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[40]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2815.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[41]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2803.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[42]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2824.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[43]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2820.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[44]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2848.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[45]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2797.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[46]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2900.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[47]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2866.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[48]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2829.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[49]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2806.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[4]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2859.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[50]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2762.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[51]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2792.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[52]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2820.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[53]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2807.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[54]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2843.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[55]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2799.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[56]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2818.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[57]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2805.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[58]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2826.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[59]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2808.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[5]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2847.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[60]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2888.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[61]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2814.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[62]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2808.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[63]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2871.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[64]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2810.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[65]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2816.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[66]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2898.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[67]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2797.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[68]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2899.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[69]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2879.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[6]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2833.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[70]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2897.31,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[71]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2798.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[72]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2858.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[73]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2882.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[74]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2860.51,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[75]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2866.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[76]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2852.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[77]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2884.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[78]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2825.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[79]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2835.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[7]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2853.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[80]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2900.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[81]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2838.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[82]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2876.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[83]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2843.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[84]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2831.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[85]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2864.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[86]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2865.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[87]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2893.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[88]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2889.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[89]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2832.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[8]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2886.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[90]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2887.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[91]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2856.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[92]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2875.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[93]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2868.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[94]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2880.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[95]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2870.63,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[96]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2850.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[97]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2863.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[98]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2862.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[99]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2857.75,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata[9]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2836.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_en",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2819.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[0]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3040.83,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[10]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3033.47,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[11]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3032.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[12]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3024.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[13]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3005.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[14]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3027.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[15]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2983.79,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[1]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3039.91,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[2]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3045.43,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[3]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3046.35,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[4]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3047.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[5]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3050.03,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[6]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3050.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[7]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3049.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[8]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3048.19,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "build_soc_coursesimsoc_dfi_p0_wrdata_mask[9]",
+        "domain": "DFI Data (128b)",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3042.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[0]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2118.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[1]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2173.27,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[2]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2154.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[3]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2158.55,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[4]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2118.99,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[5]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2131.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[6]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2137.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_data[7]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2117.15,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_ready",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2578.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_sink_valid",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2486.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[0]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3220.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[1]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3103.39,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[2]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3112.59,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[3]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3234.95,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[4]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3168.71,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[5]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3197.23,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[6]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3235.87,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_data[7]",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3233.11,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_ready",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "INPUT",
+        "x_um": 2877.07,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "serial_source_valid",
+        "domain": "UART/Stream",
+        "edge": "S",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 2881.67,
+        "y_um": 0.242,
+        "delta_um": 0.002
+      },
+      {
+        "name": "sim_trace",
+        "domain": "Debug/Trace/Ctrl",
+        "edge": "N",
+        "layer": "met2",
+        "direction": "OUTPUT",
+        "x_um": 3887.23,
+        "y_um": 4599.757,
+        "delta_um": 0.002
+      },
+      {
+        "name": "sys_clk",
+        "domain": "Clk/Reset",
+        "edge": "E",
+        "layer": "met3",
+        "direction": "INPUT",
+        "x_um": 5199.6,
+        "y_um": 545.7,
+        "delta_um": 0.0
+      }
+    ]
+  },
+  "wafer_economics_200mm": {
+    "wafer_diameter_mm": 200.0,
+    "edge_exclusion_mm": 3.0,
+    "scribe_lane_mm": 0.08,
+    "nominal_d0_per_cm2": 0.2,
+    "cpu": {
+      "die_w_mm": 5.2,
+      "die_h_mm": 4.6,
+      "die_area_mm2": 23.92,
+      "pitch_mm": [
+        5.28,
+        4.68
+      ],
+      "gross_dpw": 1127,
+      "area_utilization_pct": 91.2,
+      "die_origins_mm": [
+        [
+          -94.38,
+          -21.06
+        ],
+        [
+          -94.38,
+          -16.38
+        ],
+        [
+          -94.38,
+          -11.7
+        ],
+        [
+          -94.38,
+          -7.02
+        ],
+        [
+          -94.38,
+          -2.34
+        ],
+        [
+          -94.38,
+          2.34
+        ],
+        [
+          -94.38,
+          7.02
+        ],
+        [
+          -94.38,
+          11.7
+        ],
+        [
+          -94.38,
+          16.38
+        ],
+        [
+          -89.1,
+          -35.1
+        ],
+        [
+          -89.1,
+          -30.42
+        ],
+        [
+          -89.1,
+          -25.74
+        ],
+        [
+          -89.1,
+          -21.06
+        ],
+        [
+          -89.1,
+          -16.38
+        ],
+        [
+          -89.1,
+          -11.7
+        ],
+        [
+          -89.1,
+          -7.02
+        ],
+        [
+          -89.1,
+          -2.34
+        ],
+        [
+          -89.1,
+          2.34
+        ],
+        [
+          -89.1,
+          7.02
+        ],
+        [
+          -89.1,
+          11.7
+        ],
+        [
+          -89.1,
+          16.38
+        ],
+        [
+          -89.1,
+          21.06
+        ],
+        [
+          -89.1,
+          25.74
+        ],
+        [
+          -89.1,
+          30.42
+        ],
+        [
+          -83.82,
+          -44.46
+        ],
+        [
+          -83.82,
+          -39.78
+        ],
+        [
+          -83.82,
+          -35.1
+        ],
+        [
+          -83.82,
+          -30.42
+        ],
+        [
+          -83.82,
+          -25.74
+        ],
+        [
+          -83.82,
+          -21.06
+        ],
+        [
+          -83.82,
+          -16.38
+        ],
+        [
+          -83.82,
+          -11.7
+        ],
+        [
+          -83.82,
+          -7.02
+        ],
+        [
+          -83.82,
+          -2.34
+        ],
+        [
+          -83.82,
+          2.34
+        ],
+        [
+          -83.82,
+          7.02
+        ],
+        [
+          -83.82,
+          11.7
+        ],
+        [
+          -83.82,
+          16.38
+        ],
+        [
+          -83.82,
+          21.06
+        ],
+        [
+          -83.82,
+          25.74
+        ],
+        [
+          -83.82,
+          30.42
+        ],
+        [
+          -83.82,
+          35.1
+        ],
+        [
+          -83.82,
+          39.78
+        ],
+        [
+          -78.54,
+          -53.82
+        ],
+        [
+          -78.54,
+          -49.14
+        ],
+        [
+          -78.54,
+          -44.46
+        ],
+        [
+          -78.54,
+          -39.78
+        ],
+        [
+          -78.54,
+          -35.1
+        ],
+        [
+          -78.54,
+          -30.42
+        ],
+        [
+          -78.54,
+          -25.74
+        ],
+        [
+          -78.54,
+          -21.06
+        ],
+        [
+          -78.54,
+          -16.38
+        ],
+        [
+          -78.54,
+          -11.7
+        ],
+        [
+          -78.54,
+          -7.02
+        ],
+        [
+          -78.54,
+          -2.34
+        ],
+        [
+          -78.54,
+          2.34
+        ],
+        [
+          -78.54,
+          7.02
+        ],
+        [
+          -78.54,
+          11.7
+        ],
+        [
+          -78.54,
+          16.38
+        ],
+        [
+          -78.54,
+          21.06
+        ],
+        [
+          -78.54,
+          25.74
+        ],
+        [
+          -78.54,
+          30.42
+        ],
+        [
+          -78.54,
+          35.1
+        ],
+        [
+          -78.54,
+          39.78
+        ],
+        [
+          -78.54,
+          44.46
+        ],
+        [
+          -78.54,
+          49.14
+        ],
+        [
+          -73.26,
+          -63.18
+        ],
+        [
+          -73.26,
+          -58.5
+        ],
+        [
+          -73.26,
+          -53.82
+        ],
+        [
+          -73.26,
+          -49.14
+        ],
+        [
+          -73.26,
+          -44.46
+        ],
+        [
+          -73.26,
+          -39.78
+        ],
+        [
+          -73.26,
+          -35.1
+        ],
+        [
+          -73.26,
+          -30.42
+        ],
+        [
+          -73.26,
+          -25.74
+        ],
+        [
+          -73.26,
+          -21.06
+        ],
+        [
+          -73.26,
+          -16.38
+        ],
+        [
+          -73.26,
+          -11.7
+        ],
+        [
+          -73.26,
+          -7.02
+        ],
+        [
+          -73.26,
+          -2.34
+        ],
+        [
+          -73.26,
+          2.34
+        ],
+        [
+          -73.26,
+          7.02
+        ],
+        [
+          -73.26,
+          11.7
+        ],
+        [
+          -73.26,
+          16.38
+        ],
+        [
+          -73.26,
+          21.06
+        ],
+        [
+          -73.26,
+          25.74
+        ],
+        [
+          -73.26,
+          30.42
+        ],
+        [
+          -73.26,
+          35.1
+        ],
+        [
+          -73.26,
+          39.78
+        ],
+        [
+          -73.26,
+          44.46
+        ],
+        [
+          -73.26,
+          49.14
+        ],
+        [
+          -73.26,
+          53.82
+        ],
+        [
+          -73.26,
+          58.5
+        ],
+        [
+          -67.98,
+          -67.86
+        ],
+        [
+          -67.98,
+          -63.18
+        ],
+        [
+          -67.98,
+          -58.5
+        ],
+        [
+          -67.98,
+          -53.82
+        ],
+        [
+          -67.98,
+          -49.14
+        ],
+        [
+          -67.98,
+          -44.46
+        ],
+        [
+          -67.98,
+          -39.78
+        ],
+        [
+          -67.98,
+          -35.1
+        ],
+        [
+          -67.98,
+          -30.42
+        ],
+        [
+          -67.98,
+          -25.74
+        ],
+        [
+          -67.98,
+          -21.06
+        ],
+        [
+          -67.98,
+          -16.38
+        ],
+        [
+          -67.98,
+          -11.7
+        ],
+        [
+          -67.98,
+          -7.02
+        ],
+        [
+          -67.98,
+          -2.34
+        ],
+        [
+          -67.98,
+          2.34
+        ],
+        [
+          -67.98,
+          7.02
+        ],
+        [
+          -67.98,
+          11.7
+        ],
+        [
+          -67.98,
+          16.38
+        ],
+        [
+          -67.98,
+          21.06
+        ],
+        [
+          -67.98,
+          25.74
+        ],
+        [
+          -67.98,
+          30.42
+        ],
+        [
+          -67.98,
+          35.1
+        ],
+        [
+          -67.98,
+          39.78
+        ],
+        [
+          -67.98,
+          44.46
+        ],
+        [
+          -67.98,
+          49.14
+        ],
+        [
+          -67.98,
+          53.82
+        ],
+        [
+          -67.98,
+          58.5
+        ],
+        [
+          -67.98,
+          63.18
+        ],
+        [
+          -62.7,
+          -72.54
+        ],
+        [
+          -62.7,
+          -67.86
+        ],
+        [
+          -62.7,
+          -63.18
+        ],
+        [
+          -62.7,
+          -58.5
+        ],
+        [
+          -62.7,
+          -53.82
+        ],
+        [
+          -62.7,
+          -49.14
+        ],
+        [
+          -62.7,
+          -44.46
+        ],
+        [
+          -62.7,
+          -39.78
+        ],
+        [
+          -62.7,
+          -35.1
+        ],
+        [
+          -62.7,
+          -30.42
+        ],
+        [
+          -62.7,
+          -25.74
+        ],
+        [
+          -62.7,
+          -21.06
+        ],
+        [
+          -62.7,
+          -16.38
+        ],
+        [
+          -62.7,
+          -11.7
+        ],
+        [
+          -62.7,
+          -7.02
+        ],
+        [
+          -62.7,
+          -2.34
+        ],
+        [
+          -62.7,
+          2.34
+        ],
+        [
+          -62.7,
+          7.02
+        ],
+        [
+          -62.7,
+          11.7
+        ],
+        [
+          -62.7,
+          16.38
+        ],
+        [
+          -62.7,
+          21.06
+        ],
+        [
+          -62.7,
+          25.74
+        ],
+        [
+          -62.7,
+          30.42
+        ],
+        [
+          -62.7,
+          35.1
+        ],
+        [
+          -62.7,
+          39.78
+        ],
+        [
+          -62.7,
+          44.46
+        ],
+        [
+          -62.7,
+          49.14
+        ],
+        [
+          -62.7,
+          53.82
+        ],
+        [
+          -62.7,
+          58.5
+        ],
+        [
+          -62.7,
+          63.18
+        ],
+        [
+          -62.7,
+          67.86
+        ],
+        [
+          -57.42,
+          -77.22
+        ],
+        [
+          -57.42,
+          -72.54
+        ],
+        [
+          -57.42,
+          -67.86
+        ],
+        [
+          -57.42,
+          -63.18
+        ],
+        [
+          -57.42,
+          -58.5
+        ],
+        [
+          -57.42,
+          -53.82
+        ],
+        [
+          -57.42,
+          -49.14
+        ],
+        [
+          -57.42,
+          -44.46
+        ],
+        [
+          -57.42,
+          -39.78
+        ],
+        [
+          -57.42,
+          -35.1
+        ],
+        [
+          -57.42,
+          -30.42
+        ],
+        [
+          -57.42,
+          -25.74
+        ],
+        [
+          -57.42,
+          -21.06
+        ],
+        [
+          -57.42,
+          -16.38
+        ],
+        [
+          -57.42,
+          -11.7
+        ],
+        [
+          -57.42,
+          -7.02
+        ],
+        [
+          -57.42,
+          -2.34
+        ],
+        [
+          -57.42,
+          2.34
+        ],
+        [
+          -57.42,
+          7.02
+        ],
+        [
+          -57.42,
+          11.7
+        ],
+        [
+          -57.42,
+          16.38
+        ],
+        [
+          -57.42,
+          21.06
+        ],
+        [
+          -57.42,
+          25.74
+        ],
+        [
+          -57.42,
+          30.42
+        ],
+        [
+          -57.42,
+          35.1
+        ],
+        [
+          -57.42,
+          39.78
+        ],
+        [
+          -57.42,
+          44.46
+        ],
+        [
+          -57.42,
+          49.14
+        ],
+        [
+          -57.42,
+          53.82
+        ],
+        [
+          -57.42,
+          58.5
+        ],
+        [
+          -57.42,
+          63.18
+        ],
+        [
+          -57.42,
+          67.86
+        ],
+        [
+          -57.42,
+          72.54
+        ],
+        [
+          -52.14,
+          -77.22
+        ],
+        [
+          -52.14,
+          -72.54
+        ],
+        [
+          -52.14,
+          -67.86
+        ],
+        [
+          -52.14,
+          -63.18
+        ],
+        [
+          -52.14,
+          -58.5
+        ],
+        [
+          -52.14,
+          -53.82
+        ],
+        [
+          -52.14,
+          -49.14
+        ],
+        [
+          -52.14,
+          -44.46
+        ],
+        [
+          -52.14,
+          -39.78
+        ],
+        [
+          -52.14,
+          -35.1
+        ],
+        [
+          -52.14,
+          -30.42
+        ],
+        [
+          -52.14,
+          -25.74
+        ],
+        [
+          -52.14,
+          -21.06
+        ],
+        [
+          -52.14,
+          -16.38
+        ],
+        [
+          -52.14,
+          -11.7
+        ],
+        [
+          -52.14,
+          -7.02
+        ],
+        [
+          -52.14,
+          -2.34
+        ],
+        [
+          -52.14,
+          2.34
+        ],
+        [
+          -52.14,
+          7.02
+        ],
+        [
+          -52.14,
+          11.7
+        ],
+        [
+          -52.14,
+          16.38
+        ],
+        [
+          -52.14,
+          21.06
+        ],
+        [
+          -52.14,
+          25.74
+        ],
+        [
+          -52.14,
+          30.42
+        ],
+        [
+          -52.14,
+          35.1
+        ],
+        [
+          -52.14,
+          39.78
+        ],
+        [
+          -52.14,
+          44.46
+        ],
+        [
+          -52.14,
+          49.14
+        ],
+        [
+          -52.14,
+          53.82
+        ],
+        [
+          -52.14,
+          58.5
+        ],
+        [
+          -52.14,
+          63.18
+        ],
+        [
+          -52.14,
+          67.86
+        ],
+        [
+          -52.14,
+          72.54
+        ],
+        [
+          -46.86,
+          -81.9
+        ],
+        [
+          -46.86,
+          -77.22
+        ],
+        [
+          -46.86,
+          -72.54
+        ],
+        [
+          -46.86,
+          -67.86
+        ],
+        [
+          -46.86,
+          -63.18
+        ],
+        [
+          -46.86,
+          -58.5
+        ],
+        [
+          -46.86,
+          -53.82
+        ],
+        [
+          -46.86,
+          -49.14
+        ],
+        [
+          -46.86,
+          -44.46
+        ],
+        [
+          -46.86,
+          -39.78
+        ],
+        [
+          -46.86,
+          -35.1
+        ],
+        [
+          -46.86,
+          -30.42
+        ],
+        [
+          -46.86,
+          -25.74
+        ],
+        [
+          -46.86,
+          -21.06
+        ],
+        [
+          -46.86,
+          -16.38
+        ],
+        [
+          -46.86,
+          -11.7
+        ],
+        [
+          -46.86,
+          -7.02
+        ],
+        [
+          -46.86,
+          -2.34
+        ],
+        [
+          -46.86,
+          2.34
+        ],
+        [
+          -46.86,
+          7.02
+        ],
+        [
+          -46.86,
+          11.7
+        ],
+        [
+          -46.86,
+          16.38
+        ],
+        [
+          -46.86,
+          21.06
+        ],
+        [
+          -46.86,
+          25.74
+        ],
+        [
+          -46.86,
+          30.42
+        ],
+        [
+          -46.86,
+          35.1
+        ],
+        [
+          -46.86,
+          39.78
+        ],
+        [
+          -46.86,
+          44.46
+        ],
+        [
+          -46.86,
+          49.14
+        ],
+        [
+          -46.86,
+          53.82
+        ],
+        [
+          -46.86,
+          58.5
+        ],
+        [
+          -46.86,
+          63.18
+        ],
+        [
+          -46.86,
+          67.86
+        ],
+        [
+          -46.86,
+          72.54
+        ],
+        [
+          -46.86,
+          77.22
+        ],
+        [
+          -41.58,
+          -86.58
+        ],
+        [
+          -41.58,
+          -81.9
+        ],
+        [
+          -41.58,
+          -77.22
+        ],
+        [
+          -41.58,
+          -72.54
+        ],
+        [
+          -41.58,
+          -67.86
+        ],
+        [
+          -41.58,
+          -63.18
+        ],
+        [
+          -41.58,
+          -58.5
+        ],
+        [
+          -41.58,
+          -53.82
+        ],
+        [
+          -41.58,
+          -49.14
+        ],
+        [
+          -41.58,
+          -44.46
+        ],
+        [
+          -41.58,
+          -39.78
+        ],
+        [
+          -41.58,
+          -35.1
+        ],
+        [
+          -41.58,
+          -30.42
+        ],
+        [
+          -41.58,
+          -25.74
+        ],
+        [
+          -41.58,
+          -21.06
+        ],
+        [
+          -41.58,
+          -16.38
+        ],
+        [
+          -41.58,
+          -11.7
+        ],
+        [
+          -41.58,
+          -7.02
+        ],
+        [
+          -41.58,
+          -2.34
+        ],
+        [
+          -41.58,
+          2.34
+        ],
+        [
+          -41.58,
+          7.02
+        ],
+        [
+          -41.58,
+          11.7
+        ],
+        [
+          -41.58,
+          16.38
+        ],
+        [
+          -41.58,
+          21.06
+        ],
+        [
+          -41.58,
+          25.74
+        ],
+        [
+          -41.58,
+          30.42
+        ],
+        [
+          -41.58,
+          35.1
+        ],
+        [
+          -41.58,
+          39.78
+        ],
+        [
+          -41.58,
+          44.46
+        ],
+        [
+          -41.58,
+          49.14
+        ],
+        [
+          -41.58,
+          53.82
+        ],
+        [
+          -41.58,
+          58.5
+        ],
+        [
+          -41.58,
+          63.18
+        ],
+        [
+          -41.58,
+          67.86
+        ],
+        [
+          -41.58,
+          72.54
+        ],
+        [
+          -41.58,
+          77.22
+        ],
+        [
+          -41.58,
+          81.9
+        ],
+        [
+          -36.3,
+          -86.58
+        ],
+        [
+          -36.3,
+          -81.9
+        ],
+        [
+          -36.3,
+          -77.22
+        ],
+        [
+          -36.3,
+          -72.54
+        ],
+        [
+          -36.3,
+          -67.86
+        ],
+        [
+          -36.3,
+          -63.18
+        ],
+        [
+          -36.3,
+          -58.5
+        ],
+        [
+          -36.3,
+          -53.82
+        ],
+        [
+          -36.3,
+          -49.14
+        ],
+        [
+          -36.3,
+          -44.46
+        ],
+        [
+          -36.3,
+          -39.78
+        ],
+        [
+          -36.3,
+          -35.1
+        ],
+        [
+          -36.3,
+          -30.42
+        ],
+        [
+          -36.3,
+          -25.74
+        ],
+        [
+          -36.3,
+          -21.06
+        ],
+        [
+          -36.3,
+          -16.38
+        ],
+        [
+          -36.3,
+          -11.7
+        ],
+        [
+          -36.3,
+          -7.02
+        ],
+        [
+          -36.3,
+          -2.34
+        ],
+        [
+          -36.3,
+          2.34
+        ],
+        [
+          -36.3,
+          7.02
+        ],
+        [
+          -36.3,
+          11.7
+        ],
+        [
+          -36.3,
+          16.38
+        ],
+        [
+          -36.3,
+          21.06
+        ],
+        [
+          -36.3,
+          25.74
+        ],
+        [
+          -36.3,
+          30.42
+        ],
+        [
+          -36.3,
+          35.1
+        ],
+        [
+          -36.3,
+          39.78
+        ],
+        [
+          -36.3,
+          44.46
+        ],
+        [
+          -36.3,
+          49.14
+        ],
+        [
+          -36.3,
+          53.82
+        ],
+        [
+          -36.3,
+          58.5
+        ],
+        [
+          -36.3,
+          63.18
+        ],
+        [
+          -36.3,
+          67.86
+        ],
+        [
+          -36.3,
+          72.54
+        ],
+        [
+          -36.3,
+          77.22
+        ],
+        [
+          -36.3,
+          81.9
+        ],
+        [
+          -31.02,
+          -91.26
+        ],
+        [
+          -31.02,
+          -86.58
+        ],
+        [
+          -31.02,
+          -81.9
+        ],
+        [
+          -31.02,
+          -77.22
+        ],
+        [
+          -31.02,
+          -72.54
+        ],
+        [
+          -31.02,
+          -67.86
+        ],
+        [
+          -31.02,
+          -63.18
+        ],
+        [
+          -31.02,
+          -58.5
+        ],
+        [
+          -31.02,
+          -53.82
+        ],
+        [
+          -31.02,
+          -49.14
+        ],
+        [
+          -31.02,
+          -44.46
+        ],
+        [
+          -31.02,
+          -39.78
+        ],
+        [
+          -31.02,
+          -35.1
+        ],
+        [
+          -31.02,
+          -30.42
+        ],
+        [
+          -31.02,
+          -25.74
+        ],
+        [
+          -31.02,
+          -21.06
+        ],
+        [
+          -31.02,
+          -16.38
+        ],
+        [
+          -31.02,
+          -11.7
+        ],
+        [
+          -31.02,
+          -7.02
+        ],
+        [
+          -31.02,
+          -2.34
+        ],
+        [
+          -31.02,
+          2.34
+        ],
+        [
+          -31.02,
+          7.02
+        ],
+        [
+          -31.02,
+          11.7
+        ],
+        [
+          -31.02,
+          16.38
+        ],
+        [
+          -31.02,
+          21.06
+        ],
+        [
+          -31.02,
+          25.74
+        ],
+        [
+          -31.02,
+          30.42
+        ],
+        [
+          -31.02,
+          35.1
+        ],
+        [
+          -31.02,
+          39.78
+        ],
+        [
+          -31.02,
+          44.46
+        ],
+        [
+          -31.02,
+          49.14
+        ],
+        [
+          -31.02,
+          53.82
+        ],
+        [
+          -31.02,
+          58.5
+        ],
+        [
+          -31.02,
+          63.18
+        ],
+        [
+          -31.02,
+          67.86
+        ],
+        [
+          -31.02,
+          72.54
+        ],
+        [
+          -31.02,
+          77.22
+        ],
+        [
+          -31.02,
+          81.9
+        ],
+        [
+          -31.02,
+          86.58
+        ],
+        [
+          -25.74,
+          -91.26
+        ],
+        [
+          -25.74,
+          -86.58
+        ],
+        [
+          -25.74,
+          -81.9
+        ],
+        [
+          -25.74,
+          -77.22
+        ],
+        [
+          -25.74,
+          -72.54
+        ],
+        [
+          -25.74,
+          -67.86
+        ],
+        [
+          -25.74,
+          -63.18
+        ],
+        [
+          -25.74,
+          -58.5
+        ],
+        [
+          -25.74,
+          -53.82
+        ],
+        [
+          -25.74,
+          -49.14
+        ],
+        [
+          -25.74,
+          -44.46
+        ],
+        [
+          -25.74,
+          -39.78
+        ],
+        [
+          -25.74,
+          -35.1
+        ],
+        [
+          -25.74,
+          -30.42
+        ],
+        [
+          -25.74,
+          -25.74
+        ],
+        [
+          -25.74,
+          -21.06
+        ],
+        [
+          -25.74,
+          -16.38
+        ],
+        [
+          -25.74,
+          -11.7
+        ],
+        [
+          -25.74,
+          -7.02
+        ],
+        [
+          -25.74,
+          -2.34
+        ],
+        [
+          -25.74,
+          2.34
+        ],
+        [
+          -25.74,
+          7.02
+        ],
+        [
+          -25.74,
+          11.7
+        ],
+        [
+          -25.74,
+          16.38
+        ],
+        [
+          -25.74,
+          21.06
+        ],
+        [
+          -25.74,
+          25.74
+        ],
+        [
+          -25.74,
+          30.42
+        ],
+        [
+          -25.74,
+          35.1
+        ],
+        [
+          -25.74,
+          39.78
+        ],
+        [
+          -25.74,
+          44.46
+        ],
+        [
+          -25.74,
+          49.14
+        ],
+        [
+          -25.74,
+          53.82
+        ],
+        [
+          -25.74,
+          58.5
+        ],
+        [
+          -25.74,
+          63.18
+        ],
+        [
+          -25.74,
+          67.86
+        ],
+        [
+          -25.74,
+          72.54
+        ],
+        [
+          -25.74,
+          77.22
+        ],
+        [
+          -25.74,
+          81.9
+        ],
+        [
+          -25.74,
+          86.58
+        ],
+        [
+          -20.46,
+          -91.26
+        ],
+        [
+          -20.46,
+          -86.58
+        ],
+        [
+          -20.46,
+          -81.9
+        ],
+        [
+          -20.46,
+          -77.22
+        ],
+        [
+          -20.46,
+          -72.54
+        ],
+        [
+          -20.46,
+          -67.86
+        ],
+        [
+          -20.46,
+          -63.18
+        ],
+        [
+          -20.46,
+          -58.5
+        ],
+        [
+          -20.46,
+          -53.82
+        ],
+        [
+          -20.46,
+          -49.14
+        ],
+        [
+          -20.46,
+          -44.46
+        ],
+        [
+          -20.46,
+          -39.78
+        ],
+        [
+          -20.46,
+          -35.1
+        ],
+        [
+          -20.46,
+          -30.42
+        ],
+        [
+          -20.46,
+          -25.74
+        ],
+        [
+          -20.46,
+          -21.06
+        ],
+        [
+          -20.46,
+          -16.38
+        ],
+        [
+          -20.46,
+          -11.7
+        ],
+        [
+          -20.46,
+          -7.02
+        ],
+        [
+          -20.46,
+          -2.34
+        ],
+        [
+          -20.46,
+          2.34
+        ],
+        [
+          -20.46,
+          7.02
+        ],
+        [
+          -20.46,
+          11.7
+        ],
+        [
+          -20.46,
+          16.38
+        ],
+        [
+          -20.46,
+          21.06
+        ],
+        [
+          -20.46,
+          25.74
+        ],
+        [
+          -20.46,
+          30.42
+        ],
+        [
+          -20.46,
+          35.1
+        ],
+        [
+          -20.46,
+          39.78
+        ],
+        [
+          -20.46,
+          44.46
+        ],
+        [
+          -20.46,
+          49.14
+        ],
+        [
+          -20.46,
+          53.82
+        ],
+        [
+          -20.46,
+          58.5
+        ],
+        [
+          -20.46,
+          63.18
+        ],
+        [
+          -20.46,
+          67.86
+        ],
+        [
+          -20.46,
+          72.54
+        ],
+        [
+          -20.46,
+          77.22
+        ],
+        [
+          -20.46,
+          81.9
+        ],
+        [
+          -20.46,
+          86.58
+        ],
+        [
+          -15.18,
+          -91.26
+        ],
+        [
+          -15.18,
+          -86.58
+        ],
+        [
+          -15.18,
+          -81.9
+        ],
+        [
+          -15.18,
+          -77.22
+        ],
+        [
+          -15.18,
+          -72.54
+        ],
+        [
+          -15.18,
+          -67.86
+        ],
+        [
+          -15.18,
+          -63.18
+        ],
+        [
+          -15.18,
+          -58.5
+        ],
+        [
+          -15.18,
+          -53.82
+        ],
+        [
+          -15.18,
+          -49.14
+        ],
+        [
+          -15.18,
+          -44.46
+        ],
+        [
+          -15.18,
+          -39.78
+        ],
+        [
+          -15.18,
+          -35.1
+        ],
+        [
+          -15.18,
+          -30.42
+        ],
+        [
+          -15.18,
+          -25.74
+        ],
+        [
+          -15.18,
+          -21.06
+        ],
+        [
+          -15.18,
+          -16.38
+        ],
+        [
+          -15.18,
+          -11.7
+        ],
+        [
+          -15.18,
+          -7.02
+        ],
+        [
+          -15.18,
+          -2.34
+        ],
+        [
+          -15.18,
+          2.34
+        ],
+        [
+          -15.18,
+          7.02
+        ],
+        [
+          -15.18,
+          11.7
+        ],
+        [
+          -15.18,
+          16.38
+        ],
+        [
+          -15.18,
+          21.06
+        ],
+        [
+          -15.18,
+          25.74
+        ],
+        [
+          -15.18,
+          30.42
+        ],
+        [
+          -15.18,
+          35.1
+        ],
+        [
+          -15.18,
+          39.78
+        ],
+        [
+          -15.18,
+          44.46
+        ],
+        [
+          -15.18,
+          49.14
+        ],
+        [
+          -15.18,
+          53.82
+        ],
+        [
+          -15.18,
+          58.5
+        ],
+        [
+          -15.18,
+          63.18
+        ],
+        [
+          -15.18,
+          67.86
+        ],
+        [
+          -15.18,
+          72.54
+        ],
+        [
+          -15.18,
+          77.22
+        ],
+        [
+          -15.18,
+          81.9
+        ],
+        [
+          -15.18,
+          86.58
+        ],
+        [
+          -9.9,
+          -95.94
+        ],
+        [
+          -9.9,
+          -91.26
+        ],
+        [
+          -9.9,
+          -86.58
+        ],
+        [
+          -9.9,
+          -81.9
+        ],
+        [
+          -9.9,
+          -77.22
+        ],
+        [
+          -9.9,
+          -72.54
+        ],
+        [
+          -9.9,
+          -67.86
+        ],
+        [
+          -9.9,
+          -63.18
+        ],
+        [
+          -9.9,
+          -58.5
+        ],
+        [
+          -9.9,
+          -53.82
+        ],
+        [
+          -9.9,
+          -49.14
+        ],
+        [
+          -9.9,
+          -44.46
+        ],
+        [
+          -9.9,
+          -39.78
+        ],
+        [
+          -9.9,
+          -35.1
+        ],
+        [
+          -9.9,
+          -30.42
+        ],
+        [
+          -9.9,
+          -25.74
+        ],
+        [
+          -9.9,
+          -21.06
+        ],
+        [
+          -9.9,
+          -16.38
+        ],
+        [
+          -9.9,
+          -11.7
+        ],
+        [
+          -9.9,
+          -7.02
+        ],
+        [
+          -9.9,
+          -2.34
+        ],
+        [
+          -9.9,
+          2.34
+        ],
+        [
+          -9.9,
+          7.02
+        ],
+        [
+          -9.9,
+          11.7
+        ],
+        [
+          -9.9,
+          16.38
+        ],
+        [
+          -9.9,
+          21.06
+        ],
+        [
+          -9.9,
+          25.74
+        ],
+        [
+          -9.9,
+          30.42
+        ],
+        [
+          -9.9,
+          35.1
+        ],
+        [
+          -9.9,
+          39.78
+        ],
+        [
+          -9.9,
+          44.46
+        ],
+        [
+          -9.9,
+          49.14
+        ],
+        [
+          -9.9,
+          53.82
+        ],
+        [
+          -9.9,
+          58.5
+        ],
+        [
+          -9.9,
+          63.18
+        ],
+        [
+          -9.9,
+          67.86
+        ],
+        [
+          -9.9,
+          72.54
+        ],
+        [
+          -9.9,
+          77.22
+        ],
+        [
+          -9.9,
+          81.9
+        ],
+        [
+          -9.9,
+          86.58
+        ],
+        [
+          -9.9,
+          91.26
+        ],
+        [
+          -4.62,
+          -95.94
+        ],
+        [
+          -4.62,
+          -91.26
+        ],
+        [
+          -4.62,
+          -86.58
+        ],
+        [
+          -4.62,
+          -81.9
+        ],
+        [
+          -4.62,
+          -77.22
+        ],
+        [
+          -4.62,
+          -72.54
+        ],
+        [
+          -4.62,
+          -67.86
+        ],
+        [
+          -4.62,
+          -63.18
+        ],
+        [
+          -4.62,
+          -58.5
+        ],
+        [
+          -4.62,
+          -53.82
+        ],
+        [
+          -4.62,
+          -49.14
+        ],
+        [
+          -4.62,
+          -44.46
+        ],
+        [
+          -4.62,
+          -39.78
+        ],
+        [
+          -4.62,
+          -35.1
+        ],
+        [
+          -4.62,
+          -30.42
+        ],
+        [
+          -4.62,
+          -25.74
+        ],
+        [
+          -4.62,
+          -21.06
+        ],
+        [
+          -4.62,
+          -16.38
+        ],
+        [
+          -4.62,
+          -11.7
+        ],
+        [
+          -4.62,
+          -7.02
+        ],
+        [
+          -4.62,
+          -2.34
+        ],
+        [
+          -4.62,
+          2.34
+        ],
+        [
+          -4.62,
+          7.02
+        ],
+        [
+          -4.62,
+          11.7
+        ],
+        [
+          -4.62,
+          16.38
+        ],
+        [
+          -4.62,
+          21.06
+        ],
+        [
+          -4.62,
+          25.74
+        ],
+        [
+          -4.62,
+          30.42
+        ],
+        [
+          -4.62,
+          35.1
+        ],
+        [
+          -4.62,
+          39.78
+        ],
+        [
+          -4.62,
+          44.46
+        ],
+        [
+          -4.62,
+          49.14
+        ],
+        [
+          -4.62,
+          53.82
+        ],
+        [
+          -4.62,
+          58.5
+        ],
+        [
+          -4.62,
+          63.18
+        ],
+        [
+          -4.62,
+          67.86
+        ],
+        [
+          -4.62,
+          72.54
+        ],
+        [
+          -4.62,
+          77.22
+        ],
+        [
+          -4.62,
+          81.9
+        ],
+        [
+          -4.62,
+          86.58
+        ],
+        [
+          -4.62,
+          91.26
+        ],
+        [
+          0.66,
+          -95.94
+        ],
+        [
+          0.66,
+          -91.26
+        ],
+        [
+          0.66,
+          -86.58
+        ],
+        [
+          0.66,
+          -81.9
+        ],
+        [
+          0.66,
+          -77.22
+        ],
+        [
+          0.66,
+          -72.54
+        ],
+        [
+          0.66,
+          -67.86
+        ],
+        [
+          0.66,
+          -63.18
+        ],
+        [
+          0.66,
+          -58.5
+        ],
+        [
+          0.66,
+          -53.82
+        ],
+        [
+          0.66,
+          -49.14
+        ],
+        [
+          0.66,
+          -44.46
+        ],
+        [
+          0.66,
+          -39.78
+        ],
+        [
+          0.66,
+          -35.1
+        ],
+        [
+          0.66,
+          -30.42
+        ],
+        [
+          0.66,
+          -25.74
+        ],
+        [
+          0.66,
+          -21.06
+        ],
+        [
+          0.66,
+          -16.38
+        ],
+        [
+          0.66,
+          -11.7
+        ],
+        [
+          0.66,
+          -7.02
+        ],
+        [
+          0.66,
+          -2.34
+        ],
+        [
+          0.66,
+          2.34
+        ],
+        [
+          0.66,
+          7.02
+        ],
+        [
+          0.66,
+          11.7
+        ],
+        [
+          0.66,
+          16.38
+        ],
+        [
+          0.66,
+          21.06
+        ],
+        [
+          0.66,
+          25.74
+        ],
+        [
+          0.66,
+          30.42
+        ],
+        [
+          0.66,
+          35.1
+        ],
+        [
+          0.66,
+          39.78
+        ],
+        [
+          0.66,
+          44.46
+        ],
+        [
+          0.66,
+          49.14
+        ],
+        [
+          0.66,
+          53.82
+        ],
+        [
+          0.66,
+          58.5
+        ],
+        [
+          0.66,
+          63.18
+        ],
+        [
+          0.66,
+          67.86
+        ],
+        [
+          0.66,
+          72.54
+        ],
+        [
+          0.66,
+          77.22
+        ],
+        [
+          0.66,
+          81.9
+        ],
+        [
+          0.66,
+          86.58
+        ],
+        [
+          0.66,
+          91.26
+        ],
+        [
+          5.94,
+          -95.94
+        ],
+        [
+          5.94,
+          -91.26
+        ],
+        [
+          5.94,
+          -86.58
+        ],
+        [
+          5.94,
+          -81.9
+        ],
+        [
+          5.94,
+          -77.22
+        ],
+        [
+          5.94,
+          -72.54
+        ],
+        [
+          5.94,
+          -67.86
+        ],
+        [
+          5.94,
+          -63.18
+        ],
+        [
+          5.94,
+          -58.5
+        ],
+        [
+          5.94,
+          -53.82
+        ],
+        [
+          5.94,
+          -49.14
+        ],
+        [
+          5.94,
+          -44.46
+        ],
+        [
+          5.94,
+          -39.78
+        ],
+        [
+          5.94,
+          -35.1
+        ],
+        [
+          5.94,
+          -30.42
+        ],
+        [
+          5.94,
+          -25.74
+        ],
+        [
+          5.94,
+          -21.06
+        ],
+        [
+          5.94,
+          -16.38
+        ],
+        [
+          5.94,
+          -11.7
+        ],
+        [
+          5.94,
+          -7.02
+        ],
+        [
+          5.94,
+          -2.34
+        ],
+        [
+          5.94,
+          2.34
+        ],
+        [
+          5.94,
+          7.02
+        ],
+        [
+          5.94,
+          11.7
+        ],
+        [
+          5.94,
+          16.38
+        ],
+        [
+          5.94,
+          21.06
+        ],
+        [
+          5.94,
+          25.74
+        ],
+        [
+          5.94,
+          30.42
+        ],
+        [
+          5.94,
+          35.1
+        ],
+        [
+          5.94,
+          39.78
+        ],
+        [
+          5.94,
+          44.46
+        ],
+        [
+          5.94,
+          49.14
+        ],
+        [
+          5.94,
+          53.82
+        ],
+        [
+          5.94,
+          58.5
+        ],
+        [
+          5.94,
+          63.18
+        ],
+        [
+          5.94,
+          67.86
+        ],
+        [
+          5.94,
+          72.54
+        ],
+        [
+          5.94,
+          77.22
+        ],
+        [
+          5.94,
+          81.9
+        ],
+        [
+          5.94,
+          86.58
+        ],
+        [
+          5.94,
+          91.26
+        ],
+        [
+          11.22,
+          -91.26
+        ],
+        [
+          11.22,
+          -86.58
+        ],
+        [
+          11.22,
+          -81.9
+        ],
+        [
+          11.22,
+          -77.22
+        ],
+        [
+          11.22,
+          -72.54
+        ],
+        [
+          11.22,
+          -67.86
+        ],
+        [
+          11.22,
+          -63.18
+        ],
+        [
+          11.22,
+          -58.5
+        ],
+        [
+          11.22,
+          -53.82
+        ],
+        [
+          11.22,
+          -49.14
+        ],
+        [
+          11.22,
+          -44.46
+        ],
+        [
+          11.22,
+          -39.78
+        ],
+        [
+          11.22,
+          -35.1
+        ],
+        [
+          11.22,
+          -30.42
+        ],
+        [
+          11.22,
+          -25.74
+        ],
+        [
+          11.22,
+          -21.06
+        ],
+        [
+          11.22,
+          -16.38
+        ],
+        [
+          11.22,
+          -11.7
+        ],
+        [
+          11.22,
+          -7.02
+        ],
+        [
+          11.22,
+          -2.34
+        ],
+        [
+          11.22,
+          2.34
+        ],
+        [
+          11.22,
+          7.02
+        ],
+        [
+          11.22,
+          11.7
+        ],
+        [
+          11.22,
+          16.38
+        ],
+        [
+          11.22,
+          21.06
+        ],
+        [
+          11.22,
+          25.74
+        ],
+        [
+          11.22,
+          30.42
+        ],
+        [
+          11.22,
+          35.1
+        ],
+        [
+          11.22,
+          39.78
+        ],
+        [
+          11.22,
+          44.46
+        ],
+        [
+          11.22,
+          49.14
+        ],
+        [
+          11.22,
+          53.82
+        ],
+        [
+          11.22,
+          58.5
+        ],
+        [
+          11.22,
+          63.18
+        ],
+        [
+          11.22,
+          67.86
+        ],
+        [
+          11.22,
+          72.54
+        ],
+        [
+          11.22,
+          77.22
+        ],
+        [
+          11.22,
+          81.9
+        ],
+        [
+          11.22,
+          86.58
+        ],
+        [
+          16.5,
+          -91.26
+        ],
+        [
+          16.5,
+          -86.58
+        ],
+        [
+          16.5,
+          -81.9
+        ],
+        [
+          16.5,
+          -77.22
+        ],
+        [
+          16.5,
+          -72.54
+        ],
+        [
+          16.5,
+          -67.86
+        ],
+        [
+          16.5,
+          -63.18
+        ],
+        [
+          16.5,
+          -58.5
+        ],
+        [
+          16.5,
+          -53.82
+        ],
+        [
+          16.5,
+          -49.14
+        ],
+        [
+          16.5,
+          -44.46
+        ],
+        [
+          16.5,
+          -39.78
+        ],
+        [
+          16.5,
+          -35.1
+        ],
+        [
+          16.5,
+          -30.42
+        ],
+        [
+          16.5,
+          -25.74
+        ],
+        [
+          16.5,
+          -21.06
+        ],
+        [
+          16.5,
+          -16.38
+        ],
+        [
+          16.5,
+          -11.7
+        ],
+        [
+          16.5,
+          -7.02
+        ],
+        [
+          16.5,
+          -2.34
+        ],
+        [
+          16.5,
+          2.34
+        ],
+        [
+          16.5,
+          7.02
+        ],
+        [
+          16.5,
+          11.7
+        ],
+        [
+          16.5,
+          16.38
+        ],
+        [
+          16.5,
+          21.06
+        ],
+        [
+          16.5,
+          25.74
+        ],
+        [
+          16.5,
+          30.42
+        ],
+        [
+          16.5,
+          35.1
+        ],
+        [
+          16.5,
+          39.78
+        ],
+        [
+          16.5,
+          44.46
+        ],
+        [
+          16.5,
+          49.14
+        ],
+        [
+          16.5,
+          53.82
+        ],
+        [
+          16.5,
+          58.5
+        ],
+        [
+          16.5,
+          63.18
+        ],
+        [
+          16.5,
+          67.86
+        ],
+        [
+          16.5,
+          72.54
+        ],
+        [
+          16.5,
+          77.22
+        ],
+        [
+          16.5,
+          81.9
+        ],
+        [
+          16.5,
+          86.58
+        ],
+        [
+          21.78,
+          -91.26
+        ],
+        [
+          21.78,
+          -86.58
+        ],
+        [
+          21.78,
+          -81.9
+        ],
+        [
+          21.78,
+          -77.22
+        ],
+        [
+          21.78,
+          -72.54
+        ],
+        [
+          21.78,
+          -67.86
+        ],
+        [
+          21.78,
+          -63.18
+        ],
+        [
+          21.78,
+          -58.5
+        ],
+        [
+          21.78,
+          -53.82
+        ],
+        [
+          21.78,
+          -49.14
+        ],
+        [
+          21.78,
+          -44.46
+        ],
+        [
+          21.78,
+          -39.78
+        ],
+        [
+          21.78,
+          -35.1
+        ],
+        [
+          21.78,
+          -30.42
+        ],
+        [
+          21.78,
+          -25.74
+        ],
+        [
+          21.78,
+          -21.06
+        ],
+        [
+          21.78,
+          -16.38
+        ],
+        [
+          21.78,
+          -11.7
+        ],
+        [
+          21.78,
+          -7.02
+        ],
+        [
+          21.78,
+          -2.34
+        ],
+        [
+          21.78,
+          2.34
+        ],
+        [
+          21.78,
+          7.02
+        ],
+        [
+          21.78,
+          11.7
+        ],
+        [
+          21.78,
+          16.38
+        ],
+        [
+          21.78,
+          21.06
+        ],
+        [
+          21.78,
+          25.74
+        ],
+        [
+          21.78,
+          30.42
+        ],
+        [
+          21.78,
+          35.1
+        ],
+        [
+          21.78,
+          39.78
+        ],
+        [
+          21.78,
+          44.46
+        ],
+        [
+          21.78,
+          49.14
+        ],
+        [
+          21.78,
+          53.82
+        ],
+        [
+          21.78,
+          58.5
+        ],
+        [
+          21.78,
+          63.18
+        ],
+        [
+          21.78,
+          67.86
+        ],
+        [
+          21.78,
+          72.54
+        ],
+        [
+          21.78,
+          77.22
+        ],
+        [
+          21.78,
+          81.9
+        ],
+        [
+          21.78,
+          86.58
+        ],
+        [
+          27.06,
+          -91.26
+        ],
+        [
+          27.06,
+          -86.58
+        ],
+        [
+          27.06,
+          -81.9
+        ],
+        [
+          27.06,
+          -77.22
+        ],
+        [
+          27.06,
+          -72.54
+        ],
+        [
+          27.06,
+          -67.86
+        ],
+        [
+          27.06,
+          -63.18
+        ],
+        [
+          27.06,
+          -58.5
+        ],
+        [
+          27.06,
+          -53.82
+        ],
+        [
+          27.06,
+          -49.14
+        ],
+        [
+          27.06,
+          -44.46
+        ],
+        [
+          27.06,
+          -39.78
+        ],
+        [
+          27.06,
+          -35.1
+        ],
+        [
+          27.06,
+          -30.42
+        ],
+        [
+          27.06,
+          -25.74
+        ],
+        [
+          27.06,
+          -21.06
+        ],
+        [
+          27.06,
+          -16.38
+        ],
+        [
+          27.06,
+          -11.7
+        ],
+        [
+          27.06,
+          -7.02
+        ],
+        [
+          27.06,
+          -2.34
+        ],
+        [
+          27.06,
+          2.34
+        ],
+        [
+          27.06,
+          7.02
+        ],
+        [
+          27.06,
+          11.7
+        ],
+        [
+          27.06,
+          16.38
+        ],
+        [
+          27.06,
+          21.06
+        ],
+        [
+          27.06,
+          25.74
+        ],
+        [
+          27.06,
+          30.42
+        ],
+        [
+          27.06,
+          35.1
+        ],
+        [
+          27.06,
+          39.78
+        ],
+        [
+          27.06,
+          44.46
+        ],
+        [
+          27.06,
+          49.14
+        ],
+        [
+          27.06,
+          53.82
+        ],
+        [
+          27.06,
+          58.5
+        ],
+        [
+          27.06,
+          63.18
+        ],
+        [
+          27.06,
+          67.86
+        ],
+        [
+          27.06,
+          72.54
+        ],
+        [
+          27.06,
+          77.22
+        ],
+        [
+          27.06,
+          81.9
+        ],
+        [
+          27.06,
+          86.58
+        ],
+        [
+          32.34,
+          -86.58
+        ],
+        [
+          32.34,
+          -81.9
+        ],
+        [
+          32.34,
+          -77.22
+        ],
+        [
+          32.34,
+          -72.54
+        ],
+        [
+          32.34,
+          -67.86
+        ],
+        [
+          32.34,
+          -63.18
+        ],
+        [
+          32.34,
+          -58.5
+        ],
+        [
+          32.34,
+          -53.82
+        ],
+        [
+          32.34,
+          -49.14
+        ],
+        [
+          32.34,
+          -44.46
+        ],
+        [
+          32.34,
+          -39.78
+        ],
+        [
+          32.34,
+          -35.1
+        ],
+        [
+          32.34,
+          -30.42
+        ],
+        [
+          32.34,
+          -25.74
+        ],
+        [
+          32.34,
+          -21.06
+        ],
+        [
+          32.34,
+          -16.38
+        ],
+        [
+          32.34,
+          -11.7
+        ],
+        [
+          32.34,
+          -7.02
+        ],
+        [
+          32.34,
+          -2.34
+        ],
+        [
+          32.34,
+          2.34
+        ],
+        [
+          32.34,
+          7.02
+        ],
+        [
+          32.34,
+          11.7
+        ],
+        [
+          32.34,
+          16.38
+        ],
+        [
+          32.34,
+          21.06
+        ],
+        [
+          32.34,
+          25.74
+        ],
+        [
+          32.34,
+          30.42
+        ],
+        [
+          32.34,
+          35.1
+        ],
+        [
+          32.34,
+          39.78
+        ],
+        [
+          32.34,
+          44.46
+        ],
+        [
+          32.34,
+          49.14
+        ],
+        [
+          32.34,
+          53.82
+        ],
+        [
+          32.34,
+          58.5
+        ],
+        [
+          32.34,
+          63.18
+        ],
+        [
+          32.34,
+          67.86
+        ],
+        [
+          32.34,
+          72.54
+        ],
+        [
+          32.34,
+          77.22
+        ],
+        [
+          32.34,
+          81.9
+        ],
+        [
+          37.62,
+          -86.58
+        ],
+        [
+          37.62,
+          -81.9
+        ],
+        [
+          37.62,
+          -77.22
+        ],
+        [
+          37.62,
+          -72.54
+        ],
+        [
+          37.62,
+          -67.86
+        ],
+        [
+          37.62,
+          -63.18
+        ],
+        [
+          37.62,
+          -58.5
+        ],
+        [
+          37.62,
+          -53.82
+        ],
+        [
+          37.62,
+          -49.14
+        ],
+        [
+          37.62,
+          -44.46
+        ],
+        [
+          37.62,
+          -39.78
+        ],
+        [
+          37.62,
+          -35.1
+        ],
+        [
+          37.62,
+          -30.42
+        ],
+        [
+          37.62,
+          -25.74
+        ],
+        [
+          37.62,
+          -21.06
+        ],
+        [
+          37.62,
+          -16.38
+        ],
+        [
+          37.62,
+          -11.7
+        ],
+        [
+          37.62,
+          -7.02
+        ],
+        [
+          37.62,
+          -2.34
+        ],
+        [
+          37.62,
+          2.34
+        ],
+        [
+          37.62,
+          7.02
+        ],
+        [
+          37.62,
+          11.7
+        ],
+        [
+          37.62,
+          16.38
+        ],
+        [
+          37.62,
+          21.06
+        ],
+        [
+          37.62,
+          25.74
+        ],
+        [
+          37.62,
+          30.42
+        ],
+        [
+          37.62,
+          35.1
+        ],
+        [
+          37.62,
+          39.78
+        ],
+        [
+          37.62,
+          44.46
+        ],
+        [
+          37.62,
+          49.14
+        ],
+        [
+          37.62,
+          53.82
+        ],
+        [
+          37.62,
+          58.5
+        ],
+        [
+          37.62,
+          63.18
+        ],
+        [
+          37.62,
+          67.86
+        ],
+        [
+          37.62,
+          72.54
+        ],
+        [
+          37.62,
+          77.22
+        ],
+        [
+          37.62,
+          81.9
+        ],
+        [
+          42.9,
+          -81.9
+        ],
+        [
+          42.9,
+          -77.22
+        ],
+        [
+          42.9,
+          -72.54
+        ],
+        [
+          42.9,
+          -67.86
+        ],
+        [
+          42.9,
+          -63.18
+        ],
+        [
+          42.9,
+          -58.5
+        ],
+        [
+          42.9,
+          -53.82
+        ],
+        [
+          42.9,
+          -49.14
+        ],
+        [
+          42.9,
+          -44.46
+        ],
+        [
+          42.9,
+          -39.78
+        ],
+        [
+          42.9,
+          -35.1
+        ],
+        [
+          42.9,
+          -30.42
+        ],
+        [
+          42.9,
+          -25.74
+        ],
+        [
+          42.9,
+          -21.06
+        ],
+        [
+          42.9,
+          -16.38
+        ],
+        [
+          42.9,
+          -11.7
+        ],
+        [
+          42.9,
+          -7.02
+        ],
+        [
+          42.9,
+          -2.34
+        ],
+        [
+          42.9,
+          2.34
+        ],
+        [
+          42.9,
+          7.02
+        ],
+        [
+          42.9,
+          11.7
+        ],
+        [
+          42.9,
+          16.38
+        ],
+        [
+          42.9,
+          21.06
+        ],
+        [
+          42.9,
+          25.74
+        ],
+        [
+          42.9,
+          30.42
+        ],
+        [
+          42.9,
+          35.1
+        ],
+        [
+          42.9,
+          39.78
+        ],
+        [
+          42.9,
+          44.46
+        ],
+        [
+          42.9,
+          49.14
+        ],
+        [
+          42.9,
+          53.82
+        ],
+        [
+          42.9,
+          58.5
+        ],
+        [
+          42.9,
+          63.18
+        ],
+        [
+          42.9,
+          67.86
+        ],
+        [
+          42.9,
+          72.54
+        ],
+        [
+          42.9,
+          77.22
+        ],
+        [
+          48.18,
+          -77.22
+        ],
+        [
+          48.18,
+          -72.54
+        ],
+        [
+          48.18,
+          -67.86
+        ],
+        [
+          48.18,
+          -63.18
+        ],
+        [
+          48.18,
+          -58.5
+        ],
+        [
+          48.18,
+          -53.82
+        ],
+        [
+          48.18,
+          -49.14
+        ],
+        [
+          48.18,
+          -44.46
+        ],
+        [
+          48.18,
+          -39.78
+        ],
+        [
+          48.18,
+          -35.1
+        ],
+        [
+          48.18,
+          -30.42
+        ],
+        [
+          48.18,
+          -25.74
+        ],
+        [
+          48.18,
+          -21.06
+        ],
+        [
+          48.18,
+          -16.38
+        ],
+        [
+          48.18,
+          -11.7
+        ],
+        [
+          48.18,
+          -7.02
+        ],
+        [
+          48.18,
+          -2.34
+        ],
+        [
+          48.18,
+          2.34
+        ],
+        [
+          48.18,
+          7.02
+        ],
+        [
+          48.18,
+          11.7
+        ],
+        [
+          48.18,
+          16.38
+        ],
+        [
+          48.18,
+          21.06
+        ],
+        [
+          48.18,
+          25.74
+        ],
+        [
+          48.18,
+          30.42
+        ],
+        [
+          48.18,
+          35.1
+        ],
+        [
+          48.18,
+          39.78
+        ],
+        [
+          48.18,
+          44.46
+        ],
+        [
+          48.18,
+          49.14
+        ],
+        [
+          48.18,
+          53.82
+        ],
+        [
+          48.18,
+          58.5
+        ],
+        [
+          48.18,
+          63.18
+        ],
+        [
+          48.18,
+          67.86
+        ],
+        [
+          48.18,
+          72.54
+        ],
+        [
+          53.46,
+          -77.22
+        ],
+        [
+          53.46,
+          -72.54
+        ],
+        [
+          53.46,
+          -67.86
+        ],
+        [
+          53.46,
+          -63.18
+        ],
+        [
+          53.46,
+          -58.5
+        ],
+        [
+          53.46,
+          -53.82
+        ],
+        [
+          53.46,
+          -49.14
+        ],
+        [
+          53.46,
+          -44.46
+        ],
+        [
+          53.46,
+          -39.78
+        ],
+        [
+          53.46,
+          -35.1
+        ],
+        [
+          53.46,
+          -30.42
+        ],
+        [
+          53.46,
+          -25.74
+        ],
+        [
+          53.46,
+          -21.06
+        ],
+        [
+          53.46,
+          -16.38
+        ],
+        [
+          53.46,
+          -11.7
+        ],
+        [
+          53.46,
+          -7.02
+        ],
+        [
+          53.46,
+          -2.34
+        ],
+        [
+          53.46,
+          2.34
+        ],
+        [
+          53.46,
+          7.02
+        ],
+        [
+          53.46,
+          11.7
+        ],
+        [
+          53.46,
+          16.38
+        ],
+        [
+          53.46,
+          21.06
+        ],
+        [
+          53.46,
+          25.74
+        ],
+        [
+          53.46,
+          30.42
+        ],
+        [
+          53.46,
+          35.1
+        ],
+        [
+          53.46,
+          39.78
+        ],
+        [
+          53.46,
+          44.46
+        ],
+        [
+          53.46,
+          49.14
+        ],
+        [
+          53.46,
+          53.82
+        ],
+        [
+          53.46,
+          58.5
+        ],
+        [
+          53.46,
+          63.18
+        ],
+        [
+          53.46,
+          67.86
+        ],
+        [
+          53.46,
+          72.54
+        ],
+        [
+          58.74,
+          -72.54
+        ],
+        [
+          58.74,
+          -67.86
+        ],
+        [
+          58.74,
+          -63.18
+        ],
+        [
+          58.74,
+          -58.5
+        ],
+        [
+          58.74,
+          -53.82
+        ],
+        [
+          58.74,
+          -49.14
+        ],
+        [
+          58.74,
+          -44.46
+        ],
+        [
+          58.74,
+          -39.78
+        ],
+        [
+          58.74,
+          -35.1
+        ],
+        [
+          58.74,
+          -30.42
+        ],
+        [
+          58.74,
+          -25.74
+        ],
+        [
+          58.74,
+          -21.06
+        ],
+        [
+          58.74,
+          -16.38
+        ],
+        [
+          58.74,
+          -11.7
+        ],
+        [
+          58.74,
+          -7.02
+        ],
+        [
+          58.74,
+          -2.34
+        ],
+        [
+          58.74,
+          2.34
+        ],
+        [
+          58.74,
+          7.02
+        ],
+        [
+          58.74,
+          11.7
+        ],
+        [
+          58.74,
+          16.38
+        ],
+        [
+          58.74,
+          21.06
+        ],
+        [
+          58.74,
+          25.74
+        ],
+        [
+          58.74,
+          30.42
+        ],
+        [
+          58.74,
+          35.1
+        ],
+        [
+          58.74,
+          39.78
+        ],
+        [
+          58.74,
+          44.46
+        ],
+        [
+          58.74,
+          49.14
+        ],
+        [
+          58.74,
+          53.82
+        ],
+        [
+          58.74,
+          58.5
+        ],
+        [
+          58.74,
+          63.18
+        ],
+        [
+          58.74,
+          67.86
+        ],
+        [
+          64.02,
+          -67.86
+        ],
+        [
+          64.02,
+          -63.18
+        ],
+        [
+          64.02,
+          -58.5
+        ],
+        [
+          64.02,
+          -53.82
+        ],
+        [
+          64.02,
+          -49.14
+        ],
+        [
+          64.02,
+          -44.46
+        ],
+        [
+          64.02,
+          -39.78
+        ],
+        [
+          64.02,
+          -35.1
+        ],
+        [
+          64.02,
+          -30.42
+        ],
+        [
+          64.02,
+          -25.74
+        ],
+        [
+          64.02,
+          -21.06
+        ],
+        [
+          64.02,
+          -16.38
+        ],
+        [
+          64.02,
+          -11.7
+        ],
+        [
+          64.02,
+          -7.02
+        ],
+        [
+          64.02,
+          -2.34
+        ],
+        [
+          64.02,
+          2.34
+        ],
+        [
+          64.02,
+          7.02
+        ],
+        [
+          64.02,
+          11.7
+        ],
+        [
+          64.02,
+          16.38
+        ],
+        [
+          64.02,
+          21.06
+        ],
+        [
+          64.02,
+          25.74
+        ],
+        [
+          64.02,
+          30.42
+        ],
+        [
+          64.02,
+          35.1
+        ],
+        [
+          64.02,
+          39.78
+        ],
+        [
+          64.02,
+          44.46
+        ],
+        [
+          64.02,
+          49.14
+        ],
+        [
+          64.02,
+          53.82
+        ],
+        [
+          64.02,
+          58.5
+        ],
+        [
+          64.02,
+          63.18
+        ],
+        [
+          69.3,
+          -58.5
+        ],
+        [
+          69.3,
+          -53.82
+        ],
+        [
+          69.3,
+          -49.14
+        ],
+        [
+          69.3,
+          -44.46
+        ],
+        [
+          69.3,
+          -39.78
+        ],
+        [
+          69.3,
+          -35.1
+        ],
+        [
+          69.3,
+          -30.42
+        ],
+        [
+          69.3,
+          -25.74
+        ],
+        [
+          69.3,
+          -21.06
+        ],
+        [
+          69.3,
+          -16.38
+        ],
+        [
+          69.3,
+          -11.7
+        ],
+        [
+          69.3,
+          -7.02
+        ],
+        [
+          69.3,
+          -2.34
+        ],
+        [
+          69.3,
+          2.34
+        ],
+        [
+          69.3,
+          7.02
+        ],
+        [
+          69.3,
+          11.7
+        ],
+        [
+          69.3,
+          16.38
+        ],
+        [
+          69.3,
+          21.06
+        ],
+        [
+          69.3,
+          25.74
+        ],
+        [
+          69.3,
+          30.42
+        ],
+        [
+          69.3,
+          35.1
+        ],
+        [
+          69.3,
+          39.78
+        ],
+        [
+          69.3,
+          44.46
+        ],
+        [
+          69.3,
+          49.14
+        ],
+        [
+          69.3,
+          53.82
+        ],
+        [
+          74.58,
+          -53.82
+        ],
+        [
+          74.58,
+          -49.14
+        ],
+        [
+          74.58,
+          -44.46
+        ],
+        [
+          74.58,
+          -39.78
+        ],
+        [
+          74.58,
+          -35.1
+        ],
+        [
+          74.58,
+          -30.42
+        ],
+        [
+          74.58,
+          -25.74
+        ],
+        [
+          74.58,
+          -21.06
+        ],
+        [
+          74.58,
+          -16.38
+        ],
+        [
+          74.58,
+          -11.7
+        ],
+        [
+          74.58,
+          -7.02
+        ],
+        [
+          74.58,
+          -2.34
+        ],
+        [
+          74.58,
+          2.34
+        ],
+        [
+          74.58,
+          7.02
+        ],
+        [
+          74.58,
+          11.7
+        ],
+        [
+          74.58,
+          16.38
+        ],
+        [
+          74.58,
+          21.06
+        ],
+        [
+          74.58,
+          25.74
+        ],
+        [
+          74.58,
+          30.42
+        ],
+        [
+          74.58,
+          35.1
+        ],
+        [
+          74.58,
+          39.78
+        ],
+        [
+          74.58,
+          44.46
+        ],
+        [
+          74.58,
+          49.14
+        ],
+        [
+          79.86,
+          -44.46
+        ],
+        [
+          79.86,
+          -39.78
+        ],
+        [
+          79.86,
+          -35.1
+        ],
+        [
+          79.86,
+          -30.42
+        ],
+        [
+          79.86,
+          -25.74
+        ],
+        [
+          79.86,
+          -21.06
+        ],
+        [
+          79.86,
+          -16.38
+        ],
+        [
+          79.86,
+          -11.7
+        ],
+        [
+          79.86,
+          -7.02
+        ],
+        [
+          79.86,
+          -2.34
+        ],
+        [
+          79.86,
+          2.34
+        ],
+        [
+          79.86,
+          7.02
+        ],
+        [
+          79.86,
+          11.7
+        ],
+        [
+          79.86,
+          16.38
+        ],
+        [
+          79.86,
+          21.06
+        ],
+        [
+          79.86,
+          25.74
+        ],
+        [
+          79.86,
+          30.42
+        ],
+        [
+          79.86,
+          35.1
+        ],
+        [
+          79.86,
+          39.78
+        ],
+        [
+          85.14,
+          -35.1
+        ],
+        [
+          85.14,
+          -30.42
+        ],
+        [
+          85.14,
+          -25.74
+        ],
+        [
+          85.14,
+          -21.06
+        ],
+        [
+          85.14,
+          -16.38
+        ],
+        [
+          85.14,
+          -11.7
+        ],
+        [
+          85.14,
+          -7.02
+        ],
+        [
+          85.14,
+          -2.34
+        ],
+        [
+          85.14,
+          2.34
+        ],
+        [
+          85.14,
+          7.02
+        ],
+        [
+          85.14,
+          11.7
+        ],
+        [
+          85.14,
+          16.38
+        ],
+        [
+          85.14,
+          21.06
+        ],
+        [
+          85.14,
+          25.74
+        ],
+        [
+          85.14,
+          30.42
+        ],
+        [
+          90.42,
+          -11.7
+        ],
+        [
+          90.42,
+          -7.02
+        ],
+        [
+          90.42,
+          -2.34
+        ],
+        [
+          90.42,
+          2.34
+        ],
+        [
+          90.42,
+          7.02
+        ],
+        [
+          90.42,
+          11.7
+        ]
+      ]
+    },
+    "gpu": {
+      "die_w_mm": 7.4,
+      "die_h_mm": 7.4,
+      "die_area_mm2": 54.76,
+      "pitch_mm": [
+        7.48,
+        7.48
+      ],
+      "gross_dpw": 483,
+      "area_utilization_pct": 89.48,
+      "die_origins_mm": [
+        [
+          -94.435,
+          -19.635
+        ],
+        [
+          -94.435,
+          -12.155
+        ],
+        [
+          -94.435,
+          -4.675
+        ],
+        [
+          -94.435,
+          2.805
+        ],
+        [
+          -94.435,
+          10.285
+        ],
+        [
+          -86.955,
+          -42.075
+        ],
+        [
+          -86.955,
+          -34.595
+        ],
+        [
+          -86.955,
+          -27.115
+        ],
+        [
+          -86.955,
+          -19.635
+        ],
+        [
+          -86.955,
+          -12.155
+        ],
+        [
+          -86.955,
+          -4.675
+        ],
+        [
+          -86.955,
+          2.805
+        ],
+        [
+          -86.955,
+          10.285
+        ],
+        [
+          -86.955,
+          17.765
+        ],
+        [
+          -86.955,
+          25.245
+        ],
+        [
+          -86.955,
+          32.725
+        ],
+        [
+          -79.475,
+          -49.555
+        ],
+        [
+          -79.475,
+          -42.075
+        ],
+        [
+          -79.475,
+          -34.595
+        ],
+        [
+          -79.475,
+          -27.115
+        ],
+        [
+          -79.475,
+          -19.635
+        ],
+        [
+          -79.475,
+          -12.155
+        ],
+        [
+          -79.475,
+          -4.675
+        ],
+        [
+          -79.475,
+          2.805
+        ],
+        [
+          -79.475,
+          10.285
+        ],
+        [
+          -79.475,
+          17.765
+        ],
+        [
+          -79.475,
+          25.245
+        ],
+        [
+          -79.475,
+          32.725
+        ],
+        [
+          -79.475,
+          40.205
+        ],
+        [
+          -79.475,
+          47.685
+        ],
+        [
+          -71.995,
+          -64.515
+        ],
+        [
+          -71.995,
+          -57.035
+        ],
+        [
+          -71.995,
+          -49.555
+        ],
+        [
+          -71.995,
+          -42.075
+        ],
+        [
+          -71.995,
+          -34.595
+        ],
+        [
+          -71.995,
+          -27.115
+        ],
+        [
+          -71.995,
+          -19.635
+        ],
+        [
+          -71.995,
+          -12.155
+        ],
+        [
+          -71.995,
+          -4.675
+        ],
+        [
+          -71.995,
+          2.805
+        ],
+        [
+          -71.995,
+          10.285
+        ],
+        [
+          -71.995,
+          17.765
+        ],
+        [
+          -71.995,
+          25.245
+        ],
+        [
+          -71.995,
+          32.725
+        ],
+        [
+          -71.995,
+          40.205
+        ],
+        [
+          -71.995,
+          47.685
+        ],
+        [
+          -71.995,
+          55.165
+        ],
+        [
+          -64.515,
+          -71.995
+        ],
+        [
+          -64.515,
+          -64.515
+        ],
+        [
+          -64.515,
+          -57.035
+        ],
+        [
+          -64.515,
+          -49.555
+        ],
+        [
+          -64.515,
+          -42.075
+        ],
+        [
+          -64.515,
+          -34.595
+        ],
+        [
+          -64.515,
+          -27.115
+        ],
+        [
+          -64.515,
+          -19.635
+        ],
+        [
+          -64.515,
+          -12.155
+        ],
+        [
+          -64.515,
+          -4.675
+        ],
+        [
+          -64.515,
+          2.805
+        ],
+        [
+          -64.515,
+          10.285
+        ],
+        [
+          -64.515,
+          17.765
+        ],
+        [
+          -64.515,
+          25.245
+        ],
+        [
+          -64.515,
+          32.725
+        ],
+        [
+          -64.515,
+          40.205
+        ],
+        [
+          -64.515,
+          47.685
+        ],
+        [
+          -64.515,
+          55.165
+        ],
+        [
+          -64.515,
+          62.645
+        ],
+        [
+          -57.035,
+          -71.995
+        ],
+        [
+          -57.035,
+          -64.515
+        ],
+        [
+          -57.035,
+          -57.035
+        ],
+        [
+          -57.035,
+          -49.555
+        ],
+        [
+          -57.035,
+          -42.075
+        ],
+        [
+          -57.035,
+          -34.595
+        ],
+        [
+          -57.035,
+          -27.115
+        ],
+        [
+          -57.035,
+          -19.635
+        ],
+        [
+          -57.035,
+          -12.155
+        ],
+        [
+          -57.035,
+          -4.675
+        ],
+        [
+          -57.035,
+          2.805
+        ],
+        [
+          -57.035,
+          10.285
+        ],
+        [
+          -57.035,
+          17.765
+        ],
+        [
+          -57.035,
+          25.245
+        ],
+        [
+          -57.035,
+          32.725
+        ],
+        [
+          -57.035,
+          40.205
+        ],
+        [
+          -57.035,
+          47.685
+        ],
+        [
+          -57.035,
+          55.165
+        ],
+        [
+          -57.035,
+          62.645
+        ],
+        [
+          -57.035,
+          70.125
+        ],
+        [
+          -49.555,
+          -79.475
+        ],
+        [
+          -49.555,
+          -71.995
+        ],
+        [
+          -49.555,
+          -64.515
+        ],
+        [
+          -49.555,
+          -57.035
+        ],
+        [
+          -49.555,
+          -49.555
+        ],
+        [
+          -49.555,
+          -42.075
+        ],
+        [
+          -49.555,
+          -34.595
+        ],
+        [
+          -49.555,
+          -27.115
+        ],
+        [
+          -49.555,
+          -19.635
+        ],
+        [
+          -49.555,
+          -12.155
+        ],
+        [
+          -49.555,
+          -4.675
+        ],
+        [
+          -49.555,
+          2.805
+        ],
+        [
+          -49.555,
+          10.285
+        ],
+        [
+          -49.555,
+          17.765
+        ],
+        [
+          -49.555,
+          25.245
+        ],
+        [
+          -49.555,
+          32.725
+        ],
+        [
+          -49.555,
+          40.205
+        ],
+        [
+          -49.555,
+          47.685
+        ],
+        [
+          -49.555,
+          55.165
+        ],
+        [
+          -49.555,
+          62.645
+        ],
+        [
+          -49.555,
+          70.125
+        ],
+        [
+          -42.075,
+          -86.955
+        ],
+        [
+          -42.075,
+          -79.475
+        ],
+        [
+          -42.075,
+          -71.995
+        ],
+        [
+          -42.075,
+          -64.515
+        ],
+        [
+          -42.075,
+          -57.035
+        ],
+        [
+          -42.075,
+          -49.555
+        ],
+        [
+          -42.075,
+          -42.075
+        ],
+        [
+          -42.075,
+          -34.595
+        ],
+        [
+          -42.075,
+          -27.115
+        ],
+        [
+          -42.075,
+          -19.635
+        ],
+        [
+          -42.075,
+          -12.155
+        ],
+        [
+          -42.075,
+          -4.675
+        ],
+        [
+          -42.075,
+          2.805
+        ],
+        [
+          -42.075,
+          10.285
+        ],
+        [
+          -42.075,
+          17.765
+        ],
+        [
+          -42.075,
+          25.245
+        ],
+        [
+          -42.075,
+          32.725
+        ],
+        [
+          -42.075,
+          40.205
+        ],
+        [
+          -42.075,
+          47.685
+        ],
+        [
+          -42.075,
+          55.165
+        ],
+        [
+          -42.075,
+          62.645
+        ],
+        [
+          -42.075,
+          70.125
+        ],
+        [
+          -42.075,
+          77.605
+        ],
+        [
+          -34.595,
+          -86.955
+        ],
+        [
+          -34.595,
+          -79.475
+        ],
+        [
+          -34.595,
+          -71.995
+        ],
+        [
+          -34.595,
+          -64.515
+        ],
+        [
+          -34.595,
+          -57.035
+        ],
+        [
+          -34.595,
+          -49.555
+        ],
+        [
+          -34.595,
+          -42.075
+        ],
+        [
+          -34.595,
+          -34.595
+        ],
+        [
+          -34.595,
+          -27.115
+        ],
+        [
+          -34.595,
+          -19.635
+        ],
+        [
+          -34.595,
+          -12.155
+        ],
+        [
+          -34.595,
+          -4.675
+        ],
+        [
+          -34.595,
+          2.805
+        ],
+        [
+          -34.595,
+          10.285
+        ],
+        [
+          -34.595,
+          17.765
+        ],
+        [
+          -34.595,
+          25.245
+        ],
+        [
+          -34.595,
+          32.725
+        ],
+        [
+          -34.595,
+          40.205
+        ],
+        [
+          -34.595,
+          47.685
+        ],
+        [
+          -34.595,
+          55.165
+        ],
+        [
+          -34.595,
+          62.645
+        ],
+        [
+          -34.595,
+          70.125
+        ],
+        [
+          -34.595,
+          77.605
+        ],
+        [
+          -27.115,
+          -86.955
+        ],
+        [
+          -27.115,
+          -79.475
+        ],
+        [
+          -27.115,
+          -71.995
+        ],
+        [
+          -27.115,
+          -64.515
+        ],
+        [
+          -27.115,
+          -57.035
+        ],
+        [
+          -27.115,
+          -49.555
+        ],
+        [
+          -27.115,
+          -42.075
+        ],
+        [
+          -27.115,
+          -34.595
+        ],
+        [
+          -27.115,
+          -27.115
+        ],
+        [
+          -27.115,
+          -19.635
+        ],
+        [
+          -27.115,
+          -12.155
+        ],
+        [
+          -27.115,
+          -4.675
+        ],
+        [
+          -27.115,
+          2.805
+        ],
+        [
+          -27.115,
+          10.285
+        ],
+        [
+          -27.115,
+          17.765
+        ],
+        [
+          -27.115,
+          25.245
+        ],
+        [
+          -27.115,
+          32.725
+        ],
+        [
+          -27.115,
+          40.205
+        ],
+        [
+          -27.115,
+          47.685
+        ],
+        [
+          -27.115,
+          55.165
+        ],
+        [
+          -27.115,
+          62.645
+        ],
+        [
+          -27.115,
+          70.125
+        ],
+        [
+          -27.115,
+          77.605
+        ],
+        [
+          -27.115,
+          85.085
+        ],
+        [
+          -19.635,
+          -94.435
+        ],
+        [
+          -19.635,
+          -86.955
+        ],
+        [
+          -19.635,
+          -79.475
+        ],
+        [
+          -19.635,
+          -71.995
+        ],
+        [
+          -19.635,
+          -64.515
+        ],
+        [
+          -19.635,
+          -57.035
+        ],
+        [
+          -19.635,
+          -49.555
+        ],
+        [
+          -19.635,
+          -42.075
+        ],
+        [
+          -19.635,
+          -34.595
+        ],
+        [
+          -19.635,
+          -27.115
+        ],
+        [
+          -19.635,
+          -19.635
+        ],
+        [
+          -19.635,
+          -12.155
+        ],
+        [
+          -19.635,
+          -4.675
+        ],
+        [
+          -19.635,
+          2.805
+        ],
+        [
+          -19.635,
+          10.285
+        ],
+        [
+          -19.635,
+          17.765
+        ],
+        [
+          -19.635,
+          25.245
+        ],
+        [
+          -19.635,
+          32.725
+        ],
+        [
+          -19.635,
+          40.205
+        ],
+        [
+          -19.635,
+          47.685
+        ],
+        [
+          -19.635,
+          55.165
+        ],
+        [
+          -19.635,
+          62.645
+        ],
+        [
+          -19.635,
+          70.125
+        ],
+        [
+          -19.635,
+          77.605
+        ],
+        [
+          -19.635,
+          85.085
+        ],
+        [
+          -12.155,
+          -94.435
+        ],
+        [
+          -12.155,
+          -86.955
+        ],
+        [
+          -12.155,
+          -79.475
+        ],
+        [
+          -12.155,
+          -71.995
+        ],
+        [
+          -12.155,
+          -64.515
+        ],
+        [
+          -12.155,
+          -57.035
+        ],
+        [
+          -12.155,
+          -49.555
+        ],
+        [
+          -12.155,
+          -42.075
+        ],
+        [
+          -12.155,
+          -34.595
+        ],
+        [
+          -12.155,
+          -27.115
+        ],
+        [
+          -12.155,
+          -19.635
+        ],
+        [
+          -12.155,
+          -12.155
+        ],
+        [
+          -12.155,
+          -4.675
+        ],
+        [
+          -12.155,
+          2.805
+        ],
+        [
+          -12.155,
+          10.285
+        ],
+        [
+          -12.155,
+          17.765
+        ],
+        [
+          -12.155,
+          25.245
+        ],
+        [
+          -12.155,
+          32.725
+        ],
+        [
+          -12.155,
+          40.205
+        ],
+        [
+          -12.155,
+          47.685
+        ],
+        [
+          -12.155,
+          55.165
+        ],
+        [
+          -12.155,
+          62.645
+        ],
+        [
+          -12.155,
+          70.125
+        ],
+        [
+          -12.155,
+          77.605
+        ],
+        [
+          -12.155,
+          85.085
+        ],
+        [
+          -4.675,
+          -94.435
+        ],
+        [
+          -4.675,
+          -86.955
+        ],
+        [
+          -4.675,
+          -79.475
+        ],
+        [
+          -4.675,
+          -71.995
+        ],
+        [
+          -4.675,
+          -64.515
+        ],
+        [
+          -4.675,
+          -57.035
+        ],
+        [
+          -4.675,
+          -49.555
+        ],
+        [
+          -4.675,
+          -42.075
+        ],
+        [
+          -4.675,
+          -34.595
+        ],
+        [
+          -4.675,
+          -27.115
+        ],
+        [
+          -4.675,
+          -19.635
+        ],
+        [
+          -4.675,
+          -12.155
+        ],
+        [
+          -4.675,
+          -4.675
+        ],
+        [
+          -4.675,
+          2.805
+        ],
+        [
+          -4.675,
+          10.285
+        ],
+        [
+          -4.675,
+          17.765
+        ],
+        [
+          -4.675,
+          25.245
+        ],
+        [
+          -4.675,
+          32.725
+        ],
+        [
+          -4.675,
+          40.205
+        ],
+        [
+          -4.675,
+          47.685
+        ],
+        [
+          -4.675,
+          55.165
+        ],
+        [
+          -4.675,
+          62.645
+        ],
+        [
+          -4.675,
+          70.125
+        ],
+        [
+          -4.675,
+          77.605
+        ],
+        [
+          -4.675,
+          85.085
+        ],
+        [
+          2.805,
+          -94.435
+        ],
+        [
+          2.805,
+          -86.955
+        ],
+        [
+          2.805,
+          -79.475
+        ],
+        [
+          2.805,
+          -71.995
+        ],
+        [
+          2.805,
+          -64.515
+        ],
+        [
+          2.805,
+          -57.035
+        ],
+        [
+          2.805,
+          -49.555
+        ],
+        [
+          2.805,
+          -42.075
+        ],
+        [
+          2.805,
+          -34.595
+        ],
+        [
+          2.805,
+          -27.115
+        ],
+        [
+          2.805,
+          -19.635
+        ],
+        [
+          2.805,
+          -12.155
+        ],
+        [
+          2.805,
+          -4.675
+        ],
+        [
+          2.805,
+          2.805
+        ],
+        [
+          2.805,
+          10.285
+        ],
+        [
+          2.805,
+          17.765
+        ],
+        [
+          2.805,
+          25.245
+        ],
+        [
+          2.805,
+          32.725
+        ],
+        [
+          2.805,
+          40.205
+        ],
+        [
+          2.805,
+          47.685
+        ],
+        [
+          2.805,
+          55.165
+        ],
+        [
+          2.805,
+          62.645
+        ],
+        [
+          2.805,
+          70.125
+        ],
+        [
+          2.805,
+          77.605
+        ],
+        [
+          2.805,
+          85.085
+        ],
+        [
+          10.285,
+          -94.435
+        ],
+        [
+          10.285,
+          -86.955
+        ],
+        [
+          10.285,
+          -79.475
+        ],
+        [
+          10.285,
+          -71.995
+        ],
+        [
+          10.285,
+          -64.515
+        ],
+        [
+          10.285,
+          -57.035
+        ],
+        [
+          10.285,
+          -49.555
+        ],
+        [
+          10.285,
+          -42.075
+        ],
+        [
+          10.285,
+          -34.595
+        ],
+        [
+          10.285,
+          -27.115
+        ],
+        [
+          10.285,
+          -19.635
+        ],
+        [
+          10.285,
+          -12.155
+        ],
+        [
+          10.285,
+          -4.675
+        ],
+        [
+          10.285,
+          2.805
+        ],
+        [
+          10.285,
+          10.285
+        ],
+        [
+          10.285,
+          17.765
+        ],
+        [
+          10.285,
+          25.245
+        ],
+        [
+          10.285,
+          32.725
+        ],
+        [
+          10.285,
+          40.205
+        ],
+        [
+          10.285,
+          47.685
+        ],
+        [
+          10.285,
+          55.165
+        ],
+        [
+          10.285,
+          62.645
+        ],
+        [
+          10.285,
+          70.125
+        ],
+        [
+          10.285,
+          77.605
+        ],
+        [
+          10.285,
+          85.085
+        ],
+        [
+          17.765,
+          -86.955
+        ],
+        [
+          17.765,
+          -79.475
+        ],
+        [
+          17.765,
+          -71.995
+        ],
+        [
+          17.765,
+          -64.515
+        ],
+        [
+          17.765,
+          -57.035
+        ],
+        [
+          17.765,
+          -49.555
+        ],
+        [
+          17.765,
+          -42.075
+        ],
+        [
+          17.765,
+          -34.595
+        ],
+        [
+          17.765,
+          -27.115
+        ],
+        [
+          17.765,
+          -19.635
+        ],
+        [
+          17.765,
+          -12.155
+        ],
+        [
+          17.765,
+          -4.675
+        ],
+        [
+          17.765,
+          2.805
+        ],
+        [
+          17.765,
+          10.285
+        ],
+        [
+          17.765,
+          17.765
+        ],
+        [
+          17.765,
+          25.245
+        ],
+        [
+          17.765,
+          32.725
+        ],
+        [
+          17.765,
+          40.205
+        ],
+        [
+          17.765,
+          47.685
+        ],
+        [
+          17.765,
+          55.165
+        ],
+        [
+          17.765,
+          62.645
+        ],
+        [
+          17.765,
+          70.125
+        ],
+        [
+          17.765,
+          77.605
+        ],
+        [
+          17.765,
+          85.085
+        ],
+        [
+          25.245,
+          -86.955
+        ],
+        [
+          25.245,
+          -79.475
+        ],
+        [
+          25.245,
+          -71.995
+        ],
+        [
+          25.245,
+          -64.515
+        ],
+        [
+          25.245,
+          -57.035
+        ],
+        [
+          25.245,
+          -49.555
+        ],
+        [
+          25.245,
+          -42.075
+        ],
+        [
+          25.245,
+          -34.595
+        ],
+        [
+          25.245,
+          -27.115
+        ],
+        [
+          25.245,
+          -19.635
+        ],
+        [
+          25.245,
+          -12.155
+        ],
+        [
+          25.245,
+          -4.675
+        ],
+        [
+          25.245,
+          2.805
+        ],
+        [
+          25.245,
+          10.285
+        ],
+        [
+          25.245,
+          17.765
+        ],
+        [
+          25.245,
+          25.245
+        ],
+        [
+          25.245,
+          32.725
+        ],
+        [
+          25.245,
+          40.205
+        ],
+        [
+          25.245,
+          47.685
+        ],
+        [
+          25.245,
+          55.165
+        ],
+        [
+          25.245,
+          62.645
+        ],
+        [
+          25.245,
+          70.125
+        ],
+        [
+          25.245,
+          77.605
+        ],
+        [
+          32.725,
+          -86.955
+        ],
+        [
+          32.725,
+          -79.475
+        ],
+        [
+          32.725,
+          -71.995
+        ],
+        [
+          32.725,
+          -64.515
+        ],
+        [
+          32.725,
+          -57.035
+        ],
+        [
+          32.725,
+          -49.555
+        ],
+        [
+          32.725,
+          -42.075
+        ],
+        [
+          32.725,
+          -34.595
+        ],
+        [
+          32.725,
+          -27.115
+        ],
+        [
+          32.725,
+          -19.635
+        ],
+        [
+          32.725,
+          -12.155
+        ],
+        [
+          32.725,
+          -4.675
+        ],
+        [
+          32.725,
+          2.805
+        ],
+        [
+          32.725,
+          10.285
+        ],
+        [
+          32.725,
+          17.765
+        ],
+        [
+          32.725,
+          25.245
+        ],
+        [
+          32.725,
+          32.725
+        ],
+        [
+          32.725,
+          40.205
+        ],
+        [
+          32.725,
+          47.685
+        ],
+        [
+          32.725,
+          55.165
+        ],
+        [
+          32.725,
+          62.645
+        ],
+        [
+          32.725,
+          70.125
+        ],
+        [
+          32.725,
+          77.605
+        ],
+        [
+          40.205,
+          -79.475
+        ],
+        [
+          40.205,
+          -71.995
+        ],
+        [
+          40.205,
+          -64.515
+        ],
+        [
+          40.205,
+          -57.035
+        ],
+        [
+          40.205,
+          -49.555
+        ],
+        [
+          40.205,
+          -42.075
+        ],
+        [
+          40.205,
+          -34.595
+        ],
+        [
+          40.205,
+          -27.115
+        ],
+        [
+          40.205,
+          -19.635
+        ],
+        [
+          40.205,
+          -12.155
+        ],
+        [
+          40.205,
+          -4.675
+        ],
+        [
+          40.205,
+          2.805
+        ],
+        [
+          40.205,
+          10.285
+        ],
+        [
+          40.205,
+          17.765
+        ],
+        [
+          40.205,
+          25.245
+        ],
+        [
+          40.205,
+          32.725
+        ],
+        [
+          40.205,
+          40.205
+        ],
+        [
+          40.205,
+          47.685
+        ],
+        [
+          40.205,
+          55.165
+        ],
+        [
+          40.205,
+          62.645
+        ],
+        [
+          40.205,
+          70.125
+        ],
+        [
+          47.685,
+          -79.475
+        ],
+        [
+          47.685,
+          -71.995
+        ],
+        [
+          47.685,
+          -64.515
+        ],
+        [
+          47.685,
+          -57.035
+        ],
+        [
+          47.685,
+          -49.555
+        ],
+        [
+          47.685,
+          -42.075
+        ],
+        [
+          47.685,
+          -34.595
+        ],
+        [
+          47.685,
+          -27.115
+        ],
+        [
+          47.685,
+          -19.635
+        ],
+        [
+          47.685,
+          -12.155
+        ],
+        [
+          47.685,
+          -4.675
+        ],
+        [
+          47.685,
+          2.805
+        ],
+        [
+          47.685,
+          10.285
+        ],
+        [
+          47.685,
+          17.765
+        ],
+        [
+          47.685,
+          25.245
+        ],
+        [
+          47.685,
+          32.725
+        ],
+        [
+          47.685,
+          40.205
+        ],
+        [
+          47.685,
+          47.685
+        ],
+        [
+          47.685,
+          55.165
+        ],
+        [
+          47.685,
+          62.645
+        ],
+        [
+          47.685,
+          70.125
+        ],
+        [
+          55.165,
+          -71.995
+        ],
+        [
+          55.165,
+          -64.515
+        ],
+        [
+          55.165,
+          -57.035
+        ],
+        [
+          55.165,
+          -49.555
+        ],
+        [
+          55.165,
+          -42.075
+        ],
+        [
+          55.165,
+          -34.595
+        ],
+        [
+          55.165,
+          -27.115
+        ],
+        [
+          55.165,
+          -19.635
+        ],
+        [
+          55.165,
+          -12.155
+        ],
+        [
+          55.165,
+          -4.675
+        ],
+        [
+          55.165,
+          2.805
+        ],
+        [
+          55.165,
+          10.285
+        ],
+        [
+          55.165,
+          17.765
+        ],
+        [
+          55.165,
+          25.245
+        ],
+        [
+          55.165,
+          32.725
+        ],
+        [
+          55.165,
+          40.205
+        ],
+        [
+          55.165,
+          47.685
+        ],
+        [
+          55.165,
+          55.165
+        ],
+        [
+          55.165,
+          62.645
+        ],
+        [
+          62.645,
+          -64.515
+        ],
+        [
+          62.645,
+          -57.035
+        ],
+        [
+          62.645,
+          -49.555
+        ],
+        [
+          62.645,
+          -42.075
+        ],
+        [
+          62.645,
+          -34.595
+        ],
+        [
+          62.645,
+          -27.115
+        ],
+        [
+          62.645,
+          -19.635
+        ],
+        [
+          62.645,
+          -12.155
+        ],
+        [
+          62.645,
+          -4.675
+        ],
+        [
+          62.645,
+          2.805
+        ],
+        [
+          62.645,
+          10.285
+        ],
+        [
+          62.645,
+          17.765
+        ],
+        [
+          62.645,
+          25.245
+        ],
+        [
+          62.645,
+          32.725
+        ],
+        [
+          62.645,
+          40.205
+        ],
+        [
+          62.645,
+          47.685
+        ],
+        [
+          62.645,
+          55.165
+        ],
+        [
+          70.125,
+          -57.035
+        ],
+        [
+          70.125,
+          -49.555
+        ],
+        [
+          70.125,
+          -42.075
+        ],
+        [
+          70.125,
+          -34.595
+        ],
+        [
+          70.125,
+          -27.115
+        ],
+        [
+          70.125,
+          -19.635
+        ],
+        [
+          70.125,
+          -12.155
+        ],
+        [
+          70.125,
+          -4.675
+        ],
+        [
+          70.125,
+          2.805
+        ],
+        [
+          70.125,
+          10.285
+        ],
+        [
+          70.125,
+          17.765
+        ],
+        [
+          70.125,
+          25.245
+        ],
+        [
+          70.125,
+          32.725
+        ],
+        [
+          70.125,
+          40.205
+        ],
+        [
+          70.125,
+          47.685
+        ],
+        [
+          77.605,
+          -42.075
+        ],
+        [
+          77.605,
+          -34.595
+        ],
+        [
+          77.605,
+          -27.115
+        ],
+        [
+          77.605,
+          -19.635
+        ],
+        [
+          77.605,
+          -12.155
+        ],
+        [
+          77.605,
+          -4.675
+        ],
+        [
+          77.605,
+          2.805
+        ],
+        [
+          77.605,
+          10.285
+        ],
+        [
+          77.605,
+          17.765
+        ],
+        [
+          77.605,
+          25.245
+        ],
+        [
+          77.605,
+          32.725
+        ],
+        [
+          85.085,
+          -27.115
+        ],
+        [
+          85.085,
+          -19.635
+        ],
+        [
+          85.085,
+          -12.155
+        ],
+        [
+          85.085,
+          -4.675
+        ],
+        [
+          85.085,
+          2.805
+        ],
+        [
+          85.085,
+          10.285
+        ],
+        [
+          85.085,
+          17.765
+        ]
+      ]
+    },
+    "defect_sweep": [
+      {
+        "d0_per_cm2": 0.05,
+        "cpu_murphy_yield_pct": 98.81,
+        "gpu_murphy_yield_pct": 97.31,
+        "cpu_poisson_yield_pct": 98.81,
+        "gpu_poisson_yield_pct": 97.3,
+        "cpu_good_dpw": 1113.6,
+        "gpu_good_dpw": 470.0,
+        "good_dpw_ratio_cpu_over_gpu": 2.37
+      },
+      {
+        "d0_per_cm2": 0.1,
+        "cpu_murphy_yield_pct": 97.64,
+        "gpu_murphy_yield_pct": 94.69,
+        "cpu_poisson_yield_pct": 97.64,
+        "gpu_poisson_yield_pct": 94.67,
+        "cpu_good_dpw": 1100.4,
+        "gpu_good_dpw": 457.4,
+        "good_dpw_ratio_cpu_over_gpu": 2.41
+      },
+      {
+        "d0_per_cm2": 0.15,
+        "cpu_murphy_yield_pct": 96.49,
+        "gpu_murphy_yield_pct": 92.17,
+        "cpu_poisson_yield_pct": 96.48,
+        "gpu_poisson_yield_pct": 92.11,
+        "cpu_good_dpw": 1087.4,
+        "gpu_good_dpw": 445.2,
+        "good_dpw_ratio_cpu_over_gpu": 2.44
+      },
+      {
+        "d0_per_cm2": 0.2,
+        "cpu_murphy_yield_pct": 95.35,
+        "gpu_murphy_yield_pct": 89.72,
+        "cpu_poisson_yield_pct": 95.33,
+        "gpu_poisson_yield_pct": 89.63,
+        "cpu_good_dpw": 1074.6,
+        "gpu_good_dpw": 433.3,
+        "good_dpw_ratio_cpu_over_gpu": 2.48
+      },
+      {
+        "d0_per_cm2": 0.25,
+        "cpu_murphy_yield_pct": 94.22,
+        "gpu_murphy_yield_pct": 87.34,
+        "cpu_poisson_yield_pct": 94.2,
+        "gpu_poisson_yield_pct": 87.21,
+        "cpu_good_dpw": 1061.9,
+        "gpu_good_dpw": 421.9,
+        "good_dpw_ratio_cpu_over_gpu": 2.52
+      },
+      {
+        "d0_per_cm2": 0.3,
+        "cpu_murphy_yield_pct": 93.12,
+        "gpu_murphy_yield_pct": 85.04,
+        "cpu_poisson_yield_pct": 93.08,
+        "gpu_poisson_yield_pct": 84.85,
+        "cpu_good_dpw": 1049.4,
+        "gpu_good_dpw": 410.8,
+        "good_dpw_ratio_cpu_over_gpu": 2.55
+      },
+      {
+        "d0_per_cm2": 0.4,
+        "cpu_murphy_yield_pct": 90.94,
+        "gpu_murphy_yield_pct": 80.65,
+        "cpu_poisson_yield_pct": 90.88,
+        "gpu_poisson_yield_pct": 80.33,
+        "cpu_good_dpw": 1024.9,
+        "gpu_good_dpw": 389.5,
+        "good_dpw_ratio_cpu_over_gpu": 2.63
+      },
+      {
+        "d0_per_cm2": 0.5,
+        "cpu_murphy_yield_pct": 88.83,
+        "gpu_murphy_yield_pct": 76.52,
+        "cpu_poisson_yield_pct": 88.73,
+        "gpu_poisson_yield_pct": 76.05,
+        "cpu_good_dpw": 1001.2,
+        "gpu_good_dpw": 369.6,
+        "good_dpw_ratio_cpu_over_gpu": 2.71
+      }
+    ],
+    "nominal_summary": {
+      "cpu_gross_dpw": 1127,
+      "gpu_gross_dpw": 483,
+      "cpu_good_dpw": 1074.6,
+      "gpu_good_dpw": 433.3,
+      "cpu_murphy_yield_pct": 95.35,
+      "gpu_murphy_yield_pct": 89.72,
+      "silicon_cost_per_good_die_ratio_gpu_vs_cpu": 2.48,
+      "zero_silicon_tax_cpu_v5_vs_base_pct": 0.0,
+      "tok_per_s_per_unit_die_cost_cpu_base": 85.17,
+      "tok_per_s_per_unit_die_cost_cpu_v5": 104.92,
+      "tok_per_s_per_unit_die_cost_gpu": 23.45,
+      "cpu_v5_vs_gpu_perf_per_dollar_ratio": 4.47
+    }
+  }
+}

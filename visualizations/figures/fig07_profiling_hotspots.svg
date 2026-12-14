@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 7 · 优化前剖析定位：双平台算子占比与函数级热点拆解</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">依据真实周期采集 (VexRiscv PC 采样 / Vortex SimX commit PC) 识别瓶颈，先改占 78.7% 的 P3 与换算/除法热点</text>
+  <rect x="1028.00" y="18.00" width="120.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1088.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">瓶颈定位归因</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="560.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 全量 1000 题算子周期分布与 CPU P3 函数热点转移</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">优化前 CPU 78.7% 周期耗时在 P3（其中软件浮点+q5/q22 换算+比大小 &gt;55%）；优化后均缩减至内核体</text>
+  <text x="190.00" y="162.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU 基线 A0 (33.1M)</text>
+  <rect x="200.00" y="148.00" width="38.55" height="20.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <rect x="238.55" y="148.00" width="48.47" height="20.00" fill="#7851A9" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="262.79" y="162.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">13.5%</text>
+  <rect x="287.02" y="148.00" width="272.98" height="20.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="423.51" y="162.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">75.8%</text>
+  <text x="190.00" y="194.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="700">CPU 候选 A4 (12.4M)</text>
+  <rect x="200.00" y="180.00" width="101.37" height="20.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="250.69" y="194.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">28.2%</text>
+  <rect x="301.37" y="180.00" width="115.67" height="20.00" fill="#7851A9" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="359.21" y="194.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">32.1%</text>
+  <rect x="417.05" y="180.00" width="142.95" height="20.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="488.52" y="194.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">39.7%</text>
+  <text x="190.00" y="226.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="700">GPU 基线 RTL (175.1M)</text>
+  <rect x="200.00" y="212.00" width="74.99" height="20.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="237.49" y="226.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">20.8%</text>
+  <rect x="274.99" y="212.00" width="88.38" height="20.00" fill="#7851A9" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="319.18" y="226.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">24.6%</text>
+  <rect x="363.37" y="212.00" width="196.67" height="20.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="461.70" y="226.00" font-size="9.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">54.6%</text>
+  <rect x="200.00" y="126.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="217.00" y="136.00" font-size="9.8" fill="#5F5B53" text-anchor="start">P1 稀疏注意力</text>
+  <rect x="301.64" y="126.00" width="12.00" height="12.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="318.64" y="136.00" font-size="9.8" fill="#5F5B53" text-anchor="start">P2 分段注意力</text>
+  <rect x="403.28" y="126.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="420.28" y="136.00" font-size="9.8" fill="#5F5B53" text-anchor="start">P3 MoE FFN</text>
+  <text x="50.00" y="268.00" font-size="11.0" fill="#3B6998" text-anchor="start" font-weight="700">CPU 基线 A0 · P3 算子内部周期构成（总计 26.1M 拍）</text>
+  <text x="290.00" y="294.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">student_mini_execute (标量循环/控制)</text>
+  <rect x="298.00" y="284.00" width="163.56" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="465.56" y="295.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">27.3%</text>
+  <text x="290.00" y="318.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">__mulsf3 / __addsf3 / __divsf3 (软浮点)</text>
+  <rect x="298.00" y="308.00" width="173.52" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="475.52" y="319.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">28.9%</text>
+  <text x="290.00" y="342.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">course_int32_scale_to_q5_11 (定点缩放)</text>
+  <rect x="298.00" y="332.00" width="80.64" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="382.64" y="343.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">13.4%</text>
+  <text x="290.00" y="366.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">course_q22_requantize_int8 (反/再量化)</text>
+  <rect x="298.00" y="356.00" width="51.54" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="353.54" y="367.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">8.6%</text>
+  <text x="290.00" y="390.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">__gtsf2 / __lesf2 (浮点比较)</text>
+  <rect x="298.00" y="380.00" width="61.32" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="363.32" y="391.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">10.2%</text>
+  <text x="50.00" y="418.00" font-size="11.0" fill="#C84B31" text-anchor="start" font-weight="700">CPU 候选 A4 · P3 算子内部周期构成（总计 5.0M 拍，降 80.8%）</text>
+  <text x="290.00" y="444.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">exec_p3_body</text>
+  <rect x="298.00" y="434.00" width="171.18" height="14.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="473.18" y="445.00" font-size="9.5" fill="#C84B31" text-anchor="start" font-weight="700">77.8%</text>
+  <text x="290.00" y="468.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">__mulsf3</text>
+  <rect x="298.00" y="458.00" width="10.19" height="14.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="312.19" y="469.00" font-size="9.5" fill="#C84B31" text-anchor="start" font-weight="700">4.6%</text>
+  <text x="290.00" y="492.00" font-size="9.6" fill="#1E1D1A" text-anchor="end">control_dispatch</text>
+  <rect x="298.00" y="482.00" width="7.24" height="14.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="309.24" y="493.00" font-size="9.5" fill="#C84B31" text-anchor="start" font-weight="700">3.3%</text>
+  <rect x="608.00" y="86.00" width="540.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="622.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. GPU 基线 (Vortex SimX) 算子热点拆解</text>
+  <text x="622.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">P1/P2 中 64位软除法 (__udivdi3) 高达 52–59%；P3 94.9% 集中于多路分支与整数核内循环</text>
+  <rect x="624.00" y="148.00" width="508.00" height="102.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="638.00" y="168.00" font-size="11.0" fill="#3B6998" text-anchor="start" font-weight="700">P1 稀疏注意力 (19.4k warp-instr)</text>
+  <text x="812.00" y="192.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">__udivdi3</text>
+  <rect x="820.00" y="182.00" width="145.53" height="13.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="971.53" y="192.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">59.4%</text>
+  <text x="812.00" y="213.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">student_mini_kernel</text>
+  <rect x="820.00" y="203.00" width="52.70" height="13.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="878.70" y="213.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">21.5%</text>
+  <text x="812.00" y="234.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">memcpy</text>
+  <rect x="820.00" y="224.00" width="16.33" height="13.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="842.33" y="234.00" font-size="9.5" fill="#3B6998" text-anchor="start" font-weight="700">6.7%</text>
+  <rect x="624.00" y="264.00" width="508.00" height="102.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="638.00" y="284.00" font-size="11.0" fill="#7851A9" text-anchor="start" font-weight="700">P2 分段注意力 (23.7k)</text>
+  <text x="812.00" y="308.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">__udivdi3</text>
+  <rect x="820.00" y="298.00" width="146.45" height="13.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="972.45" y="308.00" font-size="9.5" fill="#7851A9" text-anchor="start" font-weight="700">59.8%</text>
+  <text x="812.00" y="329.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">student_mini_kernel</text>
+  <rect x="820.00" y="319.00" width="53.07" height="13.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="879.07" y="329.00" font-size="9.5" fill="#7851A9" text-anchor="start" font-weight="700">21.7%</text>
+  <text x="812.00" y="350.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">memcpy</text>
+  <rect x="820.00" y="340.00" width="15.54" height="13.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="841.54" y="350.00" font-size="9.5" fill="#7851A9" text-anchor="start" font-weight="700">6.3%</text>
+  <rect x="624.00" y="380.00" width="508.00" height="102.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="638.00" y="400.00" font-size="11.0" fill="#1E847F" text-anchor="start" font-weight="700">P3 MoE FFN (占全集 54.6% 周期)</text>
+  <text x="812.00" y="424.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">student_mini_kernel</text>
+  <rect x="820.00" y="414.00" width="232.48" height="13.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="1058.48" y="424.00" font-size="9.5" fill="#1E847F" text-anchor="start" font-weight="700">94.9%</text>
+  <text x="812.00" y="445.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">memcpy</text>
+  <rect x="820.00" y="435.00" width="4.17" height="13.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="830.16" y="445.00" font-size="9.5" fill="#1E847F" text-anchor="start" font-weight="700">1.7%</text>
+  <text x="812.00" y="466.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">__libc_init_array</text>
+  <rect x="820.00" y="456.00" width="1.92" height="13.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.880"/>
+  <text x="827.92" y="466.00" font-size="9.5" fill="#1E847F" text-anchor="start" font-weight="700">0.8%</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp3_arch_ablation.json (cpu_profiling.json &amp; gpu_profiling.json)</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

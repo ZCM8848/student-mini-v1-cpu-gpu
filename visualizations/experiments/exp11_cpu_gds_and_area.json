@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "die_um": [
+    5200.0,
+    4600.0
+  ],
+  "die_area_um2": 23920000.0,
+  "die_area_mm2": 23.92,
+  "summary_totals_um2": {
+    "macros_37_um2": 7806058.91,
+    "active_std_cells_um2": 990910.36,
+    "decap_tap_filler_um2": 12281970.63,
+    "macros_pct_of_die": 32.63,
+    "active_std_pct_of_die": 4.14
+  },
+  "odb_categories": {
+    "antenna_diodes": {
+      "count": 3943,
+      "area_um2": 9866.96
+    },
+    "cts_clock_tree": {
+      "count": 5175,
+      "area_um2": 99758.18
+    },
+    "dot4_regs_named": {
+      "count": 256,
+      "area_um2": 5177.47
+    },
+    "flattened_comb_logic": {
+      "count": 43780,
+      "area_um2": 398432.13
+    },
+    "physical_decap_tap": {
+      "count": 177616,
+      "area_um2": 222233.14
+    },
+    "physical_fillers": {
+      "count": 1527242,
+      "area_um2": 12059737.49
+    },
+    "rom_macros_25": {
+      "count": 25,
+      "area_um2": 2250000.0
+    },
+    "soc_periph_dma": {
+      "count": 2565,
+      "area_um2": 55849.81
+    },
+    "sram_macros_12": {
+      "count": 12,
+      "area_um2": 5556058.91
+    },
+    "timing_hold_buffers": {
+      "count": 2160,
+      "area_um2": 26879.53
+    },
+    "vexriscv_core": {
+      "count": 13329,
+      "area_um2": 394946.28
+    }
+  },
+  "p3_dot4_standalone_sky130_area": {
+    "cell_count": 13892,
+    "total_area_um2": 79516.26,
+    "seq_area_um2": 5124.92,
+    "flow": "Yosys SKY130HD TT (dfflibmap + abc)",
+    "pct_of_die_area": 0.332,
+    "pct_of_active_std_area": 8.02,
+    "comb_area_um2": 74391.34
+  },
+  "dot4_cluster_center_um": [
+    3164.79,
+    1398.39
+  ],
+  "klayout_renders": {
+    "full_die_png": "assets/cpu_v5_klayout_full_die.png",
+    "core_closeup_png": "assets/cpu_v5_klayout_core_closeup.png",
+    "closeup_window_um": [
+      140.0,
+      140.0
+    ]
+  },
+  "area_accounting_note": "Post-route ODB flattened combinational cells into _NNNN_ nets across hierarchy; all active standard cells, CTS buffers, antenna diodes, hold buffers, 12 SRAM + 25 ROM macros, and decap/fillers are exact from post_signoff_v5.odb, while full p3_dot4 gate area (256 FFs + 16-MAC tree) is measured via Yosys SKY130HD TT stat -liberty."
+}

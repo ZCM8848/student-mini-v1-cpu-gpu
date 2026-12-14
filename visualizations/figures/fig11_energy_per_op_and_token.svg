@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 11 · 能耗账本（Energy = Power × Time）：单次算子能耗与 LLM 每 Token 能耗</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">虽然候选核 SAIF 平均瞬时功率略升 +7.8%（P3 +9.4%），但时间缩短 85.6%，使每次 P3 能耗暴降 84.2%</text>
+  <rect x="978.00" y="18.00" width="170.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1063.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">SAIF-vs-SAIF 同口径能效</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="560.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 单次算子平均能耗对比 (µJ，门级 SAIF × 1000 题均耗时)</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">CPU 候选 P3 单次能耗由 195.9 µJ 降至 30.9 µJ (-84.2%)；P1/P2 功耗微升但能耗仅持平或微增</text>
+  <line x1="98.00" y1="438.00" x2="570.00" y2="438.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="442.00" font-size="10.5" fill="#5F5B53" text-anchor="end">1</text>
+  <line x1="98.00" y1="362.30" x2="570.00" y2="362.30" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="366.30" font-size="10.5" fill="#5F5B53" text-anchor="end">10</text>
+  <line x1="98.00" y1="286.60" x2="570.00" y2="286.60" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="290.60" font-size="10.5" fill="#5F5B53" text-anchor="end">100</text>
+  <line x1="98.00" y1="210.90" x2="570.00" y2="210.90" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="214.90" font-size="10.5" fill="#5F5B53" text-anchor="end">1000</text>
+  <line x1="98.00" y1="157.99" x2="570.00" y2="157.99" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="161.99" font-size="10.5" fill="#5F5B53" text-anchor="end">5000</text>
+  <line x1="98.00" y1="152.00" x2="98.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="438.00" x2="570.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="295.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 295.00)">单次算子能耗 (µJ, 对数)</text>
+  <rect x="129.00" y="333.97" width="32.00" height="104.03" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="145.00" y="327.97" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">23.7</text>
+  <rect x="166.00" y="334.09" width="32.00" height="103.91" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="182.00" y="328.09" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">23.6</text>
+  <text x="182.00" y="316.09" font-size="8.8" fill="#2E7D32" text-anchor="middle" font-weight="700">-0.4%</text>
+  <rect x="203.00" y="198.86" width="32.00" height="239.14" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="219.00" y="192.86" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">1442</text>
+  <text x="182.00" y="454.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P1</text>
+  <text x="182.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">稀疏注意力</text>
+  <rect x="281.00" y="328.91" width="32.00" height="109.09" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="297.00" y="322.91" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">27.6</text>
+  <rect x="318.00" y="328.96" width="32.00" height="109.04" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="334.00" y="322.96" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">27.6</text>
+  <text x="334.00" y="310.96" font-size="8.8" fill="#2E7D32" text-anchor="middle" font-weight="700">-0.1%</text>
+  <rect x="355.00" y="194.44" width="32.00" height="243.56" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="371.00" y="188.44" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">1650</text>
+  <text x="334.00" y="454.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P2</text>
+  <text x="334.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">分段注意力</text>
+  <rect x="433.00" y="264.50" width="32.00" height="173.50" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="449.00" y="258.50" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">196</text>
+  <rect x="470.00" y="325.20" width="32.00" height="112.80" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="486.00" y="319.20" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">30.9</text>
+  <text x="486.00" y="307.20" font-size="8.8" fill="#2E7D32" text-anchor="middle" font-weight="700">-84.2%</text>
+  <rect x="507.00" y="167.16" width="32.00" height="270.84" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="523.00" y="161.16" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">3783</text>
+  <text x="486.00" y="454.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3</text>
+  <text x="486.00" y="468.00" font-size="9.5" fill="#5F5B53" text-anchor="middle">MoE FFN</text>
+  <rect x="98.00" y="128.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="115.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 基线 (SAIF)</text>
+  <rect x="219.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="236.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 候选 (SAIF)</text>
+  <rect x="340.00" y="128.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="357.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">GPU 签核 (SAIF)</text>
+  <rect x="608.00" y="86.00" width="540.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="622.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. NanoChat 每输出 Token 能耗 (mJ/tok) 与能效 (tok/J)</text>
+  <text x="622.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">对比 13 会话总量与 √5 典型问答：CPU 候选仅耗 1.87 mJ/tok（能效 535.5 tok/J），较 GPU 省 91.7% 能量</text>
+  <line x1="678.00" y1="438.00" x2="1122.00" y2="438.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="442.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0.5</text>
+  <line x1="678.00" y1="393.94" x2="1122.00" y2="393.94" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="397.94" font-size="10.5" fill="#5F5B53" text-anchor="end">1</text>
+  <line x1="678.00" y1="349.89" x2="1122.00" y2="349.89" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="353.89" font-size="10.5" fill="#5F5B53" text-anchor="end">2</text>
+  <line x1="678.00" y1="291.65" x2="1122.00" y2="291.65" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="295.65" font-size="10.5" fill="#5F5B53" text-anchor="end">5</text>
+  <line x1="678.00" y1="247.60" x2="1122.00" y2="247.60" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="251.60" font-size="10.5" fill="#5F5B53" text-anchor="end">10</text>
+  <line x1="678.00" y1="203.54" x2="1122.00" y2="203.54" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="207.54" font-size="10.5" fill="#5F5B53" text-anchor="end">20</text>
+  <line x1="678.00" y1="159.49" x2="1122.00" y2="159.49" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="670.00" y="163.49" font-size="10.5" fill="#5F5B53" text-anchor="end">40</text>
+  <line x1="678.00" y1="152.00" x2="678.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="678.00" y1="438.00" x2="1122.00" y2="438.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="634.00" y="295.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 634.00 295.00)">每 Token 能耗 (mJ/tok, 对数)</text>
+  <rect x="694.00" y="345.79" width="24.00" height="92.21" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="706.00" y="339.79" font-size="9.0" fill="#3B6998" text-anchor="middle" font-weight="700">2.13</text>
+  <rect x="722.00" y="354.25" width="24.00" height="83.75" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="734.00" y="348.25" font-size="9.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.87</text>
+  <rect x="750.00" y="196.22" width="24.00" height="241.78" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="762.00" y="190.22" font-size="9.0" fill="#1E847F" text-anchor="middle" font-weight="700">22.4</text>
+  <text x="734.00" y="454.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">13-Sess</text>
+  <text x="734.00" y="468.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">含 EOS (92t)</text>
+  <rect x="804.00" y="336.10" width="24.00" height="101.90" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="816.00" y="330.10" font-size="9.0" fill="#3B6998" text-anchor="middle" font-weight="700">2.48</text>
+  <rect x="832.00" y="344.57" width="24.00" height="93.43" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="844.00" y="338.57" font-size="9.0" fill="#C84B31" text-anchor="middle" font-weight="700">2.17</text>
+  <rect x="860.00" y="186.54" width="24.00" height="251.46" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="872.00" y="180.54" font-size="9.0" fill="#1E847F" text-anchor="middle" font-weight="700">26.1</text>
+  <text x="844.00" y="454.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">13-Sess</text>
+  <text x="844.00" y="468.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">去 EOS (79t)</text>
+  <rect x="914.00" y="349.56" width="24.00" height="88.44" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="926.00" y="343.56" font-size="9.0" fill="#3B6998" text-anchor="middle" font-weight="700">2.01</text>
+  <rect x="942.00" y="356.91" width="24.00" height="81.09" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="954.00" y="350.91" font-size="9.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.79</text>
+  <rect x="970.00" y="197.33" width="24.00" height="240.67" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="982.00" y="191.33" font-size="9.0" fill="#1E847F" text-anchor="middle" font-weight="700">22.1</text>
+  <text x="954.00" y="454.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">√5 问答</text>
+  <text x="954.00" y="468.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">含 EOS (11t)</text>
+  <rect x="1024.00" y="343.51" width="24.00" height="94.49" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1036.00" y="337.51" font-size="9.0" fill="#3B6998" text-anchor="middle" font-weight="700">2.21</text>
+  <rect x="1052.00" y="350.85" width="24.00" height="87.15" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1064.00" y="344.85" font-size="9.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.97</text>
+  <rect x="1080.00" y="191.27" width="24.00" height="246.73" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1092.00" y="185.27" font-size="9.0" fill="#1E847F" text-anchor="middle" font-weight="700">24.3</text>
+  <text x="1064.00" y="454.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">√5 问答</text>
+  <text x="1064.00" y="468.00" font-size="9.0" fill="#5F5B53" text-anchor="middle">去 EOS (10t)</text>
+  <rect x="678.00" y="488.00" width="444.00" height="22.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="4.0"/>
+  <text x="900.00" y="503.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="600">13 会话总能量: CPU 基线 196.3 mJ → CPU 候选 171.8 mJ (-12.5%) · GPU 2064.6 mJ</text>
+  <rect x="678.00" y="128.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="695.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 基线</text>
+  <rect x="757.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="774.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">CPU 候选 v5</text>
+  <rect x="854.00" y="128.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="871.00" y="138.00" font-size="10.0" fill="#5F5B53" text-anchor="start">GPU 签核</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp4_ppa_energy.json (1000 题均值 &amp; 13 会话 NanoChat SAIF-vs-SAIF)</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

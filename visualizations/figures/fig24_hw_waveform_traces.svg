@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1200.00" height="620.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1200.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 24 · Verilator 实测数字逻辑波形显微记录：p3_dot4 Wishbone 突发与 MINI-32/33 协议波形</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">直接捕获自真实 RTL 仿真周期轨迹（非手绘示意图）· 验证 dot16 单拍组合读回、UART 17 拍反压保持与异步复位清空</text>
+  <rect x="1038.00" y="18.00" width="130.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1103.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">真实 RTL 时序波形实证</text>
+  <line x1="32.00" y1="68.00" x2="1168.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="1136.00" height="232.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. P3 硬件加速器 p3_dot4 (0xF0001000) Wishbone 突发事务实测波形 (18 周期)</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">预装 16×INT8 激活 A[0..3] 后，每轮仅需 4 次写 B + 1 次零等待组合读 0x20 即可完成 16 路乘加输出 (-2)</text>
+  <line x1="185.00" y1="144.00" x2="185.00" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="211.53" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C0</text>
+  <line x1="238.06" y1="144.00" x2="238.06" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="264.58" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C1</text>
+  <line x1="291.11" y1="144.00" x2="291.11" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="317.64" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C2</text>
+  <line x1="344.17" y1="144.00" x2="344.17" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="370.69" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C3</text>
+  <line x1="397.22" y1="144.00" x2="397.22" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="423.75" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C4</text>
+  <line x1="450.28" y1="144.00" x2="450.28" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="476.81" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C5</text>
+  <line x1="503.33" y1="144.00" x2="503.33" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="529.86" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C6</text>
+  <line x1="556.39" y1="144.00" x2="556.39" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="582.92" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C7</text>
+  <line x1="609.44" y1="144.00" x2="609.44" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="635.97" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C8</text>
+  <line x1="662.50" y1="144.00" x2="662.50" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="689.03" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C9</text>
+  <line x1="715.56" y1="144.00" x2="715.56" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="742.08" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C10</text>
+  <line x1="768.61" y1="144.00" x2="768.61" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="795.14" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C11</text>
+  <line x1="821.67" y1="144.00" x2="821.67" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="848.19" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C12</text>
+  <line x1="874.72" y1="144.00" x2="874.72" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="901.25" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C13</text>
+  <line x1="927.78" y1="144.00" x2="927.78" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="954.31" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C14</text>
+  <line x1="980.83" y1="144.00" x2="980.83" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="1007.36" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C15</text>
+  <line x1="1033.89" y1="144.00" x2="1033.89" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="1060.42" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C16</text>
+  <line x1="1086.94" y1="144.00" x2="1086.94" y2="304.00" stroke="#EBE7DF" stroke-width="0.80"/>
+  <text x="1113.47" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">C17</text>
+  <text x="175.00" y="165.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">clk (100MHz)</text>
+  <polyline points="185.00,168.00 185.00,154.00 211.53,154.00 211.53,168.00 238.06,168.00 238.06,168.00 238.06,154.00 264.58,154.00 264.58,168.00 291.11,168.00 291.11,168.00 291.11,154.00 317.64,154.00 317.64,168.00 344.17,168.00 344.17,168.00 344.17,154.00 370.69,154.00 370.69,168.00 397.22,168.00 397.22,168.00 397.22,154.00 423.75,154.00 423.75,168.00 450.28,168.00 450.28,168.00 450.28,154.00 476.81,154.00 476.81,168.00 503.33,168.00 503.33,168.00 503.33,154.00 529.86,154.00 529.86,168.00 556.39,168.00 556.39,168.00 556.39,154.00 582.92,154.00 582.92,168.00 609.44,168.00 609.44,168.00 609.44,154.00 635.97,154.00 635.97,168.00 662.50,168.00 662.50,168.00 662.50,154.00 689.03,154.00 689.03,168.00 715.56,168.00 715.56,168.00 715.56,154.00 742.08,154.00 742.08,168.00 768.61,168.00 768.61,168.00 768.61,154.00 795.14,154.00 795.14,168.00 821.67,168.00 821.67,168.00 821.67,154.00 848.19,154.00 848.19,168.00 874.72,168.00 874.72,168.00 874.72,154.00 901.25,154.00 901.25,168.00 927.78,168.00 927.78,168.00 927.78,154.00 954.31,154.00 954.31,168.00 980.83,168.00 980.83,168.00 980.83,154.00 1007.36,154.00 1007.36,168.00 1033.89,168.00 1033.89,168.00 1033.89,154.00 1060.42,154.00 1060.42,168.00 1086.94,168.00 1086.94,168.00 1086.94,154.00 1113.47,154.00 1113.47,168.00 1140.00,168.00" fill="none" stroke="#1E1D1A" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="175.00" y="187.00" font-size="9.5" fill="#3B6998" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">cyc &amp; stb</text>
+  <polyline points="185.00,190.00 238.06,190.00 291.11,190.00 291.11,176.00 344.17,176.00 397.22,176.00 450.28,176.00 503.33,176.00 556.39,176.00 609.44,176.00 662.50,176.00 715.56,176.00 768.61,176.00 821.67,176.00 874.72,176.00 927.78,176.00 980.83,176.00 1033.89,176.00 1033.89,190.00 1086.94,190.00 1140.00,190.00" fill="none" stroke="#3B6998" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="291.11" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="344.17" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="397.22" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="450.28" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="503.33" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="556.39" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="609.44" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="662.50" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="715.56" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="768.61" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="821.67" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="874.72" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="927.78" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="980.83" y="176.00" width="53.06" height="14.00" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="175.00" y="211.00" font-size="9.5" fill="#D4882A" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">io_we</text>
+  <polyline points="185.00,214.00 238.06,214.00 291.11,214.00 291.11,200.00 344.17,200.00 397.22,200.00 450.28,200.00 503.33,200.00 556.39,200.00 609.44,200.00 662.50,200.00 715.56,200.00 715.56,214.00 768.61,214.00 768.61,200.00 821.67,200.00 874.72,200.00 927.78,200.00 980.83,200.00 980.83,214.00 1033.89,214.00 1086.94,214.00 1140.00,214.00" fill="none" stroke="#D4882A" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="291.11" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="344.17" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="397.22" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="450.28" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="503.33" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="556.39" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="609.44" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="662.50" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="768.61" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="821.67" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="874.72" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="927.78" y="200.00" width="53.06" height="14.00" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="175.00" y="235.00" font-size="9.5" fill="#2E7D32" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">io_ack</text>
+  <polyline points="185.00,238.00 238.06,238.00 291.11,238.00 291.11,224.00 344.17,224.00 397.22,224.00 450.28,224.00 503.33,224.00 556.39,224.00 609.44,224.00 662.50,224.00 715.56,224.00 768.61,224.00 821.67,224.00 874.72,224.00 927.78,224.00 980.83,224.00 1033.89,224.00 1033.89,238.00 1086.94,238.00 1140.00,238.00" fill="none" stroke="#2E7D32" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="291.11" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="344.17" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="397.22" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="450.28" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="503.33" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="556.39" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="609.44" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="662.50" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="715.56" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="768.61" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="821.67" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="874.72" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="927.78" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="980.83" y="224.00" width="53.06" height="14.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <polygon points="185.00,258.00 189.00,248.00 287.11,248.00 291.11,258.00 287.11,268.00 189.00,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="238.06" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">—</text>
+  <polygon points="291.11,258.00 295.11,248.00 340.17,248.00 344.17,258.00 340.17,268.00 295.11,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="317.64" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x00</text>
+  <polygon points="344.17,258.00 348.17,248.00 393.22,248.00 397.22,258.00 393.22,268.00 348.17,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="370.69" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x04</text>
+  <polygon points="397.22,258.00 401.22,248.00 446.28,248.00 450.28,258.00 446.28,268.00 401.22,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="423.75" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x08</text>
+  <polygon points="450.28,258.00 454.28,248.00 499.33,248.00 503.33,258.00 499.33,268.00 454.28,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="476.81" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x0c</text>
+  <polygon points="503.33,258.00 507.33,248.00 552.39,248.00 556.39,258.00 552.39,268.00 507.33,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="529.86" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x10</text>
+  <polygon points="556.39,258.00 560.39,248.00 605.44,248.00 609.44,258.00 605.44,268.00 560.39,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="582.92" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x14</text>
+  <polygon points="609.44,258.00 613.44,248.00 658.50,248.00 662.50,258.00 658.50,268.00 613.44,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="635.97" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x18</text>
+  <polygon points="662.50,258.00 666.50,248.00 711.56,248.00 715.56,258.00 711.56,268.00 666.50,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="689.03" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x1c</text>
+  <polygon points="715.56,258.00 719.56,248.00 764.61,248.00 768.61,258.00 764.61,268.00 719.56,268.00" fill="#FFF0EC" stroke="#C84B31" stroke-width="1.30"/>
+  <text x="742.08" y="261.50" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x00</text>
+  <polygon points="768.61,258.00 772.61,248.00 817.67,248.00 821.67,258.00 817.67,268.00 772.61,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="795.14" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x10</text>
+  <polygon points="821.67,258.00 825.67,248.00 870.72,248.00 874.72,258.00 870.72,268.00 825.67,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="848.19" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x14</text>
+  <polygon points="874.72,258.00 878.72,248.00 923.78,248.00 927.78,258.00 923.78,268.00 878.72,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="901.25" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x18</text>
+  <polygon points="927.78,258.00 931.78,248.00 976.83,248.00 980.83,258.00 976.83,268.00 931.78,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="954.31" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x1c</text>
+  <polygon points="980.83,258.00 984.83,248.00 1029.89,248.00 1033.89,258.00 1029.89,268.00 984.83,268.00" fill="#FFF0EC" stroke="#C84B31" stroke-width="1.30"/>
+  <text x="1007.36" y="261.50" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x00</text>
+  <polygon points="1033.89,258.00 1037.89,248.00 1136.00,248.00 1140.00,258.00 1136.00,268.00 1037.89,268.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="1086.94" y="261.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">—</text>
+  <text x="175.00" y="261.00" font-size="9.5" fill="#1E1D1A" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">io_adr[4:0]</text>
+  <polygon points="185.00,284.00 189.00,274.00 287.11,274.00 291.11,284.00 287.11,294.00 189.00,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="238.06" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">IDLE</text>
+  <polygon points="291.11,284.00 295.11,274.00 340.17,274.00 344.17,284.00 340.17,294.00 295.11,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="317.64" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR A0</text>
+  <polygon points="344.17,284.00 348.17,274.00 393.22,274.00 397.22,284.00 393.22,294.00 348.17,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="370.69" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR A1</text>
+  <polygon points="397.22,284.00 401.22,274.00 446.28,274.00 450.28,284.00 446.28,294.00 401.22,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="423.75" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR A2</text>
+  <polygon points="450.28,284.00 454.28,274.00 499.33,274.00 503.33,284.00 499.33,294.00 454.28,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="476.81" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR A3</text>
+  <polygon points="503.33,284.00 507.33,274.00 552.39,274.00 556.39,284.00 552.39,294.00 507.33,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="529.86" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B0</text>
+  <polygon points="556.39,284.00 560.39,274.00 605.44,274.00 609.44,284.00 605.44,294.00 560.39,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="582.92" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B1</text>
+  <polygon points="609.44,284.00 613.44,274.00 658.50,274.00 662.50,284.00 658.50,294.00 613.44,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="635.97" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B2</text>
+  <polygon points="662.50,284.00 666.50,274.00 711.56,274.00 715.56,284.00 711.56,294.00 666.50,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="689.03" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B3</text>
+  <polygon points="715.56,284.00 719.56,274.00 764.61,274.00 768.61,284.00 764.61,294.00 719.56,294.00" fill="#FFF0EC" stroke="#C84B31" stroke-width="1.30"/>
+  <text x="742.08" y="287.50" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">RD dot16</text>
+  <polygon points="768.61,284.00 772.61,274.00 817.67,274.00 821.67,284.00 817.67,294.00 772.61,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="795.14" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B0</text>
+  <polygon points="821.67,284.00 825.67,274.00 870.72,274.00 874.72,284.00 870.72,294.00 825.67,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="848.19" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B1</text>
+  <polygon points="874.72,284.00 878.72,274.00 923.78,274.00 927.78,284.00 923.78,294.00 878.72,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="901.25" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B2</text>
+  <polygon points="927.78,284.00 931.78,274.00 976.83,274.00 980.83,284.00 976.83,294.00 931.78,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="954.31" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">WR B3</text>
+  <polygon points="980.83,284.00 984.83,274.00 1029.89,274.00 1033.89,284.00 1029.89,294.00 984.83,294.00" fill="#FFF0EC" stroke="#C84B31" stroke-width="1.30"/>
+  <text x="1007.36" y="287.50" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">RD dot16</text>
+  <polygon points="1033.89,284.00 1037.89,274.00 1136.00,274.00 1140.00,284.00 1136.00,294.00 1037.89,294.00" fill="#FFFFFF" stroke="#5B7FA6" stroke-width="1.30"/>
+  <text x="1086.94" y="287.50" font-size="8.0" fill="#5B7FA6" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">IDLE</text>
+  <text x="175.00" y="287.00" font-size="9.5" fill="#1E1D1A" text-anchor="end" font-weight="700">事务 / MOSI</text>
+  <polygon points="185.00,310.00 189.00,300.00 393.22,300.00 397.22,310.00 393.22,320.00 189.00,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="291.11" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0000..</text>
+  <polygon points="397.22,310.00 401.22,300.00 499.33,300.00 503.33,310.00 499.33,320.00 401.22,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="450.28" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">ffff..</text>
+  <polygon points="503.33,310.00 507.33,300.00 658.50,300.00 662.50,310.00 658.50,320.00 507.33,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="582.92" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0000..</text>
+  <polygon points="662.50,310.00 666.50,300.00 711.56,300.00 715.56,310.00 711.56,320.00 666.50,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="689.03" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">ffff..</text>
+  <polygon points="715.56,310.00 719.56,300.00 764.61,300.00 768.61,310.00 764.61,320.00 719.56,320.00" fill="#FFF0EC" stroke="#2E7D32" stroke-width="1.30"/>
+  <text x="742.08" y="313.50" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">13</text>
+  <polygon points="768.61,310.00 772.61,300.00 976.83,300.00 980.83,310.00 976.83,320.00 772.61,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="874.72" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0000..</text>
+  <polygon points="980.83,310.00 984.83,300.00 1029.89,300.00 1033.89,310.00 1029.89,320.00 984.83,320.00" fill="#FFF0EC" stroke="#2E7D32" stroke-width="1.30"/>
+  <text x="1007.36" y="313.50" font-size="8.0" fill="#2E7D32" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">-2</text>
+  <polygon points="1033.89,310.00 1037.89,300.00 1136.00,300.00 1140.00,310.00 1136.00,320.00 1037.89,320.00" fill="#FFFFFF" stroke="#8C867C" stroke-width="1.30"/>
+  <text x="1086.94" y="313.50" font-size="8.0" fill="#8C867C" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">ffff..</text>
+  <text x="175.00" y="313.00" font-size="9.5" fill="#2E7D32" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">io_dat_miso</text>
+  <rect x="32.00" y="334.00" width="1136.00" height="240.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="356.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 全芯片闭环协议实测波形：MINI-32 UART 17 拍反压稳定保持 &amp; MINI-33 异步复位清零</text>
+  <text x="46.00" y="372.00" font-size="10.5" fill="#5F5B53" text-anchor="start">基于 full_soc_tb_top 真实闭环波形；左侧证明反压期间 valid=1 与 payload=0x7b 零毛刺保持；右侧证明复位不漏完成</text>
+  <text x="375.00" y="384.00" font-size="10.5" fill="#7851A9" text-anchor="middle" font-weight="700">MINI-32 · 17 拍反压窗口 (Cycles 1240–1271)</text>
+  <text x="157.00" y="410.00" font-size="9.4" fill="#2E7D32" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">src_valid</text>
+  <polyline points="165.00,398.00 178.12,398.00 191.25,398.00 204.38,398.00 217.50,398.00 230.62,398.00 243.75,398.00 256.88,398.00 270.00,398.00 283.12,398.00 296.25,398.00 309.38,398.00 322.50,398.00 335.62,398.00 348.75,398.00 361.88,398.00 375.00,398.00 388.12,398.00 401.25,398.00 401.25,414.00 414.38,414.00 427.50,414.00 440.62,414.00 453.75,414.00 466.88,414.00 480.00,414.00 493.12,414.00 506.25,414.00 519.38,414.00 532.50,414.00 545.62,414.00 558.75,414.00 571.88,414.00 585.00,414.00" fill="none" stroke="#2E7D32" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="165.00" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="178.12" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="191.25" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="204.38" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="217.50" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="230.62" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="243.75" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="256.88" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="270.00" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="283.12" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="296.25" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="309.38" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="322.50" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="335.62" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="348.75" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="361.88" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="375.00" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="388.12" y="398.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="157.00" y="438.00" font-size="9.4" fill="#C84B31" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">src_ready</text>
+  <polyline points="165.00,442.00 178.12,442.00 191.25,442.00 204.38,442.00 217.50,442.00 230.62,442.00 243.75,442.00 256.88,442.00 270.00,442.00 283.12,442.00 296.25,442.00 309.38,442.00 322.50,442.00 335.62,442.00 348.75,442.00 361.88,442.00 375.00,442.00 388.12,442.00 388.12,426.00 401.25,426.00 414.38,426.00 427.50,426.00 440.62,426.00 453.75,426.00 466.88,426.00 480.00,426.00 493.12,426.00 506.25,426.00 519.38,426.00 532.50,426.00 545.62,426.00 558.75,426.00 571.88,426.00 585.00,426.00" fill="none" stroke="#C84B31" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="388.12" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="401.25" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="414.38" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="427.50" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="440.62" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="453.75" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="466.88" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="480.00" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="493.12" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="506.25" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="519.38" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="532.50" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="545.62" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="558.75" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="571.88" y="426.00" width="13.12" height="16.00" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="157.00" y="466.00" font-size="9.4" fill="#1E1D1A" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">src_data</text>
+  <polygon points="165.00,463.00 169.00,452.00 384.12,452.00 388.12,463.00 384.12,474.00 169.00,474.00" fill="#FFF0EC" stroke="#7851A9" stroke-width="1.30"/>
+  <text x="276.56" y="466.50" font-size="8.0" fill="#7851A9" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x7b</text>
+  <polygon points="388.12,463.00 392.12,452.00 581.00,452.00 585.00,463.00 581.00,474.00 392.12,474.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="486.56" y="466.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x7b</text>
+  <text x="375.00" y="498.00" font-size="9.4" fill="#7851A9" text-anchor="middle" font-weight="700">✓ 17 拍 ready=0 反压期间，data=0x7b (&#x27;{&#x27;) 全程无跳变；C18 握手接收</text>
+  <text x="940.00" y="384.00" font-size="10.5" fill="#B3261E" text-anchor="middle" font-weight="700">MINI-33 · 第 2000 拍异步复位注入 (Cycles 1995–2026)</text>
+  <text x="722.00" y="410.00" font-size="9.4" fill="#B3261E" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">asic_reset_i</text>
+  <polyline points="730.00,414.00 743.12,414.00 756.25,414.00 769.38,414.00 782.50,414.00 795.62,414.00 808.75,414.00 821.88,414.00 835.00,414.00 848.12,414.00 848.12,398.00 861.25,398.00 874.38,398.00 887.50,398.00 900.62,398.00 913.75,398.00 926.88,398.00 940.00,398.00 953.12,398.00 966.25,398.00 979.38,398.00 992.50,398.00 1005.62,398.00 1018.75,398.00 1031.88,398.00 1045.00,398.00 1045.00,414.00 1058.12,414.00 1071.25,414.00 1084.38,414.00 1097.50,414.00 1110.62,414.00 1123.75,414.00 1136.88,414.00 1150.00,414.00" fill="none" stroke="#B3261E" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="848.12" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="861.25" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="874.38" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="887.50" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="900.62" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="913.75" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="926.88" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="940.00" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="953.12" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="966.25" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="979.38" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="992.50" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="1005.62" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="1018.75" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <rect x="1031.88" y="398.00" width="13.12" height="16.00" fill="#B3261E" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="722.00" y="438.00" font-size="9.4" fill="#2E7D32" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">src_valid</text>
+  <polyline points="730.00,442.00 743.12,442.00 756.25,442.00 769.38,442.00 782.50,442.00 795.62,442.00 808.75,442.00 821.88,442.00 821.88,426.00 835.00,426.00 835.00,442.00 848.12,442.00 861.25,442.00 874.38,442.00 887.50,442.00 900.62,442.00 913.75,442.00 926.88,442.00 940.00,442.00 953.12,442.00 966.25,442.00 979.38,442.00 992.50,442.00 1005.62,442.00 1018.75,442.00 1031.88,442.00 1045.00,442.00 1058.12,442.00 1071.25,442.00 1084.38,442.00 1097.50,442.00 1110.62,442.00 1123.75,442.00 1136.88,442.00 1150.00,442.00" fill="none" stroke="#2E7D32" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="821.88" y="426.00" width="13.12" height="16.00" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.140"/>
+  <text x="722.00" y="466.00" font-size="9.4" fill="#1E1D1A" text-anchor="end" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">src_data</text>
+  <polygon points="730.00,463.00 734.00,452.00 817.88,452.00 821.88,463.00 817.88,474.00 734.00,474.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="775.94" y="466.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x22</text>
+  <polygon points="821.88,463.00 825.88,452.00 844.12,452.00 848.12,463.00 844.12,474.00 825.88,474.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="835.00" y="466.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x3a</text>
+  <polygon points="848.12,463.00 852.12,452.00 1041.00,452.00 1045.00,463.00 1041.00,474.00 852.12,474.00" fill="#FFF0EC" stroke="#B3261E" stroke-width="1.30"/>
+  <text x="946.56" y="466.50" font-size="8.0" fill="#B3261E" text-anchor="middle" font-weight="700" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x3a</text>
+  <polygon points="1045.00,463.00 1049.00,452.00 1146.00,452.00 1150.00,463.00 1146.00,474.00 1049.00,474.00" fill="#FFFFFF" stroke="#3B6998" stroke-width="1.30"/>
+  <text x="1097.50" y="466.50" font-size="8.0" fill="#3B6998" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', 'DejaVu Sans Mono', monospace">0x3a</text>
+  <text x="940.00" y="498.00" font-size="9.4" fill="#2E7D32" text-anchor="middle" font-weight="700">✓ 16 拍复位中断传输 (pre_reset_completions=0)，释放后重跑 30/30 全通过</text>
+  <rect x="50.00" y="534.00" width="1100.00" height="26.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="5.0"/>
+  <text x="600.00" y="551.00" font-size="9.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">门级与 RTL 协议一致性: MINI-31/32/33 全部 90 例 0 违例通过，且 Gate 停顿总拍数 (149,674) 与 RTL 逐拍全等</text>
+  <line x1="32.00" y1="588.00" x2="1168.00" y2="588.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp7_waveform_traces.json (Verilator 实测逐周期硬件波形捕获)</text>
+  <text x="1168.00" y="606.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

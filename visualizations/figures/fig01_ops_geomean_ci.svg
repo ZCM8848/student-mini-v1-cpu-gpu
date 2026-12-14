@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1180.00" height="560.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1180.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 1 · 1000 题算子加权提速（±95% Bootstrap CI）与双平台总周期对比</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">1,000 冻结用例（P1=330, P2=340, P3=330）· Paired Bootstrap N=2000 (seed=42) · 100 MHz SKY130HD</text>
+  <rect x="978.00" y="18.00" width="170.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1063.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">Rubric 优化·算子收益 3/3</text>
+  <line x1="32.00" y1="68.00" x2="1148.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="550.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">CPU 候选核 (signoff_v5) 相对基线算子几何平均加速比</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">柱顶标注精确几何平均及 95% 置信区间，P3 主优化算子实现 5.56× 门级提速</text>
+  <line x1="98.00" y1="455.00" x2="558.00" y2="455.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="459.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0.0×</text>
+  <line x1="98.00" y1="407.34" x2="558.00" y2="407.34" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="411.34" font-size="10.5" fill="#5F5B53" text-anchor="end">1.0×</text>
+  <line x1="98.00" y1="359.69" x2="558.00" y2="359.69" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="363.69" font-size="10.5" fill="#5F5B53" text-anchor="end">2.0×</text>
+  <line x1="98.00" y1="312.03" x2="558.00" y2="312.03" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="316.03" font-size="10.5" fill="#5F5B53" text-anchor="end">3.0×</text>
+  <line x1="98.00" y1="264.38" x2="558.00" y2="264.38" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="268.38" font-size="10.5" fill="#5F5B53" text-anchor="end">4.0×</text>
+  <line x1="98.00" y1="216.72" x2="558.00" y2="216.72" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="220.72" font-size="10.5" fill="#5F5B53" text-anchor="end">5.0×</text>
+  <line x1="98.00" y1="169.06" x2="558.00" y2="169.06" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="173.06" font-size="10.5" fill="#5F5B53" text-anchor="end">6.0×</text>
+  <line x1="98.00" y1="150.00" x2="98.00" y2="455.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="455.00" x2="558.00" y2="455.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="302.50" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 302.50)">加速比 (Base / Cand, ×)</text>
+  <line x1="98.00" y1="407.34" x2="558.00" y2="407.34" stroke="#8C867C" stroke-width="1.20" stroke-dasharray="5,4"/>
+  <rect x="118.00" y="403.56" width="38.00" height="51.44" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="137.00" y1="403.43" x2="137.00" y2="403.68" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="132.00" y1="403.43" x2="142.00" y2="403.43" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="132.00" y1="403.68" x2="142.00" y2="403.68" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="137.00" y="396.43" font-size="10.5" fill="#C84B31" text-anchor="middle" font-weight="700">1.08×</text>
+  <rect x="164.00" y="407.70" width="38.00" height="47.30" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="183.00" y1="407.67" x2="183.00" y2="407.73" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="178.00" y1="407.67" x2="188.00" y2="407.67" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="178.00" y1="407.73" x2="188.00" y2="407.73" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="183.00" y="400.67" font-size="10.5" fill="#3B6998" text-anchor="middle" font-weight="700">0.99×</text>
+  <text x="160.00" y="471.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P1</text>
+  <text x="160.00" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">稀疏注意力</text>
+  <text x="160.00" y="497.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">(330)</text>
+  <rect x="230.00" y="403.74" width="38.00" height="51.26" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="249.00" y1="403.61" x2="249.00" y2="403.90" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="244.00" y1="403.61" x2="254.00" y2="403.61" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="244.00" y1="403.90" x2="254.00" y2="403.90" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="249.00" y="396.61" font-size="10.5" fill="#C84B31" text-anchor="middle" font-weight="700">1.08×</text>
+  <rect x="276.00" y="407.52" width="38.00" height="47.48" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="295.00" y1="407.48" x2="295.00" y2="407.55" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="290.00" y1="407.48" x2="300.00" y2="407.48" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="290.00" y1="407.55" x2="300.00" y2="407.55" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="295.00" y="400.48" font-size="10.5" fill="#3B6998" text-anchor="middle" font-weight="700">1.00×</text>
+  <text x="272.00" y="471.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P2</text>
+  <text x="272.00" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">分段注意力</text>
+  <text x="272.00" y="497.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">(340)</text>
+  <rect x="342.00" y="190.14" width="38.00" height="264.86" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="361.00" y1="177.62" x2="361.00" y2="201.61" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="356.00" y1="177.62" x2="366.00" y2="177.62" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="356.00" y1="201.61" x2="366.00" y2="201.61" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="361.00" y="170.62" font-size="10.5" fill="#C84B31" text-anchor="middle" font-weight="700">5.56×</text>
+  <rect x="388.00" y="221.11" width="38.00" height="233.89" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="407.00" y1="210.79" x2="407.00" y2="230.74" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="402.00" y1="210.79" x2="412.00" y2="210.79" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="402.00" y1="230.74" x2="412.00" y2="230.74" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="407.00" y="203.79" font-size="10.5" fill="#3B6998" text-anchor="middle" font-weight="700">4.91×</text>
+  <text x="384.00" y="471.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3</text>
+  <text x="384.00" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">量化 MoE FFN</text>
+  <text x="384.00" y="497.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">(330)</text>
+  <rect x="454.00" y="366.76" width="38.00" height="88.24" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="473.00" y1="362.04" x2="473.00" y2="371.19" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="468.00" y1="362.04" x2="478.00" y2="362.04" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="468.00" y1="371.19" x2="478.00" y2="371.19" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="473.00" y="355.04" font-size="10.5" fill="#C84B31" text-anchor="middle" font-weight="700">1.85×</text>
+  <rect x="500.00" y="374.74" width="38.00" height="80.26" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <line x1="519.00" y1="370.56" x2="519.00" y2="378.63" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="514.00" y1="370.56" x2="524.00" y2="370.56" stroke="#1E1D1A" stroke-width="1.50"/>
+  <line x1="514.00" y1="378.63" x2="524.00" y2="378.63" stroke="#1E1D1A" stroke-width="1.50"/>
+  <text x="519.00" y="363.56" font-size="10.5" fill="#3B6998" text-anchor="middle" font-weight="700">1.68×</text>
+  <text x="496.00" y="471.00" font-size="10.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">All-1000</text>
+  <text x="496.00" y="484.00" font-size="10.0" fill="#5F5B53" text-anchor="middle">加权几何平均</text>
+  <rect x="62.00" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="79.00" y="138.00" font-size="9.6" fill="#5F5B53" text-anchor="start">门级网表 (v5 Gate)</text>
+  <rect x="185.00" y="128.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="202.00" y="138.00" font-size="9.6" fill="#5F5B53" text-anchor="start">RTL 仿真 (Verilator)</text>
+  <line x1="323.36" y1="134.00" x2="341.36" y2="134.00" stroke="#1E1D1A" stroke-width="2.40"/>
+  <text x="346.36" y="138.00" font-size="9.6" fill="#5F5B53" text-anchor="start">95% CI</text>
+  <line x1="390.92" y1="134.00" x2="408.92" y2="134.00" stroke="#8C867C" stroke-width="2.00" stroke-dasharray="4,3"/>
+  <text x="413.92" y="138.00" font-size="9.6" fill="#5F5B53" text-anchor="start">1.0× 基线</text>
+  <rect x="598.00" y="86.00" width="550.00" height="428.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="612.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">全量 1000 题总硬件周期对比（对数刻度 @100 MHz）</text>
+  <text x="612.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">CPU 候选核将全量 1000 题总周期由 44.66M 压至 13.94M（总耗时降 68.8%），P3 贡献主要降幅</text>
+  <line x1="668.00" y1="431.04" x2="1124.00" y2="431.04" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="435.04" font-size="10.5" fill="#5F5B53" text-anchor="end">500k</text>
+  <line x1="668.00" y1="398.53" x2="1124.00" y2="398.53" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="402.53" font-size="10.5" fill="#5F5B53" text-anchor="end">1M</text>
+  <line x1="668.00" y1="323.03" x2="1124.00" y2="323.03" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="327.03" font-size="10.5" fill="#5F5B53" text-anchor="end">5M</text>
+  <line x1="668.00" y1="290.52" x2="1124.00" y2="290.52" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="294.52" font-size="10.5" fill="#5F5B53" text-anchor="end">10M</text>
+  <line x1="668.00" y1="215.03" x2="1124.00" y2="215.03" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="219.03" font-size="10.5" fill="#5F5B53" text-anchor="end">50M</text>
+  <line x1="668.00" y1="182.51" x2="1124.00" y2="182.51" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="660.00" y="186.51" font-size="10.5" fill="#5F5B53" text-anchor="end">100M</text>
+  <line x1="668.00" y1="150.00" x2="668.00" y2="455.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="668.00" y1="455.00" x2="1124.00" y2="455.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="624.00" y="302.50" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 624.00 302.50)">硬件总周期数 (Cycles, log)</text>
+  <rect x="680.00" y="329.75" width="26.00" height="125.25" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="693.00" y="323.75" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">4.33M</text>
+  <rect x="711.00" y="333.09" width="26.00" height="121.91" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="724.00" y="327.09" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">4.03M</text>
+  <rect x="742.00" y="229.82" width="26.00" height="225.18" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="755.00" y="223.82" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">36.47M</text>
+  <text x="724.00" y="473.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P1</text>
+  <rect x="792.00" y="321.26" width="26.00" height="133.74" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="805.00" y="315.26" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">5.19M</text>
+  <rect x="823.00" y="324.51" width="26.00" height="130.49" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="836.00" y="318.51" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">4.84M</text>
+  <rect x="854.00" y="222.11" width="26.00" height="232.89" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="867.00" y="216.11" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">42.99M</text>
+  <text x="836.00" y="473.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P2</text>
+  <rect x="904.00" y="231.58" width="26.00" height="223.42" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="917.00" y="225.58" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">35.13M</text>
+  <rect x="935.00" y="322.43" width="26.00" height="132.57" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="948.00" y="316.43" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">5.06M</text>
+  <rect x="966.00" y="184.59" width="26.00" height="270.41" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="979.00" y="178.59" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">95.66M</text>
+  <text x="948.00" y="473.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3</text>
+  <rect x="1016.00" y="220.33" width="26.00" height="234.67" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1029.00" y="214.33" font-size="9.2" fill="#3B6998" text-anchor="middle" font-weight="700">44.66M</text>
+  <rect x="1047.00" y="274.92" width="26.00" height="180.08" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1060.00" y="268.92" font-size="9.2" fill="#C84B31" text-anchor="middle" font-weight="700">13.94M</text>
+  <rect x="1078.00" y="156.23" width="26.00" height="298.77" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.920"/>
+  <text x="1091.00" y="150.23" font-size="9.2" fill="#1E847F" text-anchor="middle" font-weight="700">175.12M</text>
+  <text x="1060.00" y="473.00" font-size="11.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">All-1000</text>
+  <rect x="676.00" y="489.00" width="440.00" height="26.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="5.0"/>
+  <text x="896.00" y="506.00" font-size="10.5" fill="#2E7D32" text-anchor="middle" font-weight="600">CPU 门级 Sign Test: 975/1000 提速 (p=9.1e-252) · &gt;5% 回归 0 例</text>
+  <rect x="676.00" y="128.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="693.00" y="138.00" font-size="10.5" fill="#5F5B53" text-anchor="start">CPU 基线门级</text>
+  <rect x="778.20" y="128.00" width="12.00" height="12.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="795.20" y="138.00" font-size="10.5" fill="#5F5B53" text-anchor="start">CPU 候选门级 (v5)</text>
+  <rect x="911.90" y="128.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="928.90" y="138.00" font-size="10.5" fill="#5F5B53" text-anchor="start">GPU 基线 RTL</text>
+  <line x1="32.00" y1="528.00" x2="1148.00" y2="528.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: deliverables/p3-optimize/cpu_evidence/results/{baseline,candidate}/{rtl,gate}/*_ops_all.jsonl; gpu-signoff/.../gpu.json</text>
+  <text x="1148.00" y="546.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

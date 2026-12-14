@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1280.00" height="720.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1280.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 18 · 项目全景总结看板（16:9 答辩汇报总览图）</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">CPU 优化核 signoff_v5_1r1w（VexRiscv m2sPipe bypass + dot16 + SW 协同）与 GPU 全芯片物理签核完整实测成果</text>
+  <rect x="982.00" y="18.00" width="266.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1115.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">100 MHz SKY130HD · 全部验证闭环 PASS</text>
+  <line x1="32.00" y1="68.00" x2="1248.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="88.00" width="294.00" height="126.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <rect x="32.00" y="88.00" width="294.00" height="5.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="48.00" y="114.00" font-size="12.0" fill="#5F5B53" text-anchor="start" font-weight="700">1000 题门级加速比</text>
+  <text x="48.00" y="158.00" font-size="34.0" fill="#C84B31" text-anchor="start" font-weight="700">1.85×</text>
+  <text x="48.00" y="182.00" font-size="10.0" fill="#1E1D1A" text-anchor="start" font-weight="600">P3 主算子 5.56× (CI 5.32–5.82×)</text>
+  <text x="48.00" y="200.00" font-size="9.6" fill="#5F5B53" text-anchor="start">0 例 &gt;5% 退化 · 975 题提速</text>
+  <rect x="342.00" y="88.00" width="294.00" height="126.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <rect x="342.00" y="88.00" width="294.00" height="5.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="358.00" y="114.00" font-size="12.0" fill="#5F5B53" text-anchor="start" font-weight="700">Nano 13 会话端到端</text>
+  <text x="358.00" y="158.00" font-size="34.0" fill="#3B6998" text-anchor="start" font-weight="700">1.24×</text>
+  <text x="358.00" y="182.00" font-size="10.0" fill="#1E1D1A" text-anchor="start" font-weight="600">TTFT p50 23.3 ms · TPOT 6.4 ms</text>
+  <text x="358.00" y="200.00" font-size="9.6" fill="#5F5B53" text-anchor="start">输出 104.9 tok/s (MoE FFN 7.42×)</text>
+  <rect x="652.00" y="88.00" width="294.00" height="126.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <rect x="652.00" y="88.00" width="294.00" height="5.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="668.00" y="114.00" font-size="12.0" fill="#5F5B53" text-anchor="start" font-weight="700">SAIF 同口径能效 &amp; EDP</text>
+  <text x="668.00" y="158.00" font-size="34.0" fill="#1E847F" text-anchor="start" font-weight="700">-28.9%</text>
+  <text x="668.00" y="182.00" font-size="10.0" fill="#1E1D1A" text-anchor="start" font-weight="600">13 会话 EDP 212k → 151k mJ·ms</text>
+  <text x="668.00" y="200.00" font-size="9.6" fill="#5F5B53" text-anchor="start">P3 单次能耗 -84.2% · 536 tok/J</text>
+  <rect x="962.00" y="88.00" width="294.00" height="126.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <rect x="962.00" y="88.00" width="294.00" height="5.00" fill="#2E7D32" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="978.00" y="114.00" font-size="12.0" fill="#5F5B53" text-anchor="start" font-weight="700">双芯片物理签核 &amp; 协议</text>
+  <text x="978.00" y="158.00" font-size="34.0" fill="#2E7D32" text-anchor="start" font-weight="700">0 违例</text>
+  <text x="978.00" y="182.00" font-size="10.0" fill="#1E1D1A" text-anchor="start" font-weight="600">CPU TT +0.312/+0.322 ns</text>
+  <text x="978.00" y="200.00" font-size="9.6" fill="#5F5B53" text-anchor="start">MINI-31/32/33 RTL &amp; Gate 90/90 PASS</text>
+  <rect x="32.00" y="232.00" width="600.00" height="230.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="254.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">关键提速杠杆与 Amdahl 协同总结</text>
+  <text x="46.00" y="270.00" font-size="10.5" fill="#5F5B53" text-anchor="start">纯硬件/纯软件隔离消融证明：只有软件去浮点释放 MAC 占比，dot16 才释放 1.72× 边际威力</text>
+  <text x="236.00" y="298.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">全量 1000 题门级 (Geomean)</text>
+  <rect x="246.00" y="287.00" width="98.55" height="15.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="352.55" y="299.00" font-size="10.2" fill="#C84B31" text-anchor="start" font-weight="700">1.85×</text>
+  <text x="236.00" y="325.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">P3 MoE FFN 门级 (330 题)</text>
+  <rect x="246.00" y="314.00" width="295.82" height="15.00" fill="#A83B28" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="549.82" y="326.00" font-size="10.2" fill="#A83B28" text-anchor="start" font-weight="700">5.56×</text>
+  <text x="236.00" y="352.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">A0→A2 仅硬件 dot16 (P3-OK)</text>
+  <rect x="246.00" y="341.00" width="56.95" height="15.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="310.95" y="353.00" font-size="10.2" fill="#D4882A" text-anchor="start" font-weight="700">1.07×</text>
+  <text x="236.00" y="379.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">A0→A3 仅纯软件 (P3-OK)</text>
+  <rect x="246.00" y="368.00" width="171.12" height="15.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="425.12" y="380.00" font-size="10.2" fill="#3B6998" text-anchor="start" font-weight="700">3.21×</text>
+  <text x="236.00" y="406.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">A0→A4 软硬协同 (P3-OK)</text>
+  <rect x="246.00" y="395.00" width="294.65" height="15.00" fill="#7851A9" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="548.65" y="407.00" font-size="10.2" fill="#7851A9" text-anchor="start" font-weight="700">5.54×</text>
+  <text x="236.00" y="433.00" font-size="10.0" fill="#1E1D1A" text-anchor="end" font-weight="600">Nano 13 会话 E2E (门级 Geomean)</text>
+  <rect x="246.00" y="422.00" width="65.99" height="15.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="319.99" y="434.00" font-size="10.2" fill="#1E847F" text-anchor="start" font-weight="700">1.24×</text>
+  <rect x="648.00" y="232.00" width="600.00" height="230.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="662.00" y="254.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">CPU 基线 · CPU 优化核 v5 · GPU 物理签核三方指标对照</text>
+  <text x="662.00" y="270.00" font-size="10.5" fill="#5F5B53" text-anchor="start">覆盖性能、LLM 吞吐、SAIF 功耗、每 token 能耗与物理硅片代价</text>
+  <text x="825.00" y="286.00" font-size="10.5" fill="#5F5B53" text-anchor="end" font-weight="700">指标维度</text>
+  <text x="960.00" y="286.00" font-size="10.5" fill="#3B6998" text-anchor="middle" font-weight="700">CPU 基线</text>
+  <text x="1095.00" y="286.00" font-size="10.5" fill="#C84B31" text-anchor="middle" font-weight="700">CPU 候选 v5</text>
+  <text x="1210.00" y="286.00" font-size="10.5" fill="#1E847F" text-anchor="middle" font-weight="700">GPU 签核</text>
+  <line x1="666.00" y1="294.00" x2="1234.00" y2="294.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="666.00" y="301.00" width="568.00" height="21.00" fill="#FFFFFF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="825.00" y="314.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">1000 题通过 / 总周期</text>
+  <text x="960.00" y="314.00" font-size="9.6" fill="#3B6998" text-anchor="middle">1000 / 44.66M</text>
+  <text x="1095.00" y="314.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">1000 / 13.94M</text>
+  <text x="1210.00" y="314.00" font-size="9.6" fill="#1E847F" text-anchor="middle">1000 / 175.12M</text>
+  <text x="825.00" y="338.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">Nano 13 会话耗时 / 吞吐</text>
+  <text x="960.00" y="338.00" font-size="9.6" fill="#3B6998" text-anchor="middle">1080.2 ms / 85.2 t/s</text>
+  <text x="1095.00" y="338.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">876.8 ms / 104.9 t/s</text>
+  <text x="1210.00" y="338.00" font-size="9.6" fill="#1E847F" text-anchor="middle">1582.1 ms / 58.2 t/s</text>
+  <rect x="666.00" y="349.00" width="568.00" height="21.00" fill="#FFFFFF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="825.00" y="362.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">30-SAIF 全芯片均值功耗</text>
+  <text x="960.00" y="362.00" font-size="9.6" fill="#3B6998" text-anchor="middle">181.7 mW (frozen)</text>
+  <text x="1095.00" y="362.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">195.9 mW (+7.8%)</text>
+  <text x="1210.00" y="362.00" font-size="9.6" fill="#1E847F" text-anchor="middle">1305.0 mW</text>
+  <text x="825.00" y="386.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">P3 单次平均能耗</text>
+  <text x="960.00" y="386.00" font-size="9.6" fill="#3B6998" text-anchor="middle">195.9 µJ</text>
+  <text x="1095.00" y="386.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">30.9 µJ (-84.2%)</text>
+  <text x="1210.00" y="386.00" font-size="9.6" fill="#1E847F" text-anchor="middle">3783.0 µJ</text>
+  <rect x="666.00" y="397.00" width="568.00" height="21.00" fill="#FFFFFF" stroke="none" stroke-width="1.00" rx="3.0"/>
+  <text x="825.00" y="410.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">每 Token 能耗 / tok/s/W</text>
+  <text x="960.00" y="410.00" font-size="9.6" fill="#3B6998" text-anchor="middle">2.13 mJ / 468.7</text>
+  <text x="1095.00" y="410.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">1.87 mJ / 535.5</text>
+  <text x="1210.00" y="410.00" font-size="9.6" fill="#1E847F" text-anchor="middle">22.44 mJ / 44.6</text>
+  <text x="825.00" y="434.00" font-size="9.6" fill="#1E1D1A" text-anchor="end" font-weight="700">裸片面积 / 签核 WNS</text>
+  <text x="960.00" y="434.00" font-size="9.6" fill="#3B6998" text-anchor="middle">23.92 mm² / —</text>
+  <text x="1095.00" y="434.00" font-size="9.6" fill="#C84B31" text-anchor="middle" font-weight="700">23.92 mm² / +0.312 ns</text>
+  <text x="1210.00" y="434.00" font-size="9.6" fill="#1E847F" text-anchor="middle">54.76 mm² / +0.046 ns</text>
+  <rect x="32.00" y="478.00" width="1216.00" height="194.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="500.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">物理实现、软硬件协同架构与客观诚实性边界总结</text>
+  <text x="46.00" y="516.00" font-size="10.5" fill="#5F5B53" text-anchor="start">可独立核查 · SHA-256 绑定 120 manifest + 72 evidence 0 bad · 干净异目录复现全通过</text>
+  <rect x="48.00" y="521.00" width="142.00" height="22.00" fill="#C84B31" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="119.00" y="536.00" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">核心架构改动 (CPU)</text>
+  <text x="204.00" y="536.00" font-size="10.2" fill="#1E1D1A" text-anchor="start">VexRiscv 旁路 m2sPipe 消除流水气泡 + Wishbone CSR 挂载 16-MAC p3_dot4 (dot16) + 恢复 native DMA 计数器 + 12× 1R1W OpenRAM 与 25× ROM 宏重实现</text>
+  <rect x="48.00" y="554.00" width="142.00" height="22.00" fill="#D4882A" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="119.00" y="569.00" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">物理签核边界披露</text>
+  <text x="204.00" y="569.00" font-size="10.2" fill="#1E1D1A" text-anchor="start">两颗芯片 TT@100 MHz 均达到 DRC=0/Ant=0/LVS=PASS/PDN=PASS；因宏库仅提供 TT liberty，ss_100C_1v60 标准单元慢角下 CPU Fmax 为 51.6 MHz（需降频）</text>
+  <rect x="48.00" y="587.00" width="142.00" height="22.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="119.00" y="602.00" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">计量口径与可信度</text>
+  <text x="204.00" y="602.00" font-size="10.2" fill="#1E1D1A" text-anchor="start">严格分离硬件周期时间 (@100MHz) 与仿真墙钟；区分 Vectorless 与 30-SAIF；√5 诚实拒答源于 112 词表缺失与模型尺度边界，四模式逐位一致</text>
+  <rect x="48.00" y="620.00" width="142.00" height="22.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="119.00" y="635.00" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">交付可复现保证</text>
+  <text x="204.00" y="635.00" font-size="10.2" fill="#1E1D1A" text-anchor="start">全部脚本移除硬编码路径，SAIF_DIR=/nonexistent 及异路径符号链接下 reproduce.sh --verify-only 全通且重生成 JSON 与 MANIFEST SHA 完全一致</text>
+  <line x1="32.00" y1="688.00" x2="1248.00" y2="688.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="706.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: visualizations/experiments/exp1..exp5 (全面对应 deliverables/p3-optimize &amp; gpu-signoff 最终交付)</text>
+  <text x="1248.00" y="706.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

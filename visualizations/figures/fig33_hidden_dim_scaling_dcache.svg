@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="580" viewBox="0 0 1220 580">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1220.00" height="580.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1220.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 33 · 隐藏维度扩展定律 (Scaling Law) 与 4 KB D-Cache 缓存拐点相图</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">在真实 VexRiscv_Full_4k + p3_dot4 (0xF0001000) 硬件上编译实跑 RV32IM 矩阵-向量微基准 d ∈ [16..256]，全部 d 逐位校验通过</text>
+  <rect x="1010.00" y="18.00" width="178.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1099.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">揭示 4 KB 缓存边界 (d=64)</text>
+  <line x1="32.00" y1="68.00" x2="1188.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="32.00" y="86.00" width="566.00" height="446.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="46.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. 隐层维度 d 扫描下的端到端与硬件边际加速比</text>
+  <text x="46.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">随着 d 增大，A[0..3] 预装复用摊薄外层循环开销，同时在 d&gt;64 处触发 4 KB D-Cache 容量墙</text>
+  <line x1="98.00" y1="426.00" x2="574.00" y2="426.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="430.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0.0×</text>
+  <line x1="98.00" y1="366.73" x2="574.00" y2="366.73" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="370.73" font-size="10.5" fill="#5F5B53" text-anchor="end">2.5×</text>
+  <line x1="98.00" y1="307.47" x2="574.00" y2="307.47" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="311.47" font-size="10.5" fill="#5F5B53" text-anchor="end">5.0×</text>
+  <line x1="98.00" y1="248.20" x2="574.00" y2="248.20" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="252.20" font-size="10.5" fill="#5F5B53" text-anchor="end">7.5×</text>
+  <line x1="98.00" y1="188.94" x2="574.00" y2="188.94" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="90.00" y="192.94" font-size="10.5" fill="#5F5B53" text-anchor="end">10.0×</text>
+  <line x1="98.00" y1="160.00" x2="98.00" y2="426.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="98.00" y1="426.00" x2="574.00" y2="426.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="54.00" y="293.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 54.00 293.00)">加速比 (×)</text>
+  <rect x="336.00" y="160.00" width="238.00" height="266.00" fill="#FFF1F0" stroke="none" stroke-width="1.00" opacity="0.650"/>
+  <line x1="336.00" y1="160.00" x2="336.00" y2="426.00" stroke="#B3261E" stroke-width="1.50" stroke-dasharray="5,3"/>
+  <text x="342.00" y="176.00" font-size="9.0" fill="#B3261E" text-anchor="start" font-weight="700">4 KB D-Cache 容量线 (64²=4 KB)</text>
+  <text x="330.00" y="176.00" font-size="8.8" fill="#2E7D32" text-anchor="end" font-weight="700">命中工作集区</text>
+  <line x1="124.00" y1="426.00" x2="124.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="124.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">16</text>
+  <line x1="230.00" y1="426.00" x2="230.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="230.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">32</text>
+  <line x1="292.01" y1="426.00" x2="292.01" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="292.01" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">48</text>
+  <line x1="336.00" y1="426.00" x2="336.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="336.00" y="442.00" font-size="9.0" fill="#B3261E" text-anchor="middle" font-weight="700">64</text>
+  <line x1="398.01" y1="426.00" x2="398.01" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="398.01" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">96</text>
+  <line x1="442.00" y1="426.00" x2="442.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="442.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">128</text>
+  <line x1="504.01" y1="426.00" x2="504.01" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="504.01" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">192</text>
+  <line x1="548.00" y1="426.00" x2="548.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="548.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">256</text>
+  <text x="336.00" y="459.00" font-size="9.8" fill="#5F5B53" text-anchor="middle">投影隐藏维度 d (d×d INT8 权重工作集 = 256 B → 64 KB)</text>
+  <polyline points="124.00,200.58 230.00,264.96 292.01,280.25 336.00,283.98 398.01,295.54 442.00,299.41 504.01,305.17 548.00,308.99" fill="none" stroke="#C84B31" stroke-width="2.60" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="124.00,353.43 230.00,342.06 292.01,337.60 336.00,331.44 398.01,328.31 442.00,326.22 504.01,324.35 548.00,323.68" fill="none" stroke="#1E847F" stroke-width="2.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,2"/>
+  <polyline points="124.00,352.37 230.00,380.51 292.01,386.93 336.00,390.39 398.01,394.35 442.00,395.92 504.01,397.81 548.00,398.88" fill="none" stroke="#3B6998" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="124.00" cy="200.58" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="124.00" y="191.58" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">9.51×</text>
+  <circle cx="230.00" cy="264.96" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="230.00" y="255.96" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">6.79×</text>
+  <circle cx="292.01" cy="280.25" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="292.01" y="271.25" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">6.15×</text>
+  <circle cx="336.00" cy="283.98" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="336.00" y="274.98" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">5.99×</text>
+  <circle cx="398.01" cy="295.54" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="398.01" y="286.54" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">5.50×</text>
+  <circle cx="442.00" cy="299.41" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="442.00" y="290.41" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">5.34×</text>
+  <circle cx="504.01" cy="305.17" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="504.01" y="296.17" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">5.10×</text>
+  <circle cx="548.00" cy="308.99" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="548.00" y="299.99" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">4.94×</text>
+  <circle cx="124.00" cy="353.43" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <text x="124.00" y="367.43" font-size="8.2" fill="#1E847F" text-anchor="middle" font-weight="700">3.06×</text>
+  <circle cx="230.00" cy="342.06" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <circle cx="292.01" cy="337.60" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <circle cx="336.00" cy="331.44" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <text x="336.00" y="345.44" font-size="8.2" fill="#1E847F" text-anchor="middle" font-weight="700">3.99×</text>
+  <circle cx="398.01" cy="328.31" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <circle cx="442.00" cy="326.22" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <circle cx="504.01" cy="324.35" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <circle cx="548.00" cy="323.68" r="3.20" fill="#1E847F" stroke="none" stroke-width="1.00"/>
+  <text x="548.00" y="337.68" font-size="8.2" fill="#1E847F" text-anchor="middle" font-weight="700">4.32×</text>
+  <circle cx="124.00" cy="352.37" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="230.00" cy="380.51" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="292.01" cy="386.93" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="336.00" cy="390.39" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="398.01" cy="394.35" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="442.00" cy="395.92" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="504.01" cy="397.81" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="548.00" cy="398.88" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <line x1="98.00" y1="140.00" x2="116.00" y2="140.00" stroke="#C84B31" stroke-width="2.40"/>
+  <text x="121.00" y="144.00" font-size="8.8" fill="#5F5B53" text-anchor="start">SW+dot16 vs FP32基线</text>
+  <line x1="233.08" y1="140.00" x2="251.08" y2="140.00" stroke="#1E847F" stroke-width="2.40"/>
+  <text x="256.08" y="144.00" font-size="8.8" fill="#5F5B53" text-anchor="start">dot16 相对纯SW净增益</text>
+  <line x1="361.12" y1="140.00" x2="379.12" y2="140.00" stroke="#3B6998" stroke-width="2.40"/>
+  <text x="384.12" y="144.00" font-size="8.8" fill="#5F5B53" text-anchor="start">纯SW定点 vs 基线</text>
+  <rect x="50.00" y="474.00" width="530.00" height="40.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.00" rx="5.0"/>
+  <text x="315.00" y="492.00" font-size="9.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">甜点区结论: 100% 校验 0 失配；d=16 达 9.51× 提速 (dot16 边际 3.06×)</text>
+  <text x="315.00" y="507.00" font-size="8.6" fill="#5F5B53" text-anchor="middle">越过 4 KB D-Cache 后相对纯 SW 倍率仍维持高位，证明加速核不退化</text>
+  <rect x="614.00" y="86.00" width="574.00" height="446.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="628.00" y="108.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. 硬件有效吞吐 (MAC/Cycle) 与 4 KB D-Cache CPI 拐点</text>
+  <text x="628.00" y="124.00" font-size="10.5" fill="#5F5B53" text-anchor="start">定量观测片上 4 KB 数据缓存溢出后的 CPI 攀升与 MAC 利用率走势</text>
+  <line x1="682.00" y1="426.00" x2="1160.00" y2="426.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="674.00" y="430.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0.00</text>
+  <line x1="682.00" y1="367.86" x2="1160.00" y2="367.86" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="674.00" y="371.86" font-size="10.5" fill="#5F5B53" text-anchor="end">0.10</text>
+  <line x1="682.00" y1="309.72" x2="1160.00" y2="309.72" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="674.00" y="313.72" font-size="10.5" fill="#5F5B53" text-anchor="end">0.20</text>
+  <line x1="682.00" y1="251.57" x2="1160.00" y2="251.57" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="674.00" y="255.57" font-size="10.5" fill="#5F5B53" text-anchor="end">0.30</text>
+  <line x1="682.00" y1="193.43" x2="1160.00" y2="193.43" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="674.00" y="197.43" font-size="10.5" fill="#5F5B53" text-anchor="end">0.40</text>
+  <line x1="682.00" y1="160.00" x2="682.00" y2="426.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="682.00" y1="426.00" x2="1160.00" y2="426.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="638.00" y="293.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 638.00 293.00)">有效算力 (INT8 MACs / Cycle)</text>
+  <rect x="921.00" y="160.00" width="239.00" height="266.00" fill="#FFF1F0" stroke="none" stroke-width="1.00" opacity="0.650"/>
+  <line x1="921.00" y1="160.00" x2="921.00" y2="426.00" stroke="#B3261E" stroke-width="1.50" stroke-dasharray="5,3"/>
+  <text x="927.00" y="176.00" font-size="8.8" fill="#B3261E" text-anchor="start" font-weight="700">W 阵超 4 KB (缓存缺失上升)</text>
+  <line x1="708.00" y1="426.00" x2="708.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="708.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">16</text>
+  <line x1="814.50" y1="426.00" x2="814.50" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="814.50" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">32</text>
+  <line x1="876.80" y1="426.00" x2="876.80" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="876.80" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">48</text>
+  <line x1="921.00" y1="426.00" x2="921.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="921.00" y="442.00" font-size="9.0" fill="#B3261E" text-anchor="middle" font-weight="700">64</text>
+  <line x1="983.30" y1="426.00" x2="983.30" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="983.30" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">96</text>
+  <line x1="1027.50" y1="426.00" x2="1027.50" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="1027.50" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">128</text>
+  <line x1="1089.80" y1="426.00" x2="1089.80" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="1089.80" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">192</text>
+  <line x1="1134.00" y1="426.00" x2="1134.00" y2="430.00" stroke="#9B9488" stroke-width="1.00"/>
+  <text x="1134.00" y="442.00" font-size="9.0" fill="#1E1D1A" text-anchor="middle">256</text>
+  <text x="921.00" y="459.00" font-size="9.8" fill="#5F5B53" text-anchor="middle">投影隐藏维度 d (对数横轴)</text>
+  <polyline points="708.00,291.52 814.50,265.59 876.80,253.20 921.00,236.75 983.30,227.27 1027.50,221.51 1089.80,216.05 1134.00,213.20" fill="none" stroke="#C84B31" stroke-width="2.60" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="708.00,382.10 814.50,380.71 876.80,379.66 921.00,378.56 983.30,377.80 1027.50,377.39 1089.80,377.04 1134.00,376.70" fill="none" stroke="#3B6998" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="708.00" cy="291.52" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="708.00" y="282.52" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.23</text>
+  <circle cx="814.50" cy="265.59" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="814.50" y="256.59" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.28</text>
+  <circle cx="876.80" cy="253.20" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="876.80" y="244.20" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.30</text>
+  <circle cx="921.00" cy="236.75" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="921.00" y="227.75" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.33</text>
+  <circle cx="983.30" cy="227.27" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="983.30" y="218.27" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.34</text>
+  <circle cx="1027.50" cy="221.51" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="1027.50" y="212.51" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.35</text>
+  <circle cx="1089.80" cy="216.05" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="1089.80" y="207.05" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.36</text>
+  <circle cx="1134.00" cy="213.20" r="3.60" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="1134.00" y="204.20" font-size="8.3" fill="#C84B31" text-anchor="middle" font-weight="700">0.37</text>
+  <circle cx="708.00" cy="382.10" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="814.50" cy="380.71" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="876.80" cy="379.66" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="921.00" cy="378.56" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="983.30" cy="377.80" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="1027.50" cy="377.39" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="1089.80" cy="377.04" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <circle cx="1134.00" cy="376.70" r="3.00" fill="#3B6998" stroke="none" stroke-width="1.00"/>
+  <line x1="682.00" y1="140.00" x2="700.00" y2="140.00" stroke="#C84B31" stroke-width="2.40"/>
+  <text x="705.00" y="144.00" font-size="9.0" fill="#5F5B53" text-anchor="start">SW+dot16 (峰值 MAC/拍)</text>
+  <line x1="832.40" y1="140.00" x2="850.40" y2="140.00" stroke="#3B6998" stroke-width="2.40"/>
+  <text x="855.40" y="144.00" font-size="9.0" fill="#5F5B53" text-anchor="start">纯SW RV32IM 标量基线</text>
+  <rect x="632.00" y="474.00" width="536.00" height="40.00" fill="#EAF6EC" stroke="#2E7D32" stroke-width="1.00" rx="5.0"/>
+  <text x="900.00" y="492.00" font-size="9.0" fill="#2E7D32" text-anchor="middle" font-weight="700">实测 D-Cache 拐点: d=64 时 CPI=2.48 (0.33 MAC/cyc) → d=256 CPI=2.71</text>
+  <text x="900.00" y="507.00" font-size="8.4" fill="#1E1D1A" text-anchor="middle">相对纯 SW 的硬件边际提速随维度递增（d=16 的 3.06× → d=256 的 4.32×，0.366 MAC/拍）</text>
+  <line x1="32.00" y1="548.00" x2="1188.00" y2="548.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="566.00" font-size="10.0" fill="#8C867C" text-anchor="start">数据源: exp14_inst_dna_and_scaling.json (自编译裸机 RV32IM 微基准在 Vp3_core_dot16_top 硬件实测)</text>
+  <text x="1188.00" y="566.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

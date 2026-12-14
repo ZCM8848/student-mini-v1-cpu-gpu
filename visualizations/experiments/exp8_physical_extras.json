@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "cpu_antenna_drc_convergence": [
+    {
+      "round": "R0 (DRT + Diodes init)",
+      "ant_nets": 438,
+      "ant_pins": 495,
+      "drc_violations": 0,
+      "source": "ant_work_v5/init_check.log"
+    },
+    {
+      "round": "R1 (Diode+Jumper)",
+      "ant_nets": 43,
+      "ant_pins": 49,
+      "drc_violations": 0,
+      "source": "ant_work_v5/r1_default.log"
+    },
+    {
+      "round": "R2 (Diode+Jumper)",
+      "ant_nets": 8,
+      "ant_pins": 8,
+      "drc_violations": 0,
+      "source": "ant_work_v5/r2_default.log"
+    },
+    {
+      "round": "R3 (Diode+Jumper)",
+      "ant_nets": 4,
+      "ant_pins": 5,
+      "drc_violations": 0,
+      "source": "ant_work_v5/r3_default.log"
+    },
+    {
+      "round": "R4 (Diode+Jumper)",
+      "ant_nets": 2,
+      "ant_pins": 2,
+      "drc_violations": 0,
+      "source": "ant_work_v5/r4_default.log"
+    },
+    {
+      "round": "R5 (Diode+Jumper)",
+      "ant_nets": 0,
+      "ant_pins": 0,
+      "drc_violations": 0,
+      "source": "ant_work_v5/r5_default.log"
+    }
+  ],
+  "gpu_antenna_drc_convergence": [
+    {
+      "stage": "inc4 CTS/GRT/DRT (DRC=0)",
+      "ant_nets": 1271,
+      "drc_violations": 0,
+      "method": "Detailed route + dlymetal hold fix"
+    },
+    {
+      "stage": "Zone 0/1 \u589e\u91cf\u7ed5\u7ebf",
+      "ant_nets": 309,
+      "drc_violations": 0,
+      "method": "v3_inc4_zone_plan.py \u9694\u79bb\u533a\u57df\u5e03\u7ebf"
+    },
+    {
+      "stage": "Met4 20\u957f\u7ebf Batch1",
+      "ant_nets": 172,
+      "drc_violations": 0,
+      "method": "\u65f6\u949f\u679d\u514b\u9686 + \u4e2d\u70b9 buf_16 \u5c4f\u853d"
+    },
+    {
+      "stage": "Met4\u5168\u6e05+Met2\u5c4f\u853d",
+      "ant_nets": 146,
+      "drc_violations": 0,
+      "method": "20/20 met4 \u6e05\u96f6, sh2.drc=0"
+    },
+    {
+      "stage": "\u539f\u751f\u91d1\u5c5e\u8df3\u7ebf Round 1",
+      "ant_nets": 31,
+      "drc_violations": 0,
+      "method": "v3_inc4_metal_jumpers.py"
+    },
+    {
+      "stage": "\u539f\u751f\u91d1\u5c5e\u8df3\u7ebf Round 2",
+      "ant_nets": 1,
+      "drc_violations": 0,
+      "method": "\u4e25\u683c\u5305\u8fb9/\u95f4\u8ddd\u89c4\u5219\u8de8\u5c42\u8df3\u7ebf"
+    },
+    {
+      "stage": "\u539f\u751f\u91d1\u5c5e\u8df3\u7ebf Round 3",
+      "ant_nets": 0,
+      "drc_violations": 0,
+      "method": "FINAL_DESIGN_IS_ROUTED=1"
+    }
+  ],
+  "cpu_wirelength_and_vias": {
+    "total_vias": 562107,
+    "total_wirelength_um": 6751069,
+    "total_wirelength_m": 6.7511,
+    "by_layer": {
+      "li1": {
+        "um": 0,
+        "meters": 0.0
+      },
+      "met1": {
+        "um": 3170781,
+        "meters": 3.1708
+      },
+      "met2": {
+        "um": 2765994,
+        "meters": 2.766
+      },
+      "met3": {
+        "um": 522488,
+        "meters": 0.5225
+      },
+      "met4": {
+        "um": 285493,
+        "meters": 0.2855
+      },
+      "met5": {
+        "um": 6311,
+        "meters": 0.0063
+      }
+    }
+  },
+  "cpu_core_zoom": {
+    "region_um": [
+      1400.0,
+      1000.0,
+      3800.0,
+      3600.0
+    ],
+    "resolution_um_per_px": 5.0,
+    "image_size_px": [
+      480,
+      520
+    ],
+    "counts_in_zoom": {
+      "dot4": 256,
+      "vexriscv": 1539,
+      "other_std": 52574
+    },
+    "zoom_png": "experiments/exp8_cpu_core_zoom.png"
+  },
+  "gpu_visual_assets": {
+    "deliverables_gpu_gds_sha256": "a840acb9eb830a54429e1578d7a9c9bc0c8a0f97243344e5b31dd43dd75dee16",
+    "vis_source_gpu_gds_sha256": "a840acb9eb830a54429e1578d7a9c9bc0c8a0f97243344e5b31dd43dd75dee16",
+    "gds_sha256_identical": true,
+    "copied_assets": {
+      "gpu_vortex_3d_preview.jpg": {
+        "path": "assets/gpu_vortex_3d_preview.jpg",
+        "bytes": 641426,
+        "sha256": "d1b7cf40b6643b9a3c86d260d11546487e3a626a47ff2960b6070a70c08aaad0"
+      },
+      "gpu_closeup_met2_routing.png": {
+        "path": "assets/gpu_closeup_met2_routing.png",
+        "bytes": 7788465,
+        "sha256": "82e3b335501856d984834062a7da0b0e855d9dd43d40b2bd8af87c2ac36fd9fb"
+      }
+    }
+  }
+}

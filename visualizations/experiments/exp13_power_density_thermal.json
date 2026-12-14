@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "instances_evaluated": 1760156,
+  "vectorless_raw_total_mw": 118.914,
+  "saif_scaled_total_mw": 195.933,
+  "die_area_mm2": 23.92,
+  "cpu_die_avg_power_density_mw_mm2": 8.191,
+  "gpu_die_avg_power_density_mw_mm2": 23.831,
+  "power_density_stats_mw_mm2": {
+    "p50": 0.0,
+    "p95": 66.21,
+    "p99": 110.12,
+    "max": 319.92,
+    "peak_tile_center_um": [
+      2625.0,
+      925.0
+    ]
+  },
+  "thermal_model_qfn48": {
+    "t_amb_c": 25.0,
+    "theta_ja_c_per_w": 35.0,
+    "k_si_w_per_mk": 148.0,
+    "t_si_um": 300.0,
+    "t_min_c": 31.5,
+    "t_avg_c": 31.86,
+    "t_max_c": 32.35,
+    "delta_t_max_c": 7.35,
+    "spatial_gradient_c": 0.845,
+    "peak_temp_center_um": [
+      2925.0,
+      1875.0
+    ]
+  },
+  "module_power_saif_scaled_mw": {
+    "cts_clock_tree": {
+      "count": 5175,
+      "raw_mw": 106.94,
+      "saif_scaled_mw": 176.204,
+      "pct": 89.93
+    },
+    "comb_and_other_logic": {
+      "count": 1754741,
+      "raw_mw": 11.009,
+      "saif_scaled_mw": 18.139,
+      "pct": 9.26
+    },
+    "soc_periph_dma": {
+      "count": 104,
+      "raw_mw": 0.533,
+      "saif_scaled_mw": 0.878,
+      "pct": 0.45
+    },
+    "vexriscv_core": {
+      "count": 99,
+      "raw_mw": 0.432,
+      "saif_scaled_mw": 0.712,
+      "pct": 0.36
+    },
+    "sram_macros_12": {
+      "count": 12,
+      "raw_mw": 0.0,
+      "saif_scaled_mw": 0.0,
+      "pct": 0.0
+    },
+    "rom_macros_25": {
+      "count": 25,
+      "raw_mw": 0.0,
+      "saif_scaled_mw": 0.0,
+      "pct": 0.0
+    }
+  },
+  "honest_boundary": "Per-cell spatial power extracted from OpenROAD ODB+SPEF STA at TT (1.8V), normalized to 30-SAIF mean (195.93 mW); thermal map solves 1st-order 2D steady-state silicon diffusion under assumed QFN-48 natural-convection theta_JA = 35 C/W (not 3D package FEA or transient pulse heating)."
+}
