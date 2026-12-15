@@ -1,0 +1,9 @@
+Structural LVS Audit (DEF <-> post-route Verilog instance/master parity; not transistor-level LVS)
+DEF:     cpu_soc_pincmp_v5.def sha256=3f5d3afdf519cf73e2e159abe55e3d7ae3b5a8a841fd376015e9501cc32839c7
+Verilog: cpu_soc_pincmp_v5_final.v sha256=8b784b239eaecd32d25978914e7a01379f7a66fe8204cee0d2d9fa2d5f9f4d28
+DEF logical+macro instances: 67,302 (excluded physical-only: 1,708,801)
+Verilog logical+macro instances: 67,302
+only_in_def=0 only_in_verilog=0 master_mismatch=0
+DEF macros (37): sram_1r1w=12, rom_banks=25
+V   macros (37): sram_1r1w=12, rom_banks=25
+STRUCTURAL_LVS_RESULT: PASS (67302/67302 matched)

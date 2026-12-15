@@ -8,7 +8,7 @@
   "netlist_sha256": "4a86e1999497a3c95d06b0ec4383b9482093854d400edbb75ee7f1c34310ba1f",
   "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
   "binary_sha256": "0a9feffe4fdab32f2bb12cff20110ab736b1263c360f31a2f267c7462681c3c8",
-  "baseline_gate_sha256": "78ffedcf2f08cf64890d7f10b715790be4b4769ee7798f2410153231f685e967",
+  "baseline_gate_sha256": "e7b3c1ebc5ad092c7897e91e0e49770a42db3d55bc0287bbee1d71e55abc3b8e",
   "clock_hz": 100000000,
   "total_cases": 1000,
   "passed": 1000,
@@ -34349,5 +34349,18 @@
       "dma_bytes": 33536
     }
   ],
-  "wall_seconds": 2345.95
+  "wall_seconds": 2345.95,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seed_count": 10
 }

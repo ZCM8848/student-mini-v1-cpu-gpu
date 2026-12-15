@@ -73,5 +73,9 @@
     "macro_read_write_conflicts": 17889,
     "pass": true
   },
-  "diagnostic_conclusion": "Write-first vs read-first same-cycle same-address SRAM collision explanation (cf. Sec 06 Page 2): Recorded 17889 simultaneous same-address read/write conflicts. Switching simulator macro negedge evaluation from write-first to read-first (matching RTL OpenRAM behavioral model) eliminates all mismatches (948 -> 0) over 18,434,861 cycles."
+  "diagnostic_conclusion": "Write-first vs read-first same-cycle same-address SRAM collision explanation (cf. Sec 06 Page 2): Recorded 17889 simultaneous same-address read/write conflicts. Switching simulator macro negedge evaluation from write-first to read-first (matching RTL OpenRAM behavioral model) eliminates all mismatches (948 -> 0) over 18,434,861 cycles.",
+  "sessions_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+  "model_card_sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+  "ptq_npz_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "deterministic_greedy": true
 }

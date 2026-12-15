@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "source_files": {
+    "spec": "source/student-mini-v1-cpu-gpu/SPEC.json",
+    "vectors": "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+    "numeric_luts": "source/student-mini-v1-cpu-gpu/sources/software/include/numeric_luts.h",
+    "exp17": "visualizations/experiments/exp17_hand_model_vs_sim.json",
+    "v4_vectorless_log": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/v4_vectorless_run.log",
+    "dot4_early_power": "deliverables/p3-optimize/evidence/phys/power.json",
+    "dot16_rtl": "deliverables/p3-optimize/synth/p3_dot4.v"
+  },
+  "operator_numeric_pipelines": {
+    "p1_p2": "INT8 x/k/v -> INT32 dot -> Q5.11[-16,0] delta -> Q1.15 exp_neg LUT (1025 entries) -> online softmax update/merge (ascending split ID) -> Q16 RNE -> FP32 scale -> BF16-RNE",
+    "p3": "INT8 x/w -> INT32 dot -> Q5.11 g/u -> SiLU Q11->Q6 LUT (2049 entries) -> Q22 product -> INT8 RNE+sat -> INT32 down dot -> FP32 scale*route -> BF16-RNE",
+    "platform_differences": {
+      "cpu": {
+        "core": "VexRiscv",
+        "isa": "RV32IM",
+        "source_profile": "VexRiscv_Full_4k",
+        "cache_profile_kib": 4,
+        "require_generated_i_d_cache_sizes": true
+      },
+      "gpu": {
+        "core": "Vortex",
+        "cores": 1,
+        "warps": 2,
+        "threads": 4,
+        "l2_kib": 0,
+        "functional_backend": "simx",
+        "performance_backend": "rtlsim"
+      },
+      "note": "CPU RV32IM has no hardware FPU (libgcc soft-float dominated baseline; p3_dot4 accelerates 16-way INT8 MAC); GPU Vortex RV32IMAF has FPU/multi-warp SIMT SIMX/RTL execution (1c/2w/4t, L2=0) but still suffered 64-bit __udivdi3 integer division in Q5.11/Q22."
+    }
+  },
+  "format_ablation_c1": {
+    "p3_ok_cases_evaluated": 250,
+    "bf16_rne_vs_golden_mismatches": 0,
+    "bf16_rne_vs_rtz": {
+      "outputs_tested": 7840,
+      "rtz_mismatches": 1737,
+      "mismatch_pct": 22.16,
+      "first_example": {
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "output_index": 7,
+        "fp32_hex": "0xbeecd000",
+        "bf16_rne_hex": "0xbeed",
+        "bf16_rtz_hex": "0xbeec"
+      }
+    },
+    "q5_11_vs_q5_7": {
+      "intermediate_q_values_tested": 15680,
+      "q5_7_mismatches": 2560,
+      "q5_7_mismatch_pct": 16.33,
+      "max_abs_error_q11_lsb": 15,
+      "downstream_bf16_outputs_affected": 0,
+      "downstream_bf16_affected_pct": 0.0,
+      "first_example": {
+        "case_id": "P3-MINI-10",
+        "seed": 1,
+        "ga": 260104,
+        "q5_11": 32767,
+        "q5_7_in_q11_units": 32752
+      }
+    },
+    "gpu_q22_u32_shift_guard": {
+      "inputs_tested": 306,
+      "unguarded_mismatches": 56,
+      "unguarded_mismatch_pct": 18.3,
+      "max_abs_int8_diff": 128,
+      "concrete_bug_example": {
+        "val_q22": 33554432,
+        "scale": 0.015625,
+        "guarded_expected": 127,
+        "unguarded_bug": 0
+      }
+    }
+  },
+  "process_migration_c4": {
+    "kind": "measured_180nm_anchored_analytical_predictions",
+    "nodes": [
+      {
+        "node": "SKY130HD 180nm (Measured)",
+        "kind": "measured_eda_signoff",
+        "vdd_v": 1.8,
+        "gate_delay_ns": 8.206,
+        "wire_delay_ns": 0.8,
+        "wire_share_pct": 8.88,
+        "le_omitted_wire_underest_pct": 8.88,
+        "cpu_internal_share_pct": 72.46,
+        "cpu_switching_share_pct": 27.25,
+        "cpu_leakage_share_pct": 0.22
+      },
+      {
+        "node": "28nm HKMG Planar (~0.90V)",
+        "kind": "analytical_prediction_not_silicon_measurement",
+        "vdd_v": 0.9,
+        "gate_scale_vs_180nm": 0.18,
+        "wire_scale_vs_180nm": 0.7,
+        "gate_delay_ns_pred": 1.477,
+        "wire_delay_ns_pred": 0.56,
+        "wire_share_pct_pred": 27.5,
+        "le_omitted_wire_underest_pct_pred": 27.5,
+        "power_regime_shift": "Leakage rises from 0.22% to ~8-15%; V^2 drops switching/internal ~4x per C"
+      },
+      {
+        "node": "7nm FinFET (~0.75V)",
+        "kind": "analytical_prediction_not_silicon_measurement",
+        "vdd_v": 0.75,
+        "gate_scale_vs_180nm": 0.08,
+        "wire_scale_vs_180nm": 0.95,
+        "gate_delay_ns_pred": 0.656,
+        "wire_delay_ns_pred": 0.76,
+        "wire_share_pct_pred": 53.7,
+        "le_omitted_wire_underest_pct_pred": 53.7,
+        "power_regime_shift": "Leakage rises to ~20-35% (FinFET Ioff + SRAM array leakage); alpha*C*V^2*f omits both leakage and short-circuit/internal power"
+      }
+    ],
+    "falsifiable_predictions": [
+      "If synthesized in 28 nm HKMG (Vdd=0.90V) with identical RTL, wire delay share on the 35-stage critical path rises from 8.88% to ~27.5% (omitting wire delay in pure Logical Effort underestimates data-path delay by ~27.5%).",
+      "If synthesized in 7 nm FinFET (Vdd=0.75V), wire delay share rises to ~53.7% (wire-dominated timing closure requires buffer/repeater insertion and ECM/Elmore parasitic modeling rather than pure gate-effort sizing).",
+      "Static leakage share grows from 0.22% (0.422/195.93 mW at SKY130HD 180 nm) to ~8-15% (28 nm) and ~20-35% (7 nm), shifting pure alpha*C*V^2*f underestimation from internal short-circuit dominance to leakage + internal dominance."
+    ]
+  },
+  "design_tradeoffs_b2_3": {
+    "dot16_standalone_sky130": {
+      "rtl": "deliverables/p3-optimize/synth/p3_dot4.v",
+      "flow": "Yosys SKY130HD TT + OpenROAD pre-CTS vectorless (100 MHz, 1.80 V, 25 C)",
+      "cell_count": 13892,
+      "area_um2": 79516.26,
+      "setup_wns_ns": 0.0,
+      "power_mw": {
+        "internal": 1.1538,
+        "switching": 0.1474,
+        "leakage": 3.3e-05,
+        "total": 1.3012
+      }
+    },
+    "dot4_early_block_phys": {
+      "complete": true,
+      "method": "OpenROAD report_power on routed dot4 netlist (6_final.def) + final SPEF + sky130hd liberty (tt 25C 1.8V), default static activity",
+      "block": "p3_dot4 (the optimised P3 circuit increment)",
+      "power_mw": {
+        "internal": 0.4273,
+        "switching": 0.1473,
+        "leakage": 7e-06,
+        "total": 0.575
+      },
+      "note": "Static estimate (default toggle 0.2 / static_prob 0.5 on inputs). The trace-driven gatesim flow is set up: synth/gatesim-build/program.txt + saifmap.txt compiled from 6_final.v + liberty (1567 elements, 64 flops); a cycle-accurate SAIF from the standalone circuit sim stimulus would refine the switching component. The dot4 is a tiny block (4982 cells incl. fillers/taps; 1079 simulated) so its power is ~0.6 mW, a small fraction of the baseline CPU P3 power (184.026 mW).",
+      "baseline_cpu_p3_power_mw": 184.026,
+      "baseline_reference": "source/.../release.json cpu/p3 power=184.026 mW (CPU SoC hardware unchanged; carried over)",
+      "optimized_total_p3_power_mw_estimate": 184.6,
+      "command": "openroad -exit synth/orfs/power.tcl"
+    },
+    "signoff_v4_fullchip": {
+      "source_log": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/v4_vectorless_run.log",
+      "note": "signoff_v4 mapped 12 SRAMs onto 1RW output_vortex_sp wrapper without SRAM macro liberty leakage/internal; retains m2sPipe bypass + 16-MAC dot16 + DRC=0 + ANT=0",
+      "design_area_um2": 6883799,
+      "core_util_pct": 29,
+      "logic_cells": 61662,
+      "setup_wns_ns": 0.303,
+      "hold_wns_ns": 0.238,
+      "drc": 0,
+      "antenna": 0,
+      "power_mw": {
+        "internal": 115.408,
+        "switching": 36.91,
+        "leakage": 0.000301,
+        "total": 152.318
+      }
+    },
+    "cpu_schemes": [
+      {
+        "id": "A0_baseline",
+        "status": "BASELINE",
+        "speed": "1000 ops 44.66M Gate cyc (1.000×); Nano 13 E2E 1080.2 ms",
+        "area": "23.92 mm² die (8.915M µm² logic+macro, 38% util, 37 macros)",
+        "power": "Vectorless 163.00 mW; SAIF 181.70 mW (P3 184.03 mW)",
+        "timing_and_decision": "Setup +0.065 / Hold +0.325 ns; 基线对照态",
+        "source": "exp1/exp2/exp4, results/baseline/"
+      },
+      {
+        "id": "A3_sw_only",
+        "status": "HOLD_SW_ONLY (落选对照)",
+        "speed": "Core P3 3.215× (All 1.366×); 1 题慢 +5.41% 超 5% 线",
+        "area": "+0 µm² 硬件 (+0% 面积); 仅软件 ROM 段扩展",
+        "power": "未重综合物理版图 (估算 ≈ 基线 163–182 mW)",
+        "timing_and_decision": "淘汰为独立终版：单靠软件 1 题超 5% 回退门限，且未释放硬件 dot16 协同",
+        "source": "exp3, candidates.json (A3)"
+      },
+      {
+        "id": "A2_hw_solo_dot16",
+        "status": "REJECTED_SOLO_HW (落选方案)",
+        "speed": "Core P3 1.070× (All 1.046×); 10 题慢 >5% (最差 +30.3%)",
+        "area": "+79,516.3 µm² (+13,892 门 standalone dot16)",
+        "power": "预布局 dot16 +1.301 mW @100MHz",
+        "timing_and_decision": "淘汰：软件仍卡在 71.7% 软浮点，导致短向量被 MMIO 读写开销拖慢",
+        "source": "exp3, candidates.json (A2), exp19 dot16"
+      },
+      {
+        "id": "Phase1_dot4_4mac",
+        "status": "SUPERSEDED_EARLY (早期 4-MAC 落选)",
+        "speed": "独立 64 向量 P3 48,745->12,193 cyc (4.00×); SoC sqrt5 101.37 ms",
+        "area": "12,251 µm² 逻辑 (1,063 单元; 含填充 4,982 单元)",
+        "power": "局部布线后 0.575 mW (+CPU P3 ≈ 184.6 mW)",
+        "timing_and_decision": "post-route +0.26 ns MET；升级为 16-MAC dot16 + m2sPipe 以放大硬件增益",
+        "source": "evidence/phys/power.json, evidence/SUMMARY.md"
+      },
+      {
+        "id": "signoff_v4_1rw",
+        "status": "ARCHIVED_SUPERSEDED (v4 物理归档淘汰)",
+        "speed": "dot16+m2sPipe+SW (RTL 13/13 Nano WAIT=0/3 PASS; 同架构)",
+        "area": "6.884M µm² (61,662 单元, 29% util, +dot16)",
+        "power": "Vectorless 152.32 mW (无 1R1W SRAM 宏功耗且无 DMA bridge)",
+        "timing_and_decision": "Setup +0.303 / Hold +0.238 ns, DRC=0, ANT=0；因 1RW 端口冲突与缺 traffic 计数被 v5 替代",
+        "source": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/v4_vectorless_run.log, synth/pincmp/SIGNOFF_REPORT.md"
+      },
+      {
+        "id": "signoff_v5_1r1w",
+        "status": "PROMOTED (终版采纳)",
+        "speed": "1000 ops Gate 1.8515× (P3 5.5578×); Nano 1.2398× (876.8 ms)",
+        "area": "23.92 mm² die (9.019M µm², 38% util, dot16 占 0.332% die / +79,516 µm²)",
+        "power": "Vectorless 188.92 mW (3位 189.0); 30-SAIF 195.93 mW (sqrt5 19.70 mJ)",
+        "timing_and_decision": "Setup +0.3122 / Hold +0.3219 ns, DRC/ANT=0, 结构 LVS 67,302/67,302, EDP -28.9%, Rubric 10/10",
+        "source": "results/summary.json, sta_signoff.rpt, v5_saif30_run.log"
+      }
+    ],
+    "gpu_schemes": [
+      {
+        "id": "G_A0_baseline",
+        "status": "BASELINE (未改硬件签核基准)",
+        "speed": "1000 ops RTL 175.12M 拍 / Gate 回放 178,531,625 拍; Nano 1582.07 ms",
+        "area": "54.76 mm² die (16.287M µm², 30% util, 426,928 cells, 37 SRAM)",
+        "power": "Vectorless 1,381.48 mW (PT 1,645 mW); 30-SAIF 1304.98 mW (Nano 2064.56 mJ)",
+        "timing_and_decision": "OpenSTA Setup +0.0459 / Hold +0.0623 ns (PT TT -0.102/-0.177 ns), DRC/ANT=0",
+        "source": "deliverables/gpu-signoff/SIGNOFF_REPORT.md"
+      },
+      {
+        "id": "G_A1_q22",
+        "status": "ABLATION (部分优化)",
+        "speed": "P3 330 题 69,558,350 拍 (p3_ok 1.3866×)",
+        "area": "+0 µm² (54.76 mm², 硬件未改)",
+        "power": "复用 signoff_v3+inc4 (~1,305 mW)",
+        "timing_and_decision": "零重签核风险，但未包含 Q5.11 与 dot16 展开，收益未达最大化",
+        "source": "deliverables/gpu-p3-optimize/results/optimized/ablation/gpu_ablation.json"
+      },
+      {
+        "id": "G_A2_q22_q5",
+        "status": "ABLATION (Q22+Q5 临界方案)",
+        "speed": "P3 330 题 41,071,606 拍 (p3_ok 2.4020×)",
+        "area": "+0 µm² (54.76 mm², 硬件未改)",
+        "power": "复用 signoff_v3+inc4 (~1,305 mW)",
+        "timing_and_decision": "未包含显式循环展开指令，定案版本加入 S4 unroll 以对齐指令流",
+        "source": "deliverables/gpu-p3-optimize/results/optimized/ablation/gpu_ablation.json"
+      },
+      {
+        "id": "G_HW_dot16_rejected",
+        "status": "REJECTED_TRADEOFF (GPU 硬件加速落选方案)",
+        "speed": "即便强加 16-MAC MMIO，G_A3 后剩余 P3 仅 41.27M 拍（且受 WRITEBACK=0 DCache 写分配阻塞）；Rubric 算子/Nano 已均超满分门槛",
+        "area": "至少 +79,516.3 µm² (+13,892 门，不含 VX_cache 改动及 MMIO 译码布线膨胀)",
+        "power": "至少 +1.301 mW standalone 增量 + 重布线时钟树波动",
+        "timing_and_decision": "放弃：原版 GPU 100MHz OpenSTA 仅余 +45.9 ps Setup (PT 已 -102 ps)，改 VX_cache 触发 54.76mm² 全芯片重签核且不增加任何 Rubric 分数",
+        "source": "candidates.json (G_HW_dot16_rejected), OPTIMIZATION_REPORT.md §1, exp19 dot16"
+      },
+      {
+        "id": "G_A4_p3_sw_opt",
+        "status": "PROMOTED (终版采纳)",
+        "speed": "1000 ops 1.2358× (p3_ok 2.3900×); Nano E2E 1.3228× (1204.57 ms)",
+        "area": "+0 µm² (0.00% 面积膨胀, 零 GPU 重签核, 复用 54.76 mm² 网表)",
+        "power": "30-SAIF 1305.52 mW (sqrt5 188.03 mJ, -22.49%; Nano 1572.59 mJ, -23.83%)",
+        "timing_and_decision": "保持原 OpenSTA +0.0459/+0.0623 ns & DRC/ANT=0；1000/1000 RTL+Gate, 90/90 协议, Rubric 10/10",
+        "source": "deliverables/gpu-p3-optimize/results/summary.json, OPTIMIZATION_REPORT.md"
+      }
+    ]
+  }
+}

@@ -31,7 +31,7 @@ P9=$!
 
 wait "$P6" "$P7" "$P8" "$P9"
 
-echo "==> Running hardware-depth & out-of-the-box experiments Wave 3 (exp10-exp18)"
+echo "==> Running hardware-depth & out-of-the-box experiments Wave 3 (exp10-exp19)"
 "${PY}" -B "${SCRIPT_DIR}/exp10_power_grid_irdrop.py" &
 P10=$!
 "${PY}" -B "${SCRIPT_DIR}/exp11_cpu_gds_and_area_breakdown.py" &
@@ -52,6 +52,7 @@ P17=$!
 P18=$!
 
 wait "$P10" "$P11" "$P12" "$P13" "$P14" "$P15" "$P16" "$P17" "$P18"
+"${PY}" -B "${SCRIPT_DIR}/exp19_format_and_migration.py"
 
 echo "==> Generating 37 publication figures (Group A-L) in parallel"
 "${PY}" -B "${SCRIPT_DIR}/plot_group_a_perf.py" &
@@ -81,7 +82,7 @@ GL=$!
 
 wait "$GA" "$GB" "$GC" "$GD" "$GE" "$GF" "$GG" "$GH" "$GI" "$GJ" "$GK" "$GL"
 
-echo "==> Exporting Markdown/LaTeX tables (14 tables), building gallery & verifying 74 image outputs"
+echo "==> Exporting Markdown/LaTeX tables (21 tables), building gallery & verifying 74 image outputs"
 "${PY}" -B "${SCRIPT_DIR}/export_report_tables.py"
 "${PY}" -B "${SCRIPT_DIR}/build_gallery.py"
 echo "ALL_VISUALIZATIONS_DONE"

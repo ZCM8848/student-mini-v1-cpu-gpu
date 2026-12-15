@@ -3,7 +3,9 @@
 # (on unmodified 100 MHz SKY130HD vortex_physical_top signoff_v3 + inc4).
 # Usage:
 #   bash reproduce.sh                 # default: --verify-only
+#   bash reproduce.sh --check-env     # verify required/optional tools on this host
 #   bash reproduce.sh --verify-only   # verify source/, manifests, numeric unit test, and JSON/report parity
+#   bash reproduce.sh --full          # run full end-to-end rebuild & re-simulation
 #   bash reproduce.sh --help          # show full end-to-end rebuild instructions
 set -euo pipefail
 
@@ -14,6 +16,53 @@ export OCL_ICD_VENDORS="${OCL_ICD_VENDORS:-/home/casey/nano-run/opencl/vendors}"
 PY="${PYTHON_BIN:-python3}"
 
 MODE="${1:---verify-only}"
+
+check_env() {
+  local require_full="${1:-0}"
+  local missing_full=0
+  echo "==> Checking GPU P3 optimization environment (SOC_ROOT=$SOC_ROOT)"
+  for cmd in "$PY" g++ sha256sum; do
+    if command -v "$cmd" >/dev/null; then
+      echo "  OK (required): $cmd -> $(command -v "$cmd")"
+    else
+      echo "  MISSING (required): $cmd" >&2
+      return 1
+    fi
+  done
+  local or_bin="${OPENROAD_BIN:-$(command -v openroad || echo /home/soclab/.local/OpenROAD/bin/openroad)}"
+  if [[ -x "$or_bin" ]]; then
+    echo "  OK (full rebuild): openroad -> $or_bin"
+  else
+    echo "  INFO (optional for --verify-only): openroad not found ($or_bin)"
+    missing_full=1
+  fi
+  for p in "$VORTEX_TOOLDIR" "$OCL_ICD_VENDORS"; do
+    if [[ -d "$p" ]]; then
+      echo "  OK (full rebuild): $p"
+    else
+      echo "  INFO (optional for --verify-only): directory missing: $p"
+      missing_full=1
+    fi
+  done
+  for cmd in verilator make; do
+    if command -v "$cmd" >/dev/null; then
+      echo "  OK (full rebuild): $cmd -> $(command -v "$cmd")"
+    else
+      echo "  INFO (optional for --verify-only): $cmd not on PATH"
+      missing_full=1
+    fi
+  done
+  if [[ "$require_full" == "1" && "$missing_full" != "0" ]]; then
+    echo "ERROR: full rebuild requires Vortex/OpenCL/OpenROAD/Verilator toolchains (see README.md / --help)." >&2
+    return 2
+  fi
+  return 0
+}
+
+if [[ "$MODE" == "--check-env" ]]; then
+  check_env 0
+  exit $?
+fi
 
 if [[ "$MODE" == "--help" || "$MODE" == "-h" ]]; then
   cat <<'EOF'
@@ -45,8 +94,26 @@ EOF
   exit 0
 fi
 
+if [[ "$MODE" == "--full" ]]; then
+  check_env 1
+  WORKERS="${WORKERS:-$(nproc)}"
+  echo "==> Running full GPU P3 pure-software rebuild & simulation (workers=$WORKERS)"
+  make -C "$OPT_DIR/work/student_mini" clean all
+  g++ -O2 -std=c++17 -I "$SOC_ROOT/source/student-mini-v1-cpu-gpu/sources/software/include" \
+    "$OPT_DIR/harness/test_p3_numeric_exact.cpp" -o "$OPT_DIR/work/test_p3_numeric_exact"
+  "$OPT_DIR/work/test_p3_numeric_exact"
+  "$PY" -B "$OPT_DIR/harness/run_opt_1000_rtl_gate_mpm.py" --workers "$WORKERS"
+  "$PY" -B "$OPT_DIR/harness/run_opt_ablation.py" --workers "$WORKERS"
+  "$PY" -B "$OPT_DIR/harness/run_opt_nano_13.py"
+  "$PY" -B "$OPT_DIR/harness/run_opt_nano_13_gate.py"
+  "$PY" -B "$OPT_DIR/harness/run_opt_30_power_saif.py"
+  "$PY" -B "$OPT_DIR/harness/run_opt_gpu_protocol.py" --workers "$WORKERS"
+  "$PY" -B "$OPT_DIR/harness/package_gpu_opt_evidence.py"
+  exit 0
+fi
+
 if [[ "$MODE" != "--verify-only" ]]; then
-  echo "Unknown option: $MODE (expected --verify-only or --help)" >&2
+  echo "Unknown option: $MODE (expected --check-env, --verify-only, --full, or --help)" >&2
   exit 2
 fi
 

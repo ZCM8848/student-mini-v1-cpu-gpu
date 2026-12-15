@@ -110103,5 +110103,19 @@
       "frozen_cycles_delta": -10461
     }
   ],
-  "wall_seconds": 2590.27
+  "wall_seconds": 2590.27,
+  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seed_count": 10
 }

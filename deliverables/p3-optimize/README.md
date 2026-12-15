@@ -41,7 +41,7 @@ p3-optimize/
 
 - **微架构与硬件优化（[`synth/pincmp/build_v5_1r1w/soc_macro_v5.v`](synth/pincmp/build_v5_1r1w/soc_macro_v5.v)）**：
   - `VexRiscv_macro.v`：旁路 `m2sPipe` 存储响应寄存器级，消除单拍取指/访存气泡；
-  - `p3_dot4.v`（`dot16`，4,982 cells）：Wishbone MMIO（`0xF0001000`）单周期 16 路平行 8×8 INT8 MAC 加速器；
+  - `p3_dot4.v`（`dot16`，13,892 门 / 79,516 µm²；早期 Phase-1 `dot4` 局部块为 4,982 cells）：Wishbone MMIO（`0xF0001000`）单周期 16 路平行 8×8 INT8 MAC 加速器；
   - 恢复 12 颗原生 **1R1W** `vortex_sp_32x1024_w4` OpenRAM SRAM（与 `gpu-signoff/openram/staged/` 共用）+ 25 颗 ROM bank + `student_mini_native_dma_bridge` 硬件 `BUS_ERROR` 与 `dma_bytes` CSR；
   - 固件 [`student_mini_p3_opt.c`](cpu_evidence/harness/student_mini_p3_opt.c)（S1–S7）：常量外提、`q5.11` 移位特化、预计算 `Q22` 与 SiLU LUT、`dot16` 4 通道 16-MAC 调度。
 - **全芯片 100 MHz 物理签核（[`SIGNOFF_REPORT.md`](synth/pincmp/build_v5_1r1w/SIGNOFF_REPORT.md)）**：
@@ -56,7 +56,7 @@ p3-optimize/
   - 12 道冻结会话 + `根号5等于几？`（`[67,69,84,97,90,56,71,51,82,8,4]` → `"我无法获知实时天气。"`）在 4 个象限均 **`token_mismatches = 0`**；
   - 门级 E2E 几何平均提速 **`1.2398×`**（总比 `1.2319×`，`MoE-FFN` `7.4195×`），`sqrt5` 门级耗时 **`100.54 ms`**（5 次门级仿真墙钟中位数 `390.04 s`）。
 - **0 失配 30-SAIF 实测功耗（[`cpu_power.json`](cpu_evidence/results/candidate/power/cpu_power.json)）**：
-  - 清洗损坏的 OpenRAM `internal_power` 组后：矢量无关功耗 Baseline `163.00 mW` → Candidate `189.00 mW`；
+  - 清洗损坏的 OpenRAM `internal_power` 组后：矢量无关功耗 Baseline `163.00 mW` → Candidate `188.92 mW`（3 位简表 `189.0 mW`）；
   - 30 窗口 0 失配门级 SAIF（`541,444` 周期 `0 mismatch`、覆盖率 `98.34%`）均值 **`195.93 mW`**，`sqrt5` 单轮会话能耗 **`19.70 mJ`**。
 - **自动评分小计**：`RUBRIC_AUTO_CPU = 10 / 10`（算子 3 + 晋升 2 + 消融因果 2 + Nano 2 + 副作用 1）；`signoff_v5_1r1w` 16/16 晋升门控全部 PASS。
 

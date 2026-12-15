@@ -219,8 +219,8 @@
   <line x1="92.00" y1="586.00" x2="92.00" y2="826.00" stroke="#9B9488" stroke-width="1.20"/>
   <line x1="92.00" y1="826.00" x2="708.00" y2="826.00" stroke="#9B9488" stroke-width="1.20"/>
   <text x="48.00" y="706.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 48.00 706.00)">功耗 (mW)</text>
-  <rect x="111.36" y="812.98" width="49.28" height="13.02" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.880"/>
-  <text x="136.00" y="807.98" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700">94.9</text>
+  <rect x="111.36" y="817.25" width="49.28" height="8.75" fill="#C84B31" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <text x="136.00" y="812.25" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700">63.8</text>
   <text x="136.00" y="840.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">CPU Hand</text>
   <text x="136.00" y="851.00" font-size="7.2" fill="#5F5B53" text-anchor="middle">alpha*CV2f</text>
   <rect x="199.36" y="819.62" width="49.28" height="6.38" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.920"/>
@@ -235,8 +235,8 @@
   <text x="312.00" y="794.15" font-size="8.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">195.8</text>
   <text x="312.00" y="840.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">CPU 30-SAIF</text>
   <text x="312.00" y="851.00" font-size="7.2" fill="#5F5B53" text-anchor="middle">实测均值</text>
-  <rect x="375.36" y="767.62" width="49.28" height="58.38" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.880"/>
-  <text x="400.00" y="762.62" font-size="8.0" fill="#1E847F" text-anchor="middle" font-weight="700">425.7</text>
+  <rect x="375.36" y="767.00" width="49.28" height="59.00" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <text x="400.00" y="762.00" font-size="8.0" fill="#1E847F" text-anchor="middle" font-weight="700">430.2</text>
   <text x="400.00" y="840.00" font-size="8.0" fill="#1E1D1A" text-anchor="middle" font-weight="700">GPU Hand</text>
   <text x="400.00" y="851.00" font-size="7.2" fill="#5F5B53" text-anchor="middle">alpha*CV2f</text>
   <rect x="463.36" y="777.09" width="49.28" height="48.91" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.920"/>
@@ -263,7 +263,7 @@
   <rect x="317.68" y="566.00" width="12.00" height="12.00" fill="#5F5B53" stroke="none" stroke-width="1.00" rx="2.0"/>
   <text x="334.68" y="576.00" font-size="8.1" fill="#5F5B53" text-anchor="start">浅色顶部: Internal 短路/内节点功耗 (~73%)</text>
   <rect x="92.00" y="860.00" width="616.00" height="46.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
-  <text x="104.00" y="877.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">偏差归因: 手算仅预测外网 Switching (CPU 94.9 vs 53.4 mW; GPU 425.7 vs OR 356.6 / PT 524 mW)</text>
+  <text x="104.00" y="877.00" font-size="7.4" fill="#1E1D1A" text-anchor="start" font-weight="700">偏差归因: CPU alpha_data=0.0216 (30-win gatesim) -&gt; 63.8 vs 53.4 mW; GPU alpha_data=0.00207 (1.55M SAIF) -&gt; 430.2 vs 356.6/524 mW</text>
   <text x="104.00" y="893.00" font-size="7.8" fill="#5F5B53" text-anchor="start">总功耗差距根源: 180nm Cell Internal 占 72.5%~74.2%; PT Vectorless(1645 mW)比 OR Vectorless(1381 mW)高 +19.1%, 静态漏电一致(0.454 vs 0.453 mW)</text>
   <rect x="750.00" y="514.00" width="700.00" height="412.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
   <text x="764.00" y="536.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">D. B3.1 建立/保持时间公式实测代换与 B1.4 误差归因汇总</text>
@@ -319,7 +319,7 @@
   <rect x="772.00" y="786.00" width="656.00" height="134.00" fill="#F8FAFC" stroke="#C84B31" stroke-width="1.10" rx="6.0"/>
   <text x="786.00" y="806.00" font-size="9.2" fill="#C84B31" text-anchor="start" font-weight="700">B1.4 物理模型与 EDA 仿真差异四大系统性根因总结</text>
   <text x="786.00" y="826.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">1. 时序非线性与 RC 屏蔽:</text>
-  <text x="932.00" y="826.00" font-size="7.5" fill="#5F5B53" text-anchor="start">LE 固定 tau 忽略了慢压摆率(0.55 ns)和复合门(mux4_2/xnor2_4)内部延迟; 真实线网延迟占数据路径 7.0%(0.63 ns)。</text>
+  <text x="932.00" y="826.00" font-size="7.5" fill="#5F5B53" text-anchor="start">LE 固定 tau 忽略了慢压摆率(0.55 ns)和复合门(mux4_2/xnor2_4)内部延迟; 真实线网延迟占数据路径 8.9%(0.800 ns)。</text>
   <text x="786.00" y="848.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">2. 分布式树 vs 集总 0.5RC:</text>
   <text x="932.00" y="848.00" font-size="7.5" fill="#5F5B53" text-anchor="start">Elmore 一阶矩(+9.5% 误差)远优于集总 0.5RC(-39%~+53%); 多分支网需依赖 OpenRCX 提取拓扑电容。</text>
   <text x="786.00" y="870.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">3. 内部短功耗与向量统计:</text>

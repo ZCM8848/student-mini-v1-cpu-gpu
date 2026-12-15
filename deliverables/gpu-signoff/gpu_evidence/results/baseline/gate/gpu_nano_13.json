@@ -457,5 +457,9 @@
       "gate_pass": true
     }
   ],
-  "note": "This file is NEW; the existing gpu_nano_sqrt5.json (sqrt5-only, run_a write-first + run_b read-first) is retained unchanged. This file extends gate replay coverage to all 13 sessions using the read-first engine that matches RTL OpenRAM behavioral semantics."
+  "note": "This file is NEW; the existing gpu_nano_sqrt5.json (sqrt5-only, run_a write-first + run_b read-first) is retained unchanged. This file extends gate replay coverage to all 13 sessions using the read-first engine that matches RTL OpenRAM behavioral semantics.",
+  "sessions_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+  "model_card_sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+  "ptq_npz_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "deterministic_greedy": true
 }

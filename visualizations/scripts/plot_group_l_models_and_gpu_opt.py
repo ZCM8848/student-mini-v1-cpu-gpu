@@ -178,8 +178,8 @@ def plot_fig36(e17: dict) -> None:
     ], size=8.1, gap=14)
 
     c.rect(cx_p, cy_p + ch_p + 34, cw_p, 46, rx=6, fill=C_PANEL_ALT, stroke=C_BORDER)
-    c.text(cx_p + 12, cy_p + ch_p + 51, f"偏差归因: 手算仅预测外网 Switching (CPU {pwr['cpu_hand_total_sw_mw']:.1f} vs {cpu_saif['switching']:.1f} mW; GPU {pwr['gpu_hand_total_sw_mw']:.1f} vs OR {gpu_vec['switching']:.1f} / PT {pt_vec['switching']*1000:.0f} mW)",
-           size=8.0, weight="700", fill=C_INK)
+    c.text(cx_p + 12, cy_p + ch_p + 51, f"偏差归因: CPU alpha_data={pwr['cpu_saif_activity']['alpha_data_pair_est']:.4f} (30-win gatesim) -> {pwr['cpu_hand_total_sw_mw']:.1f} vs {cpu_saif['switching']:.1f} mW; GPU alpha_data={pwr['gpu_saif_activity']['alpha_full_cycle_pair']:.5f} (1.55M SAIF) -> {pwr['gpu_hand_total_sw_mw']:.1f} vs {gpu_vec['switching']:.1f}/{pt_vec['switching']*1000:.0f} mW",
+           size=7.4, weight="700", fill=C_INK)
     c.text(cx_p + 12, cy_p + ch_p + 67, f"总功耗差距根源: 180nm Cell Internal 占 72.5%~74.2%; PT Vectorless(1645 mW)比 OR Vectorless(1381 mW)高 +19.1%, 静态漏电一致(0.454 vs 0.453 mW)",
            size=7.8, fill=C_SUB)
 
@@ -226,7 +226,7 @@ def plot_fig36(e17: dict) -> None:
     c.rect(dx, by_b, dw, 134, rx=6, fill="#F8FAFC", stroke=C_CAND, sw=1.1)
     c.text(dx + 14, by_b + 20, "B1.4 物理模型与 EDA 仿真差异四大系统性根因总结", size=9.2, weight="700", fill=C_CAND)
     bullets = [
-        ("1. 时序非线性与 RC 屏蔽:", "LE 固定 tau 忽略了慢压摆率(0.55 ns)和复合门(mux4_2/xnor2_4)内部延迟; 真实线网延迟占数据路径 7.0%(0.63 ns)。"),
+        ("1. 时序非线性与 RC 屏蔽:", f"LE 固定 tau 忽略了慢压摆率(0.55 ns)和复合门(mux4_2/xnor2_4)内部延迟; 真实线网延迟占数据路径 {le['total_opensta_wire_ns']/le['total_data_path_ns']*100:.1f}%({le['total_opensta_wire_ns']:.3f} ns)。"),
         ("2. 分布式树 vs 集总 0.5RC:", "Elmore 一阶矩(+9.5% 误差)远优于集总 0.5RC(-39%~+53%); 多分支网需依赖 OpenRCX 提取拓扑电容。"),
         ("3. 内部短功耗与向量统计:", "alpha*C*V^2*f 漏算 Cell 内部 Crowbar 功耗(占总功耗 72.5%~74.2%); 无激励统计比 30-SAIF 高 ~19% (PT PX)。"),
         ("4. 跨工具边缘签核精度:", "OpenSTA GPU 仅余 +46/+62 ps 裕量, 在 PrimeTime 悲观波形+PBA 模型下翻转为 -100/-180 ps, 验证跨工具必要性。"),

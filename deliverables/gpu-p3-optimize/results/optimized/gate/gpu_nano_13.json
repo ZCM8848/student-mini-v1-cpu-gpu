@@ -512,5 +512,8 @@
       "gatesim_json": "results/optimized/gate/nano_logs/session_12_gatesim.json"
     }
   ],
-  "wall_seconds": 6192.91
+  "wall_seconds": 6192.91,
+  "model_card_sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+  "ptq_npz_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "deterministic_greedy": true
 }

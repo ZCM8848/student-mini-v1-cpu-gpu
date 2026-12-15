@@ -3471,5 +3471,18 @@
       "saif_gz_sha256": "56ab947b358ba89a37ba21a5aacacea212f9fe64b42fae4ce83debd7ef3759b3"
     }
   ],
-  "wall_seconds": 2403.59
+  "wall_seconds": 2403.59,
+  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
 }

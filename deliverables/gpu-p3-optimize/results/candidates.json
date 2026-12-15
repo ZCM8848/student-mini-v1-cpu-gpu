@@ -85,5 +85,19 @@
         "antenna_eq_0": true
       }
     }
+  ],
+  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "sessions_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ]
 }

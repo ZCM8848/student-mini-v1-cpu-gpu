@@ -33,13 +33,13 @@
 
 <h2>4. Full-Chip Power &amp; Energy (Cleaned OpenRAM Liberty, tt 25C 1.8V)</h2>
 <ul>
-<li>Vectorless: Baseline <b>163.00 mW</b> → Candidate <b>189.00 mW</b></li>
+<li>Vectorless: Baseline <b>163.00 mW</b> → Candidate <b>188.92 mW</b> (6-sig-fig; 3-sig-fig table prints <b>189.0 mW</b>)</li>
 <li>0-mismatch 30-SAIF (541,444 cycles, 98.34% coverage): mean <b>195.93 mW</b> (range 192.00–202.00 mW); <code>sqrt5</code> energy <b>19.70 mJ</b></li>
 </ul>
 
 <h2>5. Boundaries &amp; Historical Traceability</h2>
 <ul>
-<li>Gate-level timing simulation uses functional cell models (<code>-DFUNCTIONAL -DUNIT_DELAY=</code>); timing closure is guaranteed by post-route OpenRCX SPEF + OpenROAD STA (+0.3122 ns setup / +0.3219 ns hold). No top-level CPU GDS is merged (matching the baseline package boundary).</li>
+<li>Structural LVS (DEF ↔ post-route Verilog instance/master parity) passed <b>67,302/67,302</b> (see <code>cpu_evidence/results/candidate/physical/structural_lvs_audit.log</code>; transistor-level LVS not run). Gate-level timing simulation uses functional cell models (<code>-DFUNCTIONAL -DUNIT_DELAY=</code>); timing closure is guaranteed by post-route OpenRCX SPEF + OpenROAD STA (+0.3122 ns setup / +0.3219 ns hold). No top-level CPU GDS is merged (matching the baseline package boundary).</li>
 <li>Early Phase-1 standalone RTL (64 vectors: 48,745 → 5,898 cyc) and dot4-only incremental artifacts remain in <code>evidence/</code> for historical traceability; full-chip verification is in <code>cpu_evidence/CPU_FINAL_REPORT.md</code>.</li>
 </ul>
 </body></html>

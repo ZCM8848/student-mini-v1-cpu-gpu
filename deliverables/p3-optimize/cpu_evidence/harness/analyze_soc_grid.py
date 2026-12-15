@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate closed-loop Full-SoC 1,000-test & 13-session Nano results into JSON."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -11,9 +12,30 @@ from pathlib import Path
 SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[4])).resolve()
 VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 SESSIONS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/nano/sessions.json"
+MODEL_CARD = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/nano/model-card.json"
+PTQ_NPZ = (
+    SOC_ROOT
+    / "source/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/"
+    "876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz"
+)
 CLOCK_HZ = 100_000_000.0
 US_PER_CYC = 1e6 / CLOCK_HZ
 MS_PER_CYC = 1e3 / CLOCK_HZ
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def rel_to_root(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(SOC_ROOT))
+    except ValueError:
+        return str(path)
 
 
 def geomean(vals):
@@ -157,7 +179,37 @@ def summarize_ops(ops_path, base_ops_path=None):
             entry["speedup_vs_baseline_sum"] = b_sum / sum(cycs)
         by_group[gname] = entry
 
+    records = []
+    for i in range(1000):
+        r = rows[i]
+        v = vecs[i]
+        g = v["golden"]
+        rec = {
+            "ordinal": i,
+            "case_id": v["case"]["id"],
+            "operator": v["case"]["operator"],
+            "seed": v["seed"],
+            "status": r["status"],
+            "expected_status": g["expected_status"],
+            "passed": row_passed[i],
+            "cycles": r["cycles"],
+            "instructions": r["instructions"],
+            "ibus_bytes": r["ibus_bytes"],
+            "dbus_bytes": r["dbus_bytes"],
+            "dma_bytes": r["dma_bytes"],
+        }
+        if base_rows:
+            rec["speedup_vs_baseline"] = base_rows[i]["cycles"] / r["cycles"]
+        records.append(rec)
+
+    ops_p = Path(ops_path)
     out = {
+        "schema_version": 2,
+        "vectors_sha256": sha256_file(VECTORS),
+        "input_jsonl": rel_to_root(ops_p),
+        "input_jsonl_sha256": sha256_file(ops_p),
+        "seeds": sorted({v["seed"] for v in vecs}),
+        "seed_count": len({v["seed"] for v in vecs}),
         "total_cases": 1000,
         "passed": passed,
         "failed": 1000 - passed,
@@ -166,17 +218,28 @@ def summarize_ops(ops_path, base_ops_path=None):
         "clock_hz": int(CLOCK_HZ),
         "categories": by_category,
         "groups": by_group,
+        "records": records,
     }
     if base_rows:
+        base_p = Path(base_ops_path)
+        out["base_input_jsonl"] = rel_to_root(base_p)
+        out["base_input_jsonl_sha256"] = sha256_file(base_p)
         ratios = [(rows[i]["cycles"] / base_rows[i]["cycles"], i, vecs[i]["case"]["id"],
                    base_rows[i]["cycles"], rows[i]["cycles"]) for i in range(1000)]
         regs = [x for x in ratios if x[0] > 1.05]
+        slowed = sum(1 for x in ratios if x[0] > 1.0)
+        improved = sum(1 for x in ratios if x[0] < 1.0)
+        equal = sum(1 for x in ratios if x[0] == 1.0)
         ratios.sort(reverse=True)
         out["regression_gate"] = {
             "threshold": 1.05,
             "reg_gt_5pct_count": len(regs),
+            "slowed_count": slowed,
+            "improved_count": improved,
+            "equal_count": equal,
             "max_cand_over_base_ratio": ratios[0][0],
             "worst_case": {"ordinal": ratios[0][1], "id": ratios[0][2],
+                           "seed": vecs[ratios[0][1]]["seed"],
                            "base_cycles": ratios[0][3], "cand_cycles": ratios[0][4]},
             "passed": len(regs) == 0,
         }
@@ -259,7 +322,15 @@ def summarize_nano(nano_path, wall_path, base_nano_path=None):
     p95_idx = min(len(all_itls_sorted) - 1, int(0.95 * len(all_itls_sorted)))
     tot_s = tot_cyc / CLOCK_HZ
 
+    nano_p = Path(nano_path)
     out = {
+        "schema_version": 2,
+        "sessions_sha256": sha256_file(SESSIONS),
+        "model_card_sha256": sha256_file(MODEL_CARD),
+        "ptq_npz_sha256": sha256_file(PTQ_NPZ),
+        "input_jsonl": rel_to_root(nano_p),
+        "input_jsonl_sha256": sha256_file(nano_p),
+        "deterministic_greedy": True,
         "sessions_total": 13,
         "token_mismatches": mismatches,
         "bit_identical": mismatches == 0,
@@ -296,6 +367,9 @@ def summarize_nano(nano_path, wall_path, base_nano_path=None):
         "sessions": per_session,
     }
     if base_rows:
+        base_nano_p = Path(base_nano_path)
+        out["base_input_jsonl"] = rel_to_root(base_nano_p)
+        out["base_input_jsonl_sha256"] = sha256_file(base_nano_p)
         b_tot = sum(r["cycles"] for r in base_rows)
         b_ffn = sum(r["op_cycles"][2] for r in base_rows)
         c_ffn = out["aggregate"]["op_cycles_sum"]["moe_ffn"]

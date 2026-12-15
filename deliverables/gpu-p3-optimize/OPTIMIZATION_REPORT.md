@@ -18,6 +18,16 @@
    - 未改硬件的 `vortex_physical_top` 物理实现规模达 `54.76 mm²`（`16,286,673 um²` 实例面积、`426,928` 单元），100 MHz 时序余量仅剩 **`+0.0459 ns`（45.9 ps）**；任何 RTL 修改都会破坏网表与 SPEF 寄生一致性，必须全流程重新综合、布局布线、RC 提取与签核，且极易引发时序违例。
    - 对照课程评分标准（[`rubric.json`](../../source/student-mini-v1-cpu-gpu/sources/grading/student-mini/rubric.json)）：算子几何平均提速 ≥ 15%（清单 ≥ 5%）即得满分 3 分，NanoChat 会话提速 ≥ 10%（清单 ≥ 2%）即得满分 2 分；**纯软件方案已取得 `+23.58%` 与 `+32.28%` 实测收益，在分数上与硬件加速方案完全同分（10/10）**，同时保持物理签核 **100% 合法可复用**（硬件面积 `+0.00%`、时序/DRC/天线零风险）。
 
+### GPU 多方案与落选硬件方案定量对照（B2.3 取舍数据）
+
+| 方案与状态 | 速度实测 / 理论上限 | 面积开销 (`SKY130HD`) | 功耗 (`30-SAIF` / `Vec`) | 时序与重签核代价 |
+|---|---|---|---|---|
+| `G_A0` 基线 (`signoff_v3 + inc4`) | 1000 题 RTL `175.12M` / 门级回放 `178.53M` 拍 (`1.00×`); Nano `1582.07 ms` | `54.76 mm²` (`426,928` 单元, `30%` util) | `30-SAIF 1304.98 mW` (`2064.56 mJ`) / Vec `1381.48 mW` | OpenSTA `+0.0459 / +0.0623 ns` (PT `-0.102 / -0.177 ns`) |
+| `G_A1` (`+Q22`) | P3 330 题 `69.56M` 拍 (`p3_ok 1.3866×`) | `+0 µm²` (`+0.00%`) | 复用原签核 (~`1305 mW`) | 零重签核，但未消去 `Q5.11` 与循环税 |
+| `G_A2` (`+Q22+Q5`) | P3 330 题 `41.07M` 拍 (`p3_ok 2.4020×`) | `+0 µm²` (`+0.00%`) | 复用原签核 (~`1305 mW`) | 零重签核，缺少显式 `dot16` 展开对齐 |
+| `G_HW_dot16_rejected` (**落选硬件草稿**) | 即便以 16-MAC MMIO 替换 `G_A3` 剩余 MAC，仍受 `WRITEBACK=0` 写分配冲突阻塞且 `P3` 剩余上限仅 `41.27M` 拍 | 实测 standalone `p3_dot4` 下界至少 **`+79,516.26 µm²` (`+13,892` 门)**，尚不含 `VX_cache` 改动 | standalone pre-CTS 下界 **`+1.301 mW`** + 时钟树重布波动 | 原 `signoff_v3` 仅余 **`+45.9 ps`** Setup (PT 已 `-102 ps`)，重签核 `54.76 mm²` 风险极高且 Rubric 不加分 |
+| **`G_A4_p3_sw_opt` (终版采纳)** | **1000 题 `1.2358×` (`p3_ok 2.3900×`); Nano `1.3228×` (`1204.57 ms`, `sqrt5 144.02 ms`)** | **`+0 µm²` (`+0.00%`, 零重签核)** | **`30-SAIF 1305.52 mW` (`Nano 1572.59 mJ -23.83%`, `sqrt5 188.03 mJ -22.49%`)** | **零风险复用 `+0.0459 ns / DRC=0 / ANT=0`，Rubric 10/10** |
+
 ---
 
 ## 二、算法层优化与 Q22 溢出 Bug 修复
@@ -130,6 +140,7 @@
    - Setup WNS **`+0.0459 ns`**、Hold WNS **`+0.0623 ns`**、DRC **`0`**、Antenna **`0`**、`set_false_path = 0`。
 2. **实测 30 负载门级 SAIF 功耗与能耗（[`results/optimized/power/gpu_workload.json`](results/optimized/power/gpu_workload.json)）**：
    - 30 个 `MINI-01` 负载经 `gatesim_readfirst` 产生 SAIF 后，在未改动 [`post_signoff_final.odb`](../gpu-signoff/build/post_signoff_final.odb)（`tt_025C_1v80`, `100 MHz`, OpenRCX SPEF）上单会话 OpenROAD `report_power` 实测（[`openroad_power30.log`](results/optimized/power/openroad_power30.log)）：
+     - **翻转率（Toggle Rate）实测来源**：扫描 `ord_0000.saif.gz` 全片 `1,552,112` 根引脚：`195,546` 根全频时钟类引脚 `2.0000 tog/cyc`（`alpha_clk = 1.0`），`1,356,566` 根数据/控制引脚均值 `0.00415 tog/cyc`（`alpha_data = 0.00207`）；OpenROAD 无向量默认输入活动度为 `0.1 tog/cyc`（`duty = 0.5`），PrimeTime PX 为寄存器 `toggle_rate = 0.1`、`static_probability = 0.5`。
      - 门级比对：**30 / 30 `0` 失配、`0` 竞争**；SAIF 标注覆盖率最低 **`100.00%`**；
      - 30 负载平均功耗：**`1305.52 mW`**（范围 `1304.79–1306.78 mW`，较基线 `1304.98 mW` 变化 `+0.545 mW`）：`p1 = 1304.94 mW`（`1.449 mJ/op`）、`p2 = 1304.92 mW`（`1.656 mJ/op`）、`p3 = 1306.71 mW`（`1.634 mJ/op`，相比基线 `3.783 mJ/op` 降低 **56.8%**）；
      - NanoChat `sqrt5` 单次会话能耗：**`188.03 mJ`**（较基线 `242.59 mJ` 降低 **`22.49%`**；含 EOS `17.09 mJ/tok`，不含 EOS `18.80 mJ/tok`），13 会话总能耗 **`1,572.59 mJ`**。
@@ -156,3 +167,10 @@ bash deliverables/gpu-p3-optimize/reproduce.sh --help
 - 候选链与晋升门控：[`results/candidates.json`](results/candidates.json)（14/14 门控全 PASS）
 - 工具链与 SHA-256 绑定：[`results/toolchain.json`](results/toolchain.json)
 - 完整性清单：[`GPU_OPT_EVIDENCE_MANIFEST.sha256`](GPU_OPT_EVIDENCE_MANIFEST.sha256)
+
+---
+
+## 九、测试条件、引用与跨表索引
+
+- **统一测试条件、手算模型与数值消融总表**：见 [`../../visualizations/report_tables.md`](../../visualizations/report_tables.md)（表 13 / 13a / 13b 手算模型对照、表 15 预测与实测对照、表 16 统一测试条件含电压/温度/工艺角/时钟/翻转率、表 17 来源与未完成项、表 18 数值格式对照与工艺迁移预测）。
+- **主要工具与外部参考**：Vortex GPGPU（`b8c5a243`）、chipStar / LLVM-Vortex（`20.1.8`）、SkyWater SKY130 PDK（`sky130_fd_sc_hd__tt_025C_1v80`）、OpenROAD / ORFS（`aabf2a`）、OpenRAM（4 种硬宏，37 实例）、Synopsys PrimeTime / PX（`S-2021.06-SP3`）及 `source/student-mini-v1-cpu-gpu/` 只读课程基线。

@@ -14,10 +14,10 @@
 |---|---|---|
 | **工艺与目标频率** | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`，0 硬件改动） |
 | **时序签核（OpenRCX SPEF）** | Setup WNS **+0.3122 ns** / Hold WNS **+0.3219 ns** / TNS **0.0**（PT **+0.385 / +0.279 ns**） | Setup WNS **+0.0459 ns** / Hold WNS **+0.0623 ns** / TNS **0.0**（PT 跨工具 `-0.102 / -0.177 ns`） |
-| **物理规则与供电** | DRC **0** / Antenna **0** / PDN VDD & VSS **PASS** / 面积 9,019,202 um^2 (38%) | DRC **0** / Antenna **0** / Recovery & Removal **0 违例** / KLayout GDS 合并完成 |
-| **1,000 题算子回归** | **4,000 / 4,000 PASS**（4 象限）；门级总加速 geomean **1.8515x**（`p3_ok` **6.9737x**，无 >5% 回退） | **基线** RTL/门级 1,000 PASS (`178.53M` 拍)；**优化** RTL/门级 **1,000 / 1,000 PASS** (`124.46M` 拍 0 失配)，geomean **1.2358x**（`p3_ok` **2.3900x**，最大退化 +2.00%）+ **90/90** 协议恢复 |
+| **物理规则与供电** | DRC **0** / Antenna **0** / 结构 LVS **PASS (67,302/67,302, DEF↔Verilog；未跑晶体管级 LVS)** / PDN VDD & VSS **PASS** / 面积 9,019,202 um^2 (38%) | DRC **0** / Antenna **0** / 结构 LVS **PASS (426,928/426,928, DEF↔Verilog；未跑晶体管级 LVS)** / Recovery & Removal **0 违例** / KLayout GDS 合并完成 |
+| **1,000 题算子回归** | **4,000 / 4,000 PASS**（4 象限）；门级总加速 geomean **1.8515x**（`p3_ok` **6.9737x**，无 >5% 回退） | **基线** RTL 1,000 PASS（算子周期和 `175.12M` 拍）/ 门级 1,000 PASS（含复位回放 `178.53M` 拍）；**优化** RTL 1,000 PASS（算子周期和 `121.05M` 拍）/ 门级 **1,000 / 1,000 PASS**（含复位回放 `124.46M` 拍 0 失配），geomean **1.2358x**（`p3_ok` **2.3900x**，最大退化 +2.00%）+ **90/90** 协议恢复 |
 | **Nano 端到端闭环** | **52 / 52 PASS**（比特一致）；门级 E2E geomean **1.2398x**（总量 **1.2319x**，MoE-FFN **7.4195x**）；`sqrt5` **100.54 ms** | **13 / 13** 优前+优后 RTL/门级全比特一致；优后 E2E geomean **1.3228x**（`TTFT -31.4%`），`sqrt5` **144.02 ms**（门级 `14.41M` 拍 0 失配） |
-| **实测功耗与能耗** | 30-SAIF 均值 **195.93 mW**（覆盖率 98.34%，0 失配），`sqrt5` **19.70 mJ**；无向量 **188.92 mW**（基线 163.00 mW） | 基线 30-SAIF **1,304.98 mW** (`242.59 mJ`)；优后 30-SAIF **1,305.52 mW**（100% 覆盖 0 失配），`sqrt5` **188.03 mJ (-22.49%)**；无向量 **1,381.48 mW** (PT **1,645 mW**) |
+| **实测功耗与能耗** | 30-SAIF 均值 **195.93 mW**（覆盖率 98.34%，0 失配），`sqrt5` **19.70 mJ**；无向量 **188.92 mW**（3 位简表 189.0 mW，基线 163.00 mW） | 基线 30-SAIF **1,304.98 mW** (`242.59 mJ`)；优后 30-SAIF **1,305.52 mW**（100% 覆盖 0 失配），`sqrt5` **188.03 mJ (-22.49%)**；无向量 **1,381.48 mW** (PT **1,645 mW**) |
 | **自动化评分 / 清单状态** | `RUBRIC_AUTO_CPU = 10 / 10`；全清单 0 异常 | `RUBRIC_AUTO_GPU = 10 / 10`；全清单 0 异常 |
 
 ---
@@ -27,8 +27,10 @@
 ```text
 SOC/
 ├── README.md                                  # 本文件：项目总览与验收复现入口
+├── reproduce_all.sh                           # 一键环境检测、自动 LFS/解压、全量校验与完整重跑入口（--check-env / --verify-only / --smoke / --full / --full-signoff）
 ├── source/                                    # [只读] 原始课程包、黄金向量、自动校验器与物理基线
-├── visualizations/                            # 论文/答辩级实验与可视化套件（37 图 SVG+PNG、18 项实验、14 张对比表与 gallery.html）
+├── visualizations/                            # 论文/答辩级实验与可视化套件（37 图 SVG+PNG、19 项实验、21 张对比表与 gallery.html）
+├── demo/                                      # 单文件交互式技术演示（demo/index.html，实时打包 exp1–exp18、3D 版图与 fig35/36/37）
 └── deliverables/
     ├── README.md                              # 交付目录总索引
     ├── ask-1plus1-cpu-gpu/                    # 第一阶段：NanoChat 功能/RTL/1,000 题基线对齐（1+1 & 根号五）
@@ -50,9 +52,33 @@ SOC/
 
 ---
 
-## 新环境拉取与一键一致性校验
+## 环境安装与依赖（从零复现）
 
 > 请始终使用 `python3 -B` 运行 Python 脚本，避免向只读 `source/` 写入 `__pycache__`。
+
+1. **系统与基础仿真/可视化依赖（Ubuntu 24.04 参考）**
+
+```bash
+sudo apt-get update && sudo apt-get install -y \
+  git git-lfs build-essential gzip verilator yosys iverilog klayout \
+  gcc-riscv64-unknown-elf python3-numpy python3-pil python3-cairo \
+  python3-gi gir1.2-rsvg-2.0 fonts-noto-cjk
+```
+
+2. **实测锁定的关键工具与 PDK 版本**（详见 [`cpu_evidence/results/toolchain.json`](deliverables/p3-optimize/cpu_evidence/results/toolchain.json)）：
+   - **OpenROAD / ORFS / OpenSTA**：ORFS commit `aabf2a39`（OpenROAD `26Q3-2130-g90e29809c3`、OpenSTA `3.1.0`），SKY130HD PDK commit `c6d73a35`
+   - **综合与 RTL/SDF 仿真**：Yosys `0.69+117`、Verilator `5.020`（主机/CPU）与 `5.050`（GPU 目录）、RISC-V GCC `13.2.0`、Python `3.13.13`
+   - **Vortex GPGPU 工具链**：`Vortex` (`b8c5a243`) + chipStar/OpenCL 运行时（`VORTEX_TOOLDIR` 与 `OCL_ICD_VENDORS`）
+   - **可选商业 EDA（独立交叉复核）**：Synopsys PrimeTime `S-2021.06-SP3`、Formality `S-2021.06-SP3`、VCS `2020.12` 及 Cadence Conformal LEC `20.20`（`--verify-only` 不依赖商业工具，所有商业原始日志已归档校验）
+
+3. **常用可覆盖环境变量**（全部脚本均通过相对路径动态定位 `SOC_ROOT`，不含硬编码绝对路径约束）：
+   - `SOC_ROOT`：仓库根目录（默认自动定位）
+   - `PYTHON_BIN` / `VIZ_PYTHON_BIN`：校验 Python（默认 `python3`）与绘图/打包 Python（需含 `numpy`/`PIL`/`cairo`/`gi`，默认 `/usr/bin/python3`）
+   - `OPENROAD_BIN` / `ORFS_FLOW` / `SKY130_LIB` / `VORTEX_TOOLDIR` / `OCL_ICD_VENDORS`：按需指向本地 OpenROAD、ORFS/Liberty 与 Vortex 安装路径
+
+---
+
+## 新环境拉取与一键一致性校验
 
 ### 1. 拉取 Git LFS 大文件并还原 GPU 签核 ODB
 
@@ -63,17 +89,34 @@ git lfs pull
 gzip -dk deliverables/gpu-signoff/build/post_signoff_final.odb.gz
 ```
 
-### 2. 校验全部 SHA-256 清单与课程包完整性
+### 2. 一键环境检测、全量校验与完整重跑
+
+```bash
+# 1) 检查全套必需/可选工具与 Python 绘图库
+bash reproduce_all.sh --check-env
+
+# 2) 一键核验 source/、全部 SHA-256 清单、CPU 复现幂等性、GPU 纯软优化与可视化/demo 产物（缺失 GPU ODB 时自动 git lfs pull + gzip -dk）
+bash reproduce_all.sh --verify-only
+
+# 3) 从零重编 CPU 4 组 ROM + Verilator RTL 并做抽样比特一致性冒烟（~26 s）
+bash reproduce_all.sh --smoke
+
+# 4) 从零完整重跑 CPU 4 象限 + 90+90 协议 + GPU P3 全重建 + exp1-exp19 37 图 21 表 + demo/index.html
+bash reproduce_all.sh --full
+# 若需连同 CPU Yosys/OpenROAD v5 全芯片物理签核一起重跑：bash reproduce_all.sh --full-signoff
+```
+
+### 3. 分包手动校验全部 SHA-256 清单
 
 ```bash
 # 1) CPU v5 物理签核 17 项核心产物
 (cd deliverables/p3-optimize/synth/pincmp/build_v5_1r1w && sha256sum -c SIGNOFF_MANIFEST.sha256)
 
-# 2) CPU 终版 60 项验收证据
+# 2) CPU 终版 79 项验收证据（含结构 LVS、signoff_v4 功耗日志与一键重建脚本）
 (cd deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
 
-# 3) p3-optimize 交付包 120 项清单 + 72 项索引（自动兼容 Windows CRLF 换行回退；加 --strict 要求原始字节严格一致）
-python3 -B deliverables/p3-optimize/verify_release.py
+# 3) p3-optimize 交付包 124 项清单 + 76 项索引（自动兼容 Windows CRLF 换行回退；加 --strict 要求原始字节严格一致）
+python3 -B deliverables/p3-optimize/verify_release.py --strict
 
 # 4) GPU 物理签核 20 项产物（需先完成上一步 gzip -dk）
 (cd deliverables/gpu-signoff && sha256sum -c build/SIGNOFF_MANIFEST.sha256)

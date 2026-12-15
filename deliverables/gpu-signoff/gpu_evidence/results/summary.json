@@ -448,18 +448,18 @@
     "design_area_um2": 16286673
   },
   "evidence_files_sha256": {
-    "results/baseline/gate/gpu.json": "78ffedcf2f08cf64890d7f10b715790be4b4769ee7798f2410153231f685e967",
-    "results/baseline/gate/gpu_nano_sqrt5.json": "ee3cbfa5d66636c19ecd6b59adf147fbb3cff5a97ed29e3baa7f14b256f066cc",
+    "results/baseline/gate/gpu.json": "e7b3c1ebc5ad092c7897e91e0e49770a42db3d55bc0287bbee1d71e55abc3b8e",
+    "results/baseline/gate/gpu_nano_sqrt5.json": "c3b840635da1ad5bfe146336258225c58069f853e1d68efcec51b2d564b76627",
     "results/baseline/physical/gpu.json": "5465112a407d3b7b71e7f60a52bea958426e273e5fb51a3d8b4885b30878a202",
     "results/baseline/power/gpu_vectorless.json": "495902d94ac593b1da6aab28bb8bcc4038f2ec2a05356338284ff3066ab90ff8",
-    "results/baseline/power/gpu_workload.json": "98c0b4b1d58b33e9031034cbfbcd3e698fdc823184c4515c5428a482c1860de2",
-    "results/baseline/profiling/gpu_profiling.json": "f5852cd296f3123e41ae26505e3037592b23462726a26b7acb1cf41f77cc38a2",
-    "results/baseline/rtl/gpu.json": "76a6a0f95c74c9e88504b54034db32251613838937c5bd17da12cd8249c3ec3e",
-    "results/baseline/rtl/gpu_nano.json": "a1c085fdc24f523067ecc10065be6d8111f0dfea382a2644622c8bd2df392c03",
+    "results/baseline/power/gpu_workload.json": "3de2802bc8d21700b868deed33d0462fc1d2a3ca602bfcfd698055e5ff201f12",
+    "results/baseline/profiling/gpu_profiling.json": "acf30d6d49c85a413a95263b896915084047a66204c7adc8b034bdc832b491e6",
+    "results/baseline/rtl/gpu.json": "a5ed15919bc36a604060a6e96e80738c98d510775949fa06d38ba08196360394",
+    "results/baseline/rtl/gpu_nano.json": "075898a1b1e98eb21aaafe02402e80b0946d66be03ff7964380e9f112ae95293",
     "results/toolchain.json": "7d9e8c8ec875e76a1c6acf9d2b9953d096ef59b0c206e75fe52d9d6e82a92a85",
-    "results/baseline/gate/gpu_nano_13.json": "326fdf635af29ab024c2ef9748ca044cfdff0dfbce6df6b3d75345489e9ba790",
+    "results/baseline/gate/gpu_nano_13.json": "ab6d6843b63602a920d2f005a2c793465f2f5d48f0a873cfab982ac68d29dbd5",
     "NANO_13_GATE_REPORT.md": "8c2148758878528dce99193b6412427447133e0c8f3a204b893b0c8070039ddd",
-    "harness/record_nano_13_gate.py": "c73bd87b928e3c92153c754a31f237a60caff2715abaecdba3db1d079ce1fe31"
+    "harness/record_nano_13_gate.py": "51ea139fe8c20e053b38220b166393be2c42fff1e959b359bb21ac2aaf4b35d3"
   },
   "nano_13_gate": {
     "description": "13 NanoChat sessions (12 sessions.json + sqrt5) gate-level per-cycle replay on gpu_vortex_pincmp_final.v via gatesim_nosaif_readfirst",

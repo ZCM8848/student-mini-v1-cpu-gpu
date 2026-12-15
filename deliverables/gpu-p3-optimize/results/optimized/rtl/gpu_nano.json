@@ -5,7 +5,7 @@
   "variant": "gpu_p3_sw_opt",
   "backend": "vortex_physical_top-rtlsim",
   "sessions_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
-  "baseline_nano_sha256": "a1c085fdc24f523067ecc10065be6d8111f0dfea382a2644622c8bd2df392c03",
+  "baseline_nano_sha256": "075898a1b1e98eb21aaafe02402e80b0946d66be03ff7964380e9f112ae95293",
   "timing_method": "Exact clean prefix execution (max_steps=1..N_out) canceling dispatch overhead identically across ITL differences",
   "clock_hz": 100000000,
   "sessions_total": 13,
@@ -1217,5 +1217,8 @@
       "log_file": "results/optimized/rtl/nano_logs/session_12.log"
     }
   ],
-  "wall_seconds": 2058.71
+  "wall_seconds": 2058.71,
+  "model_card_sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+  "ptq_npz_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "deterministic_greedy": true
 }

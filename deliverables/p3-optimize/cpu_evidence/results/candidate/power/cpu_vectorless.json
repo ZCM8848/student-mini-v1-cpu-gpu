@@ -8,6 +8,10 @@
   "corner": "sky130_fd_sc_hd__tt_025C_1v80",
   "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros; external SDRAM/host/board excluded",
   "note": "OpenRAM/ROM broken internal_power groups removed from power-only liberty; macro leakage & pin capacitance retained",
+  "source_log": "cpu_evidence/results/candidate/power/v5_saif30_run.log",
+  "source_log_sha256": "5fd89840853747f25568081cb4aec8e7eeb7a3c26d7f517f17ac827112fa2a67",
+  "exact_log": "cpu_evidence/results/candidate/power/vectorless_v5_run.log",
+  "exact_log_sha256": "b3a7a78a4ad5ea43c926a3427f433a995c5b39dfa36dc41f08f48a1d154fa911",
   "dynamic_mw": 188.5,
   "leakage_mw": 0.422,
   "total_mw": 189.0,
@@ -49,6 +53,46 @@
       "total": 189.0
     }
   },
+  "exact_6sig_total_mw": 188.9164,
+  "exact_6sig_groups_mw": {
+    "Sequential": {
+      "internal": 72.43069,
+      "switching": 0.506302,
+      "leakage": 0.000148,
+      "total": 72.93714
+    },
+    "Combinational": {
+      "internal": 4.2452,
+      "switching": 3.924128,
+      "leakage": 0.000165,
+      "total": 8.169493
+    },
+    "Clock": {
+      "internal": 65.34174,
+      "switching": 42.04636,
+      "leakage": 4.9e-05,
+      "total": 107.3882
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.421692,
+      "total": 0.421692
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 142.0178,
+      "switching": 46.47677,
+      "leakage": 0.421816,
+      "total": 188.9164
+    }
+  },
+  "rounding_note": "v5_saif30_run.log prints OpenROAD 3-sig-fig summary (189.0 mW total, 107.0 mW Clock), while vectorless_v5_run.log prints the 6-sig-fig table (188.9164 mW total, 107.3882 mW Clock).",
   "odb_sha256": "b7f89e01c83ba802195f9aed7fd3bcb5c592ee50b9184c73b8adafa7b60d7430",
   "spef_sha256": "0ab132c4cd88312d7510c42182d809e8dd277a1c5a85f4df39fdd4dec53ab628"
 }

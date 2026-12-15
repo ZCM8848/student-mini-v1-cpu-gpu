@@ -1,4 +1,4 @@
-% Auto-generated from experiments/exp1..exp18 JSON datasets by visualizations/scripts/export_report_tables.py
+% Auto-generated from experiments/exp1..exp19 JSON datasets by visualizations/scripts/export_report_tables.py
 
 % Requires: \usepackage{booktabs}
 
@@ -16,7 +16,7 @@
     30-SAIF 同口径平均功耗 & 181.7 mW & 195.9 mW & +7.8\% 功率换高提速 \\
     13 会话总能耗 / 每 Token 能耗 & 196.3 mJ (2.133 mJ/tok) & 171.8 mJ (1.867 mJ/tok) & 能耗 -12.5\%, EDP -28.9\% \\
     加速硬件面积开销 (p3\_dot4) & 0 $\mu$m² (无硬件加速) & 79,516 $\mu$m² (13,892 门) & 仅占裸片 0.33\% (有效逻辑 8.02\%) \\
-    物理签核 \& 静态 IR-Drop & DRC/Ant=0 (23.92 mm²) & DRC/Ant/LVS/PDN=0 & C4 0.46 mV / 8-Pad WB 23.36 mV \\
+    物理签核 \& 静态 IR-Drop & DRC/Ant=0 (23.92 mm²) & DRC/Ant=0, 结构LVS/PDN PASS & C4 0.46 mV / 8-Pad WB 23.36 mV \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -107,7 +107,7 @@
     独立 p3\_dot4 加速模块面积 & 79,516.3 $\mu$m² (13,892 门, 0.33\% Die) & 不适用 \\
     天线二极管 (Antenna Diodes) & 3,943 颗 (9,867 $\mu$m²) & 全跨层跳线 0 天线 \\
     总线长与通孔数 & 6.7511 m (562,107 vias) & 49.86 m (4,225,563 vias) \\
-    签核违例 (DRC/Ant/LVS/PDN) & 0 / 0 / PASS / PASS & 0 / 0 / PASS / PASS \\
+    签核违例 (DRC/Ant/LVS/PDN) & 0 / 0 / 结构PASS / PASS & 0 / 0 / 结构PASS / PASS \\
     静态 IR-Drop (C4 / 8-Pad WB) & C4 0.462 mV / 8-Pad 23.36 mV & PDN 连通性 PASS (未跑 PDNSim 电压) \\
     EM 峰值支路电流 (PDNSim) & 2535.0 $\mu$A (均值 30.00 $\mu$A) & — \\
     \bottomrule
@@ -229,8 +229,74 @@
     \midrule
     B1.1 Logical Effort (35 级) & SKY130HD TT tau=0.0109 ns, p\_inv=2.94 & Sum\_gate = 9.408 ns & OpenSTA Gate = 8.206 ns (+14.64\%, 逐级 MAPE 43.7\%): 忽略慢压摆率与 RC 屏蔽 \\
     B1.2 广义 Elmore vs 0.5RC & CPU SPEF 65,880 网 (实测 5 条关键网) & Elmore tau 平均误差 +9.46\% & 50\% 阶跃 0.693tau=-24.13\%, 集总 0.5RC 误差分布 -39\%~+53\%: 分支网需高阶 ECM/Slew 耦合 \\
-    B1.3 alpha*C*V^2*f 功耗 & CPU SPEF C\_wire=1114.5 pF, Vdd=1.8 V & CPU Sw 94.9 / GPU Sw 425.7 mW & CPU 30-SAIF Sw 53.4 mW (Total 195.9 mW); Cell Internal 占 180nm 总功耗 72.5\%~74.2\% \\
+    B1.3 alpha*C*V^2*f 功耗 & CPU C\_wire=1114.5 pF, alpha\_data=0.02157; GPU alpha\_data=0.00207, Vdd=1.8 V & CPU Sw 63.8 / GPU Sw 430.2 mW & CPU 30-SAIF Sw 53.4 mW (Total 195.9 mW); Cell Internal 占 180nm 总功耗 72.5\%~74.2\% \\
     B3.1 Setup / Hold 方程代换 & CPU v5 T\_clk=10.000 ns (Launch/Cap 传播) & Setup Req=12.578 vs Arr=12.266 ns & CPU Setup +0.312 / Hold +0.322 ns MET; GPU OpenSTA (+0.046/+0.062) 在 PT 翻为 -0.10/-0.18 ns \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 13a · B1.1 关键路径 35 级 Logical Effort vs OpenSTA 逐级明细表}
+  \label{tab:le_35_stages}
+  \begin{tabular}{rlllrrrrrrr}
+    \toprule
+    \textbf{级} & \textbf{实例名} & \textbf{单元} & \textbf{C\_in/C\_L (pF)} & \textbf{g} & \textbf{h} & \textbf{p} & \textbf{手算 LE (ns)} & \textbf{STA 门 (ns)} & \textbf{STA 线 (ns)} & \textbf{误差 (\%)} \\
+    \midrule
+    1 & \_73544\_ & dfxtp\_4 & 0.00155 / 0.01400 & 1.50 & 9.01 & 7.35 & 0.2272 & 0.353 & 0.000 & -35.65 \\
+    2 & place26878 & buf\_12 & 0.00919 / 0.13100 & 1.35 & 14.26 & 5.29 & 0.2671 & 0.162 & 0.053 & +64.89 \\
+    3 & rebuffer28489 & buf\_8 & 0.00701 / 0.02000 & 1.35 & 2.85 & 5.29 & 0.0995 & 0.137 & 0.001 & -27.35 \\
+    4 & place26877 & buf\_16 & 0.01364 / 0.13800 & 1.35 & 10.12 & 5.29 & 0.2063 & 0.161 & 0.047 & +28.12 \\
+    5 & place26864 & buf\_16 & 0.01364 / 0.12500 & 1.35 & 9.16 & 5.29 & 0.1923 & 0.192 & 0.038 & +0.14 \\
+    6 & place26858 & buf\_16 & 0.01364 / 0.04300 & 1.35 & 3.15 & 5.29 & 0.1039 & 0.147 & 0.005 & -29.31 \\
+    7 & place26857 & buf\_4 & 0.00240 / 0.02300 & 1.35 & 9.58 & 5.29 & 0.1984 & 0.141 & 0.001 & +40.72 \\
+    8 & \_39374\_ & mux4\_2 & 0.00545 / 0.00600 & 3.20 & 1.10 & 17.64 & 0.2303 & 0.507 & 0.000 & -54.58 \\
+    9 & \_39377\_ & mux4\_2 & 0.00179 / 0.01900 & 3.20 & 10.62 & 17.64 & 0.5619 & 0.535 & 0.002 & +5.03 \\
+    10 & \_39390\_ & mux4\_2 & 0.00179 / 0.08900 & 3.20 & 49.75 & 17.64 & 1.9248 & 0.713 & 0.028 & +169.96 \\
+    11 & place23075 & buf\_12 & 0.00919 / 0.04400 & 1.35 & 4.79 & 5.29 & 0.1280 & 0.246 & 0.008 & -47.98 \\
+    12 & \_39440\_ & mux4\_2 & 0.00179 / 0.03400 & 3.20 & 19.01 & 17.64 & 0.8539 & 0.571 & 0.006 & +49.55 \\
+    13 & place22882 & buf\_12 & 0.00919 / 0.04300 & 1.35 & 4.68 & 5.29 & 0.1264 & 0.193 & 0.009 & -34.53 \\
+    14 & \_39538\_ & mux2\_4 & 0.00227 / 0.02500 & 2.20 & 11.02 & 11.76 & 0.3918 & 0.313 & 0.002 & +25.18 \\
+    15 & \_39539\_ & xnor2\_4 & 0.01593 / 0.00700 & 3.00 & 0.44 & 11.76 & 0.1423 & 0.146 & 0.000 & -2.52 \\
+    16 & \_39540\_ & nand4\_1 & 0.00231 / 0.02000 & 2.00 & 8.65 & 11.76 & 0.3163 & 0.242 & 0.002 & +30.70 \\
+    17 & \_39541\_ & nor4\_4 & 0.00836 / 0.00800 & 3.00 & 0.96 & 11.76 & 0.1592 & 0.314 & 0.000 & -49.30 \\
+    18 & place22150 & buf\_4 & 0.00240 / 0.01700 & 1.35 & 7.08 & 5.29 & 0.1617 & 0.183 & 0.001 & -11.65 \\
+    19 & \_40723\_ & nand3\_4 & 0.00878 / 0.08400 & 1.67 & 9.57 & 8.82 & 0.2700 & 0.223 & 0.037 & +21.06 \\
+    20 & place22060 & buf\_12 & 0.00919 / 0.05700 & 1.35 & 6.20 & 5.29 & 0.1488 & 0.250 & 0.016 & -40.50 \\
+    21 & \_40949\_ & clkinvlp\_4 & 0.00869 / 0.02200 & 1.05 & 2.53 & 3.23 & 0.0641 & 0.112 & 0.002 & -42.73 \\
+    22 & rebuffer28526 & buf\_4 & 0.00240 / 0.00600 & 1.35 & 2.50 & 5.29 & 0.0943 & 0.117 & 0.000 & -19.38 \\
+    23 & \_41852\_ & nand3\_1 & 0.00235 / 0.02100 & 1.67 & 8.92 & 8.82 & 0.2581 & 0.195 & 0.003 & +32.35 \\
+    24 & place21975 & buf\_4 & 0.00240 / 0.01500 & 1.35 & 6.25 & 5.29 & 0.1494 & 0.250 & 0.001 & -40.23 \\
+    25 & place21974 & buf\_4 & 0.00240 / 0.00700 & 1.35 & 2.92 & 5.29 & 0.1004 & 0.131 & 0.000 & -23.32 \\
+    26 & \_41853\_ & inv\_2 & 0.00446 / 0.01200 & 1.00 & 2.69 & 2.94 & 0.0613 & 0.063 & 0.000 & -2.72 \\
+    27 & place21935 & buf\_12 & 0.00919 / 0.27100 & 1.35 & 29.50 & 5.29 & 0.4911 & 0.181 & 0.246 & +171.30 \\
+    28 & \_41854\_ & nand3\_1 & 0.00235 / 0.01000 & 1.67 & 4.25 & 8.82 & 0.1732 & 0.215 & 0.000 & -19.46 \\
+    29 & place21865 & buf\_12 & 0.00919 / 0.17700 & 1.35 & 19.27 & 5.29 & 0.3407 & 0.239 & 0.064 & +42.55 \\
+    30 & \_43333\_ & o21ai\_4 & 0.00914 / 0.03000 & 2.00 & 3.28 & 8.82 & 0.1674 & 0.291 & 0.002 & -42.47 \\
+    31 & wire625 & buf\_12 & 0.00919 / 0.00400 & 1.35 & 0.44 & 5.29 & 0.0640 & 0.141 & 0.000 & -54.62 \\
+    32 & wire624 & clkbuf\_2 & 0.00218 / 0.01000 & 1.30 & 4.59 & 5.29 & 0.1225 & 0.114 & 0.000 & +7.45 \\
+    33 & wire17608 & buf\_12 & 0.00919 / 0.21500 & 1.35 & 23.40 & 5.29 & 0.4015 & 0.132 & 0.226 & +204.15 \\
+    34 & wire17607 & clkbuf\_1 & 0.00210 / 0.00300 & 1.30 & 1.43 & 5.29 & 0.0778 & 0.143 & 0.000 & -45.58 \\
+    35 & wire27517 & clkbuf\_1 & 0.00210 / 0.01100 & 1.30 & 5.24 & 5.29 & 0.1318 & 0.153 & 0.000 & -13.87 \\
+    合计 & 35 级 & — & — & — & — & — & 9.4077 & 8.206 & 0.800 & +14.64 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 13b · B1.2 关键网广义 Elmore 延迟 vs 0.693tau vs 集总 0.5RC 对照表}
+  \label{tab:elmore_5_nets}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    \textbf{关键网 (驱动 -> 负载)} & \textbf{节点/R段} & \textbf{R\_tot (Ω)} & \textbf{C\_tot (pF)} & \textbf{OpenSTA (ns)} & \textbf{Elmore tau (ns)} & \textbf{0.693tau (ns)} & \textbf{0.5RC (ns)} & \textbf{tau / 0.693tau / 0.5RC 误差 (\%)} \\
+    \midrule
+    place21935/X -> \_41854\_/C & 48/47 & 1889.96 & 0.26951 & 0.246 & 0.26933 & 0.18668 & 0.25468 & +9.48 / -24.11 / +3.53 \\
+    wire17608/X -> wire17607/A & 5/4 & 1276.91 & 0.21533 & 0.226 & 0.24486 & 0.16973 & 0.13748 & +8.35 / -24.90 / -39.17 \\
+    place21865/X -> \_43333\_/A1 & 18/17 & 1104.76 & 0.17781 & 0.064 & 0.07369 & 0.05108 & 0.09822 & +15.14 / -20.19 / +53.47 \\
+    place26878/X -> rebuffer28489/A & 28/27 & 855.63 & 0.12934 & 0.053 & 0.05652 & 0.03918 & 0.05534 & +6.64 / -26.08 / +4.42 \\
+    place22060/X -> \_40949\_/A & 10/9 & 485.71 & 0.05778 & 0.016 & 0.01723 & 0.01194 & 0.01403 & +7.69 / -25.38 / -12.31 \\
+    5 网均值误差 & — & — & — & — & — & — & — & +9.46 / -24.13 / +1.99 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -243,12 +309,125 @@
     \toprule
     \textbf{评估维度} & \textbf{GPU Baseline (未改硬件)} & \textbf{GPU P3 纯软件优化 (A4)} & \textbf{CPU HW v5 + SW 协同对比} \\
     \midrule
-    1,000 算子 RTL+Gate \& 协议 & 1000/1000 通过 (175.1M cyc) & 1000/1000 RTL+Gate (0 mismatches) · 90/90 PASS (MINI-31/32/33) & 1000/1000 RTL+Gate (0 mismatches) · 60/60 RTL+Gate PASS \\
+    1,000 算子 RTL+Gate \& 协议 & 1000/1000 通过 (175.1M cyc) & 1000/1000 RTL+Gate (0 mismatches) · 90/90 PASS (MINI-31/32/33) & 1000/1000 RTL+Gate (0 mismatches) · 90/90 RTL + 90/90 Gate PASS \\
     1,000 算子提速 \& P3 贡献 & 1.000$\times$ (P3 95.66M cyc) & 全量 1.236$\times$ (总周期 1.447$\times$) · P3\_ok 2.390$\times$ & 全量 1.851$\times$ · P3 5.56$\times$ \\
-    消融贡献拆解 (n=330) & A0 95.66M cyc / 8.63M inst & Q22+Q5 贡献核心 (L1 -57.1\% / L2 -69.1\%), 指令 -59.1\% & 4-MAC 硬件 + LUT 软件超可加协同 \\
+    消融贡献拆解 (n=330) & A0 95.66M cyc / 8.63M inst & Q22+Q5 贡献核心 (L1 -57.1\% / L2 -69.1\%), 指令 -59.1\% & 16-MAC (dot16) 硬件 + LUT 软件超可加协同 \\
     NanoChat 13句 E2E \& TTFT/TPOT & 1582.1 ms (TTFT 52.5 ms) & 1204.6 ms (1.323$\times$, TTFT 36.0 ms) & 876.8 ms (1.240$\times$) \\
     30-SAIF 功耗与推理总能耗 & 1305.0 mW / 2064.6 mJ (sqrt5 242.59 mJ) & 1305.5 mW / 1572.6 mJ (-23.83\%, sqrt5 -22.49\%) & 195.9 mW / 171.8 mJ \\
     硬件重新签核 \& 芯片面积 & signoff\_v3 (54.76 mm2) & 零重新签核 (54.76 mm2, +0.0\% 面积, 10/10) & Closed v5\_1r1w (WNS +0.312/+0.322 ns) (23.92 mm2) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 15 · B2.1/B2.2 预测模型 vs 实测结果诚实对照表}
+  \label{tab:pred_vs_measured}
+  \begin{tabular}{lllll}
+    \toprule
+    \textbf{建模项 / 优化对象} & \textbf{预测来源与时间标签} & \textbf{预测值} & \textbf{实测值} & \textbf{偏差与物理/统计解释} \\
+    \midrule
+    CPU P3 contract\_scale + q5.11 移位替代 & analysis.md 设计期静态估计（无独立改前 Git 时间戳） & 省 ~4,320 + ~1,980 ≈ 6,300 cyc/次 & 48,745 -> 13,188 cyc (降 35,557 cyc, -73.0\%) & 静态估计低估了 libgcc \_\_udivdi3 软除法、调用 prologue 与寄存器溢出放大效应 \\
+    CPU P3 紧耦合点积硬件演进 & analysis.md 早期 4-MAC 记录 -> 终版 dot16 & 早期 dot4 预计缓解剩余 MAC & dot4 13,188->12,193 (-7.6\%); 终版 dot16 将 A3->A4 推至 5.536$\times$ (p3\_ok 250 题; 全 330 题 p3\_all 5.483$\times$) & 扩展至 16-MAC 并叠加转置打包与 m2sPipe 旁路后，边际增益由 7.6\% 跃升至 1.722$\times$ (p3\_ok 口径) \\
+    CPU P3 软硬朴素乘积 vs Amdahl 协同 & 事后解析模型（exp3 p3\_ok 250 题同口径: S\_A2 $\times$ S\_A3） & 1.070$\times$ $\times$ 3.215$\times$ = 3.440$\times$ & A4 实测 5.536$\times$ (p3\_ok 250 题; p3\_all 330 题 5.483$\times$) & 超可加 +60.9\%: A3 先消除 71.7\% 软浮点瓶颈，使 MAC 占比暴露，dot16 方可兑现 \\
+    CPU 门级周期双变量 OLS 模型 & 事后 80/20 留出回归（exp3） & T = b0 + b1*Inst + b2*BusBytes & 留出 MAPE: P1 1.96\% / P2 3.11\% / P3 1.88\% & R2 均 >= 0.9992，残差主因 D-Cache 局部缺失与流水线气泡 \\
+    CPU 35 级关键路径 Logical Effort & 事后第一性原理手算（exp17） & Sum\_gate = 9.408 ns & OpenSTA Gate = 8.206 ns & 偏差 +14.64\%（未计 0.800 ns RCX 线延迟，且固定 tau 忽略慢压摆率） \\
+    CPU 5 条关键网 Elmore tau\_D & 事后分布式 RC 树手算（exp17） & Elmore 一阶矩 tau\_D & vs STA 5 网均值误差 +9.46\% & 0.693tau 均值 -24.13\%，集总 0.5RC 分布 -39.2\%~+53.5\% \\
+    CPU/GPU alpha*C*V^2*f 外网翻转功耗 & 事后第一性原理手算（exp17 + 实测 SAIF） & CPU 63.77 / GPU 430.23 mW & CPU SAIF 53.39 / GPU OR 356.65 / PT 524.0 mW & 纯 Sw 误差 CPU +19.44\%、GPU +20.63\%/-17.90\%；不涵 Cell Internal (~73\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 15b · B2.3 落选方案与多方案设计取舍总表（速度 / 面积 / 功耗 / 时序实测对照）}
+  \label{tab:design_tradeoffs}
+  \begin{tabular}{llllll}
+    \toprule
+    \textbf{方案与状态} & \textbf{速度实测/上界} & \textbf{面积代价/规模} & \textbf{功耗与能耗} & \textbf{时序与取舍依据} & \textbf{数据出处} \\
+    \midrule
+    [CPU] A0\_baseline (BASELINE) & 1000 ops 44.66M Gate cyc (1.000$\times$); Nano 13 E2E 1080.2 ms & 23.92 mm² die (8.915M $\mu$m² logic+macro, 38\% util, 37 macros) & Vectorless 163.00 mW; SAIF 181.70 mW (P3 184.03 mW) & Setup +0.065 / Hold +0.325 ns; 基线对照态 & exp1/exp2/exp4, results/baseline/ \\
+    [CPU] A3\_sw\_only (HOLD\_SW\_ONLY (落选对照)) & Core P3 3.215$\times$ (All 1.366$\times$); 1 题慢 +5.41\% 超 5\% 线 & +0 $\mu$m² 硬件 (+0\% 面积); 仅软件 ROM 段扩展 & 未重综合物理版图 (估算 ≈ 基线 163–182 mW) & 淘汰为独立终版：单靠软件 1 题超 5\% 回退门限，且未释放硬件 dot16 协同 & exp3, candidates.json (A3) \\
+    [CPU] A2\_hw\_solo\_dot16 (REJECTED\_SOLO\_HW (落选方案)) & Core P3 1.070$\times$ (All 1.046$\times$); 10 题慢 >5\% (最差 +30.3\%) & +79,516.3 $\mu$m² (+13,892 门 standalone dot16) & 预布局 dot16 +1.301 mW @100MHz & 淘汰：软件仍卡在 71.7\% 软浮点，导致短向量被 MMIO 读写开销拖慢 & exp3, candidates.json (A2), exp19 dot16 \\
+    [CPU] Phase1\_dot4\_4mac (SUPERSEDED\_EARLY (早期 4-MAC 落选)) & 独立 64 向量 P3 48,745->12,193 cyc (4.00$\times$); SoC sqrt5 101.37 ms & 12,251 $\mu$m² 逻辑 (1,063 单元; 含填充 4,982 单元) & 局部布线后 0.575 mW (+CPU P3 ≈ 184.6 mW) & post-route +0.26 ns MET；升级为 16-MAC dot16 + m2sPipe 以放大硬件增益 & evidence/phys/power.json, evidence/SUMMARY.md \\
+    [CPU] signoff\_v4\_1rw (ARCHIVED\_SUPERSEDED (v4 物理归档淘汰)) & dot16+m2sPipe+SW (RTL 13/13 Nano WAIT=0/3 PASS; 同架构) & 6.884M $\mu$m² (61,662 单元, 29\% util, +dot16) & Vectorless 152.32 mW (无 1R1W SRAM 宏功耗且无 DMA bridge) & Setup +0.303 / Hold +0.238 ns, DRC=0, ANT=0；因 1RW 端口冲突与缺 traffic 计数被 v5 替代 & deliverables/p3-optimize/cpu\_evidence/results/candidate/power/v4\_vectorless\_run.log, synth/pincmp/SIGNOFF\_REPORT.md \\
+    [CPU] signoff\_v5\_1r1w (PROMOTED (终版采纳)) & 1000 ops Gate 1.8515$\times$ (P3 5.5578$\times$); Nano 1.2398$\times$ (876.8 ms) & 23.92 mm² die (9.019M $\mu$m², 38\% util, dot16 占 0.332\% die / +79,516 $\mu$m²) & Vectorless 188.92 mW (3位 189.0); 30-SAIF 195.93 mW (sqrt5 19.70 mJ) & Setup +0.3122 / Hold +0.3219 ns, DRC/ANT=0, 结构 LVS 67,302/67,302, EDP -28.9\%, Rubric 10/10 & results/summary.json, sta\_signoff.rpt, v5\_saif30\_run.log \\
+    [GPU] G\_A0\_baseline (BASELINE (未改硬件签核基准)) & 1000 ops RTL 175.12M 拍 / Gate 回放 178,531,625 拍; Nano 1582.07 ms & 54.76 mm² die (16.287M $\mu$m², 30\% util, 426,928 cells, 37 SRAM) & Vectorless 1,381.48 mW (PT 1,645 mW); 30-SAIF 1304.98 mW (Nano 2064.56 mJ) & OpenSTA Setup +0.0459 / Hold +0.0623 ns (PT TT -0.102/-0.177 ns), DRC/ANT=0 & deliverables/gpu-signoff/SIGNOFF\_REPORT.md \\
+    [GPU] G\_A1\_q22 (ABLATION (部分优化)) & P3 330 题 69,558,350 拍 (p3\_ok 1.3866$\times$) & +0 $\mu$m² (54.76 mm², 硬件未改) & 复用 signoff\_v3+inc4 (~1,305 mW) & 零重签核风险，但未包含 Q5.11 与 dot16 展开，收益未达最大化 & deliverables/gpu-p3-optimize/results/optimized/ablation/gpu\_ablation.json \\
+    [GPU] G\_A2\_q22\_q5 (ABLATION (Q22+Q5 临界方案)) & P3 330 题 41,071,606 拍 (p3\_ok 2.4020$\times$) & +0 $\mu$m² (54.76 mm², 硬件未改) & 复用 signoff\_v3+inc4 (~1,305 mW) & 未包含显式循环展开指令，定案版本加入 S4 unroll 以对齐指令流 & deliverables/gpu-p3-optimize/results/optimized/ablation/gpu\_ablation.json \\
+    [GPU] G\_HW\_dot16\_rejected (REJECTED\_TRADEOFF (GPU 硬件加速落选方案)) & 即便强加 16-MAC MMIO，G\_A3 后剩余 P3 仅 41.27M 拍（且受 WRITEBACK=0 DCache 写分配阻塞）；Rubric 算子/Nano 已均超满分门槛 & 至少 +79,516.3 $\mu$m² (+13,892 门，不含 VX\_cache 改动及 MMIO 译码布线膨胀) & 至少 +1.301 mW standalone 增量 + 重布线时钟树波动 & 放弃：原版 GPU 100MHz OpenSTA 仅余 +45.9 ps Setup (PT 已 -102 ps)，改 VX\_cache 触发 54.76mm² 全芯片重签核且不增加任何 Rubric 分数 & candidates.json (G\_HW\_dot16\_rejected), OPTIMIZATION\_REPORT.md §1, exp19 dot16 \\
+    [GPU] G\_A4\_p3\_sw\_opt (PROMOTED (终版采纳)) & 1000 ops 1.2358$\times$ (p3\_ok 2.3900$\times$); Nano E2E 1.3228$\times$ (1204.57 ms) & +0 $\mu$m² (0.00\% 面积膨胀, 零 GPU 重签核, 复用 54.76 mm² 网表) & 30-SAIF 1305.52 mW (sqrt5 188.03 mJ, -22.49\%; Nano 1572.59 mJ, -23.83\%) & 保持原 OpenSTA +0.0459/+0.0623 ns \& DRC/ANT=0；1000/1000 RTL+Gate, 90/90 协议, Rubric 10/10 & deliverables/gpu-p3-optimize/results/summary.json, OPTIMIZATION\_REPORT.md \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 16 · B3.2 统一测试条件表（五要素：电压 / 温度 / 工艺角 / 时钟 / 翻转率）}
+  \label{tab:test_conditions}
+  \begin{tabular}{llllll}
+    \toprule
+    \textbf{测试项目 / 工具} & \textbf{电压 (Vdd)} & \textbf{温度 (°C)} & \textbf{工艺角 (Corner)} & \textbf{时钟 (Freq/T)} & \textbf{翻转率 alpha 与来源} \\
+    \midrule
+    CPU v5 OpenSTA 签核 (TT) & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & STA 静态最差路径分析（非 SAIF，0 false\_path） \\
+    CPU v5 PrimeTime 交叉复核 & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & STA 同约束同网表（S-2021.06-SP3, PARA-124 详见表 12） \\
+    CPU v5 6-Corner PVT 敏感度 & 1.60–1.95 V & -40~100 °C & tt/ff/ss\_n40/ss\_100 (宏库 TT) & 100 MHz 基准扫频 & 静态路径评估（ss\_100C\_1v60 标准单元慢角 51.62 MHz） \\
+    CPU v5 OpenROAD Vectorless & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & 默认 0.1 tog/cyc (alpha\_pair=0.05, duty=0.5, Power.cc:912-913 BFS), 188.92 mW \\
+    CPU v5 OpenROAD 30-SAIF & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & 30 窗全网 0.10632 tog/cyc (alpha\_data=0.02157, 覆盖 98.34\%, gatesim\_v5.json) \\
+    CPU v5 PDNSim 静态 IR/EM & 1.80 V & 25 °C & tt\_025C\_1v80 (30-SAIF 实例功耗) & 100 MHz (稳态电流) & 归一化至 30-SAIF 平均功耗（C4 0.462 mV / 8-Pad 23.36 mV） \\
+    CPU p3\_dot4 Icarus SDF 后仿 & 1.80 V & 25 °C & tt\_025C\_1v80 Post-RCX -Tmax & 100 MHz (10.0 ns) & 200 随机+边界向量（-gspecify, 200/200 PASS, 4.31–5.71 ns） \\
+    GPU OpenSTA 签核 (TT) & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & STA 静态路径（WNS +0.0459 / +0.0623 ns, 未修改基线） \\
+    GPU PrimeTime 3-Corner PVT & 1.95 / 1.80 / 1.60 V & -40 / 25 / 100 °C & ff\_n40C\_1v95 / tt\_025C\_1v80 / ss\_100C\_1v60 & 100 MHz (10.0 ns) & STA 交叉复核（TT -0.102/-0.177 ns, PARA-124=0） \\
+    GPU OpenROAD Vectorless & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & 默认 0.1 tog/cyc (alpha\_pair=0.05, duty=0.5, 1,381.48 mW) \\
+    GPU PrimeTime PX Vectorless & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (base\_clock) & register toggle\_rate=0.1, static\_probability=0.5 (1,645 mW) \\
+    GPU OpenROAD 30-SAIF (基线/优后) & 1.80 V & 25 °C & sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80 & 100 MHz (10.0 ns) & ord\_0000 1,552,112 引脚: 时钟 2.0 / 数据 0.00415 tog/cyc (alpha\_pair=0.00207, 100\% 覆盖) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 17 · B4.3 参考文献、源码归属与未完/阻塞项清单}
+  \label{tab:refs_and_scope}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{类别} & \textbf{条目 / 文献 / 项目} & \textbf{来源 / 版本 / 路径} & \textbf{用途与边界说明} \\
+    \midrule
+    参考文献 & Logical Effort & Sutherland, Sproull \& Harris, Morgan Kaufmann (1999) & B1.1 关键路径 35 级延迟手算与驱动尺寸比率基准 \\
+    参考文献 & Elmore 延迟模型 & W. C. Elmore, J. Appl. Phys. 19(1):55–63 (1948) & B1.2 SPEF 分布式 RC 树一阶矩 tau\_D = Sum R\_ik C\_k 与 0.693tau 对照 \\
+    参考文献 & Murphy 晶圆良率模型 & B. T. Murphy, Proc. IEEE 52(12):1537–1545 (1964) & exp12 200 mm 晶圆缺陷密度 D0 敏感度与 Good DPW 计算 \\
+    参考文献 & HCI 响应时间阈值 & J. Nielsen, Usability Engineering (1993) & exp15 100 ms 即时交互阈值与 18 tok/s 人类阅读速度对照 \\
+    参考文献 & MLPerf Inference v4.1 & Reddi et al., MLCommons Benchmark Suite (2024) & exp2 NanoChat TTFT / TPOT / ITL / 含去 EOS 吞吐指标口径 \\
+    PDK/工具 & SkyWater SKY130HD PDK & sky130\_fd\_sc\_hd (c6d73a35, tt\_025C\_1v80 等) & 全部综合、布局布线、STA、功耗与商业复核标准单元库 \\
+    开源架构 & VexRiscv (RV32IM) & SpinalHDL VexRiscv\_Full\_4k + m2sPipe + p3\_dot4 & CPU 核架构；仅在 deliverables/ 下扩展硬件加速与总线保护 \\
+    开源架构 & Vortex GPGPU (b8c5a243) & vortex\_physical\_top (1c/2w/4t, RV32IMAF, L2=0) & GPU 硬件全程保持 2,062/2,062 寄存器未改；gpu-p3-optimize 为纯软件优化 \\
+    开源 EDA & OpenROAD / ORFS / Yosys & OpenROAD 26Q3-2130 / ORFS aabf2a39 / Yosys 0.69+117 & 主要物理设计、OpenRCX、OpenSTA 3.1.0、PDNSim 与 30-SAIF 功耗平台 \\
+    开源 EDA & OpenRAM 硬核存储宏 & deliverables/gpu-signoff/openram/staged/ & 12 颗 CPU SRAM + 37 颗 GPU SRAM 物理硬核生成（双平台共用） \\
+    源码边界 & 只读课程基线原件 & source/student-mini-v1-cpu-gpu/ (全程只读) & 黄金向量、评分器 verify\_release.py、原始 RTL 与基线物理参考 \\
+    源码边界 & 新增与优化交付产物 & deliverables/{p3-optimize,gpu-signoff,gpu-p3-optimize,commercial-crossval}/, visualizations/, demo/, reproduce\_all.sh & 本项目自主编写的软件内核、RTL 扩展、物理签核脚本、评测、交叉复核与复现入口 \\
+    未完/阻塞 & 晶体管级 LVS (Netgen/Calibre) & deliverables/.../structural\_lvs\_audit.log & 已完成结构 LVS (DEF<->Verilog 67,302/67,302 与 426,928/426,928 PASS)；晶体管级 GDS 提取未运行 \\
+    未完/阻塞 & 无兼容原语全芯片 SDF 后仿 & exp9 / VCS 200-cyc sanity & 已完成 p3\_dot4 (200 向量 0 违例) 与 GPU 426k 门 200 拍连通性测试；完整全芯片 SDF 因 Icarus/VCS 内存与原语限制未扩展 \\
+    未完/阻塞 & PT PX SAIF / GPU LEC / Innovus & deliverables/commercial-crossval/ & PT SAIF 因 PSW-218 0\% 注解剔除；GPU Conformal/Formality OOM 或超时；Innovus 缺 genus 且含 USE POWER LEF 伪影 \\
+    未完/阻塞 & 单一合并报告与 5 分钟答辩材料 & 按本次执行范围刻意排除 & 单一合并版 PDF/MD 总报告与 5 分钟讲稿/PPT/视频不在本轮产物修改范围内 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表 18 · C.1/C.4 数值格式与舍入受控消融及工艺迁移外推预测}
+  \label{tab:format_and_migration}
+  \begin{tabular}{lllll}
+    \toprule
+    \textbf{维度 / 实验组} & \textbf{口径 / 工艺节点} & \textbf{样本量 / 缩放假设} & \textbf{结果 / 预测值} & \textbf{结论与诚实边界} \\
+    \midrule
+    C.1 BF16 舍入模式验证 & BF16-RNE (黄金参考实现) & P3\_OK 250 题 · 7,840 个输出 & 黄金向量失配 0 / 7,840 & P3 整数 MAC -> Q5.11 -> SiLU LUT -> Q22 -> BF16-RNE 链路 100\% 逐位对齐课程真值 \\
+    C.1 BF16-RNE vs RTZ 消融 & 向零截断 (RTZ) 替代偶舍入 & 7,840 个输出 (同一 P3\_OK 向量) & 1,737 处偏差 (22.16\%) & 首例 P3-MINI-01\#1 0xbeed->0xbeec，破坏 bit-exact \\
+    C.1 Q5.11 vs Q5.7 消融 & 中间激活削减 4 个小数位 & 15,680 个 g/u 中间值 & Q 值偏差 2,560 (16.33\%, 最大 15 LSB) & 虽受本批小权重尺度屏蔽致下游 BF16 偏差 0，中间激活精度不可压缩 \\
+    C.1 GPU Q22 32 位移位保护 & 无保护 u32 左移溢出对照 & 306 个边界 (val x scale) & 56 处误量化 (最大差 128 INT8) & 如 val=33554432 (2^25), scale=2^-6: 127 崩坏为 0，实证需 64 位饱和保护 \\
+    C.4 180 nm 实测锚点 & SKY130HD 180nm (Measured) & OpenSTA + OpenROAD 30-SAIF 实测 & Gate 8.206 ns / Wire 0.800 ns (8.88\%) & Leakage 仅占 0.22\%，Internal 占 72.46\% \\
+    C.4 28 nm HKMG 解析外推 & 28nm HKMG Planar (~0.90V) & 假设门 0.18$\times$、线 0.7$\times$ (非流片实测) & 预测 Gate 1.477 ns / Wire 0.560 ns (27.5\%) & 线延迟占比跃升至 ~27.5\%；静态功耗升至 ~8–15\%，LE 忽略线压降失真翻倍 \\
+    C.4 7 nm FinFET 解析外推 & 7nm FinFET (~0.75V) & 假设门 0.08$\times$、线 0.95$\times$ (非流片实测) & 预测 Gate 0.656 ns / Wire 0.760 ns (53.7\%) & 线延迟反超门延迟 (~53.7\%)；Leakage 升至 ~20–35\%，alpha*C*V^2*f 漏算项扩大 \\
     \bottomrule
   \end{tabular}
 \end{table}

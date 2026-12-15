@@ -8,7 +8,7 @@
   "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
   "inputs_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
   "binary_sha256": "0a9feffe4fdab32f2bb12cff20110ab736b1263c360f31a2f267c7462681c3c8",
-  "baseline_rtl_sha256": "76a6a0f95c74c9e88504b54034db32251613838937c5bd17da12cd8249c3ec3e",
+  "baseline_rtl_sha256": "a5ed15919bc36a604060a6e96e80738c98d510775949fa06d38ba08196360394",
   "total_cases": 1000,
   "passed": 1000,
   "failed": 0,
@@ -34362,5 +34362,18 @@
       "dma_bytes": 33536
     }
   ],
-  "wall_seconds": 2345.94
+  "wall_seconds": 2345.94,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seed_count": 10
 }

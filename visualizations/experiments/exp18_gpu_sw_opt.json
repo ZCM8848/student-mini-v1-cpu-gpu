@@ -299,7 +299,7 @@
   "dual_platform_scorecard": {
     "cpu_hw_plus_sw": {
       "correctness_1000": "1000/1000 RTL+Gate (0 mismatches)",
-      "protocol_mini31_32_33": "60/60 RTL+Gate PASS",
+      "protocol_mini31_32_33": "90/90 RTL + 90/90 Gate PASS",
       "op_geomean_speedup": 1.8515,
       "p3_geomean_speedup": 5.5578,
       "nano_13_e2e_geomean": 1.2398,

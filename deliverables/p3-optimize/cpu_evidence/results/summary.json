@@ -1,6 +1,27 @@
 {
   "schema_version": 1,
   "scope": "CPU SoC complete evidence package (GPU platform is out of scope of this CPU evidence package and kept untouched)",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "frozen_bindings_sha256": {
+    "SPEC.json": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20",
+    "vectors.jsonl": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "rubric.json": "cec54dce462d1fc81fac2325e11acec4166008a701577dd867f4e1db5dde885d",
+    "model-card.json": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+    "ptq.npz": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "frozen_cpu_jsonl": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+  },
   "ablation": {
     "regression_gate": {
       "total_cases": 1000,
@@ -266,10 +287,14 @@
       "ops_regression_gate": {
         "threshold": 1.05,
         "reg_gt_5pct_count": 0,
+        "slowed_count": 574,
+        "improved_count": 423,
+        "equal_count": 3,
         "max_cand_over_base_ratio": 1.0346248969497114,
         "worst_case": {
           "ordinal": 240,
           "id": "P1-MINI-25",
+          "seed": 1,
           "base_cycles": 1213,
           "cand_cycles": 1255
         },
@@ -443,10 +468,14 @@
       "ops_regression_gate": {
         "threshold": 1.05,
         "reg_gt_5pct_count": 0,
+        "slowed_count": 25,
+        "improved_count": 975,
+        "equal_count": 0,
         "max_cand_over_base_ratio": 1.0095389507154213,
         "worst_case": {
           "ordinal": 448,
           "id": "P2-MINI-12",
+          "seed": 9,
           "base_cycles": 629,
           "cand_cycles": 635
         },
@@ -600,7 +629,15 @@
     "antenna_report_empty": true,
     "pdn_vdd": "PASS",
     "pdn_vss": "PASS",
-    "false_path_count": 0
+    "false_path_count": 0,
+    "structural_lvs": {
+      "method": "DEF vs post-route Verilog instance/master parity (not transistor-level LVS)",
+      "log": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log",
+      "log_sha256": "d160876a7b86257d0961a19b4e941f7731293cfeb98f2d0520a6099c0f14ca00",
+      "matched_instances": 67302,
+      "verilog_instances": 67302,
+      "status": "PASS"
+    }
   },
   "protocol_qualification": {
     "rtl": {
@@ -696,6 +733,7 @@
   "power": {
     "baseline_vectorless_mw": 163.0,
     "candidate_vectorless_mw": 189.0,
+    "candidate_vectorless_exact_6sig_mw": 188.9164,
     "candidate_workload_30_saif_mean_mw": 195.9333,
     "candidate_workload_30_saif_median_mw": 193.5,
     "candidate_workload_30_saif_range_mw": [

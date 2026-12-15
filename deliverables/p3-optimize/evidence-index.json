@@ -33,13 +33,13 @@
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu_nano.json",
-      "sha256": "f778dedce87d60f62a0ee0619348ea158b72e78b955507d37878d68133281375",
-      "bytes": 23149
+      "sha256": "7376f6661d2db62fef44f03bd1fafd43ef106cd7e0fb1a63072d07af715306e0",
+      "bytes": 23877
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu_ops.json",
-      "sha256": "c1e3cb0e5ad7625f62e9cb8191359a0d0ce2daf0c7558d2dd3d4347be9e92ef0",
-      "bytes": 6225
+      "sha256": "fcaf8b7405390a59b5670d82e89bc71f751ac7f2ab2af06bacce31d4e07e3ae1",
+      "bytes": 359951
     },
     {
       "path": "cpu_evidence/results/candidate/power/EVIDENCE.md",
@@ -48,13 +48,13 @@
     },
     {
       "path": "cpu_evidence/results/candidate/power/cpu_vectorless.json",
-      "sha256": "e4f3902f0226c4018274dfab0d3f971f615f8011ca92653c3505a93ed3aefe52",
-      "bytes": 1668
+      "sha256": "1851b1b80faf2d2cba629b032434d49495ec85c8c9ed30eb4b557af7d3c490f5",
+      "bytes": 3028
     },
     {
       "path": "cpu_evidence/results/candidate/power/cpu_workload.json",
-      "sha256": "3944501852708d61a8a125dc4fccf0e15fa1fa3036218dba0c819718e6c1c9a4",
-      "bytes": 47551
+      "sha256": "d077ca6beb56a1ae66ae6eeddcad3673626d8ba9bb3383c2c95ab195f42cabcd",
+      "bytes": 48080
     },
     {
       "path": "cpu_evidence/results/candidate/power/gatesim_prog_v5_summary.json",
@@ -243,18 +243,18 @@
     },
     {
       "path": "cpu_evidence/CPU_FINAL_REPORT.md",
-      "sha256": "d94d8b30aab262c9c3578207937c41c8ab83d772415a7ae12cc4ff4ebed685ae",
-      "bytes": 25404
+      "sha256": "6043e7174f384bdccbcbe8a36eadccef1220a92f701aa48b06740c2087dfd663",
+      "bytes": 29836
     },
     {
       "path": "cpu_evidence/CPU_EVIDENCE_MANIFEST.sha256",
-      "sha256": "ed95cfa881f3cff530d530c5d5434832ca840ab7ad9b109cc418bc3aaf9c08db",
-      "bytes": 7789
+      "sha256": "7a2877e3832b7feb29f923e814fe6277c91853e1c38236dcccdf779c0fd57e14",
+      "bytes": 8220
     },
     {
       "path": "cpu_evidence/harness/build_cpu_summary.py",
-      "sha256": "ab0a0c1d4d5be5bafb13b9224a8b70e2b14cf02737de95ebbdeef79c1bc6fa55",
-      "bytes": 25245
+      "sha256": "cf17f8af98400e30fc2994d18cdf4fb803dec2fb08125831418dff36b3eb729c",
+      "bytes": 26541
     },
     {
       "path": "cpu_evidence/results/toolchain.json",
@@ -263,28 +263,28 @@
     },
     {
       "path": "cpu_evidence/results/candidates.json",
-      "sha256": "a98a844b034a16ac713a6a3fcaa986135788c05b70b770f1732b9355392ad915",
-      "bytes": 2793
+      "sha256": "0fbb89e66b14399161c4078e7d3d06b133dbf1f821c2ac2b392c76fac1fc1337",
+      "bytes": 3531
     },
     {
       "path": "cpu_evidence/results/summary.json",
-      "sha256": "87407b2cb7bd5a6f1c69ce25722820a33a414bb41d48fb0a1c12767a5e39fe0f",
-      "bytes": 23600
+      "sha256": "bee0cdefaa5ef43cc34091e5185216e5a39244baef1a1a3869ee2ee054bdd59c",
+      "bytes": 24989
     },
     {
       "path": "cpu_evidence/results/candidate/physical/cpu.json",
-      "sha256": "4a1fba8b98fb8de750123f54d5e87d9731e6240a04820f875d2704d16dd04eed",
-      "bytes": 4800
+      "sha256": "7836f1fc48fa9b63722c22cff693b5b33d1983d32c1c4a1221ac4944c21bab1d",
+      "bytes": 5392
     },
     {
       "path": "cpu_evidence/results/candidate/gate/cpu.json",
-      "sha256": "c1e3cb0e5ad7625f62e9cb8191359a0d0ce2daf0c7558d2dd3d4347be9e92ef0",
-      "bytes": 6225
+      "sha256": "fcaf8b7405390a59b5670d82e89bc71f751ac7f2ab2af06bacce31d4e07e3ae1",
+      "bytes": 359951
     },
     {
       "path": "cpu_evidence/results/candidate/power/cpu_power.json",
-      "sha256": "b9c85d5f37c36f88d337cd2d53100087d22e6698f5e629acc4ee204cf308677c",
-      "bytes": 51156
+      "sha256": "fdff4837b3fd09e0acac45c3e0e69dd5482b0ba4f388a0db4240941910039de9",
+      "bytes": 53612
     },
     {
       "path": "cpu_evidence/harness/full_soc_tb_top_gate.sv",
@@ -360,6 +360,26 @@
       "path": "cpu_evidence/results/baseline/power/base_vectorless_power.log",
       "sha256": "d74c0d5fcc79d385a2c347585973608478febe430820a2890744e32573b703c2",
       "bytes": 312689
+    },
+    {
+      "path": "cpu_evidence/harness/verify_structural_lvs_cpu.py",
+      "sha256": "0875fa1693573fa5e61fda097a93a14f875e62d0186de219983eed8e2fba94ff",
+      "bytes": 4261
+    },
+    {
+      "path": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log",
+      "sha256": "d160876a7b86257d0961a19b4e941f7731293cfeb98f2d0520a6099c0f14ca00",
+      "bytes": 609
+    },
+    {
+      "path": "cpu_evidence/harness/run_cpu_full_rebuild.py",
+      "sha256": "f2a46b50e10e3a3d0cc5a41ae91cb1834938d6c9fbf86c8388be61230b4177e9",
+      "bytes": 24912
+    },
+    {
+      "path": "cpu_evidence/results/candidate/power/v4_vectorless_run.log",
+      "sha256": "1c8b042fe5d53fda30091d1fb53b7c8aea9251cfc55ac31811cd4afe4e05a777",
+      "bytes": 2136
     }
   ],
   "missing": [],

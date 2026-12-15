@@ -9,9 +9,9 @@
 ## 一、目录结构
 
 - [`gallery.html`](gallery.html)：全量 37 张图版可视化浏览页（按报告章节分组，含结论摘要与 PNG/SVG 直链）
-- [`report_tables.md`](report_tables.md) & [`report_tables.tex`](report_tables.tex)：由 `exp1`–`exp18` 自动导出的 14 组最终报告核心实测数据总表（Markdown 与 LaTeX `booktabs` 双格式，数值与图版 100% 同源）
+- [`report_tables.md`](report_tables.md) & [`report_tables.tex`](report_tables.tex)：由 `exp1`–`exp19` 自动导出的 21 组最终报告核心实测数据总表（Markdown 与 LaTeX `booktabs` 双格式，数值与图版 100% 同源）
 - [`metrics_survey.md`](metrics_survey.md)：学界与工业界（MLPerf Inference v4.1 / Tiny、ISSCC / JSSC / ISCA / Roofline）AI SoC 与 Edge LLM 评价指标调研及本项目映射
-- `experiments/`：面向最终交付物实时跑出的 18 组机读评测数据包：
+- `experiments/`：面向最终交付物实时跑出的 19 组机读评测数据包：
   - `exp1_ops_stats.json` — 1000 题算子统计（Paired Bootstrap 95% CI, Sign Test, 4 类分布, RTL/Gate 一致性, `MINI-31/32/33` 90/90 协议）
   - `exp2_nano_llm.json` — 13 会话 NanoChat LLM 服务指标（TTFT / TPOT / ITL 分位数, Prefill/Decode `tok/s`, $\sqrt{5}$ 对齐时间轴, 硬件 vs 墙钟）
   - `exp3_arch_ablation.json` — CPU/GPU 热点剖析, A0–A4 全消融与 Amdahl 协同, CPI/总线字节拆解, 门级 80/20 OLS 解析模型, Roofline 点位
@@ -30,7 +30,8 @@
   - `exp16_commercial_crossval.json` — 商业 EDA（Synopsys PrimeTime / Formality / VCS + Cadence Conformal）独立交叉验证统计、`42` 条同路径 STA 相关性对照及日志勘误审计边界
   - `exp17_hand_model_vs_sim.json` — 第一性原理手算物理模型 vs EDA 签核仿真（`B1.1` Logical Effort `35` 级关键路径 vs OpenSTA、`B1.2` SPEF 广义 Elmore & `0.5RC` vs OpenRCX/STA、`B1.3` $\alpha C V^2 f$ vs 30-SAIF/PT PX、`B3.1` 建立/保持时间方程代换）
   - `exp18_gpu_sw_opt.json` — GPU P3 纯软件优化（`1,000` 算子 `1.236×` / `p3_ok 2.390×`、`9` 变体消融、`13` 句 NanoChat `1.323×` & 能耗 `-23.8%`、PT 3-Corner PVT 与 PX Vectorless、双平台 A+D 满分对照）
-- `scripts/`：零硬编码可并行复现脚本（`run_all.sh`、`common_viz.py`、`exp1`–`exp18`、`plot_group_a`–`l`、`export_report_tables.py`、`build_gallery.py`）
+  - `exp19_format_and_migration.json` — `C.1` `P3_OK` BF16-RNE vs RTZ（`1,737/7,840` 偏差）、Q5.11 vs Q5.7（`2,560/15,680` Q 偏差）、GPU Q22 32 位移位溢出保护（`56/306` 偏差）受控消融，`B2.3` 落选方案实测对比（`v4` `152.32 mW` / standalone `dot16` `79,516 µm²` & `1.301 mW`）与 `C.4` `180→28→7 nm` 线延迟/静态漏电一阶解析外推预测
+- `scripts/`：零硬编码可并行复现脚本（`run_all.sh`、`common_viz.py`、`exp1`–`exp19`、`plot_group_a`–`l`、`export_report_tables.py`、`build_gallery.py`）
 - `figures/`：37 套出版级矢量与高分位图（`fig01`–`fig37`，共 74 个图片文件）
 
 ---
@@ -84,7 +85,7 @@
 所有脚本通过 `Path(__file__).resolve().parents[2]` 动态定位工作区根目录，不含 `/mnt/hotmodels` 硬编码路径：
 
 ```bash
-# 从零并行重跑全部 18 个评测实验 + 37 张图版 + 14 张报告总表 + gallery 校验
+# 从零并行重跑全部 19 个评测实验 + 37 张图版 + 21 张报告总表 + gallery 校验
 bash visualizations/scripts/run_all.sh
 ```
 

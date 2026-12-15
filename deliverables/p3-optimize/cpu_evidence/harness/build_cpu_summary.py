@@ -109,6 +109,23 @@ def main():
         nano = json.loads((RES / q / "cpu_nano.json").read_text())
         grids[key] = {"ops": ops, "nano": nano}
 
+    lvs_log = RES / "candidate/physical/structural_lvs_audit.log"
+    lvs_info = None
+    if lvs_log.exists():
+        lvs_txt = lvs_log.read_text(encoding="utf-8")
+        mlvs = re.search(r"STRUCTURAL_LVS_RESULT:\s*(PASS|FAIL)\s*\((\d+)/(\d+)\s+matched\)", lvs_txt)
+        if mlvs:
+            lvs_info = {
+                "method": "DEF vs post-route Verilog instance/master parity (not transistor-level LVS)",
+                "log": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log",
+                "log_sha256": sha256(lvs_log),
+                "matched_instances": int(mlvs.group(2)),
+                "verilog_instances": int(mlvs.group(3)),
+                "status": mlvs.group(1),
+            }
+    if lvs_info is not None:
+        v5_sta["structural_lvs"] = lvs_info
+
     # 1. physical/cpu.json
     phys_dir = RES / "candidate/physical"
     phys_dir.mkdir(parents=True, exist_ok=True)
@@ -174,6 +191,7 @@ def main():
             "sdc": {"path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.sdc", "sha256": sha256(V5 / "cpu_soc_pincmp_v5.sdc")},
             "def": {"path": "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.def", "sha256": sha256(V5 / "cpu_soc_pincmp_v5.def")},
             "sta_rpt": {"path": "synth/pincmp/build_v5_1r1w/sta_signoff.rpt", "sha256": sha256(V5 / "sta_signoff.rpt")},
+            **({"structural_lvs_audit_log": {"path": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log", "sha256": lvs_info["log_sha256"]}} if lvs_info else {}),
         },
     }
     (phys_dir / "cpu.json").write_text(json.dumps(phys_cpu, indent=2) + "\n")
@@ -242,6 +260,8 @@ def main():
         "schema_version": 1,
         "platform": "cpu",
         "promoted_candidate": "signoff_v5_1r1w",
+        "seeds": list(range(1, 11)),
+        "frozen_bindings_sha256": toolchain["frozen_bindings_sha256"],
         "entries": [
             {
                 "id": "A0",
@@ -367,6 +387,8 @@ def main():
     summary = {
         "schema_version": 1,
         "scope": "CPU SoC complete evidence package (GPU platform is out of scope of this CPU evidence package and kept untouched)",
+        "seeds": list(range(1, 11)),
+        "frozen_bindings_sha256": toolchain["frozen_bindings_sha256"],
         "ablation": {
             "regression_gate": ablation["regression_gate_A4_vs_A0"],
             "configs": {
@@ -433,6 +455,7 @@ def main():
         "power": {
             "baseline_vectorless_mw": pwr["baseline_vectorless"]["total_mw"],
             "candidate_vectorless_mw": pwr["candidate_vectorless"]["total_mw"],
+            "candidate_vectorless_exact_6sig_mw": pwr["candidate_vectorless"].get("exact_6sig_total_mw"),
             "candidate_workload_30_saif_mean_mw": pwr["candidate_workload_saif30"]["workload_30_saif_mean_mw"],
             "candidate_workload_30_saif_median_mw": pwr["candidate_workload_saif30"]["workload_30_saif_median_mw"],
             "candidate_workload_30_saif_range_mw": pwr["candidate_workload_saif30"]["workload_30_saif_range_mw"],

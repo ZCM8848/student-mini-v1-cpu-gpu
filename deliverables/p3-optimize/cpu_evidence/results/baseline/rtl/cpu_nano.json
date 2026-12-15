@@ -1,4 +1,11 @@
 {
+  "schema_version": 2,
+  "sessions_sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+  "model_card_sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+  "ptq_npz_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+  "input_jsonl": "deliverables/p3-optimize/cpu_evidence/results/baseline/rtl/base_rtl_nano_all.jsonl",
+  "input_jsonl_sha256": "ce93bded8cd9b4ea95b91f701d05df62ed346ee19e6fad87f3752487449af6a4",
+  "deterministic_greedy": true,
   "sessions_total": 13,
   "token_mismatches": 0,
   "bit_identical": true,

@@ -19,6 +19,8 @@ LOG = ROOT / "cpu_evidence/results/candidate/power/v5_saif30_run.log"
 GATESIM_JSON = ROOT / "cpu_evidence/results/candidate/power/gatesim_v5.json"
 NANO_GATE_JSON = ROOT / "cpu_evidence/results/candidate/gate/cpu_nano.json"
 BASE_VEC_LOG = ROOT / "cpu_evidence/results/baseline/power/base_vectorless_power.log"
+VEC_EXACT_LOG = ROOT / "cpu_evidence/results/candidate/power/vectorless_v5_run.log"
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 SAIF_DIR = Path(os.environ.get("SAIF_DIR", str(ROOT / "cpu_evidence/scratch/saif_v5")))
 OUT = ROOT / "cpu_evidence/results/candidate/power"
 CLOCK_HZ = 100_000_000
@@ -88,10 +90,15 @@ def main():
         raise SystemExit("no vectorless table found")
 
     base_vec = parse_block(BASE_VEC_LOG.read_text()) if BASE_VEC_LOG.exists() else None
+    vec_exact = parse_block(VEC_EXACT_LOG.read_text()) if VEC_EXACT_LOG.exists() else None
+    vectors_sha = sha256(VECTORS)
+    seeds_list = list(range(1, 11))
 
     tot = vec["Total"]
     odb_sha = sha256(ROOT / "synth/pincmp/build_v5_1r1w/post_signoff_v5.odb")
     spef_sha = sha256(ROOT / "synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef")
+    log_sha = sha256(LOG)
+    gatesim_sha = sha256(GATESIM_JSON)
 
     vectorless_json = {
         "schema_version": 1,
@@ -103,10 +110,23 @@ def main():
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
         "boundary": "full CPU die: mapped VexRiscv SoC top (std cells) + 12 OpenRAM SRAM macros + 25 ROM-bank hard macros; external SDRAM/host/board excluded",
         "note": "OpenRAM/ROM broken internal_power groups removed from power-only liberty; macro leakage & pin capacitance retained",
+        "source_log": "cpu_evidence/results/candidate/power/v5_saif30_run.log",
+        "source_log_sha256": log_sha,
+        "exact_log": "cpu_evidence/results/candidate/power/vectorless_v5_run.log",
+        "exact_log_sha256": sha256(VEC_EXACT_LOG) if VEC_EXACT_LOG.exists() else None,
         "dynamic_mw": (tot["internal"] + tot["switching"]) * 1000.0,
         "leakage_mw": tot["leakage"] * 1000.0,
         "total_mw": tot["total"] * 1000.0,
         "groups": {g: {k: v * 1000.0 for k, v in d.items()} for g, d in vec.items()},
+        "exact_6sig_total_mw": round(vec_exact["Total"]["total"] * 1000.0, 4) if vec_exact else None,
+        "exact_6sig_groups_mw": (
+            {g: {k: round(v * 1000.0, 6) for k, v in d.items()} for g, d in vec_exact.items()}
+            if vec_exact else None
+        ),
+        "rounding_note": (
+            "v5_saif30_run.log prints OpenROAD 3-sig-fig summary (189.0 mW total, 107.0 mW Clock), "
+            "while vectorless_v5_run.log prints the 6-sig-fig table (188.9164 mW total, 107.3882 mW Clock)."
+        ),
         "odb_sha256": odb_sha,
         "spef_sha256": spef_sha,
     }
@@ -201,6 +221,12 @@ def main():
         "platform": "cpu",
         "top_module": "cpu_student_mini_physical_top_asic",
         "build": "synth/pincmp/build_v5_1r1w (signoff_v5)",
+        "vectors_sha256": vectors_sha,
+        "seeds": seeds_list,
+        "source_log_sha256": log_sha,
+        "gatesim_json_sha256": gatesim_sha,
+        "odb_sha256": odb_sha,
+        "spef_sha256": spef_sha,
         "method": "30 per-seed gate-level SAIF replay (P1/P2/P3 MINI-01 seeds 1-10) through matching port-trace.txt + gatesim_rom (--check-from 1, 0 mismatches) + OpenROAD report_power on post_signoff_v5.odb + OpenRCX SPEF (tt_025C_1v80, 100 MHz, 32 threads)",
         "frequency_hz": CLOCK_HZ,
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
@@ -246,6 +272,11 @@ def main():
         "signoff_variant": "signoff_v5_1r1w",
         "corner": "sky130_fd_sc_hd__tt_025C_1v80",
         "frequency_hz": CLOCK_HZ,
+        "vectors_sha256": vectors_sha,
+        "seeds": seeds_list,
+        "odb_sha256": odb_sha,
+        "spef_sha256": spef_sha,
+        "base_vectorless_log_sha256": sha256(BASE_VEC_LOG) if BASE_VEC_LOG.exists() else None,
         "baseline_vectorless": {
             "source_log": "cpu_evidence/results/baseline/power/base_vectorless_power.log",
             "netlist": "source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.v.gz",

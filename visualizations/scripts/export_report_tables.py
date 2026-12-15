@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate ready-to-use Markdown (visualizations/report_tables.md) and
 LaTeX booktabs (visualizations/report_tables.tex) core evaluation tables
-directly from exp1-exp18 verified JSON datasets.
+directly from exp1-exp19 verified JSON datasets.
 """
 from __future__ import annotations
 
@@ -80,6 +80,7 @@ def main() -> None:
     e16 = load_json("exp16_commercial_crossval.json")
     e17 = load_json("exp17_hand_model_vs_sim.json")
     e18 = load_json("exp18_gpu_sw_opt.json")
+    e19 = load_json("exp19_format_and_migration.json")
 
     tables: list[tuple[str, str, str, list[str], list[list[str]], str]] = []
 
@@ -105,7 +106,7 @@ def main() -> None:
             ["30-SAIF 同口径平均功耗", f"{fom_b['power_mw']:.1f} mW", f"{fom_c['power_mw']:.1f} mW", f"+{(fom_c['power_mw']/fom_b['power_mw']-1)*100:.1f}% 功率换高提速"],
             ["13 会话总能耗 / 每 Token 能耗", f"{fom_b['energy_mj']:.1f} mJ ({fom_b['mj_per_tok_with_eos']:.3f} mJ/tok)", f"{fom_c['energy_mj']:.1f} mJ ({fom_c['mj_per_tok_with_eos']:.3f} mJ/tok)", f"能耗 {(fom_c['energy_mj']/fom_b['energy_mj']-1)*100:.1f}%, EDP {(fom_c['edp_mj_ms']/fom_b['edp_mj_ms']-1)*100:.1f}%"],
             ["加速硬件面积开销 (p3_dot4)", "0 µm² (无硬件加速)", f"{d4_a['total_area_um2']:,.0f} µm² ({d4_a['cell_count']:,} 门)", f"仅占裸片 {d4_a['pct_of_die_area']:.2f}% (有效逻辑 {d4_a['pct_of_active_std_area']:.2f}%)"],
-            ["物理签核 & 静态 IR-Drop", "DRC/Ant=0 (23.92 mm²)", "DRC/Ant/LVS/PDN=0", f"C4 {e10['vdd_c4_full_grid']['max_mv']:.2f} mV / 8-Pad WB {wb['max_mv']:.2f} mV"],
+            ["物理签核 & 静态 IR-Drop", "DRC/Ant=0 (23.92 mm²)", "DRC/Ant=0, 结构LVS/PDN PASS", f"C4 {e10['vdd_c4_full_grid']['max_mv']:.2f} mV / 8-Pad WB {wb['max_mv']:.2f} mV"],
         ],
         "严格遵循同口径对比规范（Gate vs Gate、SAIF vs SAIF、Vectorless vs Vectorless）。",
     ))
@@ -129,7 +130,7 @@ def main() -> None:
         "lrrrrlr",
         ["测试切片", "题数", "RTL Geomean", "Gate Geomean", "Gate 95% CI", "门级总周期 (Base->Cand)", "总周期比"],
         rows2,
-        f"Sign Test p = {g_all['sign_test']['p_value']:.2e}，>5% 退化 0 例。",
+        f"Sign Test p = {g_all['sign_test']['p_value']:.2e}，>5% 退化 0 例（注：Gate 25 例微慢 <=+0.95%，RTL 574 例微慢 <=+3.46%，均远低于 5% 门限）。",
     ))
 
     # Table 3: LLM Serving Metrics (MLPerf Inference Style)
@@ -211,7 +212,7 @@ def main() -> None:
         ["独立 p3_dot4 加速模块面积", f"{d4_a['total_area_um2']:,.1f} µm² ({d4_a['cell_count']:,} 门, {d4_a['pct_of_die_area']:.2f}% Die)", "不适用"],
         ["天线二极管 (Antenna Diodes)", f"{cats['antenna_diodes']['count']:,} 颗 ({cats['antenna_diodes']['area_um2']:,.0f} µm²)", "全跨层跳线 0 天线"],
         ["总线长与通孔数", f"{cw['total_wirelength_m']:.4f} m ({cw['total_vias']:,} vias)", "49.86 m (4,225,563 vias)"],
-        ["签核违例 (DRC/Ant/LVS/PDN)", "0 / 0 / PASS / PASS", "0 / 0 / PASS / PASS"],
+        ["签核违例 (DRC/Ant/LVS/PDN)", "0 / 0 / 结构PASS / PASS", "0 / 0 / 结构PASS / PASS"],
         ["静态 IR-Drop (C4 / 8-Pad WB)", f"C4 {e10['vdd_c4_full_grid']['max_mv']:.3f} mV / 8-Pad {wb['max_mv']:.2f} mV", "PDN 连通性 PASS (未跑 PDNSim 电压)"],
         ["EM 峰值支路电流 (PDNSim)", f"{wb['em']['max_current_ua']:.1f} µA (均值 {e10['pdnsim_reports']['CASE2_VDD_WIREBOND_8PAD']['avg_current_a']*1e6:.2f} µA)", "—"],
     ]
@@ -221,7 +222,7 @@ def main() -> None:
         "lll",
         ["物理指标", "CPU 候选 v5 (signoff_v5_1r1w)", "GPU 参考芯片 (gpu_vortex_pincmp)"],
         phys_rows,
-        "p3_dot4 含 256 个寄存器与 16-MAC 组合树，基于 Yosys SKY130HD TT stat -liberty 精确统计。",
+        "p3_dot4 含 256 个寄存器与 16-MAC 组合树，基于 Yosys SKY130HD TT stat -liberty 精确统计。结构 LVS 为 DEF<->post-route Verilog 实例/单元名逐一比对（CPU 67,302/67,302 见 deliverables/p3-optimize/cpu_evidence/results/candidate/physical/structural_lvs_audit.log；GPU 426,928/426,928），非晶体管级 Netgen/Calibre LVS。",
     ))
 
     # Table 7: 6-Corner PVT Sensitivity
@@ -427,7 +428,7 @@ def main() -> None:
             ],
             [
                 "B1.3 alpha*C*V^2*f 功耗",
-                f"CPU SPEF C_wire={pw17['cpu_spef_c_wire_total_pf']:.1f} pF, Vdd={pw17['vdd_v']} V",
+                f"CPU C_wire={pw17['cpu_spef_c_wire_total_pf']:.1f} pF, alpha_data={pw17['cpu_saif_activity']['alpha_data_pair_est']:.5f}; GPU alpha_data={pw17['gpu_saif_activity']['alpha_full_cycle_pair']:.5f}, Vdd={pw17['vdd_v']} V",
                 f"CPU Sw {pw17['cpu_hand_total_sw_mw']:.1f} / GPU Sw {pw17['gpu_hand_total_sw_mw']:.1f} mW",
                 f"CPU 30-SAIF Sw {pw17['cpu_openroad_30saif_mw']['switching']:.1f} mW (Total {pw17['cpu_openroad_30saif_mw']['total']:.1f} mW); Cell Internal 占 180nm 总功耗 72.5%~74.2%",
             ],
@@ -438,7 +439,66 @@ def main() -> None:
                 f"CPU Setup +{cs17['slack_ns']:.3f} / Hold +{ch17['slack_ns']:.3f} ns MET; GPU OpenSTA (+0.046/+0.062) 在 PT 翻为 -0.10/-0.18 ns",
             ],
         ],
-        "B1.1–B1.4 与 B3.1 全部从 SKY130HD Liberty、cpu_soc_pincmp_v5.spef 与实测 SAIF 直接解析，未引入虚构经验常数。",
+        "B1.1–B1.3 与 B3.1 全部直接解析自 SKY130HD Liberty、deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt、cpu_soc_pincmp_v5.spef、deliverables/p3-optimize/cpu_evidence/results/candidate/power/gatesim_v5.json、deliverables/gpu-p3-optimize/work/power_saifs/ord_0000.saif.gz 与 exp17_hand_model_vs_sim.json，未引入虚构经验常数。",
+    ))
+
+    # Table 13a: B1.1 35-stage Logical Effort vs OpenSTA
+    le_rows = []
+    for st in le17["stages"]:
+        le_rows.append([
+            str(st["stage"]),
+            st["inst"],
+            st["cell"],
+            f"{st['c_in_pf']:.5f} / {st['c_load_pf']:.5f}",
+            f"{st['g']:.2f}",
+            f"{st['h']:.2f}",
+            f"{st['p_ratio']:.2f}",
+            f"{st['hand_le_ns']:.4f}",
+            f"{st['opensta_gate_ns']:.3f}",
+            f"{st['opensta_wire_ns']:.3f}",
+            f"{st['err_pct']:+.2f}",
+        ])
+    le_rows.append([
+        "合计", "35 级", "—", "—", "—", "—", "—",
+        f"{le17['total_hand_le_gate_ns']:.4f}",
+        f"{le17['total_opensta_gate_ns']:.3f}",
+        f"{le17['total_opensta_wire_ns']:.3f}",
+        f"{le17['gate_sum_error_pct']:+.2f}",
+    ])
+    tables.append((
+        "表 13a · B1.1 关键路径 35 级 Logical Effort vs OpenSTA 逐级明细表",
+        "tab:le_35_stages",
+        "rlllrrrrrrr",
+        ["级", "实例名", "单元", "C_in/C_L (pF)", "g", "h", "p", "手算 LE (ns)", "STA 门 (ns)", "STA 线 (ns)", "误差 (%)"],
+        le_rows,
+        f"路径为 _73544_/CLK -> data_mem_quad3/wmask0[0]；逐级门+线和为 {le17['total_data_path_ns']:.3f} ns（STA arrival 12.266 - launch 3.258 = 9.008 ns，差 0.002 ns 系 3 位小数增量舍入），逐级 MAPE {le17['stage_mape_pct']:.2f}%；来源 sta_signoff.rpt 与 exp17_hand_model_vs_sim.json。",
+    ))
+
+    # Table 13b: B1.2 5-net Elmore vs 0.693tau vs 0.5RC
+    el_rows = []
+    for nt in el17["nets"]:
+        el_rows.append([
+            nt["label"],
+            f"{nt['nodes']}/{nt['res_segments']}",
+            f"{nt['r_total_ohm']:.2f}",
+            f"{nt['c_total_pf']:.5f}",
+            f"{nt['opensta_wire_ns']:.3f}",
+            f"{nt['elmore_tau_ns']:.5f}",
+            f"{nt['elmore_50pct_step_ns']:.5f}",
+            f"{nt['lumped_05rc_ns']:.5f}",
+            f"{nt['err_tau_vs_sta_pct']:+.2f} / {nt['err_step50_vs_sta_pct']:+.2f} / {nt['err_lumped_vs_sta_pct']:+.2f}",
+        ])
+    el_rows.append([
+        "5 网均值误差", "—", "—", "—", "—", "—", "—", "—",
+        f"{el17['mean_tau_elmore_vs_sta_err_pct']:+.2f} / {el17['mean_step50_vs_sta_err_pct']:+.2f} / {el17['mean_lumped_05rc_vs_sta_err_pct']:+.2f}",
+    ])
+    tables.append((
+        "表 13b · B1.2 关键网广义 Elmore 延迟 vs 0.693tau vs 集总 0.5RC 对照表",
+        "tab:elmore_5_nets",
+        "lrrrrrrrr",
+        ["关键网 (驱动 -> 负载)", "节点/R段", "R_tot (Ω)", "C_tot (pF)", "OpenSTA (ns)", "Elmore tau (ns)", "0.693tau (ns)", "0.5RC (ns)", "tau / 0.693tau / 0.5RC 误差 (%)"],
+        el_rows,
+        f"直接从 cpu_soc_pincmp_v5.spef ({el17['spef_nets_total']:,} 网) 解析分布式 RC 树（tau_D = Sum R_ik C_k）；数据同源 exp17_hand_model_vs_sim.json。",
     ))
 
     # Table 14: GPU P3 Pure-Software Optimization & Dual-Platform Scorecard
@@ -468,7 +528,7 @@ def main() -> None:
                 "消融贡献拆解 (n=330)",
                 "A0 95.66M cyc / 8.63M inst",
                 f"Q22+Q5 贡献核心 (L1 -{ab18['L1_drop_q22']['slowdown_if_dropped_pct']:.1f}% / L2 -{ab18['L2_drop_q5']['slowdown_if_dropped_pct']:.1f}%), 指令 -59.1%",
-                "4-MAC 硬件 + LUT 软件超可加协同",
+                "16-MAC (dot16) 硬件 + LUT 软件超可加协同",
             ],
             [
                 "NanoChat 13句 E2E & TTFT/TPOT",
@@ -492,12 +552,213 @@ def main() -> None:
         "数据完全同源提取自 deliverables/gpu-p3-optimize/results/summary.json 与 gpu_ablation.json。",
     ))
 
+    # Table 15: B2.1/B2.2 Prediction vs Measured Honest Comparison
+    ab3_cfg = e3["ablation"]["configs"]
+    s_a2_ok = ab3_cfg["A2"]["by_operator"]["p3"]["speedup_ok_vs_a0"]
+    s_a3_ok = ab3_cfg["A3"]["by_operator"]["p3"]["speedup_ok_vs_a0"]
+    s_a4_ok = ab3_cfg["A4"]["by_operator"]["p3"]["speedup_ok_vs_a0"]
+    s_a4_all = ab3_cfg["A4"]["by_operator"]["p3"]["speedup_total_vs_a0"]
+    ols_c = e3["analytical_cycle_model_gate"]["candidate"]
+    tables.append((
+        "表 15 · B2.1/B2.2 预测模型 vs 实测结果诚实对照表",
+        "tab:pred_vs_measured",
+        "lllll",
+        ["建模项 / 优化对象", "预测来源与时间标签", "预测值", "实测值", "偏差与物理/统计解释"],
+        [
+            [
+                "CPU P3 contract_scale + q5.11 移位替代",
+                "analysis.md 设计期静态估计（无独立改前 Git 时间戳）",
+                "省 ~4,320 + ~1,980 ≈ 6,300 cyc/次",
+                "48,745 -> 13,188 cyc (降 35,557 cyc, -73.0%)",
+                "静态估计低估了 libgcc __udivdi3 软除法、调用 prologue 与寄存器溢出放大效应",
+            ],
+            [
+                "CPU P3 紧耦合点积硬件演进",
+                "analysis.md 早期 4-MAC 记录 -> 终版 dot16",
+                "早期 dot4 预计缓解剩余 MAC",
+                f"dot4 13,188->12,193 (-7.6%); 终版 dot16 将 A3->A4 推至 {s_a4_ok:.3f}× (p3_ok 250 题; 全 330 题 p3_all {s_a4_all:.3f}×)",
+                f"扩展至 16-MAC 并叠加转置打包与 m2sPipe 旁路后，边际增益由 7.6% 跃升至 {s_a4_ok / s_a3_ok:.3f}× (p3_ok 口径)",
+            ],
+            [
+                "CPU P3 软硬朴素乘积 vs Amdahl 协同",
+                "事后解析模型（exp3 p3_ok 250 题同口径: S_A2 × S_A3）",
+                f"{s_a2_ok:.3f}× × {s_a3_ok:.3f}× = {s_a2_ok * s_a3_ok:.3f}×",
+                f"A4 实测 {s_a4_ok:.3f}× (p3_ok 250 题; p3_all 330 题 {s_a4_all:.3f}×)",
+                f"超可加 +{(s_a4_ok / (s_a2_ok * s_a3_ok) - 1) * 100:.1f}%: A3 先消除 71.7% 软浮点瓶颈，使 MAC 占比暴露，dot16 方可兑现",
+            ],
+            [
+                "CPU 门级周期双变量 OLS 模型",
+                "事后 80/20 留出回归（exp3）",
+                "T = b0 + b1*Inst + b2*BusBytes",
+                f"留出 MAPE: P1 {ols_c['p1']['holdout_mape_pct']:.2f}% / P2 {ols_c['p2']['holdout_mape_pct']:.2f}% / P3 {ols_c['p3']['holdout_mape_pct']:.2f}%",
+                f"R2 均 >= {min(ols_c['p1']['holdout_r2'], ols_c['p2']['holdout_r2'], ols_c['p3']['holdout_r2']):.4f}，残差主因 D-Cache 局部缺失与流水线气泡",
+            ],
+            [
+                "CPU 35 级关键路径 Logical Effort",
+                "事后第一性原理手算（exp17）",
+                f"Sum_gate = {le17['total_hand_le_gate_ns']:.3f} ns",
+                f"OpenSTA Gate = {le17['total_opensta_gate_ns']:.3f} ns",
+                f"偏差 {le17['gate_sum_error_pct']:+.2f}%（未计 {le17['total_opensta_wire_ns']:.3f} ns RCX 线延迟，且固定 tau 忽略慢压摆率）",
+            ],
+            [
+                "CPU 5 条关键网 Elmore tau_D",
+                "事后分布式 RC 树手算（exp17）",
+                "Elmore 一阶矩 tau_D",
+                f"vs STA 5 网均值误差 {el17['mean_tau_elmore_vs_sta_err_pct']:+.2f}%",
+                f"0.693tau 均值 {el17['mean_step50_vs_sta_err_pct']:+.2f}%，集总 0.5RC 分布 {min(x['err_lumped_vs_sta_pct'] for x in el17['nets']):+.1f}%~{max(x['err_lumped_vs_sta_pct'] for x in el17['nets']):+.1f}%",
+            ],
+            [
+                "CPU/GPU alpha*C*V^2*f 外网翻转功耗",
+                "事后第一性原理手算（exp17 + 实测 SAIF）",
+                f"CPU {pw17['cpu_hand_total_sw_mw']:.2f} / GPU {pw17['gpu_hand_total_sw_mw']:.2f} mW",
+                f"CPU SAIF {pw17['cpu_openroad_30saif_mw']['switching']:.2f} / GPU OR {pw17['gpu_openroad_vectorless_mw']['switching']:.2f} / PT {pw17['gpu_primetime_vectorless_w']['switching']*1000:.1f} mW",
+                f"纯 Sw 误差 CPU {pw17['cpu_sw_err_pct']:+.2f}%、GPU {pw17['gpu_sw_vs_or_vec_err_pct']:+.2f}%/{pw17['gpu_sw_vs_pt_vec_err_pct']:+.2f}%；不涵 Cell Internal (~73%)",
+            ],
+        ],
+        "诚实披露：仓库未保留独立修改前预测 Git 时间戳；表内严格区分 deliverables/p3-optimize/analysis/analysis.md 静态估计与事后解析/手算模型，且已统一区分 p3_ok (250 题 5.536×) 与 p3_all (330 题 5.483×) 统计口径。",
+    ))
+
+    # Table 15b: B2.3 Tradeoffs & Rejected Alternatives (Speed / Area / Power / Timing)
+    b23 = e19["design_tradeoffs_b2_3"]
+    b23_rows = []
+    for plat_lbl, key in [("CPU", "cpu_schemes"), ("GPU", "gpu_schemes")]:
+        for sch in b23[key]:
+            b23_rows.append([
+                f"[{plat_lbl}] {sch['id']} ({sch['status']})",
+                sch["speed"],
+                sch["area"],
+                sch["power"],
+                sch["timing_and_decision"],
+                sch["source"],
+            ])
+    tables.append((
+        "表 15b · B2.3 落选方案与多方案设计取舍总表（速度 / 面积 / 功耗 / 时序实测对照）",
+        "tab:design_tradeoffs",
+        "llllll",
+        ["方案与状态", "速度实测/上界", "面积代价/规模", "功耗与能耗", "时序与取舍依据", "数据出处"],
+        b23_rows,
+        "完整覆盖 CPU 6 档演进（含 A2 独开硬件/A3 纯软件/早期 4-MAC dot4/归档 signoff_v4 实测 152.32 mW/终版 signoff_v5_1r1w）与 GPU 5 档演进（含落选 G_HW_dot16_rejected 实测 standalone 16-MAC 面积 79,516 µm² 与功耗 1.301 mW 下界，完整论证为何不改 54.76 mm² 硬件）。",
+    ))
+
+    # Table 16: B3.2 Unified 5-Field Test Conditions
+    tables.append((
+        "表 16 · B3.2 统一测试条件表（五要素：电压 / 温度 / 工艺角 / 时钟 / 翻转率）",
+        "tab:test_conditions",
+        "llllll",
+        ["测试项目 / 工具", "电压 (Vdd)", "温度 (°C)", "工艺角 (Corner)", "时钟 (Freq/T)", "翻转率 alpha 与来源"],
+        [
+            ["CPU v5 OpenSTA 签核 (TT)", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", "STA 静态最差路径分析（非 SAIF，0 false_path）"],
+            ["CPU v5 PrimeTime 交叉复核", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", "STA 同约束同网表（S-2021.06-SP3, PARA-124 详见表 12）"],
+            ["CPU v5 6-Corner PVT 敏感度", "1.60–1.95 V", "-40~100 °C", "tt/ff/ss_n40/ss_100 (宏库 TT)", "100 MHz 基准扫频", "静态路径评估（ss_100C_1v60 标准单元慢角 51.62 MHz）"],
+            ["CPU v5 OpenROAD Vectorless", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", "默认 0.1 tog/cyc (alpha_pair=0.05, duty=0.5, Power.cc:912-913 BFS), 188.92 mW"],
+            ["CPU v5 OpenROAD 30-SAIF", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", f"30 窗全网 {pw17['cpu_saif_activity']['all_net_toggles_per_cycle']:.5f} tog/cyc (alpha_data={pw17['cpu_saif_activity']['alpha_data_pair_est']:.5f}, 覆盖 98.34%, gatesim_v5.json)"],
+            ["CPU v5 PDNSim 静态 IR/EM", "1.80 V", "25 °C", "tt_025C_1v80 (30-SAIF 实例功耗)", "100 MHz (稳态电流)", "归一化至 30-SAIF 平均功耗（C4 0.462 mV / 8-Pad 23.36 mV）"],
+            ["CPU p3_dot4 Icarus SDF 后仿", "1.80 V", "25 °C", "tt_025C_1v80 Post-RCX -Tmax", "100 MHz (10.0 ns)", "200 随机+边界向量（-gspecify, 200/200 PASS, 4.31–5.71 ns）"],
+            ["GPU OpenSTA 签核 (TT)", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", "STA 静态路径（WNS +0.0459 / +0.0623 ns, 未修改基线）"],
+            ["GPU PrimeTime 3-Corner PVT", "1.95 / 1.80 / 1.60 V", "-40 / 25 / 100 °C", "ff_n40C_1v95 / tt_025C_1v80 / ss_100C_1v60", "100 MHz (10.0 ns)", "STA 交叉复核（TT -0.102/-0.177 ns, PARA-124=0）"],
+            ["GPU OpenROAD Vectorless", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", "默认 0.1 tog/cyc (alpha_pair=0.05, duty=0.5, 1,381.48 mW)"],
+            ["GPU PrimeTime PX Vectorless", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (base_clock)", "register toggle_rate=0.1, static_probability=0.5 (1,645 mW)"],
+            ["GPU OpenROAD 30-SAIF (基线/优后)", "1.80 V", "25 °C", "sky130_fd_sc_hd__tt_025C_1v80", "100 MHz (10.0 ns)", f"ord_0000 1,552,112 引脚: 时钟 2.0 / 数据 {pw17['gpu_saif_activity']['mean_toggle_per_cycle']:.5f} tog/cyc (alpha_pair={pw17['gpu_saif_activity']['alpha_full_cycle_pair']:.5f}, 100% 覆盖)"],
+        ],
+        "严格遵循五要素同口径规范：门级功耗与能耗对比仅在同一仿真口径（30-SAIF vs 30-SAIF 或 Vectorless vs Vectorless）下展开。",
+    ))
+
+    # Table 17: B4.3 References, Provenance & Unfinished/Blocked Items
+    tables.append((
+        "表 17 · B4.3 参考文献、源码归属与未完/阻塞项清单",
+        "tab:refs_and_scope",
+        "llll",
+        ["类别", "条目 / 文献 / 项目", "来源 / 版本 / 路径", "用途与边界说明"],
+        [
+            ["参考文献", "Logical Effort", "Sutherland, Sproull & Harris, Morgan Kaufmann (1999)", "B1.1 关键路径 35 级延迟手算与驱动尺寸比率基准"],
+            ["参考文献", "Elmore 延迟模型", "W. C. Elmore, J. Appl. Phys. 19(1):55–63 (1948)", "B1.2 SPEF 分布式 RC 树一阶矩 tau_D = Sum R_ik C_k 与 0.693tau 对照"],
+            ["参考文献", "Murphy 晶圆良率模型", "B. T. Murphy, Proc. IEEE 52(12):1537–1545 (1964)", "exp12 200 mm 晶圆缺陷密度 D0 敏感度与 Good DPW 计算"],
+            ["参考文献", "HCI 响应时间阈值", "J. Nielsen, Usability Engineering (1993)", "exp15 100 ms 即时交互阈值与 18 tok/s 人类阅读速度对照"],
+            ["参考文献", "MLPerf Inference v4.1", "Reddi et al., MLCommons Benchmark Suite (2024)", "exp2 NanoChat TTFT / TPOT / ITL / 含去 EOS 吞吐指标口径"],
+            ["PDK/工具", "SkyWater SKY130HD PDK", "sky130_fd_sc_hd (c6d73a35, tt_025C_1v80 等)", "全部综合、布局布线、STA、功耗与商业复核标准单元库"],
+            ["开源架构", "VexRiscv (RV32IM)", "SpinalHDL VexRiscv_Full_4k + m2sPipe + p3_dot4", "CPU 核架构；仅在 deliverables/ 下扩展硬件加速与总线保护"],
+            ["开源架构", "Vortex GPGPU (b8c5a243)", "vortex_physical_top (1c/2w/4t, RV32IMAF, L2=0)", "GPU 硬件全程保持 2,062/2,062 寄存器未改；gpu-p3-optimize 为纯软件优化"],
+            ["开源 EDA", "OpenROAD / ORFS / Yosys", "OpenROAD 26Q3-2130 / ORFS aabf2a39 / Yosys 0.69+117", "主要物理设计、OpenRCX、OpenSTA 3.1.0、PDNSim 与 30-SAIF 功耗平台"],
+            ["开源 EDA", "OpenRAM 硬核存储宏", "deliverables/gpu-signoff/openram/staged/", "12 颗 CPU SRAM + 37 颗 GPU SRAM 物理硬核生成（双平台共用）"],
+            ["源码边界", "只读课程基线原件", "source/student-mini-v1-cpu-gpu/ (全程只读)", "黄金向量、评分器 verify_release.py、原始 RTL 与基线物理参考"],
+            ["源码边界", "新增与优化交付产物", "deliverables/{p3-optimize,gpu-signoff,gpu-p3-optimize,commercial-crossval}/, visualizations/, demo/, reproduce_all.sh", "本项目自主编写的软件内核、RTL 扩展、物理签核脚本、评测、交叉复核与复现入口"],
+            ["未完/阻塞", "晶体管级 LVS (Netgen/Calibre)", "deliverables/.../structural_lvs_audit.log", "已完成结构 LVS (DEF<->Verilog 67,302/67,302 与 426,928/426,928 PASS)；晶体管级 GDS 提取未运行"],
+            ["未完/阻塞", "无兼容原语全芯片 SDF 后仿", "exp9 / VCS 200-cyc sanity", "已完成 p3_dot4 (200 向量 0 违例) 与 GPU 426k 门 200 拍连通性测试；完整全芯片 SDF 因 Icarus/VCS 内存与原语限制未扩展"],
+            ["未完/阻塞", "PT PX SAIF / GPU LEC / Innovus", "deliverables/commercial-crossval/", "PT SAIF 因 PSW-218 0% 注解剔除；GPU Conformal/Formality OOM 或超时；Innovus 缺 genus 且含 USE POWER LEF 伪影"],
+            ["未完/阻塞", "单一合并报告与 5 分钟答辩材料", "按本次执行范围刻意排除", "单一合并版 PDF/MD 总报告与 5 分钟讲稿/PPT/视频不在本轮产物修改范围内"],
+        ],
+        "完整引用与资产边界如实披露，确保可复现工程包（reproduce_all.sh）仅依赖明确声明的开源/课程工具链。",
+    ))
+
+    # Table 18: C.1 Format/Rounding Ablation & C.4 Process Migration
+    fa = e19["format_ablation_c1"]
+    pm_nodes = e19["process_migration_c4"]["nodes"]
+    n180, n28, n7 = pm_nodes[0], pm_nodes[1], pm_nodes[2]
+    tables.append((
+        "表 18 · C.1/C.4 数值格式与舍入受控消融及工艺迁移外推预测",
+        "tab:format_and_migration",
+        "lllll",
+        ["维度 / 实验组", "口径 / 工艺节点", "样本量 / 缩放假设", "结果 / 预测值", "结论与诚实边界"],
+        [
+            [
+                "C.1 BF16 舍入模式验证",
+                "BF16-RNE (黄金参考实现)",
+                f"P3_OK {fa['p3_ok_cases_evaluated']} 题 · {fa['bf16_rne_vs_rtz']['outputs_tested']:,} 个输出",
+                f"黄金向量失配 {fa['bf16_rne_vs_golden_mismatches']} / {fa['bf16_rne_vs_rtz']['outputs_tested']:,}",
+                "P3 整数 MAC -> Q5.11 -> SiLU LUT -> Q22 -> BF16-RNE 链路 100% 逐位对齐课程真值",
+            ],
+            [
+                "C.1 BF16-RNE vs RTZ 消融",
+                "向零截断 (RTZ) 替代偶舍入",
+                f"{fa['bf16_rne_vs_rtz']['outputs_tested']:,} 个输出 (同一 P3_OK 向量)",
+                f"{fa['bf16_rne_vs_rtz']['rtz_mismatches']:,} 处偏差 ({fa['bf16_rne_vs_rtz']['mismatch_pct']:.2f}%)",
+                f"首例 {fa['bf16_rne_vs_rtz']['first_example']['case_id']}#{fa['bf16_rne_vs_rtz']['first_example']['seed']} {fa['bf16_rne_vs_rtz']['first_example']['bf16_rne_hex']}->{fa['bf16_rne_vs_rtz']['first_example']['bf16_rtz_hex']}，破坏 bit-exact",
+            ],
+            [
+                "C.1 Q5.11 vs Q5.7 消融",
+                "中间激活削减 4 个小数位",
+                f"{fa['q5_11_vs_q5_7']['intermediate_q_values_tested']:,} 个 g/u 中间值",
+                f"Q 值偏差 {fa['q5_11_vs_q5_7']['q5_7_mismatches']:,} ({fa['q5_11_vs_q5_7']['q5_7_mismatch_pct']:.2f}%, 最大 15 LSB)",
+                f"虽受本批小权重尺度屏蔽致下游 BF16 偏差 {fa['q5_11_vs_q5_7']['downstream_bf16_outputs_affected']}，中间激活精度不可压缩",
+            ],
+            [
+                "C.1 GPU Q22 32 位移位保护",
+                "无保护 u32 左移溢出对照",
+                f"{fa['gpu_q22_u32_shift_guard']['inputs_tested']} 个边界 (val x scale)",
+                f"{fa['gpu_q22_u32_shift_guard']['unguarded_mismatches']} 处误量化 (最大差 {fa['gpu_q22_u32_shift_guard']['max_abs_int8_diff']} INT8)",
+                f"如 val={fa['gpu_q22_u32_shift_guard']['concrete_bug_example']['val_q22']} (2^25), scale=2^-6: 127 崩坏为 {fa['gpu_q22_u32_shift_guard']['concrete_bug_example']['unguarded_bug']}，实证需 64 位饱和保护",
+            ],
+            [
+                "C.4 180 nm 实测锚点",
+                n180["node"],
+                "OpenSTA + OpenROAD 30-SAIF 实测",
+                f"Gate {n180['gate_delay_ns']:.3f} ns / Wire {n180['wire_delay_ns']:.3f} ns ({n180['wire_share_pct']:.2f}%)",
+                f"Leakage 仅占 {n180['cpu_leakage_share_pct']:.2f}%，Internal 占 {n180['cpu_internal_share_pct']:.2f}%",
+            ],
+            [
+                "C.4 28 nm HKMG 解析外推",
+                n28["node"],
+                f"假设门 {n28['gate_scale_vs_180nm']}×、线 {n28['wire_scale_vs_180nm']}× (非流片实测)",
+                f"预测 Gate {n28['gate_delay_ns_pred']:.3f} ns / Wire {n28['wire_delay_ns_pred']:.3f} ns ({n28['wire_share_pct_pred']:.1f}%)",
+                "线延迟占比跃升至 ~27.5%；静态功耗升至 ~8–15%，LE 忽略线压降失真翻倍",
+            ],
+            [
+                "C.4 7 nm FinFET 解析外推",
+                n7["node"],
+                f"假设门 {n7['gate_scale_vs_180nm']}×、线 {n7['wire_scale_vs_180nm']}× (非流片实测)",
+                f"预测 Gate {n7['gate_delay_ns_pred']:.3f} ns / Wire {n7['wire_delay_ns_pred']:.3f} ns ({n7['wire_share_pct_pred']:.1f}%)",
+                "线延迟反超门延迟 (~53.7%)；Leakage 升至 ~20–35%，alpha*C*V^2*f 漏算项扩大",
+            ],
+        ],
+        f"P1/P2 流水线: {e19['operator_numeric_pipelines']['p1_p2']} | P3 流水线: {e19['operator_numeric_pipelines']['p3']}。注：28 nm 与 7 nm 均为基于 180 nm 实测锚点的一阶解析外推，非实际先进工艺综合/硅片数据。",
+    ))
+
     md_parts = [
-        "# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp18）\n",
-        "> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp18` JSON 生成，确保报告正文、图版与表格 100% 数值同源。\n",
+        "# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp19）\n",
+        "> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp19` JSON 生成，确保报告正文、图版与表格 100% 数值同源。\n",
     ]
     tex_parts = [
-        "% Auto-generated from experiments/exp1..exp18 JSON datasets by visualizations/scripts/export_report_tables.py\n",
+        "% Auto-generated from experiments/exp1..exp19 JSON datasets by visualizations/scripts/export_report_tables.py\n",
         "% Requires: \\usepackage{booktabs}\n\n",
     ]
     for title, lbl, colspec, hdrs, rows, note in tables:

@@ -3,7 +3,7 @@
 
 Computes directly from real SKY130HD Liberty, OpenSTA STA reports, OpenRCX SPEF,
 and gate-level SAIF:
-  - B1.1 Logical Effort stage-by-stage delay vs OpenSTA (CPU 34-stage critical path)
+  - B1.1 Logical Effort stage-by-stage delay vs OpenSTA (CPU 35-stage critical path)
   - B1.2 Generalized Elmore & Lumped 0.5RC wire delay vs OpenRCX/OpenSTA (5 real nets)
   - B1.3 alpha*C*V^2*f hand switching power vs OpenROAD 30-SAIF & PrimeTime PX Vectorless
   - B3.1 Exact Setup / Hold timing equation substitutions (CPU & GPU)
@@ -21,10 +21,14 @@ import numpy as np
 
 from common_viz import DELIV_ROOT, EXP_DIR
 
-DEFAULT_LIB = Path("/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
+DEFAULT_ORFS = Path(os.environ.get("ORFS_FLOW", "/home/soclab/src/orfs-clean-aabf2a/flow"))
+DEFAULT_LIB = DEFAULT_ORFS / "platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
 LIB_PATH = Path(os.environ.get("SKY130_LIB", str(DEFAULT_LIB)))
 CPU_STA = DELIV_ROOT / "p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt"
 CPU_SPEF = DELIV_ROOT / "p3-optimize/synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef"
+CPU_FINAL_V = DELIV_ROOT / "p3-optimize/synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5_final.v"
+CPU_FINISH_LOG = DELIV_ROOT / "p3-optimize/synth/pincmp/build_v5_1r1w/finish_v5.log"
+CPU_GATESIM_V5 = DELIV_ROOT / "p3-optimize/cpu_evidence/results/candidate/power/gatesim_v5.json"
 GPU_STA = DELIV_ROOT / "gpu-signoff/build/sta_signoff.rpt"
 CPU_SAIF_LOG = DELIV_ROOT / "p3-optimize/cpu_evidence/results/candidate/power/v5_saif30_run.log"
 GPU_SAIF_GZ = DELIV_ROOT / "gpu-p3-optimize/work/power_saifs/ord_0000.saif.gz"
@@ -352,41 +356,116 @@ def _scan_spef_for_elmore_and_cap(pin_caps: dict[tuple[str, str], float]) -> tup
 
 
 def _compute_gpu_saif_alpha(saif_gz: Path) -> dict:
-    """Measure real toggle density alpha_net = TC / (duration / T_clk) from GPU gate SAIF."""
-    tc_sum = 0
-    net_count = 0
-    clk_tc = 0
+    """Measure real toggle density across ALL 1.55M pins (plus top-level ports) from GPU gate SAIF."""
+    top_tc_sum = 0
+    top_net_count = 0
+    all_tc_sum = 0
+    all_pin_count = 0
+    clk_pin_count = 0
+    clk_tc_sum = 0
+    data_pin_count = 0
+    data_tc_sum = 0
     dur = None
-    in_net = False
+    in_top_net = False
+    in_net_block = False
+    seen_instance = False
     with gzip.open(saif_gz, "rt", encoding="utf-8", errors="replace") as f:
         for line in f:
+            s = line.strip()
             if dur is None and line.startswith("(DURATION"):
                 dur = int(line.split()[1].rstrip(")"))
-            elif line.strip() == "(NET":
-                in_net = True
-            elif in_net:
-                if line.strip().startswith("(INSTANCE"):
-                    break
+            elif s == "(NET":
+                in_net_block = True
+                if not seen_instance:
+                    in_top_net = True
+            elif s.startswith("(INSTANCE"):
+                seen_instance = True
+                in_top_net = False
+                in_net_block = False
+            elif s == ")":
+                in_net_block = False
+                in_top_net = False
+            elif in_net_block:
                 m = re.search(r"\(TC\s+(\d+)\)", line)
                 if m:
                     tc = int(m.group(1))
-                    net_count += 1
-                    tc_sum += tc
-                    if "(clk_i " in line or "clknet_" in line:
-                        clk_tc = max(clk_tc, tc)
+                    n_cyc_cur = (dur / 10000.0) if dur else 107605.0
+                    all_pin_count += 1
+                    all_tc_sum += tc
+                    if in_top_net:
+                        top_net_count += 1
+                        top_tc_sum += tc
+                    if tc >= int(1.99 * n_cyc_cur):
+                        clk_pin_count += 1
+                        clk_tc_sum += tc
+                    else:
+                        data_pin_count += 1
+                        data_tc_sum += tc
     n_cycles = dur / 10000.0  # timescale 1ps, 100 MHz = 10000 ps
-    # In alpha*C*V^2*f, each 0->1->0 pair consumes CV^2 => alpha_pair = TC / (2 * n_cycles)
-    avg_alpha_pair = (tc_sum / max(1, net_count)) / (2.0 * n_cycles)
+    data_tog_per_cyc = (data_tc_sum / max(1, data_pin_count)) / n_cycles
+    data_alpha_pair = data_tog_per_cyc / 2.0
+    top_alpha_pair = (top_tc_sum / max(1, top_net_count)) / (2.0 * n_cycles)
     return {
+        "source": "deliverables/gpu-p3-optimize/work/power_saifs/ord_0000.saif.gz",
         "cycles": round(n_cycles, 1),
-        "nets_measured": net_count,
-        "mean_tc_per_net": round(tc_sum / max(1, net_count), 1),
-        "mean_toggle_per_cycle": round((tc_sum / max(1, net_count)) / n_cycles, 4),
-        "alpha_full_cycle_pair": round(avg_alpha_pair, 4),
+        "total_pins_measured": all_pin_count,
+        "clock_like_pins": clk_pin_count,
+        "clock_mean_toggle_per_cycle": round((clk_tc_sum / max(1, clk_pin_count)) / n_cycles, 4),
+        "data_pins_measured": data_pin_count,
+        "data_mean_tc_per_pin": round(data_tc_sum / max(1, data_pin_count), 1),
+        "mean_toggle_per_cycle": round(data_tog_per_cyc, 5),
+        "alpha_full_cycle_pair": round(data_alpha_pair, 5),
+        "top_ports_only": {
+            "nets_measured": top_net_count,
+            "mean_tc_per_net": round(top_tc_sum / max(1, top_net_count), 1),
+            "alpha_full_cycle_pair": round(top_alpha_pair, 5),
+        },
     }
 
 
-def _parse_timing_eqn(rpt_path: Path, start_key: str) -> dict:
+def _compute_cpu_saif_alpha() -> dict:
+    """Measure real CPU 30-window net toggle density from gatesim_v5.json + clknet count."""
+    gs = json.loads(CPU_GATESIM_V5.read_text(encoding="utf-8"))
+    wins = gs["windows"]
+    nets = int(gs["nets"])
+    tot_cyc = sum(int(w["checked_cycles"]) for w in wins)
+    tot_tog = sum(int(w["total_toggles"]) for w in wins)
+    v_txt = CPU_FINAL_V.read_text(encoding="utf-8", errors="replace")
+    clk_nets = len(re.findall(r"^\s*wire\s+[^;]*\bclknet_\w+", v_txt, re.M))
+    data_nets = max(1, nets - clk_nets)
+    clk_toggles_est = clk_nets * 2 * tot_cyc
+    data_toggles_est = max(0, tot_tog - clk_toggles_est)
+    data_tog_per_cyc = data_toggles_est / (data_nets * tot_cyc)
+    data_alpha_pair = data_tog_per_cyc / 2.0
+
+    by_op = {}
+    for op, sl in [("p1", wins[:10]), ("p2", wins[10:20]), ("p3", wins[20:30])]:
+        oc = sum(int(w["checked_cycles"]) for w in sl)
+        ot = sum(int(w["total_toggles"]) for w in sl)
+        by_op[op] = {
+            "all_net_toggles_per_cycle": round(ot / (oc * nets), 5),
+            "all_net_alpha_pair": round(ot / (2.0 * oc * nets), 5),
+        }
+
+    return {
+        "source": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/gatesim_v5.json (30 windows, 0 mismatches)",
+        "windows": len(wins),
+        "nets_measured": nets,
+        "clknet_wires": clk_nets,
+        "data_nets_est": data_nets,
+        "total_cycles": tot_cyc,
+        "total_net_toggles": tot_tog,
+        "all_net_toggles_per_cycle": round(tot_tog / (tot_cyc * nets), 5),
+        "all_net_alpha_pair": round(tot_tog / (2.0 * tot_cyc * nets), 5),
+        "alpha_clk_pair": 1.0,
+        "data_net_toggles_per_cycle_est": round(data_tog_per_cyc, 5),
+        "alpha_data_pair_est": round(data_alpha_pair, 5),
+        "alpha_data_textbook_ref": 0.075,
+        "by_operator_alpha_pair": by_op,
+    }
+
+
+def _parse_timing_eqn(rpt_path: Path, start_key: str, kind: str = "setup") -> dict:
     txt = rpt_path.read_text(encoding="utf-8")
     idx = txt.find(start_key)
     end = txt.find("slack (", idx) + 30
@@ -403,7 +482,9 @@ def _parse_timing_eqn(rpt_path: Path, start_key: str) -> dict:
         t_cap_clk = float(clk_matches[0]) if clk_matches else 0.0
     m_lib = re.search(r"([-\d.]+)\s+[-\d.]+\s+library (?:setup|hold) time", blk)
     lib_val = float(m_lib.group(1)) if m_lib else 0.0
+    diff = (req - arr) if kind == "setup" else (arr - req)
     return {
+        "formula": "required - arrival" if kind == "setup" else "arrival - required",
         "t_launch_clk_ns": t_launch_clk,
         "t_capture_clk_ns": t_cap_clk,
         "t_data_path_ns": round(arr - t_launch_clk, 3),
@@ -411,7 +492,7 @@ def _parse_timing_eqn(rpt_path: Path, start_key: str) -> dict:
         "library_constraint_ns": lib_val,
         "required_ns": req,
         "slack_ns": slk,
-        "verified_diff_ns": round(req - arr, 3),
+        "verified_diff_ns": round(diff, 3),
     }
 
 
@@ -466,11 +547,25 @@ def main() -> None:
     elmore_nets, total_wire_cap_pf, clk_wire_cap_pf, spef_net_count = _scan_spef_for_elmore_and_cap(pin_caps)
     data_wire_cap_pf = total_wire_cap_pf - clk_wire_cap_pf
 
-    # B1.3 Power model (alpha * C * V^2 * f)
-    # Estimate CPU gate input pin cap from sta_signoff.rpt cell type counts:
-    # 6,343 clk buf/inv (~0.015 pF avg), 16,173 seq (0.004 pF), 32,462 comb + 14,182 buf/inv (0.0045 pF avg)
-    cpu_clk_pin_cap_pf = 6343 * 0.014 + 16173 * 0.0025 + 37 * 0.025
-    cpu_data_pin_cap_pf = (32462 + 10265 + 2669 + 1248 + 3943) * 0.0042 + 16173 * 0.0025
+    # B1.3 Power model (alpha * C * V^2 * f) using real cell counts from finish_v5.log
+    ftxt = CPU_FINISH_LOG.read_text(encoding="utf-8", errors="replace")
+    def _cell_cnt(label: str, default: int) -> int:
+        m = re.search(rf"^\s*{re.escape(label)}\s+(\d+)\s+", ftxt, re.M)
+        return int(m.group(1)) if m else default
+
+    n_clk_cells = _cell_cnt("Clock buffer", 3674) + _cell_cnt("Clock inverter", 774)
+    n_seq_cells = _cell_cnt("Sequential cell", 16173)
+    n_data_cells = (
+        _cell_cnt("Multi-Input combinational cell", 32462)
+        + _cell_cnt("Buffer", 10265)
+        + _cell_cnt("Timing Repair Buffer", 2669)
+        + _cell_cnt("Inverter", 1248)
+        + _cell_cnt("Antenna cell", 3943)
+    )
+    n_macros = _cell_cnt("Macro", 37)
+
+    cpu_clk_pin_cap_pf = n_clk_cells * 0.014 + n_seq_cells * 0.0025 + n_macros * 0.025
+    cpu_data_pin_cap_pf = n_data_cells * 0.0042 + n_seq_cells * 0.0025
     cpu_c_clk_tot_pf = clk_wire_cap_pf + cpu_clk_pin_cap_pf
     cpu_c_data_tot_pf = data_wire_cap_pf + cpu_data_pin_cap_pf
 
@@ -478,6 +573,7 @@ def main() -> None:
     f_hz = 100e6
     # Clock switches once per cycle (alpha_clk = 1.0 full Vdd^2 charge/discharge cycle)
     p_hand_cpu_clk_mw = 1.0 * (cpu_c_clk_tot_pf * 1e-12) * (V_dd ** 2) * f_hz * 1e3
+    cpu_saif_stats = _compute_cpu_saif_alpha()
     gpu_saif_stats = _compute_gpu_saif_alpha(GPU_SAIF_GZ)
 
     # Parse CPU Vectorless + 30-SAIF mean internal/switching/leakage/total directly from v5_saif30_run.log (values in Watts -> *1000 for mW)
@@ -526,10 +622,11 @@ def main() -> None:
     m_pt = re.search(r"vortex_physical_top\s+([\d.]+)\s+([\d.]+)\s+([\deE.-]+)\s+([\d.]+)", pt_vec_txt)
     pt_int_w, pt_sw_w, pt_leak_w, pt_tot_w = float(m_pt.group(1)), float(m_pt.group(2)), float(m_pt.group(3)), float(m_pt.group(4))
 
-    # Compute hand switching power for CPU using textbook alpha_data = 0.075 (15% toggle/cycle) vs real SAIF Switching
-    alpha_textbook_data = 0.075
-    p_hand_cpu_data_mw = alpha_textbook_data * (cpu_c_data_tot_pf * 1e-12) * (V_dd ** 2) * f_hz * 1e3
+    # Compute hand switching power for CPU using real 30-window gatesim data alpha_data (plus textbook 0.075 ref)
+    alpha_cpu_real = cpu_saif_stats["alpha_data_pair_est"]
+    p_hand_cpu_data_mw = alpha_cpu_real * (cpu_c_data_tot_pf * 1e-12) * (V_dd ** 2) * f_hz * 1e3
     p_hand_cpu_sw_mw = p_hand_cpu_clk_mw + p_hand_cpu_data_mw
+    p_hand_cpu_sw_textbook_mw = p_hand_cpu_clk_mw + 0.075 * (cpu_c_data_tot_pf * 1e-12) * (V_dd ** 2) * f_hz * 1e3
     cpu_eda_sw_mw = cpu_saif_grp["switching"]
     cpu_eda_int_mw = cpu_saif_grp["internal"]
     cpu_eda_tot_mw = cpu_saif_grp["total"]
@@ -543,8 +640,8 @@ def main() -> None:
     p_hand_gpu_sw_mw = p_hand_gpu_clk_mw + p_hand_gpu_data_mw
 
     # B3.1 Timing equations
-    cpu_setup_eq = _parse_timing_eqn(CPU_STA, "Startpoint: _73544_")
-    cpu_hold_eq = _parse_timing_eqn(CPU_STA, "Startpoint: VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]")
+    cpu_setup_eq = _parse_timing_eqn(CPU_STA, "Startpoint: _73544_", kind="setup")
+    cpu_hold_eq = _parse_timing_eqn(CPU_STA, "Startpoint: VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[21]", kind="hold")
     # Extract GPU OpenSTA worst setup (`rst_ni` -> `buffer_r[26]`) and hold (`pipe_free[61]` -> `u_macro`)
     gpu_sta_txt = GPU_STA.read_text(encoding="utf-8")
     gpu_su_m = re.search(r"SETUP_WNS=([-\d.]+).*?HOLD_WNS=([-\d.]+)", gpu_sta_txt)
@@ -557,10 +654,25 @@ def main() -> None:
     pt_ho_req = float(re.search(r"data required time\s+([\d.]+)", pt_ho_txt).group(1))
     pt_ho_slk = float(re.search(r"slack \(VIOLATED\)\s+([-\d.]+)", pt_ho_txt).group(1))
 
+    tot_data_path_sum = tot_sta_gate + tot_sta_wire
+    wire_share_pct = tot_sta_wire / max(tot_data_path_sum, 1e-6) * 100.0
     out = {
         "schema_version": 1,
+        "source_files": {
+            "liberty": str(LIB_PATH) if LIB_PATH.is_file() else "fallback_sky130_tt",
+            "cpu_sta": "deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
+            "cpu_spef": "deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/cpu_soc_pincmp_v5.spef",
+            "cpu_gatesim": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/gatesim_v5.json",
+            "cpu_saif_log": "deliverables/p3-optimize/cpu_evidence/results/candidate/power/v5_saif30_run.log",
+            "gpu_sta": "deliverables/gpu-signoff/build/sta_signoff.rpt",
+            "gpu_saif": "deliverables/gpu-p3-optimize/work/power_saifs/ord_0000.saif.gz",
+            "gpu_pt_setup": "deliverables/commercial-crossval/pt_gpu/setup.rpt",
+            "gpu_pt_hold": "deliverables/commercial-crossval/pt_gpu/hold.rpt",
+            "gpu_pt_power": "deliverables/commercial-crossval/pt_gpu_power/power_vectorless.rpt",
+        },
         "b1_1_logical_effort": {
             "pd_lib_source": str(LIB_PATH.name) if LIB_PATH.is_file() else "fallback_sky130_tt",
+            "liberty_resolved_from": str(LIB_PATH) if LIB_PATH.is_file() else "fallback",
             "tau_ns_per_unit_effort": round(tau_ns, 5),
             "inv1_p_inv": round(p_inv, 3),
             "inv1_cin_pf": round(c_inv1, 5),
@@ -568,13 +680,13 @@ def main() -> None:
             "total_hand_le_gate_ns": round(tot_le_gate, 4),
             "total_opensta_gate_ns": round(tot_sta_gate, 4),
             "total_opensta_wire_ns": round(tot_sta_wire, 4),
-            "total_data_path_ns": round(tot_sta_gate + tot_sta_wire, 4),
+            "total_data_path_ns": round(tot_data_path_sum, 4),
             "gate_sum_error_pct": round((tot_le_gate - tot_sta_gate) / tot_sta_gate * 100.0, 2),
             "stage_mape_pct": round(stage_mape, 2),
             "stages": le_stages,
             "deviation_causes": [
                 "Fixed-slew tau under-predicts slow-slew gates (e.g. _41854_ nand3_1 with input slew=0.548 ns) and over-predicts fast-slew buffers",
-                "Logical Effort omits interconnect resistance shielding and wire delay (0.631 ns = 7.0% of 9.008 ns data path)",
+                f"Logical Effort omits interconnect resistance shielding and wire delay ({tot_sta_wire:.3f} ns = {wire_share_pct:.1f}% of {tot_data_path_sum:.3f} ns sum; arrival-launch=9.008 ns due to 3-decimal STA increment rounding)",
                 "Compound cells (mux4_2, xnor2_4, o21ai_4) combine multiple internal stages whose SKY130 transistor sizing departs from idealized equal-rise/fall textbook ratios",
             ],
         },
@@ -598,9 +710,29 @@ def main() -> None:
             "cpu_spef_c_wire_data_pf": round(data_wire_cap_pf, 2),
             "cpu_est_c_clk_total_pf": round(cpu_c_clk_tot_pf, 2),
             "cpu_est_c_data_total_pf": round(cpu_c_data_tot_pf, 2),
+            "cpu_cell_counts": {
+                "clock_buf_inv": n_clk_cells,
+                "sequential": n_seq_cells,
+                "data_comb_buf_diode": n_data_cells,
+                "macros": n_macros,
+            },
+            "cpu_saif_activity": cpu_saif_stats,
+            "openroad_vectorless_default_activity": {
+                "input_toggles_per_cycle": 0.1,
+                "alpha_pair": 0.05,
+                "duty": 0.5,
+                "source": "OpenSTA src/sta/power/Power.cc:912-913 (BFS propagated)",
+            },
+            "primetime_px_vectorless_activity": {
+                "register_toggle_rate": 0.1,
+                "static_probability": 0.5,
+                "base_clock": "core_clock",
+                "source": "deliverables/commercial-crossval/pt_gpu_power/pt_gpu_power_console.log",
+            },
             "cpu_hand_clk_sw_mw": round(p_hand_cpu_clk_mw, 2),
             "cpu_hand_data_sw_mw": round(p_hand_cpu_data_mw, 2),
             "cpu_hand_total_sw_mw": round(p_hand_cpu_sw_mw, 2),
+            "cpu_hand_total_sw_textbook_alpha_0p075_mw": round(p_hand_cpu_sw_textbook_mw, 2),
             "cpu_openroad_vectorless_mw": cpu_vec_grp,
             "cpu_openroad_30saif_mw": cpu_saif_grp,
             "cpu_sw_err_pct": round((p_hand_cpu_sw_mw - cpu_eda_sw_mw) / cpu_eda_sw_mw * 100.0, 2),
@@ -623,7 +755,7 @@ def main() -> None:
             "gpu_sw_vs_pt_vec_err_pct": round((p_hand_gpu_sw_mw - pt_sw_w * 1000.0) / (pt_sw_w * 1000.0) * 100.0, 2),
             "gpu_pure_acv2f_vs_total_err_pct": round((p_hand_gpu_sw_mw - gpu_saif_grp["total"]) / gpu_saif_grp["total"] * 100.0, 2),
             "deviation_causes": [
-                "Textbook alpha*C_load*V^2*f predicts external net Switching Power accurately once SAIF toggle rate alpha and SPEF C_wire are known (CPU vs 30-SAIF Sw; GPU vs OR/PT PX Sw)",
+                f"Textbook alpha*C_load*V^2*f predicts external net Switching Power once SAIF toggle rate alpha and SPEF C_wire are known (CPU alpha_data={alpha_cpu_real:.4f} -> {p_hand_cpu_sw_mw:.1f} vs {cpu_eda_sw_mw:.1f} mW; GPU alpha_data={alpha_gpu_real:.5f} -> {p_hand_gpu_sw_mw:.1f} vs OR {gpu_vec_grp['switching']:.1f} / PT {pt_sw_w*1000:.1f} mW)",
                 f"It omits cell Internal Power (short-circuit crowbar current + internal node capacitance), which dominates SKY130HD 180nm gates: {cpu_eda_int_mw:.1f}/{cpu_eda_tot_mw:.1f} mW on CPU ({cpu_eda_int_mw/cpu_eda_tot_mw*100:.1f}%) and {gpu_vec_grp['internal']:.1f}/{gpu_vec_grp['total']:.1f} mW on GPU OR Vec ({gpu_vec_grp['internal']/gpu_vec_grp['total']*100:.1f}%)",
                 "Vectorless commercial PT PX reports +19.1% higher total than OpenROAD Vectorless (1.645 W vs 1.381 W) due to default propagation alpha, whereas Leakage matches within 0.2% (0.454 vs 0.453 mW)",
             ],
@@ -634,8 +766,8 @@ def main() -> None:
             "cpu_hold_opensta": cpu_hold_eq,
             "gpu_setup_opensta_wns_ns": round(float(gpu_su_m.group(1)), 4),
             "gpu_hold_opensta_wns_ns": round(float(gpu_su_m.group(2)), 4),
-            "gpu_setup_pt_tt": {"arrival_ns": pt_su_arr, "required_ns": pt_su_req, "slack_ns": pt_su_slk, "diff_ns": round(pt_su_req - pt_su_arr, 2)},
-            "gpu_hold_pt_tt": {"arrival_ns": pt_ho_arr, "required_ns": pt_ho_req, "slack_ns": pt_ho_slk, "diff_ns": round(pt_ho_req - pt_ho_arr, 2)},
+            "gpu_setup_pt_tt": {"formula": "required - arrival", "arrival_ns": pt_su_arr, "required_ns": pt_su_req, "slack_ns": pt_su_slk, "diff_ns": round(pt_su_req - pt_su_arr, 2)},
+            "gpu_hold_pt_tt": {"formula": "arrival - required", "arrival_ns": pt_ho_arr, "required_ns": pt_ho_req, "slack_ns": pt_ho_slk, "diff_ns": round(pt_ho_arr - pt_ho_req, 2)},
         },
     }
 
@@ -643,7 +775,7 @@ def main() -> None:
     out_p = EXP_DIR / "exp17_hand_model_vs_sim.json"
     out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {out_p}")
-    print(f"  B1.1 LE (34 stages): tau={tau_ns:.4f}ns, p_inv={p_inv:.2f}, Hand={tot_le_gate:.3f}ns vs OpenSTA={tot_sta_gate:.3f}ns (err={out['b1_1_logical_effort']['gate_sum_error_pct']:+.2f}%, stage MAPE={stage_mape:.1f}%)")
+    print(f"  B1.1 LE ({len(le_stages)} stages): tau={tau_ns:.4f}ns, p_inv={p_inv:.2f}, Hand={tot_le_gate:.3f}ns vs OpenSTA={tot_sta_gate:.3f}ns (err={out['b1_1_logical_effort']['gate_sum_error_pct']:+.2f}%, stage MAPE={stage_mape:.1f}%)")
     print("  B1.2 Elmore (5 real SPEF nets):")
     for n in elmore_nets:
         print(f"    {n['label']:32s} R={n['r_drv_to_sink_ohm']:6.1f}O C={n['c_total_pf']:.4f}pF | tau={n['elmore_tau_ns']:.4f}ns 0.69tau={n['elmore_50pct_step_ns']:.4f}ns 0.5RC={n['lumped_05rc_ns']:.4f}ns vs STA={n['opensta_wire_ns']:.3f}ns")

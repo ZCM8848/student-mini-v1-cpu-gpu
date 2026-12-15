@@ -10,11 +10,14 @@
 cpu_evidence/
 ├── README.md                                  # 本文件：CPU 证据导航与复现/校验命令
 ├── CPU_FINAL_REPORT.md                        # CPU 终版完整验收报告（含边界披露与 Annex 索引）
-├── CPU_EVIDENCE_MANIFEST.sha256               # 60 项 CPU 终版核心证据 SHA-256 清单
-├── harness/                                   # 仿真、功耗分析、8 分片回归与摘要重构脚本
+├── CPU_EVIDENCE_MANIFEST.sha256               # 79 项 CPU 终版核心证据 SHA-256 清单
+├── harness/                                   # 仿真、全量重建、结构 LVS、功耗分析与聚合脚本
+│   ├── run_cpu_full_rebuild.py                # 一键从 source/ 重建 DRAM、4 ROM、Verilator 4 象限与 v5 签核
+│   ├── verify_structural_lvs_cpu.py           # DEF <-> post-route Verilog 67,302/67,302 结构 LVS 审计
 │   ├── build_cpu_summary.py                   # 从 4 象限明细重构 summary/candidates/toolchain/physical JSON
 │   ├── power_libs/                            # 清洗掉损坏 internal_power 组的 OpenRAM TT Liberty（12 KB）
 │   ├── run_v5_power.tcl                       # Candidate v5 无向量 + 30-SAIF 门级功耗脚本
+│   ├── run_pincmp_v4_vectorless.tcl           # 归档 signoff_v4 无向量对比功耗脚本（152.32 mW）
 │   ├── run_base_vectorless_power.tcl          # Baseline 无向量功耗脚本（支持自动解压 source 压缩网表）
 │   └── ...
 └── results/
@@ -43,12 +46,15 @@ cpu_evidence/
 ## 校验与摘要重算命令
 
 ```bash
-# 1. 校验 CPU 终版 60 项 SHA-256 清单
+# 1. 校验 CPU 终版 79 项 SHA-256 清单
 (cd deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
 
 # 2. 基于明细 jsonl/json 原地重算汇总并输出 RUBRIC_AUTO_CPU（应得 10/10）
 python3 -B deliverables/p3-optimize/cpu_evidence/harness/build_cpu_summary.py
 
-# 3. 校验 signoff_v5_1r1w 物理签核 17 项清单
+# 3. 从零编译 4 组 ROM 与 RTL 仿真器做冒烟重建，或重跑全量 4 象限（--stage 4quad / signoff）
+python3 -B deliverables/p3-optimize/cpu_evidence/harness/run_cpu_full_rebuild.py --stage smoke
+
+# 4. 校验 signoff_v5_1r1w 物理签核 17 项清单
 (cd deliverables/p3-optimize/synth/pincmp/build_v5_1r1w && sha256sum -c SIGNOFF_MANIFEST.sha256)
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate visualizations/gallery.html indexing all 34 figures and verify SVG/PNG presence."""
+"""Generate visualizations/gallery.html indexing all 37 figures and verify SVG/PNG presence."""
 from __future__ import annotations
 
 import html
@@ -136,13 +136,13 @@ def main() -> None:
 <body>
 <header>
   <h1>SOC 最终交付独立评测与可视化图库（CPU signoff_v5_1r1w &amp; GPU gpu_vortex_pincmp）</h1>
-  <p class="sub">全部 37 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（18 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
+  <p class="sub">全部 37 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（19 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
   <div class="kpis">
     <div class="kpi"><strong>{e1["cpu_gate_vs_base"]["all"]["geomean_speedup"]:.2f}×</strong>1000 题门级总提速 (P3 {e1["cpu_gate_vs_base"]["p3"]["geomean_speedup"]:.2f}×)</div>
     <div class="kpi"><strong>{e2["headline"]["cpu_gate_e2e_geomean_speedup"]:.2f}×</strong>Nano 13 会话 E2E 提速</div>
     <div class="kpi"><strong>{e4["fom_nano_13"]["cpu_cand_gate"]["tok_per_joule_with_eos"]:.1f} tok/J</strong>CPU 候选能效 (EDP -28.9%)</div>
     <div class="kpi"><strong>90/90 PASS</strong>MINI-31/32/33 RTL &amp; Gate 协议</div>
-    <div class="kpi"><strong>0 违例</strong>CPU &amp; GPU DRC/Ant/LVS/PDN</div>
+    <div class="kpi"><strong>0 违例</strong>CPU &amp; GPU DRC/Ant/结构LVS/PDN</div>
   </div>
 </header>
 {"".join(sections_html)}

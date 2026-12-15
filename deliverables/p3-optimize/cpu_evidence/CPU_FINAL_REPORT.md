@@ -116,7 +116,7 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 | 层级 | 修改模块与文件 | 核心改动 |
 |---|---|---|
 | **CPU 流水线** | `VexRiscv_macro.v` | 旁路 `m2sPipe` 存储响应寄存器级，消除 `s2mPipe_rValid/rData` 单拍气泡 |
-| **硬件加速器** | `p3_dot4.v` (`dot16`, 4,982 cells) | Wishbone MMIO (`0xF0001000`) 单周期 16 路平行 8×8 signed/unsigned 整数 MAC 累加器 |
+| **硬件加速器** | `p3_dot4.v` (`dot16`, 13,892 门, 79,516 µm²; 注：4,982 cells 为早期 Phase-1 4-MAC `dot4` 局部块) | Wishbone MMIO (`0xF0001000`) 单周期 16 路平行 8×8 signed/unsigned 整数 MAC 累加器 |
 | **物理 SoC 集成** | `soc_macro_v5.v` ([gen_soc_v5.py](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/gen_soc_v5.py)) | 恢复原生 1R1W `vortex_sp_32x1024_w4` OpenRAM + `student_mini_native_dma_bridge` + `dma_bytes` CSR |
 | **算子固件** | [student_mini_p3_opt.c](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/student_mini_p3_opt.c) | S1–S7：外提常系数/量化因子、`q5.11` 移位特化、预计算 `Q22` 与 SiLU LUT、`dot16` 4 通道 16-MAC 批调度、轻量快速入口消除 88 B `memset` 开销 |
 
@@ -166,10 +166,10 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 
 已通过移除 4 个损坏的 `internal_power` 组清洗 `vortex_sp_32x1024_w4_TT_1p8V_25C.lib`（保留宏静态漏电 `0.422 mW` 与输入电容），消除上游 `959.29 MW` 误报：
 
-- **Vectorless 静态默认活动度**：Baseline **163.00 mW**（Seq 76.9 + Comb 6.65 + Clk 78.9 + Macro 0.422）→ Candidate **189.00 mW**（Seq 72.9 + Comb 8.17 + Clk 107.4 + Macro 0.422）。
+- **Vectorless 静态默认活动度**：Baseline **163.00 mW**（Seq 76.9 + Comb 6.65 + Clk 78.9 + Macro 0.422）→ Candidate **188.92 mW**（[vectorless_v5_run.log](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidate/power/vectorless_v5_run.log) 6 位精度：Seq 72.94 + Comb 8.17 + Clk 107.39 + Macro 0.42 mW；OpenROAD 3 位简表打印为 `189.0 mW` / `Clk 107.0 mW`）。矢量无关默认输入翻转率为 `0.1 tog/cyc`（`alpha=0.05`, `duty=0.5`, OpenSTA `Power.cc:912-913` 传播）；30 窗口 `gatesim_v5.json` 实测全网净翻转率 `0.10632 tog/cyc`（`alpha_pair=0.05316`，扣除 3,319 根 `clknet_` 后数据网估算 `alpha_data≈0.0216`）。
 - **0 失配 30 窗口门级 SAIF（`mismatched_cycles = 0`, `races = 0`, 覆盖率 `98.34%` [`233,741 / 237,686`]）**：
   - 全 30 窗口均值 **`195.93 mW`**（中位数 `193.50 mW`，范围 `192.00 – 202.00 mW`）；
-  - 分算子清晰呈现功耗物理特性：`p1` 均值 **`192.90 mW`**（`23.24 uJ/op`）、`p2` 均值 **`193.50 mW`**（`22.95 uJ/op`）、**`p3`（激活 `dot16`）均值 `201.40 mW`**（`25.18 uJ/op`，相比 P3 缩短 6.97× 时间，单题总能耗反大幅下降 **82%**）。
+  - 分算子清晰呈现功耗物理特性：`p1` 均值 **`192.90 mW`**（`23.24 uJ/op`）、`p2` 均值 **`193.50 mW`**（`22.95 uJ/op`）、**`p3`（激活 `dot16`）均值 `201.40 mW`**（10 种子 `P3-MINI-01` SAIF 窗口均值 `25.18 uJ/op`，相比基线缩短 6.97× 时间使总能耗反大幅下降 **82%**；注：`visualizations/` 全 330 题 P3 均值口径为 `30.91 uJ/op` / `-84.22%`）。
   - Nano `sqrt5` 单轮会话能耗：**`19.70 mJ`**（`19.6995 mJ` @ `100.54 ms`, `10,054,160` cyc；含 EOS `1.7909 mJ/tok`，不含 EOS `1.9699 mJ/tok`；全部 13 会话逐题能耗见 [cpu_workload.json](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidate/power/cpu_workload.json)）。
 
 ---
@@ -177,6 +177,17 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 ## 13 · 能不能替换原版？（晋升门槛）
 
 根据 [candidates.json](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidates.json)，`signoff_v5_1r1w` 对 16 项晋升门控检查 **全部 PASS（16/16）**：包括 RTL 与门级 1,000/1,000 通过、RTL vs Gate 零周期差一致性、13/13 Nano 逐比特一致、RTL/Gate `reg_gt_5pct = 0`、**`MINI-31/32/33` RTL 90/90 & Gate 90/90 协议恢复通过**、Setup `+0.312 ns` / Hold `+0.322 ns` / `DRC = 0` / `ANT = 0` / `PDN PASS` / `false_path = 0`、SAIF `0 mismatch` 与 `98.34% > 90%` 覆盖率，以及 321 引脚完全替换兼容性。历史 `signoff_v4`（1RW SRAM 近似）保留于 `synth/pincmp/build/` 供溯源对照。
+
+### 13.1 多方案与落选方案实测对比（B2.3 速度 / 面积 / 功耗取舍）
+
+| 方案与状态 | 速度实测 (`p3_ok` / 全集) | 面积与单元开销 | 功耗实测 (`100 MHz, TT`) | 时序与工程取舍结论 |
+|---|---|---|---|---|
+| `A0` 基线 (`baseline`) | 1000 题 44.66M Gate 拍 (`1.00×`)；Nano `1080.2 ms` | `23.92 mm²` (`8.915M µm²`, `38%` util) | Vec `163.00 mW` / SAIF `181.70 mW` | Setup `+0.065 ns`；纯标量软浮点阻塞 |
+| `A3` 仅软件 (`HOLD_SW_ONLY`) | Core P3 `p3_ok 3.215×` (`p3_all 3.202×`)；1 题慢 `+5.41%` | `+0 µm²` 硬件 (`0%`) | 未重综合物理版图 | 淘汰为终版：单靠软件 1 题超 5% 线且未释放 `dot16` |
+| `A2` 仅硬件 (`REJECTED_SOLO_HW`) | Core P3 `p3_ok 1.070×`；10 题慢 >5% (最差 `+30.3%`) | `dot16` `+79,516 µm²` (`13,892` 门) | 独立 `dot16` `+1.301 mW` (pre-CTS Vec) | 淘汰：软浮点仍主导导致 MMIO 读写净减速 |
+| Phase-1 `dot4` (早期 4-MAC) | 64 向量 `12,193 cyc` (`4.00×`)；SoC `101.37 ms` | `12,251 µm²` 逻辑 (`1,063` 逻辑 / `4,982` 含填充) | 局部布线后 `0.575 mW` (`power.json`) | 淘汰：post-route `+0.26 ns`，升级为 16-MAC `dot16` |
+| `signoff_v4` (1RW 归档版) | `dot16 + m2sPipe + SW`（同架构；缺少 `dma_bytes`） | `6.884M µm²` (`61,662` 单元, `29%` util) | Vec `152.32 mW` ([v4_vectorless_run.log](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidate/power/v4_vectorless_run.log)，无 1R1W 宏功耗) | Setup `+0.303 ns` / Hold `+0.238 ns`；因 1RW 冲突被 `v5` 替代 |
+| **`signoff_v5_1r1w` (终版采纳)** | **1000 题 Gate `1.8515×` (`P3 5.558×` / `p3_ok 6.974×`)；Nano `1.2398×` (`876.8 ms`)** | `9.019M µm²` (`+1.17%`, `dot16` 占整片 `0.332%`, 321 引脚 0 扩片) | **Vec `188.92 mW` (`189.0`)；30-SAIF `195.93 mW` (`EDP -28.9%`)** | **Setup `+0.3122` / Hold `+0.3219 ns`, 结构 LVS `67,302/67,302`, `16/16` 全 PASS** |
 
 ---
 
@@ -190,7 +201,7 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 | `promotion` | 全部门槛通过且父链完整 PROMOTE 得 2 | `A0→A3→A4→signoff_v5_1r1w` 16/16 门全 PASS | **2 / 2** |
 | `attribution` | 机理相符 + 消融对照排除替代解释得 2 | `A0..A4` Amdahl 消融 + `lastStagePc` 剖面完整 | **2 / 2** |
 | `nano_gain` | P3 完整会话 ≥10% 得 2 | Gate Nano E2E 几何平均 **+23.98%** (`1.2398×`, 总比 `1.2319×`) | **2 / 2** |
-| `side_effects` | 完整报告面积/功耗/能耗/流量/退化且达标得 1 | 面积 +1.17%, 0-mismatch 30-SAIF 195.93 mW, 0 退化 | **1 / 1** |
+| `side_effects` | 完整报告面积/功耗/能耗/流量/退化且达标得 1 | 面积 +1.17%, 0-mismatch 30-SAIF 195.93 mW, Gate 25 题微慢（≤+0.95%）、RTL 574 题微慢（≤+3.46%），均 0 题超 5% | **1 / 1** |
 | **CPU 优化量化小计** | — | — | **10 / 10** |
 
 正确性与合规性维度（1000/1000 全过、52/52 Nano token 一致、`BUS_ERROR` 硬件触发、`source/` 零改动 + SHA-256 闭环可复现）与项目理解能力维度均由上述原始 JSON、日志与脚本一对一锚定。
@@ -201,24 +212,30 @@ NanoChat 对话负载由 12 题冻结会话（`sessions.json`）加第 13 题 `�
 
 ```bash
 # 1. 验证 source/ 只读区完整性
-python3 -B /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/verify_release.py
+python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
 
 # 2. 验证物理签核产物 SHA-256（17 项全 PASS）
-(cd /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build_v5_1r1w && sha256sum -c SIGNOFF_MANIFEST.sha256)
+(cd deliverables/p3-optimize/synth/pincmp/build_v5_1r1w && sha256sum -c SIGNOFF_MANIFEST.sha256)
 
-# 3. 验证全发布包与 CPU 证据 SHA-256 清单
-python3 -B /mnt/hotmodels/SOC/deliverables/p3-optimize/verify_release.py
-(cd /mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
+# 3. 验证全发布包与 CPU 证据 SHA-256 清单（--strict 逐字节核验）
+python3 -B deliverables/p3-optimize/verify_release.py --strict
+(cd deliverables/p3-optimize/cpu_evidence && sha256sum -c CPU_EVIDENCE_MANIFEST.sha256)
 
-# 4. 干净克隆一键验证清单并从受跟踪 JSONL 重建 4 象限、功耗与汇总 JSON
-bash /mnt/hotmodels/SOC/deliverables/p3-optimize/reproduce.sh --verify-only
+# 4. 干净克隆一键验证清单、结构 LVS 与 4 象限/功耗/汇总 JSON
+bash deliverables/p3-optimize/reproduce.sh --verify-only
+
+# 5. 一键从源码重编 4 组 ROM + Verilator RTL 并做抽样比特一致性冒烟 / 全量四象限 / 全物理签核重建
+bash deliverables/p3-optimize/reproduce.sh --smoke
+# 全量 4 象限 + 90+90 协议 + 功耗重跑: bash deliverables/p3-optimize/reproduce.sh --full
+# 含 Yosys/OpenROAD 全物理签核重跑: bash deliverables/p3-optimize/reproduce.sh --full-with-signoff
 ```
 
 ---
 
 ## 17 · 已知边界与披露
 
-1. **门级仿真时序模型边界**：`Vbase_soc_gate` 与 `Vcand_soc_gate` 使用 Sky130 功能模型（`-DFUNCTIONAL -DUNIT_DELAY=`）及 ROM/OpenRAM 行为模型进行闭环逻辑与周期验证；实际签核时序约束由 OpenROAD OpenRCX 实测提取 SPEF + 3D STA（Setup `+0.312 ns` / Hold `+0.322 ns`）保证，未跑标准单元 SDF 时序反标仿真，且无顶层 GDS（与课程包边界一致）。
+1. **门级仿真时序模型边界**：`Vbase_soc_gate` 与 `Vcand_soc_gate` 使用 Sky130 功能模型（`-DFUNCTIONAL -DUNIT_DELAY=`）及 ROM/OpenRAM 行为模型进行闭环逻辑与周期验证；实际签核时序约束由 OpenROAD OpenRCX 实测提取 SPEF + 3D STA（Setup `+0.312 ns` / Hold `+0.322 ns`）保证，未跑全芯片标准单元 SDF 时序反标仿真（仅在 `visualizations/` `exp9` 对独立 `p3_dot4` 做了 200/200 SDF 反标门仿），且无顶层合并 GDS（`exp11` 为 DEF+宏 GDS 渲染）。
+2. **结构 LVS 边界**：CPU `signoff_v5_1r1w` 已通过 [verify_structural_lvs_cpu.py](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/harness/verify_structural_lvs_cpu.py) 完成 DEF 与布线后网表实例/宏单元全同审计（`67,302/67,302 PASS`，见 [structural_lvs_audit.log](file:///mnt/hotmodels/SOC/deliverables/p3-optimize/cpu_evidence/results/candidate/physical/structural_lvs_audit.log)），未跑晶体管级 Netgen/Calibre LVS。
 2. **Macro 功耗模型边界**：由于 PDK 中 `vortex_sp_32x1024_w4_TT_1p8V_25C.lib` 存在 `1.9985e11` 异常 `internal_power` 组导致上游错报 `959 MW`，功耗分析时采用清洗掉该损坏分组的库（保留 0.422 mW 宏观漏电与所有引脚负载电容，stdcell 内部/开关/时钟树动态功耗按真实 SPEF 与 SAIF 翻转精确计算）。
 3. **自建基线 vs `source/` 冻结基线与跨交付口径说明**：
    - CPU `baseline/gate`（`44,655,332` cyc）与 `baseline/rtl`（`39,462,786` cyc）均采用与 `candidate` 完全相同的 `riscv64-unknown-elf-gcc 13.2.0` 与闭环固件/SDRAM 架构从零编译以保证严格同口径对比；`source/student-mini-v1-cpu-gpu/data/records/cpu.jsonl` 中的冻结基线（约 `47.5M` cyc）使用的是原课程包预构建 BIOS 镜像。
@@ -242,3 +259,8 @@ bash /mnt/hotmodels/SOC/deliverables/p3-optimize/reproduce.sh --verify-only
 - **RISC-V GCC**: `riscv64-unknown-elf-gcc 13.2.0`
 - **PDK**: Sky130A `volare c6d73a35f524070e85faff4a6a9eef49553ebc2b` (`sky130_fd_sc_hd__tt_025C_1v80`)
 - **Python**: `3.13.13`
+
+## Annex C · 测试条件、引用与跨表索引
+
+- **手算模型、测试条件与消融预测总表**：见 [visualizations/report_tables.md](file:///mnt/hotmodels/SOC/visualizations/report_tables.md)（表 13 / 13a Logical Effort 35 级 / 13b Elmore 5 网 / 表 15 预测对照 / 表 16 统一测试条件含电压·温度·工艺角·时钟·翻转率 / 表 17 来源与未完成项 / 表 18 数值格式与工艺迁移预测）。
+- **主要外部引用与工具来源**：VexRiscv RV32IM（SpinalHDL）、LiteX SoC、SkyWater SKY130 PDK（`volare`）、OpenROAD / ORFS（`aabf2a`）、OpenRAM 编译器、Sutherland-Sproull-Harris *Logical Effort*（1999）、Elmore 延时（1948）、Murphy 晶圆良率模型（1964）、Nielsen HCI 100 ms 响应阈值（1993）及 MLPerf Inference v4.1 LLM 服务指标体系。

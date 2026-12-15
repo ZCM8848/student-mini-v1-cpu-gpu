@@ -19,6 +19,7 @@ from pathlib import Path
 from common_viz import DELIV_ROOT, EXP_DIR
 
 GPU_OPT_SUMMARY = DELIV_ROOT / "gpu-p3-optimize/results/summary.json"
+CPU_OPT_SUMMARY = DELIV_ROOT / "p3-optimize/cpu_evidence/results/summary.json"
 GPU_OPT_RTL_FULL = DELIV_ROOT / "gpu-p3-optimize/results/optimized/rtl/gpu.json"
 GPU_OPT_ABLATION = DELIV_ROOT / "gpu-p3-optimize/results/optimized/ablation/gpu_ablation.json"
 GPU_BASE_SUMMARY = DELIV_ROOT / "gpu-signoff/gpu_evidence/results/summary.json"
@@ -44,6 +45,7 @@ def _parse_pt_global(rpt_path: Path) -> dict:
 
 def main() -> None:
     g_sum = json.loads(GPU_OPT_SUMMARY.read_text(encoding="utf-8"))
+    c_sum = json.loads(CPU_OPT_SUMMARY.read_text(encoding="utf-8"))
     g_rtl = json.loads(GPU_OPT_RTL_FULL.read_text(encoding="utf-8"))
     g_abl = json.loads(GPU_OPT_ABLATION.read_text(encoding="utf-8"))
     g_base = json.loads(GPU_BASE_SUMMARY.read_text(encoding="utf-8"))
@@ -190,7 +192,10 @@ def main() -> None:
     dual_scorecard = {
         "cpu_hw_plus_sw": {
             "correctness_1000": "1000/1000 RTL+Gate (0 mismatches)",
-            "protocol_mini31_32_33": "60/60 RTL+Gate PASS",
+            "protocol_mini31_32_33": (
+                f"{c_sum['protocol_qualification']['rtl']['passed']}/90 RTL + "
+                f"{c_sum['protocol_qualification']['gate']['passed']}/90 Gate PASS"
+            ),
             "op_geomean_speedup": round(cpu_gate_all["geomean_speedup"], 4),
             "p3_geomean_speedup": round(cpu_gate_p3["geomean_speedup"], 4),
             "nano_13_e2e_geomean": round(exp2["headline"]["cpu_gate_e2e_geomean_speedup"], 4),

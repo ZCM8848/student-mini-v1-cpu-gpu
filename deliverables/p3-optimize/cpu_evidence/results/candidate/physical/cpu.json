@@ -102,7 +102,15 @@
     "antenna_report_empty": true,
     "pdn_vdd": "PASS",
     "pdn_vss": "PASS",
-    "false_path_count": 0
+    "false_path_count": 0,
+    "structural_lvs": {
+      "method": "DEF vs post-route Verilog instance/master parity (not transistor-level LVS)",
+      "log": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log",
+      "log_sha256": "d160876a7b86257d0961a19b4e941f7731293cfeb98f2d0520a6099c0f14ca00",
+      "matched_instances": 67302,
+      "verilog_instances": 67302,
+      "status": "PASS"
+    }
   },
   "power_summary_mw": {
     "baseline_vectorless_total_mw": 163.0,
@@ -159,6 +167,10 @@
     "sta_rpt": {
       "path": "synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
       "sha256": "189d2b2fe8a29bc93121b9050c4835684252103cb293e8f44c4d9a40003ad7f1"
+    },
+    "structural_lvs_audit_log": {
+      "path": "cpu_evidence/results/candidate/physical/structural_lvs_audit.log",
+      "sha256": "d160876a7b86257d0961a19b4e941f7731293cfeb98f2d0520a6099c0f14ca00"
     }
   }
 }
