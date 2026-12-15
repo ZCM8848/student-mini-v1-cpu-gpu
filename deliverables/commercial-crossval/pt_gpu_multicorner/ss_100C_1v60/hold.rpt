@@ -1,0 +1,354 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 0.00
+	-max_paths 10
+	-sort_by slack
+Design : vortex_physical_top
+Version: S-2021.06-SP3
+Date   : Tue Dec 15 11:41:42 2026
+****************************************
+
+
+  Startpoint: rst_ni (input port clocked by io_clock)
+  Endpoint: command_adapter.start_o$_SDFF_PN0_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  rst_ni (in)                                             0.00 &     6.45 f
+  input1139/X (sky130_fd_sc_hd__buf_8)                    0.30 &     6.75 f
+  _396652_/Y (sky130_fd_sc_hd__nand2_1)                   0.29 &     7.04 r
+  _396653_/Y (sky130_fd_sc_hd__nor2_1)                    0.10 &     7.14 f
+  command_adapter.start_o$_SDFF_PN0_/D (sky130_fd_sc_hd__dfxtp_4)
+                                                          0.00 &     7.14 f
+  data arrival time                                                  7.14
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.93       8.93
+  clock reconvergence pessimism                           0.00       8.93
+  command_adapter.start_o$_SDFF_PN0_/CLK (sky130_fd_sc_hd__dfxtp_4)
+                                                                     8.93 r
+  library hold time                                      -0.08       8.85
+  data required time                                                 8.85
+  ------------------------------------------------------------------------------
+  data required time                                                 8.85
+  data arrival time                                                 -7.14
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.71
+
+
+  Startpoint: rst_ni (input port clocked by io_clock)
+  Endpoint: command_adapter.state_q[3]$_DFF_P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  rst_ni (in)                                             0.00 &     6.45 f
+  input1139/X (sky130_fd_sc_hd__buf_8)                    0.30 &     6.75 f
+  _396652_/Y (sky130_fd_sc_hd__nand2_1)                   0.29 &     7.04 r
+  _398929_/Y (sky130_fd_sc_hd__nor2_1)                    0.11 &     7.15 f
+  command_adapter.state_q[3]$_DFF_P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.15 f
+  data arrival time                                                  7.15
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.93       8.93
+  clock reconvergence pessimism                           0.00       8.93
+  command_adapter.state_q[3]$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.93 r
+  library hold time                                      -0.09       8.84
+  data required time                                                 8.84
+  ------------------------------------------------------------------------------
+  data required time                                                 8.84
+  data arrival time                                                 -7.15
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.70
+
+
+  Startpoint: mem_rsp_data_i[12]
+               (input port clocked by io_clock)
+  Endpoint: g_memory_adapter[0].adapter.rsp_data_q[12]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  mem_rsp_data_i[12] (in)                                 0.00 &     6.45 f
+  i3b2_sh_b35/X (sky130_fd_sc_hd__buf_16)                 0.27 &     6.72 f
+  input150/X (sky130_fd_sc_hd__clkdlybuf4s50_1)           0.70 &     7.42 f
+  _383559_/Y (sky130_fd_sc_hd__nand2_1)                   0.52 &     7.94 r
+  _383561_/Y (sky130_fd_sc_hd__a21oi_1)                   0.34 &     8.28 f
+  g_memory_adapter[0].adapter.rsp_data_q[12]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     8.28 f
+  data arrival time                                                  8.28
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        9.90       9.90
+  clock reconvergence pessimism                           0.00       9.90
+  g_memory_adapter[0].adapter.rsp_data_q[12]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     9.90 r
+  library hold time                                      -0.11       9.79
+  data required time                                                 9.79
+  ------------------------------------------------------------------------------
+  data required time                                                 9.79
+  data arrival time                                                 -8.28
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.51
+
+
+  Startpoint: mem_rsp_data_i[972]
+               (input port clocked by io_clock)
+  Endpoint: g_memory_adapter[1].adapter.rsp_data_q[460]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  mem_rsp_data_i[972] (in)                                0.00 &     6.45 f
+  input1085/X (sky130_fd_sc_hd__clkdlybuf4s50_1)          0.69 &     7.14 f
+  _358558_/Y (sky130_fd_sc_hd__nand2_1)                   0.13 &     7.27 r
+  _358561_/Y (sky130_fd_sc_hd__a21oi_1)                   0.13 &     7.40 f
+  g_memory_adapter[1].adapter.rsp_data_q[460]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.40 f
+  data arrival time                                                  7.40
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.84       8.84
+  clock reconvergence pessimism                           0.00       8.84
+  g_memory_adapter[1].adapter.rsp_data_q[460]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.84 r
+  library hold time                                      -0.11       8.73
+  data required time                                                 8.73
+  ------------------------------------------------------------------------------
+  data required time                                                 8.73
+  data arrival time                                                 -7.40
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.33
+
+
+  Startpoint: host_cmd_addr_i[11]
+               (input port clocked by io_clock)
+  Endpoint: command_adapter.dcr_req_addr_o[11]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  host_cmd_addr_i[11] (in)                                0.00 &     6.45 f
+  input45/X (sky130_fd_sc_hd__clkdlybuf4s50_1)            0.75 &     7.20 f
+  _396657_/Y (sky130_fd_sc_hd__nand2_1)                   0.17 &     7.37 r
+  _396659_/Y (sky130_fd_sc_hd__a21oi_1)                   0.13 &     7.50 f
+  command_adapter.dcr_req_addr_o[11]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.50 f
+  data arrival time                                                  7.50
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.94       8.94
+  clock reconvergence pessimism                           0.00       8.94
+  command_adapter.dcr_req_addr_o[11]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.94 r
+  library hold time                                      -0.10       8.83
+  data required time                                                 8.83
+  ------------------------------------------------------------------------------
+  data required time                                                 8.83
+  data arrival time                                                 -7.50
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.33
+
+
+  Startpoint: mem_rsp_data_i[115]
+               (input port clocked by io_clock)
+  Endpoint: g_memory_adapter[0].adapter.rsp_data_q[115]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  mem_rsp_data_i[115] (in)                                0.00 &     6.45 f
+  input134/X (sky130_fd_sc_hd__clkdlybuf4s50_1)           0.92 &     7.37 f
+  _383219_/Y (sky130_fd_sc_hd__nand2_1)                   0.20 &     7.56 r
+  _383221_/Y (sky130_fd_sc_hd__a21oi_1)                   0.17 &     7.74 f
+  g_memory_adapter[0].adapter.rsp_data_q[115]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.74 f
+  data arrival time                                                  7.74
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        9.18       9.18
+  clock reconvergence pessimism                           0.00       9.18
+  g_memory_adapter[0].adapter.rsp_data_q[115]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     9.18 r
+  library hold time                                      -0.11       9.06
+  data required time                                                 9.06
+  ------------------------------------------------------------------------------
+  data required time                                                 9.06
+  data arrival time                                                 -7.74
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.33
+
+
+  Startpoint: host_cmd_addr_i[9]
+               (input port clocked by io_clock)
+  Endpoint: command_adapter.dcr_req_addr_o[9]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  host_cmd_addr_i[9] (in)                                 0.00 &     6.45 f
+  input54/X (sky130_fd_sc_hd__clkdlybuf4s50_1)            0.77 &     7.22 f
+  _355321_/Y (sky130_fd_sc_hd__nand2_1)                   0.17 &     7.38 r
+  _355323_/Y (sky130_fd_sc_hd__a21oi_1)                   0.13 &     7.51 f
+  command_adapter.dcr_req_addr_o[9]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.51 f
+  data arrival time                                                  7.51
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.94       8.94
+  clock reconvergence pessimism                           0.00       8.94
+  command_adapter.dcr_req_addr_o[9]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.94 r
+  library hold time                                      -0.11       8.83
+  data required time                                                 8.83
+  ------------------------------------------------------------------------------
+  data required time                                                 8.83
+  data arrival time                                                 -7.51
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.32
+
+
+  Startpoint: host_cmd_addr_i[6]
+               (input port clocked by io_clock)
+  Endpoint: command_adapter.dcr_req_addr_o[6]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  host_cmd_addr_i[6] (in)                                 0.00 &     6.45 f
+  input51/X (sky130_fd_sc_hd__clkdlybuf4s50_1)            0.77 &     7.22 f
+  _355330_/Y (sky130_fd_sc_hd__nand2_1)                   0.19 &     7.41 r
+  _355332_/Y (sky130_fd_sc_hd__a21oi_1)                   0.14 &     7.55 f
+  command_adapter.dcr_req_addr_o[6]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.55 f
+  data arrival time                                                  7.55
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.94       8.94
+  clock reconvergence pessimism                           0.00       8.94
+  command_adapter.dcr_req_addr_o[6]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.94 r
+  library hold time                                      -0.10       8.83
+  data required time                                                 8.83
+  ------------------------------------------------------------------------------
+  data required time                                                 8.83
+  data arrival time                                                 -7.55
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.29
+
+
+  Startpoint: mem_rsp_data_i[976]
+               (input port clocked by io_clock)
+  Endpoint: g_memory_adapter[1].adapter.rsp_data_q[464]$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 f
+  mem_rsp_data_i[976] (in)                                0.00 &     6.45 f
+  input1089/X (sky130_fd_sc_hd__clkdlybuf4s50_1)          0.73 &     7.18 f
+  _358545_/Y (sky130_fd_sc_hd__nand2_1)                   0.19 &     7.37 r
+  _358547_/Y (sky130_fd_sc_hd__a21oi_1)                   0.15 &     7.52 f
+  g_memory_adapter[1].adapter.rsp_data_q[464]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.52 f
+  data arrival time                                                  7.52
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.91       8.91
+  clock reconvergence pessimism                           0.00       8.91
+  g_memory_adapter[1].adapter.rsp_data_q[464]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.91 r
+  library hold time                                      -0.11       8.81
+  data required time                                                 8.81
+  ------------------------------------------------------------------------------
+  data required time                                                 8.81
+  data arrival time                                                 -7.52
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.28
+
+
+  Startpoint: mem_rsp_error_i[0]
+               (input port clocked by io_clock)
+  Endpoint: g_memory_adapter[0].adapter.fault_q$_SDFFE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Path Group: core_clock
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock io_clock (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             5.95       5.95
+  input external delay                                    0.50       6.45 r
+  mem_rsp_error_i[0] (in)                                 0.00 &     6.45 r
+  input1117/X (sky130_fd_sc_hd__clkdlybuf4s50_1)          0.79 &     7.24 r
+  _398425_/Y (sky130_fd_sc_hd__a21oi_1)                   0.16 &     7.40 f
+  _398426_/Y (sky130_fd_sc_hd__nor2_1)                    0.14 &     7.54 r
+  g_memory_adapter[0].adapter.fault_q$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                                          0.00 &     7.54 r
+  data arrival time                                                  7.54
+
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.88       8.88
+  clock reconvergence pessimism                           0.00       8.88
+  g_memory_adapter[0].adapter.fault_q$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                                                                     8.88 r
+  library hold time                                      -0.08       8.80
+  data required time                                                 8.80
+  ------------------------------------------------------------------------------
+  data required time                                                 8.80
+  data arrival time                                                 -7.54
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.26
+
+Warning: report_timing has satisfied the max_paths criteria. There are 880 further endpoints which have paths of interest with slack less than     0.00 that were not considered when generating this report. (UITE-502)
+
+1

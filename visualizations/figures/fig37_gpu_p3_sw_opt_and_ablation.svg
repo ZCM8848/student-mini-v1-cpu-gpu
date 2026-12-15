@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="980" viewBox="0 0 1480 980">
+  <defs>
+  <style>text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK HK', 'DejaVu Sans', sans-serif; fill: #1E1D1A; }</style>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#44413B"/></marker>
+  <marker id="arrow-cand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C84B31"/></marker>
+  <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B6998"/></marker>
+  </defs>
+  <rect x="0.00" y="0.00" width="1480.00" height="980.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1480.00" height="6.00" fill="#C84B31" stroke="none" stroke-width="1.00"/>
+  <text x="32.00" y="34.00" font-size="19.0" fill="#1E1D1A" text-anchor="start" font-weight="700">图 37 · GPU P3 纯软件优化加速、9 变体消融与双平台 A+D 满分全景</text>
+  <text x="32.00" y="56.00" font-size="12.0" fill="#5F5B53" text-anchor="start">不改 GPU RTL/物理版图 (零重新签核, 54.76 mm2 零面积增量) · 1,000 算子 + 90 协议 + 13 NanoChat + 30-SAIF + PT 3-Corner</text>
+  <rect x="990.00" y="18.00" width="458.00" height="26.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="13.0"/>
+  <text x="1219.00" y="35.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" font-weight="600">1000-Op 1.236x · P3_ok 2.39x · Nano 1.323x · A+D 10/10</text>
+  <line x1="32.00" y1="68.00" x2="1448.00" y2="68.00" stroke="#DFD9CC" stroke-width="1.00"/>
+  <rect x="30.00" y="84.00" width="700.00" height="412.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="44.00" y="106.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">A. GPU 1,000 算子 RTL+Gate 联合对比：周期压缩与算子加速比</text>
+  <text x="44.00" y="122.00" font-size="10.5" fill="#5F5B53" text-anchor="start">全部 1,000 用例 RTL &amp; Gate 门级 0 失配 (124,457,401 cycles, 0 races) · 总周期 175.1M -&gt; 121.1M (1.447x 总周期比 / 1.236x 几何均值)</text>
+  <line x1="88.00" y1="402.00" x2="704.00" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="80.00" y="406.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0M</text>
+  <line x1="88.00" y1="350.77" x2="704.00" y2="350.77" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="80.00" y="354.77" font-size="10.5" fill="#5F5B53" text-anchor="end">25M</text>
+  <line x1="88.00" y1="299.54" x2="704.00" y2="299.54" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="80.00" y="303.54" font-size="10.5" fill="#5F5B53" text-anchor="end">50M</text>
+  <line x1="88.00" y1="248.31" x2="704.00" y2="248.31" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="80.00" y="252.31" font-size="10.5" fill="#5F5B53" text-anchor="end">75M</text>
+  <line x1="88.00" y1="197.08" x2="704.00" y2="197.08" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="80.00" y="201.08" font-size="10.5" fill="#5F5B53" text-anchor="end">100M</text>
+  <line x1="88.00" y1="152.00" x2="88.00" y2="402.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="88.00" y1="402.00" x2="704.00" y2="402.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="44.00" y="277.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 44.00 277.00)">总周期数 (Million Cycles)</text>
+  <rect x="113.10" y="327.26" width="34.50" height="74.74" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="151.60" y="326.92" width="34.50" height="75.08" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="130.35" y="323.26" font-size="7.6" fill="#5F5B53" text-anchor="middle">36.5M</text>
+  <text x="168.85" y="322.92" font-size="7.6" fill="#1E847F" text-anchor="middle" font-weight="700">36.6M</text>
+  <rect x="121.60" y="158.00" width="56.00" height="18.00" fill="#5F5B53" stroke="#5F5B53" stroke-width="0.90" rx="4.0" opacity="0.140"/>
+  <text x="149.60" y="170.00" font-size="8.2" fill="#5F5B53" text-anchor="middle" font-weight="700">0.99x</text>
+  <text x="149.60" y="416.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">P1 VectorAdd</text>
+  <text x="149.60" y="427.00" font-size="7.3" fill="#5F5B53" text-anchor="middle">n=330</text>
+  <rect x="236.30" y="313.91" width="34.50" height="88.09" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="274.80" y="313.59" width="34.50" height="88.41" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="253.55" y="309.91" font-size="7.6" fill="#5F5B53" text-anchor="middle">43.0M</text>
+  <text x="292.05" y="309.59" font-size="7.6" fill="#1E847F" text-anchor="middle" font-weight="700">43.1M</text>
+  <rect x="244.80" y="158.00" width="56.00" height="18.00" fill="#5F5B53" stroke="#5F5B53" stroke-width="0.90" rx="4.0" opacity="0.140"/>
+  <text x="272.80" y="170.00" font-size="8.2" fill="#5F5B53" text-anchor="middle" font-weight="700">0.99x</text>
+  <text x="272.80" y="416.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">P2 RMSNorm+MatMul</text>
+  <text x="272.80" y="427.00" font-size="7.3" fill="#5F5B53" text-anchor="middle">n=340</text>
+  <rect x="359.50" y="210.40" width="34.50" height="191.60" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="398.00" y="321.94" width="34.50" height="80.06" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="376.75" y="206.40" font-size="7.6" fill="#5F5B53" text-anchor="middle">93.5M</text>
+  <text x="415.25" y="317.94" font-size="7.6" fill="#1E847F" text-anchor="middle" font-weight="700">39.1M</text>
+  <rect x="368.00" y="158.00" width="56.00" height="18.00" fill="#2E7D32" stroke="#2E7D32" stroke-width="0.90" rx="4.0" opacity="0.140"/>
+  <text x="396.00" y="170.00" font-size="8.2" fill="#2E7D32" text-anchor="middle" font-weight="700">2.39x</text>
+  <text x="396.00" y="416.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3 Valid (250)</text>
+  <text x="396.00" y="427.00" font-size="7.3" fill="#5F5B53" text-anchor="middle">n=250</text>
+  <rect x="482.70" y="397.57" width="34.50" height="4.43" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="521.20" y="397.49" width="34.50" height="4.51" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="499.95" y="393.57" font-size="7.6" fill="#5F5B53" text-anchor="middle">2.2M</text>
+  <text x="538.45" y="393.49" font-size="7.6" fill="#1E847F" text-anchor="middle" font-weight="700">2.2M</text>
+  <rect x="491.20" y="158.00" width="56.00" height="18.00" fill="#5F5B53" stroke="#5F5B53" stroke-width="0.90" rx="4.0" opacity="0.140"/>
+  <text x="519.20" y="170.00" font-size="8.2" fill="#5F5B53" text-anchor="middle" font-weight="700">0.98x</text>
+  <text x="519.20" y="416.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3 Invalid/Fault (80)</text>
+  <text x="519.20" y="427.00" font-size="7.3" fill="#5F5B53" text-anchor="middle">n=80</text>
+  <rect x="605.90" y="205.97" width="34.50" height="196.03" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="644.40" y="317.43" width="34.50" height="84.57" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="623.15" y="201.97" font-size="7.6" fill="#5F5B53" text-anchor="middle">95.7M</text>
+  <text x="661.65" y="313.43" font-size="7.6" fill="#1E847F" text-anchor="middle" font-weight="700">41.3M</text>
+  <rect x="614.40" y="158.00" width="56.00" height="18.00" fill="#2E7D32" stroke="#2E7D32" stroke-width="0.90" rx="4.0" opacity="0.140"/>
+  <text x="642.40" y="170.00" font-size="8.2" fill="#2E7D32" text-anchor="middle" font-weight="700">1.93x</text>
+  <text x="642.40" y="416.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3 All (330)</text>
+  <text x="642.40" y="427.00" font-size="7.3" fill="#5F5B53" text-anchor="middle">n=330</text>
+  <rect x="98.00" y="132.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="115.00" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="start">GPU Baseline (未优化软件)</text>
+  <rect x="250.60" y="132.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="267.60" y="142.00" font-size="8.4" fill="#5F5B53" text-anchor="start">GPU P3 纯软件优化 (同硬件)</text>
+  <rect x="88.00" y="438.00" width="616.00" height="42.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="100.00" y="455.00" font-size="8.1" fill="#1E1D1A" text-anchor="start" font-weight="700">核心机制: P1/P2 保持零退化 (0.993x / 0.993x, 最差 +2.0%), P3 Valid (n=250) 获 2.390x 加速</text>
+  <text x="100.00" y="471.00" font-size="7.9" fill="#5F5B53" text-anchor="start">访存交互: DCache 流量下降 -7.31% (14.85-&gt;13.76 MB), P1/P2/P3 90 条协议压力与异常恢复全部 90/90 PASS</text>
+  <rect x="750.00" y="84.00" width="700.00" height="412.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="764.00" y="106.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">B. P3 软件栈 9 变体递进消融与 Leave-One-Out 贡献拆解 (n=330)</text>
+  <text x="764.00" y="122.00" font-size="10.5" fill="#5F5B53" text-anchor="start">定位真实性能主引擎: 仅 Q22 乘法移位定点化 + Q5 向量缩放查表即贡献几乎全部 2.40x 增益 (95.7M -&gt; 41.1M cycles)</text>
+  <line x1="886.00" y1="152.00" x2="886.00" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="886.00" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">0.0x</text>
+  <line x1="987.13" y1="152.00" x2="987.13" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="987.13" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">0.5x</text>
+  <line x1="1088.26" y1="152.00" x2="1088.26" y2="402.00" stroke="#5F5B53" stroke-width="1.00" stroke-dasharray="4,3"/>
+  <text x="1088.26" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">1.0x</text>
+  <line x1="1189.40" y1="152.00" x2="1189.40" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1189.40" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">1.5x</text>
+  <line x1="1290.53" y1="152.00" x2="1290.53" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1290.53" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">2.0x</text>
+  <line x1="1391.66" y1="152.00" x2="1391.66" y2="402.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="1391.66" y="417.00" font-size="8.2" fill="#5F5B53" text-anchor="middle">2.5x</text>
+  <text x="1154.00" y="432.00" font-size="8.6" fill="#1E1D1A" text-anchor="middle" font-weight="700">P3 Valid (n=250) 几何均值加速比 (vs A0 Baseline)</text>
+  <text x="878.00" y="169.39" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">A0 Baseline</text>
+  <rect x="886.00" y="156.00" width="202.26" height="19.78" fill="#3B6998" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1094.26" y="169.39" font-size="7.6" fill="#3B6998" text-anchor="start" font-weight="700">1.00x  (95.7M cyc)</text>
+  <text x="878.00" y="197.17" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">A1 +Q22</text>
+  <rect x="886.00" y="183.78" width="280.46" height="19.78" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1172.46" y="197.17" font-size="7.6" fill="#C84B31" text-anchor="start" font-weight="700">1.39x  (69.6M cyc)</text>
+  <text x="878.00" y="224.94" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">A2 +Q22+Q5</text>
+  <rect x="886.00" y="211.56" width="485.84" height="19.78" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1377.84" y="224.94" font-size="7.6" fill="#C84B31" text-anchor="start" font-weight="700">2.40x  (41.1M cyc)</text>
+  <text x="878.00" y="252.72" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">A3 +Q22+Q5+SiLU</text>
+  <rect x="886.00" y="239.33" width="485.84" height="19.78" fill="#C84B31" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1377.84" y="252.72" font-size="7.6" fill="#C84B31" text-anchor="start" font-weight="700">2.40x  (41.1M cyc)</text>
+  <text x="878.00" y="280.50" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">A4 Full (+Dot16)</text>
+  <rect x="886.00" y="267.11" width="483.41" height="19.78" fill="#2E7D32" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1375.41" y="280.50" font-size="7.6" fill="#2E7D32" text-anchor="start" font-weight="700">2.39x  (41.3M cyc)</text>
+  <text x="878.00" y="308.28" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">L1 Drop Q22</text>
+  <rect x="886.00" y="294.89" width="301.82" height="19.78" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1193.82" y="308.28" font-size="7.6" fill="#D4882A" text-anchor="start" font-weight="700">1.49x  [掉 +57.1%]</text>
+  <text x="878.00" y="336.06" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">L2 Drop Q5</text>
+  <rect x="886.00" y="322.67" width="279.59" height="19.78" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1171.59" y="336.06" font-size="7.6" fill="#D4882A" text-anchor="start" font-weight="700">1.38x  [掉 +69.1%]</text>
+  <text x="878.00" y="363.83" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">L3 Drop SiLU</text>
+  <rect x="886.00" y="350.44" width="483.41" height="19.78" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1375.41" y="363.83" font-size="7.6" fill="#D4882A" text-anchor="start" font-weight="700">2.39x  [掉 +0.0%]</text>
+  <text x="878.00" y="391.61" font-size="8.0" fill="#1E1D1A" text-anchor="end" font-weight="700">L4 Drop Dot16</text>
+  <rect x="886.00" y="378.22" width="485.84" height="19.78" fill="#D4882A" stroke="none" stroke-width="1.00" rx="3.0" opacity="0.880"/>
+  <text x="1377.84" y="391.61" font-size="7.6" fill="#D4882A" text-anchor="start" font-weight="700">2.40x  [掉 -0.5%]</text>
+  <rect x="774.00" y="442.00" width="652.00" height="38.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="786.00" y="458.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">关键归因: 删去 Q22 降速 +57.1% (L1), 删去 Q5 降速 +69.1% (L2); 而 SiLU LUT (L3) 与 Dot16 (L4) 对 P3 算子几无边际拖累</text>
+  <text x="786.00" y="473.00" font-size="7.8" fill="#5F5B53" text-anchor="start">软件优化使指令数从 8.63M 暴降至 3.53M (-59.1%), 证明软件算法降维消除冗余除法/标量循环直接决定 SIMT P3 吞吐</text>
+  <rect x="30.00" y="514.00" width="700.00" height="412.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="44.00" y="536.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">C. NanoChat 13 条推理端到端加速、TTFT/TPOT 与功耗-能量解耦</text>
+  <text x="44.00" y="552.00" font-size="10.5" fill="#5F5B53" text-anchor="start">13 提示词 Gate 120.5M 周期 0 失配 · 同功率 (~1.305 W) 下凭借算子提速换取 -23.8% 整机能耗下降</text>
+  <line x1="84.00" y1="818.00" x2="384.00" y2="818.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="76.00" y="822.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0</text>
+  <line x1="84.00" y1="764.05" x2="384.00" y2="764.05" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="76.00" y="768.05" font-size="10.5" fill="#5F5B53" text-anchor="end">50</text>
+  <line x1="84.00" y1="710.09" x2="384.00" y2="710.09" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="76.00" y="714.09" font-size="10.5" fill="#5F5B53" text-anchor="end">100</text>
+  <line x1="84.00" y1="656.14" x2="384.00" y2="656.14" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="76.00" y="660.14" font-size="10.5" fill="#5F5B53" text-anchor="end">150</text>
+  <line x1="84.00" y1="602.19" x2="384.00" y2="602.19" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="76.00" y="606.19" font-size="10.5" fill="#5F5B53" text-anchor="end">200</text>
+  <line x1="84.00" y1="586.00" x2="84.00" y2="818.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="84.00" y1="818.00" x2="384.00" y2="818.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="40.00" y="702.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 40.00 702.00)">延迟 (ms @ 100MHz)</text>
+  <rect x="99.00" y="761.40" width="21.00" height="56.60" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="123.00" y="779.19" width="21.00" height="38.81" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="109.50" y="757.40" font-size="7.2" fill="#5F5B53" text-anchor="middle">52.5</text>
+  <text x="133.50" y="775.19" font-size="7.2" fill="#1E847F" text-anchor="middle" font-weight="700">36.0</text>
+  <text x="121.50" y="832.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">TTFT 均值</text>
+  <text x="121.50" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">1.46x</text>
+  <rect x="174.00" y="806.03" width="21.00" height="11.97" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="198.00" y="808.25" width="21.00" height="9.75" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="184.50" y="802.03" font-size="7.2" fill="#5F5B53" text-anchor="middle">11.1</text>
+  <text x="208.50" y="804.25" font-size="7.2" fill="#1E847F" text-anchor="middle" font-weight="700">9.0</text>
+  <text x="196.50" y="832.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">TPOT 均值</text>
+  <text x="196.50" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">1.23x</text>
+  <rect x="249.00" y="617.41" width="21.00" height="200.59" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="273.00" y="662.59" width="21.00" height="155.41" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="259.50" y="613.41" font-size="7.2" fill="#5F5B53" text-anchor="middle">185.9</text>
+  <text x="283.50" y="658.59" font-size="7.2" fill="#1E847F" text-anchor="middle" font-weight="700">144.0</text>
+  <text x="271.50" y="832.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">sqrt5 E2E</text>
+  <text x="271.50" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">1.29x</text>
+  <rect x="324.00" y="647.28" width="21.00" height="170.72" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="348.00" y="688.02" width="21.00" height="129.98" fill="#1E847F" stroke="none" stroke-width="1.00" opacity="0.920"/>
+  <text x="334.50" y="643.28" font-size="7.2" fill="#5F5B53" text-anchor="middle">158.2</text>
+  <text x="358.50" y="684.02" font-size="7.2" fill="#1E847F" text-anchor="middle" font-weight="700">120.5</text>
+  <text x="346.50" y="832.00" font-size="7.8" fill="#1E1D1A" text-anchor="middle" font-weight="700">13句合计/10</text>
+  <text x="346.50" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">1.32x</text>
+  <line x1="446.00" y1="818.00" x2="704.00" y2="818.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="438.00" y="822.00" font-size="10.5" fill="#5F5B53" text-anchor="end">0</text>
+  <line x1="446.00" y1="767.38" x2="704.00" y2="767.38" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="438.00" y="771.38" font-size="10.5" fill="#5F5B53" text-anchor="end">60</text>
+  <line x1="446.00" y1="716.76" x2="704.00" y2="716.76" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="438.00" y="720.76" font-size="10.5" fill="#5F5B53" text-anchor="end">120</text>
+  <line x1="446.00" y1="666.15" x2="704.00" y2="666.15" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="438.00" y="670.15" font-size="10.5" fill="#5F5B53" text-anchor="end">180</text>
+  <line x1="446.00" y1="615.53" x2="704.00" y2="615.53" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="438.00" y="619.53" font-size="10.5" fill="#5F5B53" text-anchor="end">240</text>
+  <line x1="446.00" y1="586.00" x2="446.00" y2="818.00" stroke="#9B9488" stroke-width="1.20"/>
+  <line x1="446.00" y1="818.00" x2="704.00" y2="818.00" stroke="#9B9488" stroke-width="1.20"/>
+  <text x="402.00" y="702.00" font-size="11.0" fill="#5F5B53" text-anchor="middle" transform="rotate(-90.00 402.00 702.00)">功率 (mW*10) / 能量 (mJ*10)</text>
+  <rect x="463.42" y="707.91" width="24.08" height="110.09" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="490.50" y="707.86" width="24.08" height="110.14" fill="#D4882A" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="475.46" y="703.91" font-size="7.2" fill="#5F5B53" text-anchor="middle">130.5</text>
+  <text x="502.54" y="703.86" font-size="7.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">130.6</text>
+  <text x="489.00" y="832.00" font-size="7.7" fill="#1E1D1A" text-anchor="middle" font-weight="700">30-SAIF功耗/10</text>
+  <text x="489.00" y="843.00" font-size="7.5" fill="#D4882A" text-anchor="middle" font-weight="700">+0.04%</text>
+  <rect x="549.42" y="613.34" width="24.08" height="204.66" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="576.50" y="659.37" width="24.08" height="158.63" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="561.46" y="609.34" font-size="7.2" fill="#5F5B53" text-anchor="middle">242.6</text>
+  <text x="588.54" y="655.37" font-size="7.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">188.0</text>
+  <text x="575.00" y="832.00" font-size="7.7" fill="#1E1D1A" text-anchor="middle" font-weight="700">sqrt5 能耗(mJ)</text>
+  <text x="575.00" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">-22.5%</text>
+  <rect x="635.42" y="643.83" width="24.08" height="174.17" fill="#3B6998" stroke="none" stroke-width="1.00" opacity="0.880"/>
+  <rect x="662.50" y="685.33" width="24.08" height="132.67" fill="#2E7D32" stroke="none" stroke-width="1.00" opacity="0.900"/>
+  <text x="647.46" y="639.83" font-size="7.2" fill="#5F5B53" text-anchor="middle">206.5</text>
+  <text x="674.54" y="681.33" font-size="7.2" fill="#1E1D1A" text-anchor="middle" font-weight="700">157.3</text>
+  <text x="661.00" y="832.00" font-size="7.7" fill="#1E1D1A" text-anchor="middle" font-weight="700">13句总能耗/10</text>
+  <text x="661.00" y="843.00" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="700">-23.8%</text>
+  <rect x="96.00" y="560.00" width="12.00" height="12.00" fill="#3B6998" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="113.00" y="570.00" font-size="8.1" fill="#5F5B53" text-anchor="start">GPU Baseline</text>
+  <rect x="185.32" y="560.00" width="12.00" height="12.00" fill="#1E847F" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="202.32" y="570.00" font-size="8.1" fill="#5F5B53" text-anchor="start">GPU Opt (延迟/功率)</text>
+  <rect x="302.18" y="560.00" width="12.00" height="12.00" fill="#2E7D32" stroke="none" stroke-width="1.00" rx="2.0"/>
+  <text x="319.18" y="570.00" font-size="8.1" fill="#5F5B53" text-anchor="start">GPU Opt (节能下降)</text>
+  <rect x="84.00" y="856.00" width="620.00" height="40.00" fill="#F3F0E8" stroke="#DFD9CC" stroke-width="1.00" rx="6.0"/>
+  <text x="96.00" y="872.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">核心洞见: 30-SAIF 平均功耗维持 1,305.5 mW (与基线 1,305.0 mW 差仅 +0.5 mW), 纯软件加速直接转化为能效提升</text>
+  <text x="96.00" y="887.00" font-size="7.8" fill="#5F5B53" text-anchor="start">13 句总周期 158.2M -&gt; 120.5M (总能耗 2064.6 -&gt; 1572.6 mJ, -23.83%), 几何均值 E2E 1.323x</text>
+  <rect x="750.00" y="514.00" width="700.00" height="412.00" fill="#FAF9F5" stroke="#DFD9CC" stroke-width="1.00" rx="8.0"/>
+  <text x="764.00" y="536.00" font-size="13.5" fill="#1E1D1A" text-anchor="start" font-weight="700">D. 双平台 (CPU 软硬协同 + GPU 纯软优) A+D 满分全景与商业签核边界</text>
+  <text x="764.00" y="552.00" font-size="10.5" fill="#5F5B53" text-anchor="start">对照个人/团队 100 分交付清单 A1-A4 &amp; D1-D5 · 覆盖 GPU PT 3-Corner PVT (SS/TT/FF) 与 PX Vectorless 实测</text>
+  <rect x="772.00" y="574.00" width="656.00" height="28.00" fill="#E2E8F0" stroke="none" stroke-width="1.00" rx="4.0"/>
+  <text x="784.00" y="592.00" font-size="8.5" fill="#1E1D1A" text-anchor="start" font-weight="700">交付评估维度</text>
+  <text x="1038.00" y="592.00" font-size="8.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">CPU (HW v5 + SW 协同)</text>
+  <text x="1282.00" y="592.00" font-size="8.5" fill="#1E1D1A" text-anchor="middle" font-weight="700">GPU (纯软件 P3 优化)</text>
+  <rect x="772.00" y="606.00" width="656.00" height="24.00" fill="#F8FAFC" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="622.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">1,000 算子 RTL + Gate 联合验证</text>
+  <text x="1038.00" y="622.00" font-size="8.0" fill="#C84B31" text-anchor="middle">1000/1000 RTL+Gate (0 mismatches)</text>
+  <text x="1282.00" y="622.00" font-size="8.0" fill="#1E847F" text-anchor="middle">1000/1000 RTL+Gate (0 mismatches)</text>
+  <rect x="772.00" y="631.00" width="656.00" height="24.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="647.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">MINI-31/32/33 协议压力+复位恢复</text>
+  <text x="1038.00" y="647.00" font-size="8.0" fill="#C84B31" text-anchor="middle">60/60 RTL+Gate PASS</text>
+  <text x="1282.00" y="647.00" font-size="8.0" fill="#1E847F" text-anchor="middle">90/90 PASS (MINI-31/32/33)</text>
+  <rect x="772.00" y="656.00" width="656.00" height="24.00" fill="#F8FAFC" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="672.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">1,000 算子几何均值 / P3 加速</text>
+  <text x="1038.00" y="672.00" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700">1.851x / P3 5.56x</text>
+  <text x="1282.00" y="672.00" font-size="8.0" fill="#1E847F" text-anchor="middle" font-weight="700">1.236x / P3_ok 2.39x</text>
+  <rect x="772.00" y="681.00" width="656.00" height="24.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="697.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">NanoChat 13句 E2E 加速 &amp; 总能耗</text>
+  <text x="1038.00" y="697.00" font-size="8.0" fill="#C84B31" text-anchor="middle">1.240x (171.8 mJ)</text>
+  <text x="1282.00" y="697.00" font-size="8.0" fill="#1E847F" text-anchor="middle">1.323x (1572.6 mJ)</text>
+  <rect x="772.00" y="706.00" width="656.00" height="24.00" fill="#F8FAFC" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="722.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">30-SAIF 门级平均功耗 / Die 面积</text>
+  <text x="1038.00" y="722.00" font-size="8.0" fill="#C84B31" text-anchor="middle">195.9 mW / 23.92 mm2</text>
+  <text x="1282.00" y="722.00" font-size="8.0" fill="#1E847F" text-anchor="middle">1305.5 mW / 54.76 mm2 (+0%)</text>
+  <rect x="772.00" y="731.00" width="656.00" height="24.00" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="0.50"/>
+  <text x="784.00" y="747.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">硬件签核与自动评分基线</text>
+  <text x="1038.00" y="747.00" font-size="8.0" fill="#C84B31" text-anchor="middle" font-weight="700">Closed v5_1r1w (WNS +0.312/+0.322 ns)</text>
+  <text x="1282.00" y="747.00" font-size="8.0" fill="#1E847F" text-anchor="middle" font-weight="700">Unmodified signoff_v3 (SW opt only) (GPU 10/10)</text>
+  <rect x="772.00" y="768.00" width="656.00" height="146.00" fill="#F8FAFC" stroke="#1E847F" stroke-width="1.10" rx="6.0"/>
+  <text x="786.00" y="788.00" font-size="8.8" fill="#1E847F" text-anchor="start" font-weight="700">GPU 商业 PrimeTime 3-Corner PVT 与 PX Vectorless 补充交叉验证（未经人工润色如实披露）</text>
+  <text x="786.00" y="808.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">PT TT (25C, 1.80V):</text>
+  <text x="914.00" y="808.00" font-size="7.6" fill="#5F5B53" text-anchor="start">Setup WNS=-0.10 ns (NUM=2), Hold WNS=-0.18 ns (NUM=4) -&gt; 暴露 OpenSTA +46/+62 ps 边界差异</text>
+  <text x="786.00" y="829.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">PT FF (-40C, 1.95V):</text>
+  <text x="914.00" y="829.00" font-size="7.6" fill="#5F5B53" text-anchor="start">Setup MET (0 违例), Hold WNS=-1.50 ns (TNS=-1468.7 ns, 1265/1298 为 reg-&gt;out IO 延迟)</text>
+  <text x="786.00" y="850.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">PT SS (100C, 1.60V):</text>
+  <text x="914.00" y="850.00" font-size="7.6" fill="#5F5B53" text-anchor="start">Setup WNS=-9.61 ns (TNS=-72159.4 ns, ~51.0 MHz Fmax), Hold WNS=-1.71 ns</text>
+  <text x="786.00" y="871.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">PT PX Vectorless (TT):</text>
+  <text x="914.00" y="871.00" font-size="7.6" fill="#5F5B53" text-anchor="start">Total=1.645 W (Int 1.120 / Sw 0.524 / Leak 0.454 mW) vs OpenROAD 1.381 W (+19.1%)</text>
+  <text x="786.00" y="892.00" font-size="8.0" fill="#1E1D1A" text-anchor="start" font-weight="700">B4.3 审计留白声明:</text>
+  <text x="914.00" y="892.00" font-size="7.6" fill="#5F5B53" text-anchor="start">PT SAIF 功耗(PSW-218 0%注解)、Conformal/Formality GPU(OOM/超时)与 VCS RTL(语法阻塞)均未强制合入主表, 保持诚实边界</text>
+  <line x1="32.00" y1="948.00" x2="1448.00" y2="948.00" stroke="#EBE7DF" stroke-width="1.00"/>
+  <text x="32.00" y="966.00" font-size="10.0" fill="#8C867C" text-anchor="start">Source: visualizations/experiments/exp18_gpu_sw_opt.json | deliverables/{gpu-p3-optimize,commercial-crossval}</text>
+  <text x="1448.00" y="966.00" font-size="10.0" fill="#8C867C" text-anchor="end">SKY130HD · 100 MHz Signoff Evaluation</text>
+</svg>

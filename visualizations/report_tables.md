@@ -1,6 +1,6 @@
-# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp16）
+# SOC 最终技术报告核心实测数据总表（自动生成自 exp1–exp18）
 
-> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp16` JSON 生成，确保报告正文、图版与表格 100% 数值同源。
+> 本文档所有数字由 [`scripts/export_report_tables.py`](scripts/export_report_tables.py) 自动从 `experiments/exp1`–`exp18` JSON 生成，确保报告正文、图版与表格 100% 数值同源。
 
 ### 表 1 · 项目核心交付 KPI 总览 (最终 GitHub main 产物实测)
 
@@ -148,10 +148,36 @@
 | 验证维度 | 测试对象 | 商业工具与版本 | 开源签核基线 | 商业复核实测与审计边界 |
 | --- | --- | --- | --- | --- |
 | 100 MHz STA (CPU) | cpu_soc_pincmp_v5_final | Synopsys PrimeTime S-2021.06-SP3 | OpenSTA Setup +0.312 / Hold +0.322 ns (TNS 0) | Setup +0.385 / Hold +0.279 ns (TNS 0, 均 MET); #1 _73544_->quad3 全 '&' (+0.40ns); 局部 PARA-124=19,157 |
-| 100 MHz STA (GPU) | vortex_physical_top (未修改基线) | Synopsys PrimeTime S-2021.06-SP3 | OpenSTA Setup +0.046 / Hold +0.062 ns (TNS 0) | Setup -0.102 (TNS -0.12) / Hold -0.177 ns (TNS -0.26); 同关键路径; 实查 PARA-124=0 (Top-20 100% '&') |
+| 100 MHz STA (GPU TT) | vortex_physical_top (未修改基线) | Synopsys PrimeTime S-2021.06-SP3 | OpenSTA Setup +0.046 / Hold +0.062 ns (TNS 0) | Setup -0.102 (TNS -0.12) / Hold -0.177 ns (TNS -0.26); 同关键路径; 实查 PARA-124=0 (Top-20 100% '&') |
+| 3-Corner PVT STA (GPU) | vortex_physical_top (FF/TT/SS) | Synopsys PrimeTime S-2021.06-SP3 | OpenSTA 仅签核 TT (+0.046/+0.062 ns) | FF(-40C/1.95V): Setup MET / Hold -1.50 ns (1265/1298 reg->out); SS(100C/1.60V): Setup -9.61 ns (~51.0 MHz), Hold -1.71 ns |
+| Vectorless 功耗 (GPU) | vortex_physical_top (TT 100MHz) | Synopsys PrimeTime PX S-2021.06-SP3 | OpenROAD Vectorless 1.381 W (Leak 0.453 mW) | PT PX Total 1.645 W (+19.1%, Int 1.120 / Sw 0.524 / Leak 0.454 mW); 注: PT SAIF 因 PSW-218 0% 注解已按诚实原则剔除 |
 | 门级形式等价 (Synopsys) | CPU mapped vs final | Synopsys Formality S-2021.06-SP3 | Yosys/ORFS ECO + 1R1W 流 | 17,257 功能点全通过 (16,107 DFF+970 BBPin+180 Port), 0 功能失败; 20+30 均为 ROM PG 引脚伪影 |
 | 门级形式等价 (Cadence) | CPU mapped vs final | Cadence Conformal LEC 20.20 | 同上 (双商业互验) | 16,327/16,327 可达点 Equivalent (16,110 DFF+180 PO+37 BBOX), 0 Non-eq, 0 Abort |
-| RTL / SDF 商业仿真 | CPU Baseline / GPU Gate | Synopsys VCS 2020.12 + PT SDF | Verilator 0-mismatch 闭环 | CPU Baseline sim.v sqrt5 11/11 token (11,080,339 拍逐位一致); GPU 426k 门 395MB SDF 编译反标 200 拍 Sanity 退出 0 |
-| 物理 P&R 尝试 (剔除) | CPU & GPU DEF | Cadence Innovus/Tempus 21.1 | OpenROAD DRC=0 / Ant=0 | 未纳入主结论: EDA 服务器缺 genus 阻塞全部时序，且 Innovus DRC 324/25 系 DEF USE POWER 与 LEF 口径伪影 |
+| RTL / SDF 商业仿真 | CPU Baseline / GPU Gate | Synopsys VCS 2020.12 + PT SDF | Verilator 0-mismatch 闭环 | CPU Baseline sim.v sqrt5 11/11 token (11,080,339 拍逐位一致); GPU 426k 门 395MB SDF 编译反标 200 拍 Sanity 退出 0 (完整功能因脚本语法阻塞) |
+| 未完/阻塞项披露 (B4.3) | GPU LEC & P&R | Conformal/Formality/Innovus 21.1 | OpenROAD DRC=0 / Ant=0 | GPU Conformal/Formality OOM/超时未完; Innovus 缺 genus 阻塞且 DRC 324/25 系 USE POWER LEF 伪影，均不纳入主通过账本 |
 
-> Corrected original draft claim on GPU PT SPEF: pt_gpu_console.log shows PARA-124=0, PARA-044=0, and 100% full '&' RC annotation on all Top-20 setup (513/513) & hold (95/95) nodes.
+> Corrected original draft claim on GPU PT SPEF: pt_gpu_console.log shows PARA-124=0, PARA-044=0, and 100% full '&' RC annotation on all Top-20 setup (513/513) & hold (95/95) nodes. 并入 deliverables/commercial-crossval/{pt_gpu_multicorner,pt_gpu_power} 19 项有效 GPU 商业证据。
+
+### 表 13 · 第一性原理手算模型 vs EDA 签核仿真定量对照 (Checklist B1 & B3)
+
+| 手算模型 / 物理公式 | 实测参数依据 (PDK/SPEF/SAIF) | 手算预测结果 | EDA 仿真对照与偏差物理归因 |
+| --- | --- | --- | --- |
+| B1.1 Logical Effort (35 级) | SKY130HD TT tau=0.0109 ns, p_inv=2.94 | Sum_gate = 9.408 ns | OpenSTA Gate = 8.206 ns (+14.64%, 逐级 MAPE 43.7%): 忽略慢压摆率与 RC 屏蔽 |
+| B1.2 广义 Elmore vs 0.5RC | CPU SPEF 65,880 网 (实测 5 条关键网) | Elmore tau 平均误差 +9.46% | 50% 阶跃 0.693tau=-24.13%, 集总 0.5RC 误差分布 -39%~+53%: 分支网需高阶 ECM/Slew 耦合 |
+| B1.3 alpha*C*V^2*f 功耗 | CPU SPEF C_wire=1114.5 pF, Vdd=1.8 V | CPU Sw 94.9 / GPU Sw 425.7 mW | CPU 30-SAIF Sw 53.4 mW (Total 195.9 mW); Cell Internal 占 180nm 总功耗 72.5%~74.2% |
+| B3.1 Setup / Hold 方程代换 | CPU v5 T_clk=10.000 ns (Launch/Cap 传播) | Setup Req=12.578 vs Arr=12.266 ns | CPU Setup +0.312 / Hold +0.322 ns MET; GPU OpenSTA (+0.046/+0.062) 在 PT 翻为 -0.10/-0.18 ns |
+
+> B1.1–B1.4 与 B3.1 全部从 SKY130HD Liberty、cpu_soc_pincmp_v5.spef 与实测 SAIF 直接解析，未引入虚构经验常数。
+
+### 表 14 · GPU P3 纯软件优化、消融剖析与双平台 A+D 满分对照总表
+
+| 评估维度 | GPU Baseline (未改硬件) | GPU P3 纯软件优化 (A4) | CPU HW v5 + SW 协同对比 |
+| --- | --- | --- | --- |
+| 1,000 算子 RTL+Gate & 协议 | 1000/1000 通过 (175.1M cyc) | 1000/1000 RTL+Gate (0 mismatches) · 90/90 PASS (MINI-31/32/33) | 1000/1000 RTL+Gate (0 mismatches) · 60/60 RTL+Gate PASS |
+| 1,000 算子提速 & P3 贡献 | 1.000× (P3 95.66M cyc) | 全量 1.236× (总周期 1.447×) · P3_ok 2.390× | 全量 1.851× · P3 5.56× |
+| 消融贡献拆解 (n=330) | A0 95.66M cyc / 8.63M inst | Q22+Q5 贡献核心 (L1 -57.1% / L2 -69.1%), 指令 -59.1% | 4-MAC 硬件 + LUT 软件超可加协同 |
+| NanoChat 13句 E2E & TTFT/TPOT | 1582.1 ms (TTFT 52.5 ms) | 1204.6 ms (1.323×, TTFT 36.0 ms) | 876.8 ms (1.240×) |
+| 30-SAIF 功耗与推理总能耗 | 1305.0 mW / 2064.6 mJ (sqrt5 242.59 mJ) | 1305.5 mW / 1572.6 mJ (-23.83%, sqrt5 -22.49%) | 195.9 mW / 171.8 mJ |
+| 硬件重新签核 & 芯片面积 | signoff_v3 (54.76 mm2) | 零重新签核 (54.76 mm2, +0.0% 面积, 10/10) | Closed v5_1r1w (WNS +0.312/+0.322 ns) (23.92 mm2) |
+
+> 数据完全同源提取自 deliverables/gpu-p3-optimize/results/summary.json 与 gpu_ablation.json。

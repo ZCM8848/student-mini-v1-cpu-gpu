@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "op_and_group_breakdown": [
+    {
+      "key": "p1",
+      "label": "P1 VectorAdd",
+      "count": 330,
+      "base_cycles": 36472097,
+      "opt_cycles": 36637969,
+      "geomean_speedup": 0.9929,
+      "total_cycle_speedup": 0.9955,
+      "cycle_reduction_pct": -0.45
+    },
+    {
+      "key": "p2",
+      "label": "P2 RMSNorm+MatMul",
+      "count": 340,
+      "base_cycles": 42987629,
+      "opt_cycles": 43144732,
+      "geomean_speedup": 0.9932,
+      "total_cycle_speedup": 0.9964,
+      "cycle_reduction_pct": -0.37
+    },
+    {
+      "key": "p3_ok",
+      "label": "P3 Valid (250)",
+      "count": 250,
+      "base_cycles": 93502842,
+      "opt_cycles": 39068290,
+      "geomean_speedup": 2.39,
+      "total_cycle_speedup": 2.3933,
+      "cycle_reduction_pct": 58.22
+    },
+    {
+      "key": "p3_fault",
+      "label": "P3 Invalid/Fault (80)",
+      "count": 80,
+      "base_cycles": 2159780,
+      "opt_cycles": 2199610,
+      "geomean_speedup": 0.9819,
+      "total_cycle_speedup": 0.9819,
+      "cycle_reduction_pct": -1.84
+    },
+    {
+      "key": "p3",
+      "label": "P3 All (330)",
+      "count": 330,
+      "base_cycles": 95662622,
+      "opt_cycles": 41267900,
+      "geomean_speedup": 1.9264,
+      "total_cycle_speedup": 2.3181,
+      "cycle_reduction_pct": 56.86
+    },
+    {
+      "key": "all",
+      "label": "All 1,000 Ops",
+      "count": 1000,
+      "base_cycles": 175122348,
+      "opt_cycles": 121050601,
+      "geomean_speedup": 1.2358,
+      "total_cycle_speedup": 1.4467,
+      "cycle_reduction_pct": 30.88
+    }
+  ],
+  "category_breakdown": [
+    {
+      "key": "basic_01_12",
+      "label": "Basic (01-12)",
+      "count": 360,
+      "base_cycles": 68753903,
+      "opt_cycles": 47832476,
+      "geomean_speedup": 1.2667,
+      "total_cycle_speedup": 1.4374
+    },
+    {
+      "key": "numeric_13_24",
+      "label": "Numeric (13-24)",
+      "count": 360,
+      "base_cycles": 78361335,
+      "opt_cycles": 51707148,
+      "geomean_speedup": 1.3359,
+      "total_cycle_speedup": 1.5155
+    },
+    {
+      "key": "layout_invalid_25_30",
+      "label": "Invalid/Fault (25-30)",
+      "count": 180,
+      "base_cycles": 4879020,
+      "opt_cycles": 4970290,
+      "geomean_speedup": 0.9816,
+      "total_cycle_speedup": 0.9816
+    },
+    {
+      "key": "protocol_recovery_31_34",
+      "label": "Protocol Recov (31-34)",
+      "count": 100,
+      "base_cycles": 23128090,
+      "opt_cycles": 16540687,
+      "geomean_speedup": 1.2925,
+      "total_cycle_speedup": 1.3983
+    }
+  ],
+  "ablation_p3_330": [
+    {
+      "key": "A0_baseline",
+      "label": "A0 Baseline",
+      "description": "Baseline scalar P3",
+      "p3_cycles": 95662622,
+      "p3_ok_cycles": 93502842,
+      "p3_instructions": 8631033,
+      "p3_all_geomean": 1.0,
+      "p3_ok_geomean": 1.0,
+      "slowdown_if_dropped_pct": 131.81
+    },
+    {
+      "key": "A1_q22",
+      "label": "A1 +Q22",
+      "description": "+S1: Overflow-safe 32-bit Q22 requantize + precompute",
+      "p3_cycles": 69558350,
+      "p3_ok_cycles": 67399300,
+      "p3_instructions": 6103453,
+      "p3_all_geomean": 1.281,
+      "p3_ok_geomean": 1.3866,
+      "slowdown_if_dropped_pct": 68.55
+    },
+    {
+      "key": "A2_q22_q5",
+      "label": "A2 +Q22+Q5",
+      "description": "+S2: Precomputed Q5.11 scale & inline apply",
+      "p3_cycles": 41071606,
+      "p3_ok_cycles": 38871996,
+      "p3_instructions": 3506414,
+      "p3_all_geomean": 1.9337,
+      "p3_ok_geomean": 2.402,
+      "slowdown_if_dropped_pct": -0.48
+    },
+    {
+      "key": "A3_q22_q5_silu",
+      "label": "A3 +Q22+Q5+SiLU",
+      "description": "+S3: Inline SiLU Q11->Q6 RNE LUT",
+      "p3_cycles": 41071606,
+      "p3_ok_cycles": 38871996,
+      "p3_instructions": 3506414,
+      "p3_all_geomean": 1.9337,
+      "p3_ok_geomean": 2.402,
+      "slowdown_if_dropped_pct": -0.48
+    },
+    {
+      "key": "A4_full",
+      "label": "A4 Full (+Dot16)",
+      "description": "+S4: Full (unrolled dot16)",
+      "p3_cycles": 41267900,
+      "p3_ok_cycles": 39068290,
+      "p3_instructions": 3527524,
+      "p3_all_geomean": 1.9264,
+      "p3_ok_geomean": 2.39,
+      "slowdown_if_dropped_pct": 0.0
+    },
+    {
+      "key": "L1_drop_q22",
+      "label": "L1 Drop Q22",
+      "description": "Leave-one-out: drop Q22 opt",
+      "p3_cycles": 64827804,
+      "p3_ok_cycles": 62618724,
+      "p3_instructions": 5779764,
+      "p3_all_geomean": 1.3468,
+      "p3_ok_geomean": 1.4922,
+      "slowdown_if_dropped_pct": 57.09
+    },
+    {
+      "key": "L2_drop_q5",
+      "label": "L2 Drop Q5",
+      "description": "Leave-one-out: drop Q5.11 opt",
+      "p3_cycles": 69765755,
+      "p3_ok_cycles": 67606545,
+      "p3_instructions": 6124073,
+      "p3_all_geomean": 1.2781,
+      "p3_ok_geomean": 1.3823,
+      "slowdown_if_dropped_pct": 69.06
+    },
+    {
+      "key": "L3_drop_silu",
+      "label": "L3 Drop SiLU",
+      "description": "Leave-one-out: drop SiLU inline",
+      "p3_cycles": 41267900,
+      "p3_ok_cycles": 39068290,
+      "p3_instructions": 3527524,
+      "p3_all_geomean": 1.9264,
+      "p3_ok_geomean": 2.39,
+      "slowdown_if_dropped_pct": 0.0
+    },
+    {
+      "key": "L4_drop_dot16",
+      "label": "L4 Drop Dot16",
+      "description": "Leave-one-out: drop dot16 unroll",
+      "p3_cycles": 41071606,
+      "p3_ok_cycles": 38871996,
+      "p3_instructions": 3506414,
+      "p3_all_geomean": 1.9337,
+      "p3_ok_geomean": 2.402,
+      "slowdown_if_dropped_pct": -0.48
+    }
+  ],
+  "nano_comparison": {
+    "gpu_base": {
+      "total_cycles": 158206511,
+      "total_e2e_ms": 1582.07,
+      "ttft_avg_ms": 52.454,
+      "tpot_avg_ms": 11.095,
+      "saif30_mw": 1304.98,
+      "all13_energy_mj": 2064.56,
+      "sqrt5_e2e_ms": 185.89,
+      "sqrt5_ttft_ms": 65.32,
+      "sqrt5_tpot_ms": 12.06,
+      "sqrt5_energy_mj": 242.59
+    },
+    "gpu_opt": {
+      "total_cycles": 120456880,
+      "total_e2e_ms": 1204.57,
+      "ttft_avg_ms": 35.967,
+      "tpot_avg_ms": 9.032,
+      "e2e_geomean_speedup": 1.3228,
+      "e2e_total_speedup": 1.3134,
+      "ttft_speedup_geomean": 1.4556,
+      "tpot_speedup_geomean": 1.2299,
+      "saif30_mw": 1305.52,
+      "all13_energy_mj": 1572.59,
+      "all13_energy_delta_pct": -23.83,
+      "sqrt5_e2e_ms": 144.02,
+      "sqrt5_ttft_ms": 44.44,
+      "sqrt5_tpot_ms": 9.96,
+      "sqrt5_energy_mj": 188.03,
+      "sqrt5_energy_delta_pct": -22.49
+    }
+  },
+  "traffic_summary": {
+    "baseline_dcache_bytes": 14849544,
+    "optimized_dcache_bytes": 13764776,
+    "dcache_bytes_delta": -1084768,
+    "dcache_bytes_pct": -7.31,
+    "baseline_dma_bytes": 28639232,
+    "optimized_dma_bytes": 29631744,
+    "dma_bytes_delta": 992512,
+    "dma_bytes_pct": 3.47
+  },
+  "gpu_pt_multicorner": {
+    "tt_025C_1v80": {
+      "label": "TT 25C 1.80V",
+      "setup": {
+        "wns_ns": -0.1,
+        "tns_ns": -0.12,
+        "num": 2,
+        "met": false
+      },
+      "hold": {
+        "wns_ns": -0.18,
+        "tns_ns": -0.26,
+        "num": 4,
+        "met": false
+      }
+    },
+    "ff_n40C_1v95": {
+      "label": "FF -40C 1.95V",
+      "setup": {
+        "wns_ns": 0.0,
+        "tns_ns": 0.0,
+        "num": 0,
+        "met": true
+      },
+      "hold": {
+        "wns_ns": -1.5,
+        "tns_ns": -1468.68,
+        "num": 1298,
+        "met": false
+      }
+    },
+    "ss_100C_1v60": {
+      "label": "SS 100C 1.60V",
+      "setup": {
+        "wns_ns": -9.61,
+        "tns_ns": -72159.42,
+        "num": 47307,
+        "met": false
+      },
+      "hold": {
+        "wns_ns": -1.71,
+        "tns_ns": -491.05,
+        "num": 890,
+        "met": false
+      }
+    }
+  },
+  "gpu_pt_vectorless_power": {
+    "internal_w": 1.12,
+    "switching_w": 0.524,
+    "leakage_w": 0.000454,
+    "total_w": 1.645
+  },
+  "dual_platform_scorecard": {
+    "cpu_hw_plus_sw": {
+      "correctness_1000": "1000/1000 RTL+Gate (0 mismatches)",
+      "protocol_mini31_32_33": "60/60 RTL+Gate PASS",
+      "op_geomean_speedup": 1.8515,
+      "p3_geomean_speedup": 5.5578,
+      "nano_13_e2e_geomean": 1.2398,
+      "nano_13_energy_mj": 171.8,
+      "saif30_power_mw": 195.93,
+      "die_area_mm2": 23.92,
+      "hw_re_signoff": "Closed v5_1r1w (WNS +0.312/+0.322 ns)"
+    },
+    "gpu_sw_only": {
+      "correctness_1000": "1000/1000 RTL+Gate (0 mismatches)",
+      "protocol_mini31_32_33": "90/90 PASS (MINI-31/32/33)",
+      "op_geomean_speedup": 1.2358,
+      "p3_ok_geomean_speedup": 2.39,
+      "nano_13_e2e_geomean": 1.3228,
+      "nano_13_energy_mj": 1572.59,
+      "saif30_power_mw": 1305.52,
+      "die_area_mm2": 54.76,
+      "hw_re_signoff": "Unmodified signoff_v3 (SW opt only)",
+      "rubric_auto_gpu_score": "10/10"
+    }
+  }
+}

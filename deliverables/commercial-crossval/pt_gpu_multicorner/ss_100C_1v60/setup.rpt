@@ -1,0 +1,676 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.00
+	-max_paths 10
+	-sort_by slack
+Design : vortex_physical_top
+Version: S-2021.06-SP3
+Date   : Tue Dec 15 11:41:42 2026
+****************************************
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[70]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.68       8.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.68 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.90 &     9.58 f
+  _215614_/Y (sky130_fd_sc_hd__nand2b_1)                  0.75 &    10.33 f
+  _215862_/Y (sky130_fd_sc_hd__inv_1)                     0.42 &    10.75 r
+  _237177_/Y (sky130_fd_sc_hd__nor2_2)                    0.21 &    10.96 f
+  place104259/X (sky130_fd_sc_hd__buf_4)                  0.58 &    11.54 f
+  _237183_/Y (sky130_fd_sc_hd__o21ai_0)                   1.47 &    13.01 r
+  place97705/X (sky130_fd_sc_hd__buf_4)                   0.66 &    13.67 r
+  _424858_/COUT (sky130_fd_sc_hd__ha_1)                   0.49 &    14.16 r
+  _411872_/COUT (sky130_fd_sc_hd__fa_1)                   0.52 &    14.68 r
+  _244003_/Y (sky130_fd_sc_hd__nor2b_1)                   0.14 &    14.83 f
+  _244004_/Y (sky130_fd_sc_hd__o21ai_0)                   0.52 &    15.35 r
+  _244005_/Y (sky130_fd_sc_hd__a21boi_0)                  0.34 &    15.69 f
+  _244006_/Y (sky130_fd_sc_hd__o21ai_0)                   0.59 &    16.28 r
+  _244007_/Y (sky130_fd_sc_hd__a21boi_0)                  0.44 &    16.73 f
+  _244008_/Y (sky130_fd_sc_hd__o21ai_0)                   0.56 &    17.29 r
+  _244009_/Y (sky130_fd_sc_hd__a21boi_0)                  0.45 &    17.74 f
+  _244010_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    18.34 r
+  _244011_/Y (sky130_fd_sc_hd__a21boi_0)                  0.65 &    18.99 f
+  _244015_/Y (sky130_fd_sc_hd__o41ai_4)                   0.95 &    19.94 r
+  place88382/X (sky130_fd_sc_hd__buf_4)                   0.56 &    20.50 r
+  _244019_/Y (sky130_fd_sc_hd__o21ai_0)                   0.22 &    20.72 f
+  place88194/X (sky130_fd_sc_hd__buf_4)                   0.32 &    21.04 f
+  _244023_/Y (sky130_fd_sc_hd__o41ai_1)                   0.56 &    21.60 r
+  place87948/X (sky130_fd_sc_hd__buf_4)                   0.47 &    22.07 r
+  _244720_/Y (sky130_fd_sc_hd__nor2b_1)                   0.11 &    22.18 f
+  _244721_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    22.78 r
+  _244723_/Y (sky130_fd_sc_hd__a21oi_1)                   0.53 &    23.31 f
+  _245309_/X (sky130_fd_sc_hd__or4_1)                     1.52 &    24.83 f
+  _245310_/X (sky130_fd_sc_hd__or4_1)                     1.10 &    25.93 f
+  _245311_/X (sky130_fd_sc_hd__or4_1)                     1.07 &    27.00 f
+  _245312_/X (sky130_fd_sc_hd__or4_1)                     1.04 &    28.04 f
+  _245341_/Y (sky130_fd_sc_hd__o31ai_1)                   0.50 &    28.54 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[70]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    28.54 r
+  data arrival time                                                 28.54
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        9.36      19.36
+  clock reconvergence pessimism                           0.00      19.36
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[70]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    19.36 r
+  library setup time                                     -0.43      18.93
+  data required time                                                18.93
+  ------------------------------------------------------------------------------
+  data required time                                                18.93
+  data arrival time                                                -28.54
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -9.61
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[406]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[38]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.68       8.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[406]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.68 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[406]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.89 &     9.57 f
+  _215614_/Y (sky130_fd_sc_hd__nand2b_1)                  0.53 &    10.10 r
+  place109290/X (sky130_fd_sc_hd__buf_6)                  0.79 &    10.89 r
+  _225372_/X (sky130_fd_sc_hd__and3_2)                    1.50 &    12.39 r
+  place106415/X (sky130_fd_sc_hd__buf_4)                  0.94 &    13.34 r
+  _225373_/Y (sky130_fd_sc_hd__a21oi_1)                   0.33 &    13.67 f
+  _423270_/SUM (sky130_fd_sc_hd__ha_1)                    0.87 &    14.54 f
+  _245484_/Y (sky130_fd_sc_hd__o21ai_0)                   0.30 &    14.84 r
+  _245485_/Y (sky130_fd_sc_hd__a21boi_0)                  0.45 &    15.29 f
+  _245486_/Y (sky130_fd_sc_hd__o21ai_0)                   0.65 &    15.94 r
+  _245487_/Y (sky130_fd_sc_hd__a21boi_0)                  0.39 &    16.33 f
+  _245488_/Y (sky130_fd_sc_hd__o21ai_0)                   1.31 &    17.64 r
+  place89388/X (sky130_fd_sc_hd__buf_4)                   0.66 &    18.30 r
+  _245489_/Y (sky130_fd_sc_hd__a21boi_0)                  0.25 &    18.55 f
+  _245490_/Y (sky130_fd_sc_hd__o21ai_0)                   0.59 &    19.14 r
+  _246339_/Y (sky130_fd_sc_hd__nor2b_1)                   0.47 &    19.62 r
+  _246340_/Y (sky130_fd_sc_hd__xnor2_1)                   0.29 &    19.90 f
+  _246626_/Y (sky130_fd_sc_hd__nor4_1)                    0.71 &    20.61 r
+  _246627_/Y (sky130_fd_sc_hd__nand3_1)                   0.44 &    21.05 f
+  _246628_/X (sky130_fd_sc_hd__or4_1)                     1.10 &    22.15 f
+  _246629_/X (sky130_fd_sc_hd__or4_1)                     1.07 &    23.21 f
+  _246630_/X (sky130_fd_sc_hd__or4b_2)                    1.54 &    24.75 f
+  _246631_/Y (sky130_fd_sc_hd__nor4_1)                    0.50 &    25.25 r
+  place87000/X (sky130_fd_sc_hd__buf_4)                   0.40 &    25.65 r
+  _246632_/Y (sky130_fd_sc_hd__nand4_1)                   0.43 &    26.08 f
+  _246664_/Y (sky130_fd_sc_hd__o31ai_1)                   1.32 &    27.40 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[38]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    27.40 r
+  data arrival time                                                 27.40
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        8.88      18.88
+  clock reconvergence pessimism                           0.00      18.88
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[38]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    18.88 r
+  library setup time                                     -0.74      18.14
+  data required time                                                18.14
+  ------------------------------------------------------------------------------
+  data required time                                                18.14
+  data arrival time                                                -27.40
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -9.27
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[95]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.68       8.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.68 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.90 &     9.58 f
+  _215614_/Y (sky130_fd_sc_hd__nand2b_1)                  0.75 &    10.33 f
+  _215862_/Y (sky130_fd_sc_hd__inv_1)                     0.42 &    10.75 r
+  _237177_/Y (sky130_fd_sc_hd__nor2_2)                    0.21 &    10.96 f
+  place104259/X (sky130_fd_sc_hd__buf_4)                  0.58 &    11.54 f
+  _237183_/Y (sky130_fd_sc_hd__o21ai_0)                   1.47 &    13.01 r
+  place97705/X (sky130_fd_sc_hd__buf_4)                   0.66 &    13.67 r
+  _424858_/COUT (sky130_fd_sc_hd__ha_1)                   0.49 &    14.16 r
+  _411872_/COUT (sky130_fd_sc_hd__fa_1)                   0.52 &    14.68 r
+  _244003_/Y (sky130_fd_sc_hd__nor2b_1)                   0.14 &    14.83 f
+  _244004_/Y (sky130_fd_sc_hd__o21ai_0)                   0.52 &    15.35 r
+  _244005_/Y (sky130_fd_sc_hd__a21boi_0)                  0.34 &    15.69 f
+  _244006_/Y (sky130_fd_sc_hd__o21ai_0)                   0.59 &    16.28 r
+  _244007_/Y (sky130_fd_sc_hd__a21boi_0)                  0.44 &    16.73 f
+  _244008_/Y (sky130_fd_sc_hd__o21ai_0)                   0.56 &    17.29 r
+  _244009_/Y (sky130_fd_sc_hd__a21boi_0)                  0.45 &    17.74 f
+  _244010_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    18.34 r
+  _244011_/Y (sky130_fd_sc_hd__a21boi_0)                  0.65 &    18.99 f
+  _244015_/Y (sky130_fd_sc_hd__o41ai_4)                   0.95 &    19.94 r
+  place88382/X (sky130_fd_sc_hd__buf_4)                   0.56 &    20.50 r
+  _244019_/Y (sky130_fd_sc_hd__o21ai_0)                   0.22 &    20.72 f
+  place88194/X (sky130_fd_sc_hd__buf_4)                   0.32 &    21.04 f
+  _244023_/Y (sky130_fd_sc_hd__o41ai_1)                   0.56 &    21.60 r
+  place87948/X (sky130_fd_sc_hd__buf_4)                   0.47 &    22.07 r
+  _244027_/Y (sky130_fd_sc_hd__o211ai_1)                  0.43 &    22.50 f
+  _244031_/X (sky130_fd_sc_hd__o41a_1)                    0.85 &    23.35 f
+  _244032_/Y (sky130_fd_sc_hd__nand4_1)                   0.30 &    23.66 r
+  _244499_/Y (sky130_fd_sc_hd__nand3b_1)                  0.27 &    23.93 f
+  _244500_/X (sky130_fd_sc_hd__xor2_1)                    0.38 &    24.31 f
+  place87006/X (sky130_fd_sc_hd__buf_4)                   0.30 &    24.61 f
+  _244525_/Y (sky130_fd_sc_hd__a2111oi_0)                 1.93 &    26.53 r
+  place86884/X (sky130_fd_sc_hd__buf_4)                   0.81 &    27.34 r
+  _244541_/Y (sky130_fd_sc_hd__o22ai_1)                   0.31 &    27.65 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[95]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    27.65 f
+  data arrival time                                                 27.65
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        9.37      19.37
+  clock reconvergence pessimism                           0.00      19.37
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[95]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    19.37 r
+  library setup time                                     -0.66      18.71
+  data required time                                                18.71
+  ------------------------------------------------------------------------------
+  data required time                                                18.71
+  data arrival time                                                -27.65
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.94
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[26]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.81       8.81
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.81 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.64 &     9.45 r
+  rebuffer125341/X (sky130_fd_sc_hd__buf_4)               0.29 &     9.75 r
+  _234335_/Y (sky130_fd_sc_hd__clkinvlp_4)                0.37 &    10.12 f
+  place108418/X (sky130_fd_sc_hd__buf_12)                 0.37 &    10.49 f
+  place108417/X (sky130_fd_sc_hd__buf_12)                 0.26 &    10.75 f
+  place108416/X (sky130_fd_sc_hd__buf_16)                 0.32 &    11.06 f
+  place108415/X (sky130_fd_sc_hd__buf_8)                  0.37 &    11.43 f
+  _235043_/Y (sky130_fd_sc_hd__nor2_1)                    0.63 &    12.06 r
+  _413834_/SUM (sky130_fd_sc_hd__fa_1)                    1.25 &    13.31 f
+  _412098_/SUM (sky130_fd_sc_hd__fa_1)                    1.26 &    14.57 f
+  _414371_/SUM (sky130_fd_sc_hd__fa_1)                    1.09 &    15.67 f
+  _419377_/SUM (sky130_fd_sc_hd__fa_1)                    1.13 &    16.80 f
+  _419429_/SUM (sky130_fd_sc_hd__fa_1)                    1.20 &    18.00 f
+  _419333_/SUM (sky130_fd_sc_hd__fa_1)                    1.17 &    19.17 f
+  _428772_/SUM (sky130_fd_sc_hd__ha_1)                    0.93 &    20.10 f
+  place92123/X (sky130_fd_sc_hd__buf_4)                   0.42 &    20.52 f
+  _229620_/Y (sky130_fd_sc_hd__inv_1)                     0.31 &    20.82 r
+  _229621_/Y (sky130_fd_sc_hd__o21bai_4)                  0.33 &    21.16 f
+  _229622_/Y (sky130_fd_sc_hd__a21oi_4)                   0.43 &    21.59 r
+  place88863/X (sky130_fd_sc_hd__buf_6)                   0.33 &    21.92 r
+  _229623_/Y (sky130_fd_sc_hd__o21bai_1)                  0.22 &    22.14 f
+  _229624_/Y (sky130_fd_sc_hd__a21oi_2)                   0.50 &    22.64 r
+  _229625_/Y (sky130_fd_sc_hd__o21bai_4)                  0.36 &    23.01 f
+  _229626_/Y (sky130_fd_sc_hd__a21oi_4)                   0.44 &    23.45 r
+  place87804/X (sky130_fd_sc_hd__buf_6)                   0.31 &    23.76 r
+  _229627_/Y (sky130_fd_sc_hd__nor2b_1)                   0.10 &    23.86 f
+  _229628_/Y (sky130_fd_sc_hd__o21ai_2)                   0.42 &    24.28 r
+  place87339/X (sky130_fd_sc_hd__buf_6)                   0.36 &    24.64 r
+  _229631_/Y (sky130_fd_sc_hd__a211oi_4)                  0.18 &    24.81 f
+  place87180/X (sky130_fd_sc_hd__buf_4)                   0.31 &    25.12 f
+  _293452_/X (sky130_fd_sc_hd__or2_2)                     0.74 &    25.86 f
+  _293453_/Y (sky130_fd_sc_hd__o21ai_2)                   0.46 &    26.32 r
+  place86876/X (sky130_fd_sc_hd__buf_4)                   0.41 &    26.73 r
+  _293454_/Y (sky130_fd_sc_hd__xnor2_1)                   0.21 &    26.94 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[26]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    26.94 f
+  data arrival time                                                 26.94
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        8.71      18.71
+  clock reconvergence pessimism                           0.00      18.71
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[26]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    18.71 r
+  library setup time                                     -0.58      18.14
+  data required time                                                18.14
+  ------------------------------------------------------------------------------
+  data required time                                                18.14
+  data arrival time                                                -26.94
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.80
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[89]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.68       8.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.68 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.90 &     9.58 f
+  _215614_/Y (sky130_fd_sc_hd__nand2b_1)                  0.75 &    10.33 f
+  _215862_/Y (sky130_fd_sc_hd__inv_1)                     0.42 &    10.75 r
+  _237177_/Y (sky130_fd_sc_hd__nor2_2)                    0.21 &    10.96 f
+  place104259/X (sky130_fd_sc_hd__buf_4)                  0.58 &    11.54 f
+  _237183_/Y (sky130_fd_sc_hd__o21ai_0)                   1.47 &    13.01 r
+  place97705/X (sky130_fd_sc_hd__buf_4)                   0.66 &    13.67 r
+  _424858_/COUT (sky130_fd_sc_hd__ha_1)                   0.49 &    14.16 r
+  _411872_/COUT (sky130_fd_sc_hd__fa_1)                   0.52 &    14.68 r
+  _244003_/Y (sky130_fd_sc_hd__nor2b_1)                   0.14 &    14.83 f
+  _244004_/Y (sky130_fd_sc_hd__o21ai_0)                   0.52 &    15.35 r
+  _244005_/Y (sky130_fd_sc_hd__a21boi_0)                  0.34 &    15.69 f
+  _244006_/Y (sky130_fd_sc_hd__o21ai_0)                   0.59 &    16.28 r
+  _244007_/Y (sky130_fd_sc_hd__a21boi_0)                  0.44 &    16.73 f
+  _244008_/Y (sky130_fd_sc_hd__o21ai_0)                   0.56 &    17.29 r
+  _244009_/Y (sky130_fd_sc_hd__a21boi_0)                  0.45 &    17.74 f
+  _244010_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    18.34 r
+  _244011_/Y (sky130_fd_sc_hd__a21boi_0)                  0.65 &    18.99 f
+  _244015_/Y (sky130_fd_sc_hd__o41ai_4)                   0.95 &    19.94 r
+  place88382/X (sky130_fd_sc_hd__buf_4)                   0.56 &    20.50 r
+  _244019_/Y (sky130_fd_sc_hd__o21ai_0)                   0.22 &    20.72 f
+  place88194/X (sky130_fd_sc_hd__buf_4)                   0.32 &    21.04 f
+  _244023_/Y (sky130_fd_sc_hd__o41ai_1)                   0.56 &    21.60 r
+  place87948/X (sky130_fd_sc_hd__buf_4)                   0.47 &    22.07 r
+  _244720_/Y (sky130_fd_sc_hd__nor2b_1)                   0.11 &    22.18 f
+  _244721_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    22.78 r
+  _244723_/Y (sky130_fd_sc_hd__a21oi_1)                   0.53 &    23.31 f
+  place87310/X (sky130_fd_sc_hd__buf_4)                   0.38 &    23.68 f
+  _244741_/Y (sky130_fd_sc_hd__a2111oi_0)                 1.67 &    25.35 r
+  place87153/X (sky130_fd_sc_hd__buf_4)                   0.72 &    26.08 r
+  _244750_/Y (sky130_fd_sc_hd__o32ai_1)                   0.44 &    26.51 f
+  place86883/X (sky130_fd_sc_hd__buf_4)                   0.49 &    27.00 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[89]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    27.00 f
+  data arrival time                                                 27.00
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        8.74      18.74
+  clock reconvergence pessimism                           0.00      18.74
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[89]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    18.74 r
+  library setup time                                     -0.52      18.22
+  data required time                                                18.22
+  ------------------------------------------------------------------------------
+  data required time                                                18.22
+  data arrival time                                                -27.00
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.78
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[29]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        9.01       9.01
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       9.01 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          1.02 &    10.03 f
+  rebuffer124939/X (sky130_fd_sc_hd__buf_6)               0.33 &    10.36 f
+  place115974/X (sky130_fd_sc_hd__buf_6)                  0.24 &    10.60 f
+  _223253_/Y (sky130_fd_sc_hd__clkinvlp_4)                0.23 &    10.83 r
+  rebuffer124937/X (sky130_fd_sc_hd__buf_8)               0.25 &    11.09 r
+  rebuffer124951/X (sky130_fd_sc_hd__buf_4)               0.32 &    11.41 r
+  place109010/X (sky130_fd_sc_hd__buf_4)                  0.40 &    11.80 r
+  _233628_/Y (sky130_fd_sc_hd__nor2_2)                    0.16 &    11.96 f
+  _419307_/SUM (sky130_fd_sc_hd__fa_1)                    1.25 &    13.21 f
+  _419680_/COUT (sky130_fd_sc_hd__fa_1)                   1.02 &    14.23 f
+  _419025_/SUM (sky130_fd_sc_hd__fa_1)                    1.17 &    15.40 f
+  _418739_/SUM (sky130_fd_sc_hd__fa_1)                    1.22 &    16.62 f
+  _419532_/SUM (sky130_fd_sc_hd__fa_1)                    1.24 &    17.86 f
+  _415712_/SUM (sky130_fd_sc_hd__fa_1)                    1.22 &    19.08 f
+  _430271_/SUM (sky130_fd_sc_hd__ha_2)                    0.86 &    19.94 r
+  _217500_/Y (sky130_fd_sc_hd__inv_1)                     0.26 &    20.20 f
+  _217509_/Y (sky130_fd_sc_hd__o21bai_4)                  0.39 &    20.59 r
+  place89107/X (sky130_fd_sc_hd__buf_6)                   0.32 &    20.90 r
+  _217510_/Y (sky130_fd_sc_hd__a21oi_4)                   0.15 &    21.05 f
+  place88923/X (sky130_fd_sc_hd__buf_6)                   0.25 &    21.30 f
+  _217511_/Y (sky130_fd_sc_hd__o21bai_4)                  0.33 &    21.63 r
+  _217512_/Y (sky130_fd_sc_hd__a21oi_4)                   0.27 &    21.90 f
+  _217513_/Y (sky130_fd_sc_hd__o21bai_4)                  0.42 &    22.32 r
+  _217514_/Y (sky130_fd_sc_hd__a21oi_4)                   0.25 &    22.57 f
+  place87848/X (sky130_fd_sc_hd__buf_6)                   0.25 &    22.82 f
+  _217518_/Y (sky130_fd_sc_hd__o211ai_1)                  0.56 &    23.38 r
+  place87613/X (sky130_fd_sc_hd__buf_4)                   0.49 &    23.87 r
+  _217522_/Y (sky130_fd_sc_hd__nand2_4)                   0.18 &    24.05 f
+  place87400/X (sky130_fd_sc_hd__buf_6)                   0.30 &    24.34 f
+  _236453_/X (sky130_fd_sc_hd__o211a_4)                   0.47 &    24.81 f
+  _236457_/Y (sky130_fd_sc_hd__a211oi_4)                  0.48 &    25.29 r
+  _236461_/X (sky130_fd_sc_hd__a41o_1)                    0.57 &    25.87 r
+  rebuffer125195/X (sky130_fd_sc_hd__buf_4)               0.27 &    26.14 r
+  place86896/X (sky130_fd_sc_hd__buf_6)                   0.18 &    26.32 r
+  _236462_/Y (sky130_fd_sc_hd__nor2_4)                    0.08 &    26.41 f
+  _236463_/Y (sky130_fd_sc_hd__xnor2_2)                   0.26 &    26.66 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[29]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    26.66 f
+  data arrival time                                                 26.66
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        8.42      18.42
+  clock reconvergence pessimism                           0.00      18.42
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[29]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    18.42 r
+  library setup time                                     -0.54      17.88
+  data required time                                                17.88
+  ------------------------------------------------------------------------------
+  data required time                                                17.88
+  data arrival time                                                -26.66
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.78
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[31]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        9.01       9.01
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       9.01 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[294]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          1.02 &    10.03 f
+  rebuffer124939/X (sky130_fd_sc_hd__buf_6)               0.33 &    10.36 f
+  place115974/X (sky130_fd_sc_hd__buf_6)                  0.24 &    10.60 f
+  _223253_/Y (sky130_fd_sc_hd__clkinvlp_4)                0.23 &    10.83 r
+  rebuffer124937/X (sky130_fd_sc_hd__buf_8)               0.25 &    11.09 r
+  rebuffer124951/X (sky130_fd_sc_hd__buf_4)               0.32 &    11.41 r
+  place109010/X (sky130_fd_sc_hd__buf_4)                  0.40 &    11.80 r
+  _233628_/Y (sky130_fd_sc_hd__nor2_2)                    0.16 &    11.96 f
+  _419307_/SUM (sky130_fd_sc_hd__fa_1)                    1.25 &    13.21 f
+  _419680_/COUT (sky130_fd_sc_hd__fa_1)                   1.02 &    14.23 f
+  _419025_/SUM (sky130_fd_sc_hd__fa_1)                    1.17 &    15.40 f
+  _418739_/SUM (sky130_fd_sc_hd__fa_1)                    1.22 &    16.62 f
+  _419532_/SUM (sky130_fd_sc_hd__fa_1)                    1.24 &    17.86 f
+  _415712_/SUM (sky130_fd_sc_hd__fa_1)                    1.22 &    19.08 f
+  _430271_/SUM (sky130_fd_sc_hd__ha_2)                    0.86 &    19.94 r
+  _217500_/Y (sky130_fd_sc_hd__inv_1)                     0.26 &    20.20 f
+  _217509_/Y (sky130_fd_sc_hd__o21bai_4)                  0.39 &    20.59 r
+  place89107/X (sky130_fd_sc_hd__buf_6)                   0.32 &    20.90 r
+  _217510_/Y (sky130_fd_sc_hd__a21oi_4)                   0.15 &    21.05 f
+  place88923/X (sky130_fd_sc_hd__buf_6)                   0.25 &    21.30 f
+  _217511_/Y (sky130_fd_sc_hd__o21bai_4)                  0.33 &    21.63 r
+  _217512_/Y (sky130_fd_sc_hd__a21oi_4)                   0.27 &    21.90 f
+  _217513_/Y (sky130_fd_sc_hd__o21bai_4)                  0.42 &    22.32 r
+  _217514_/Y (sky130_fd_sc_hd__a21oi_4)                   0.25 &    22.57 f
+  place87848/X (sky130_fd_sc_hd__buf_6)                   0.25 &    22.82 f
+  _217518_/Y (sky130_fd_sc_hd__o211ai_1)                  0.56 &    23.38 r
+  place87613/X (sky130_fd_sc_hd__buf_4)                   0.49 &    23.87 r
+  _217522_/Y (sky130_fd_sc_hd__nand2_4)                   0.18 &    24.05 f
+  place87400/X (sky130_fd_sc_hd__buf_6)                   0.30 &    24.34 f
+  _236453_/X (sky130_fd_sc_hd__o211a_4)                   0.47 &    24.81 f
+  _236457_/Y (sky130_fd_sc_hd__a211oi_4)                  0.48 &    25.29 r
+  _236461_/X (sky130_fd_sc_hd__a41o_1)                    0.57 &    25.87 r
+  _344825_/Y (sky130_fd_sc_hd__o21ai_2)                   0.21 &    26.08 f
+  place86776/X (sky130_fd_sc_hd__buf_6)                   0.27 &    26.34 f
+  _344826_/Y (sky130_fd_sc_hd__nand2b_4)                  0.12 &    26.46 r
+  _344827_/Y (sky130_fd_sc_hd__a21oi_4)                   0.15 &    26.61 f
+  place86668/X (sky130_fd_sc_hd__buf_6)                   0.28 &    26.89 f
+  _344831_/Y (sky130_fd_sc_hd__xnor2_4)                   0.24 &    27.14 f
+  place86633/X (sky130_fd_sc_hd__buf_12)                  0.27 &    27.40 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[31]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    27.40 f
+  data arrival time                                                 27.40
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        9.20      19.20
+  clock reconvergence pessimism                           0.00      19.20
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p00[31]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    19.20 r
+  library setup time                                     -0.52      18.67
+  data required time                                                18.67
+  ------------------------------------------------------------------------------
+  data required time                                                18.67
+  data arrival time                                                -27.40
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.73
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_aln.g_pipe.genblk1.g_no_reset.pipe[23]$_SDFFCE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_acc.g_pipe.genblk1.g_no_reset.pipe[18]$_SDFFCE_PN0P_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.53       8.53
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_aln.g_pipe.genblk1.g_no_reset.pipe[23]$_SDFFCE_PN0P_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.53 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_aln.g_pipe.genblk1.g_no_reset.pipe[23]$_SDFFCE_PN0P_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          1.03 &     9.56 r
+  _235804_/Y (sky130_fd_sc_hd__inv_1)                     0.33 &     9.89 f
+  _427665_/SUM (sky130_fd_sc_hd__ha_1)                    0.81 &    10.71 f
+  _339434_/X (sky130_fd_sc_hd__xor2_1)                    1.20 &    11.91 r
+  _339557_/Y (sky130_fd_sc_hd__nand3_1)                   0.79 &    12.70 f
+  _339558_/X (sky130_fd_sc_hd__or3_1)                     1.20 &    13.90 f
+  _339560_/Y (sky130_fd_sc_hd__nand4b_1)                  0.56 &    14.46 f
+  place93634/X (sky130_fd_sc_hd__buf_4)                   0.40 &    14.86 f
+  _339586_/Y (sky130_fd_sc_hd__a2111oi_0)                 1.02 &    15.88 r
+  _339587_/Y (sky130_fd_sc_hd__nand4b_1)                  0.62 &    16.49 f
+  place91071/X (sky130_fd_sc_hd__buf_4)                   0.45 &    16.94 f
+  _339588_/Y (sky130_fd_sc_hd__nor2_1)                    0.38 &    17.32 r
+  _339615_/Y (sky130_fd_sc_hd__nand3_1)                   0.51 &    17.83 f
+  _339621_/X (sky130_fd_sc_hd__or4b_2)                    1.65 &    19.48 f
+  _339622_/Y (sky130_fd_sc_hd__a211oi_1)                  0.56 &    20.04 r
+  _339637_/Y (sky130_fd_sc_hd__o2111ai_1)                 1.00 &    21.04 f
+  _339789_/Y (sky130_fd_sc_hd__nand4b_1)                  0.94 &    21.97 f
+  _339790_/Y (sky130_fd_sc_hd__nor4b_1)                   0.95 &    22.93 r
+  place88317/X (sky130_fd_sc_hd__buf_4)                   0.51 &    23.44 r
+  _339791_/Y (sky130_fd_sc_hd__nand2_1)                   0.19 &    23.63 f
+  _339792_/Y (sky130_fd_sc_hd__xnor2_1)                   0.35 &    23.98 r
+  _339853_/Y (sky130_fd_sc_hd__a21oi_1)                   0.32 &    24.29 f
+  _361800_/X (sky130_fd_sc_hd__or2_1)                     0.68 &    24.97 f
+  _361801_/Y (sky130_fd_sc_hd__nor3_1)                    0.33 &    25.30 r
+  place86976/X (sky130_fd_sc_hd__buf_4)                   0.33 &    25.64 r
+  _361802_/X (sky130_fd_sc_hd__or3b_1)                    0.99 &    26.63 f
+  _361835_/Y (sky130_fd_sc_hd__mux2i_1)                   0.33 &    26.96 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_acc.g_pipe.genblk1.g_no_reset.pipe[18]$_SDFFCE_PN0P_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    26.96 f
+  data arrival time                                                 26.96
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        8.81      18.81
+  clock reconvergence pessimism                           0.00      18.81
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.fpu_unit.g_blocks[0].fpu_std.g_fma.g_units[1].fma32.g_rtl.core.pipe_acc.g_pipe.genblk1.g_no_reset.pipe[18]$_SDFFCE_PN0P_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    18.81 r
+  library setup time                                     -0.56      18.25
+  data required time                                                18.25
+  ------------------------------------------------------------------------------
+  data required time                                                18.25
+  data arrival time                                                -26.96
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.71
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[30]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.81       8.81
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.81 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[185]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.64 &     9.45 r
+  rebuffer125341/X (sky130_fd_sc_hd__buf_4)               0.29 &     9.75 r
+  _234335_/Y (sky130_fd_sc_hd__clkinvlp_4)                0.37 &    10.12 f
+  place108418/X (sky130_fd_sc_hd__buf_12)                 0.37 &    10.49 f
+  place108417/X (sky130_fd_sc_hd__buf_12)                 0.26 &    10.75 f
+  place108416/X (sky130_fd_sc_hd__buf_16)                 0.32 &    11.06 f
+  place108415/X (sky130_fd_sc_hd__buf_8)                  0.37 &    11.43 f
+  _235043_/Y (sky130_fd_sc_hd__nor2_1)                    0.63 &    12.06 r
+  _413834_/SUM (sky130_fd_sc_hd__fa_1)                    1.25 &    13.31 f
+  _412098_/SUM (sky130_fd_sc_hd__fa_1)                    1.26 &    14.57 f
+  _414371_/SUM (sky130_fd_sc_hd__fa_1)                    1.09 &    15.67 f
+  _419377_/SUM (sky130_fd_sc_hd__fa_1)                    1.13 &    16.80 f
+  _419429_/SUM (sky130_fd_sc_hd__fa_1)                    1.20 &    18.00 f
+  _419333_/SUM (sky130_fd_sc_hd__fa_1)                    1.17 &    19.17 f
+  _428772_/SUM (sky130_fd_sc_hd__ha_1)                    0.93 &    20.10 f
+  place92123/X (sky130_fd_sc_hd__buf_4)                   0.42 &    20.52 f
+  _229620_/Y (sky130_fd_sc_hd__inv_1)                     0.31 &    20.82 r
+  _229621_/Y (sky130_fd_sc_hd__o21bai_4)                  0.33 &    21.16 f
+  _229622_/Y (sky130_fd_sc_hd__a21oi_4)                   0.43 &    21.59 r
+  place88863/X (sky130_fd_sc_hd__buf_6)                   0.33 &    21.92 r
+  _229623_/Y (sky130_fd_sc_hd__o21bai_1)                  0.22 &    22.14 f
+  _229624_/Y (sky130_fd_sc_hd__a21oi_2)                   0.50 &    22.64 r
+  _229625_/Y (sky130_fd_sc_hd__o21bai_4)                  0.36 &    23.01 f
+  _229626_/Y (sky130_fd_sc_hd__a21oi_4)                   0.44 &    23.45 r
+  place87804/X (sky130_fd_sc_hd__buf_6)                   0.31 &    23.76 r
+  _229627_/Y (sky130_fd_sc_hd__nor2b_1)                   0.10 &    23.86 f
+  _229628_/Y (sky130_fd_sc_hd__o21ai_2)                   0.42 &    24.28 r
+  place87339/X (sky130_fd_sc_hd__buf_6)                   0.36 &    24.64 r
+  _229631_/Y (sky130_fd_sc_hd__a211oi_4)                  0.18 &    24.81 f
+  _229633_/X (sky130_fd_sc_hd__o311a_1)                   0.80 &    25.62 f
+  _229634_/X (sky130_fd_sc_hd__o21a_4)                    0.49 &    26.11 f
+  _229635_/Y (sky130_fd_sc_hd__o21ai_4)                   0.30 &    26.42 r
+  _229636_/Y (sky130_fd_sc_hd__nand2b_4)                  0.20 &    26.61 f
+  _229637_/Y (sky130_fd_sc_hd__a21oi_4)                   0.35 &    26.96 r
+  place86682/X (sky130_fd_sc_hd__buf_4)                   0.33 &    27.30 r
+  _229638_/Y (sky130_fd_sc_hd__xnor2_1)                   0.17 &    27.46 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[30]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00 &    27.46 f
+  data arrival time                                                 27.46
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        9.33      19.33
+  clock reconvergence pessimism                           0.00      19.33
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].muldiv_unit.g_multiplier[1].multiplier.g_mini_cut.cut.p11[30]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    19.33 r
+  library setup time                                     -0.57      18.76
+  data required time                                                18.76
+  ------------------------------------------------------------------------------
+  data required time                                                18.76
+  data arrival time                                                -27.46
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.70
+
+
+  Startpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[69]$_DFFE_PP_
+               (rising edge-triggered flip-flop clocked by core_clock)
+  Last common pin: clkbuf_0_clk_i_regs/X
+  Path Group: core_clock
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock core_clock (rise edge)                            0.00       0.00
+  clock network delay (propagated)                        8.68       8.68
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.00       8.68 r
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.issue.g_slices[0].issue_slice.dispatcher.g_buffers[0].buffer.genblk1.genblk1.g_ebN.fifo_queue.g_depth_n.g_out_reg.data_out_r[407]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.90 &     9.58 f
+  _215614_/Y (sky130_fd_sc_hd__nand2b_1)                  0.75 &    10.33 f
+  _215862_/Y (sky130_fd_sc_hd__inv_1)                     0.42 &    10.75 r
+  _237177_/Y (sky130_fd_sc_hd__nor2_2)                    0.21 &    10.96 f
+  place104259/X (sky130_fd_sc_hd__buf_4)                  0.58 &    11.54 f
+  _237183_/Y (sky130_fd_sc_hd__o21ai_0)                   1.47 &    13.01 r
+  place97705/X (sky130_fd_sc_hd__buf_4)                   0.66 &    13.67 r
+  _424858_/COUT (sky130_fd_sc_hd__ha_1)                   0.49 &    14.16 r
+  _411872_/COUT (sky130_fd_sc_hd__fa_1)                   0.52 &    14.68 r
+  _244003_/Y (sky130_fd_sc_hd__nor2b_1)                   0.14 &    14.83 f
+  _244004_/Y (sky130_fd_sc_hd__o21ai_0)                   0.52 &    15.35 r
+  _244005_/Y (sky130_fd_sc_hd__a21boi_0)                  0.34 &    15.69 f
+  _244006_/Y (sky130_fd_sc_hd__o21ai_0)                   0.59 &    16.28 r
+  _244007_/Y (sky130_fd_sc_hd__a21boi_0)                  0.44 &    16.73 f
+  _244008_/Y (sky130_fd_sc_hd__o21ai_0)                   0.56 &    17.29 r
+  _244009_/Y (sky130_fd_sc_hd__a21boi_0)                  0.45 &    17.74 f
+  _244010_/Y (sky130_fd_sc_hd__o21ai_0)                   0.60 &    18.34 r
+  _244011_/Y (sky130_fd_sc_hd__a21boi_0)                  0.65 &    18.99 f
+  _244015_/Y (sky130_fd_sc_hd__o41ai_4)                   0.95 &    19.94 r
+  place88382/X (sky130_fd_sc_hd__buf_4)                   0.56 &    20.50 r
+  _244019_/Y (sky130_fd_sc_hd__o21ai_0)                   0.22 &    20.72 f
+  place88194/X (sky130_fd_sc_hd__buf_4)                   0.32 &    21.04 f
+  _244023_/Y (sky130_fd_sc_hd__o41ai_1)                   0.56 &    21.60 r
+  place87948/X (sky130_fd_sc_hd__buf_4)                   0.47 &    22.07 r
+  _244027_/Y (sky130_fd_sc_hd__o211ai_1)                  0.43 &    22.50 f
+  _244031_/X (sky130_fd_sc_hd__o41a_1)                    0.85 &    23.35 f
+  _244032_/Y (sky130_fd_sc_hd__nand4_1)                   0.30 &    23.66 r
+  _244038_/Y (sky130_fd_sc_hd__a31oi_1)                   0.37 &    24.03 f
+  _244039_/X (sky130_fd_sc_hd__a21o_1)                    0.45 &    24.48 f
+  _244040_/Y (sky130_fd_sc_hd__a21oi_1)                   0.24 &    24.73 r
+  place86887/X (sky130_fd_sc_hd__buf_4)                   0.25 &    24.98 r
+  _245344_/Y (sky130_fd_sc_hd__o21ai_0)                   0.28 &    25.26 f
+  _245347_/Y (sky130_fd_sc_hd__xnor2_2)                   0.92 &    26.17 r
+  place86714/X (sky130_fd_sc_hd__buf_4)                   0.54 &    26.71 r
+  _245374_/Y (sky130_fd_sc_hd__o2111ai_1)                 0.28 &    26.99 f
+  place86671/X (sky130_fd_sc_hd__buf_4)                   0.47 &    27.47 f
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[69]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                                          0.01 &    27.47 f
+  data arrival time                                                 27.47
+
+  clock core_clock (rise edge)                           10.00      10.00
+  clock network delay (propagated)                        9.37      19.37
+  clock reconvergence pessimism                           0.00      19.37
+  core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.execute.alu_unit.g_blocks[0].alu_int.rsp_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[69]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                                                                    19.37 r
+  library setup time                                     -0.56      18.80
+  data required time                                                18.80
+  ------------------------------------------------------------------------------
+  data required time                                                18.80
+  data arrival time                                                -27.47
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -8.67
+
+Warning: report_timing has satisfied the max_paths criteria. There are 47299 further endpoints which have paths of interest with slack less than     0.00 that were not considered when generating this report. (UITE-502)
+
+1

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "platform": "gpu",
+  "promoted_candidate": "G_A4_p3_sw_opt",
+  "physical_signoff_reused": "gpu_baseline_signoff_v3_inc4",
+  "entries": [
+    {
+      "id": "gpu_baseline_signoff_v3_inc4",
+      "stage": "baseline_physical_signoff",
+      "status": "BASELINE",
+      "parent": null,
+      "hardware_modified": false,
+      "cycles_1000_ops": 175122348,
+      "geomean_speedup_1000_ops": 1.0,
+      "nano_13_total_cycles": 158206511,
+      "setup_wns_ns": 0.0459,
+      "hold_wns_ns": 0.0623,
+      "drc": 0,
+      "antenna": 0
+    },
+    {
+      "id": "G_A1_q22",
+      "stage": "p3_ablation_330",
+      "status": "ABLATION",
+      "parent": "gpu_baseline_signoff_v3_inc4",
+      "description": "+S1: Overflow-safe 32-bit Q22 requantize + precompute",
+      "p3_cycles_330": 69558350,
+      "p3_geomean_speedup_vs_a0": 1.2810438642745712,
+      "binary_sha256": "41dfba098a7f3b33945463848d5c5ac8e76b44f8f69ff82406988414b5167b79"
+    },
+    {
+      "id": "G_A2_q22_q5",
+      "stage": "p3_ablation_330",
+      "status": "ABLATION",
+      "parent": "G_A1_q22",
+      "description": "+S2: Precomputed Q5.11 scale & inline apply",
+      "p3_cycles_330": 41071606,
+      "p3_geomean_speedup_vs_a0": 1.9336750798307016,
+      "binary_sha256": "664977479dc1db565844852403d1519fef72e27263bd8266054732889c294168"
+    },
+    {
+      "id": "G_A3_q22_q5_silu",
+      "stage": "p3_ablation_330",
+      "status": "ABLATION",
+      "parent": "G_A2_q22_q5",
+      "description": "+S3: Inline SiLU Q11->Q6 RNE LUT",
+      "p3_cycles_330": 41071606,
+      "p3_geomean_speedup_vs_a0": 1.9336750798307016,
+      "binary_sha256": "c3e0d85c51a0779c98c5fbd7cd73d8471cc9827577b4df19af772a702eb7f2ee"
+    },
+    {
+      "id": "G_HW_dot16_rejected",
+      "stage": "design_space_exploration",
+      "status": "REJECTED_TRADEOFF",
+      "parent": "G_A3_q22_q5_silu",
+      "description": "Experimental unhardened MMIO gpu_dot16.v draft: Vortex WRITEBACK=0 DCache performs write-allocate READ before WRITE causing MMIO reorder; fixing requires modifying VX_cache.sv + full 54.76 mm2 re-signoff at 45.9 ps WNS margin, while pure-SW already exceeds >=15% op and >=10% Nano rubric max bands."
+    },
+    {
+      "id": "G_A4_p3_sw_opt",
+      "stage": "full_gpu_signoff_candidate",
+      "status": "PROMOTE",
+      "parent": "G_A3_q22_q5_silu",
+      "description": "Pure-SW P3 algorithm optimization (overflow-safe 32-bit Q22 + Q5.11 scale precompute + inline SiLU LUT + unrolled dot16) on unmodified 100 MHz vortex_physical_top signoff_v3+inc4",
+      "hardware_modified": false,
+      "cycles_1000_ops": 121050601,
+      "geomean_speedup_1000_ops": 1.2357642191000442,
+      "p3_ok_geomean_speedup": 2.3900067058639043,
+      "nano_13_total_cycles": 120456880,
+      "nano_13_geomean_speedup": 1.3227583623244759,
+      "binary_sha256": "0a9feffe4fdab32f2bb12cff20110ab736b1263c360f31a2f267c7462681c3c8",
+      "promotion_gates": {
+        "numeric_unit_test_0_mismatch": true,
+        "rtl_1000_pass": true,
+        "gate_1000_pass": true,
+        "gate_1000_0_mismatch_0_race": true,
+        "regression_gate_le_5pct": true,
+        "nano_13_rtl_bit_identical": true,
+        "nano_13_gate_0_mismatch": true,
+        "protocol_mini_31_32_33_90_pass": true,
+        "power_30_saif_0_mismatch_100pct_cov": true,
+        "hardware_unmodified_signoff_valid": true,
+        "setup_wns_ns_ge_0": true,
+        "hold_wns_ns_ge_0": true,
+        "drc_eq_0": true,
+        "antenna_eq_0": true
+      }
+    }
+  ]
+}

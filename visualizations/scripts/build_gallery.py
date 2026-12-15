@@ -66,6 +66,10 @@ FIGURES = [
     ("Group K · 商业 EDA 独立交叉验证（Synopsys + Cadence）", [
         ("fig35_commercial_crossval", "图 35 · 独立商业 EDA 交叉验证：Synopsys + Cadence vs OpenROAD/OpenSTA", "PrimeTime 42 条同路径相关性（CPU +0.385/+0.279 ns MET；实查 GPU PARA-124=0），Formality(17,257)+Conformal(16,327) 双商业等价与 VCS 黄金复现。"),
     ]),
+    ("Group L · 第一性原理手算建模与 GPU 纯软件优化", [
+        ("fig36_hand_models_vs_eda", "图 36 · 第一性原理手算物理模型 vs EDA 签核仿真（Checklist B1 & B3）", "B1.1 Logical Effort (35 级 +14.6%)、B1.2 SPEF 广义 Elmore (+9.5%) vs 0.5RC、B1.3 alpha*C*V^2*f vs 30-SAIF/PT PX 与 B3.1 时序公式代换。"),
+        ("fig37_gpu_p3_sw_opt_and_ablation", "图 37 · GPU P3 纯软件优化加速、9 变体消融与双平台 A+D 满分全景", "不改硬件 1,000 算子 1.236x (P3_ok 2.390x)、Nano 13 E2E 1.323x (能耗 -23.8%)、Q22+Q5 消融归因与 GPU PT 3-Corner/PX 补充签核。"),
+    ]),
 ]
 
 
@@ -109,7 +113,7 @@ def main() -> None:
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<title>SOC 最终交付独立评测与可视化图库 (35 Figures)</title>
+<title>SOC 最终交付独立评测与可视化图库 (37 Figures)</title>
 <style>
   body {{ font-family: "Noto Sans CJK SC", "DejaVu Sans", system-ui, sans-serif; background: #faf9f5; color: #1e1d1a; margin: 0; padding: 28px 36px; }}
   header {{ border-bottom: 2px solid #dfd9cc; padding-bottom: 16px; margin-bottom: 24px; }}
@@ -132,7 +136,7 @@ def main() -> None:
 <body>
 <header>
   <h1>SOC 最终交付独立评测与可视化图库（CPU signoff_v5_1r1w &amp; GPU gpu_vortex_pincmp）</h1>
-  <p class="sub">全部 35 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（16 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
+  <p class="sub">全部 37 张图版（SVG 矢量 + HiDPI PNG）均直接计算自最终提交至 GitHub main 的 deliverables/ 产物（18 组实验数据包，含 <a href="report_tables.md">report_tables.md</a>）；配套学术指标调研见 <a href="metrics_survey.md">metrics_survey.md</a>。</p>
   <div class="kpis">
     <div class="kpi"><strong>{e1["cpu_gate_vs_base"]["all"]["geomean_speedup"]:.2f}×</strong>1000 题门级总提速 (P3 {e1["cpu_gate_vs_base"]["p3"]["geomean_speedup"]:.2f}×)</div>
     <div class="kpi"><strong>{e2["headline"]["cpu_gate_e2e_geomean_speedup"]:.2f}×</strong>Nano 13 会话 E2E 提速</div>
@@ -147,7 +151,7 @@ def main() -> None:
 """
     out = VIZ_ROOT / "gallery.html"
     out.write_text(page)
-    print(f"Verified 35/35 SVG+PNG pairs and wrote {out}")
+    print(f"Verified 37/37 SVG+PNG pairs and wrote {out}")
 
 
 if __name__ == "__main__":

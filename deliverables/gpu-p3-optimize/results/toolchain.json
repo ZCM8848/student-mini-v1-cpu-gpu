@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-15T05:23:38Z",
+  "platform": "gpu",
+  "hardware_profile": {
+    "core": "Vortex",
+    "cores": 1,
+    "warps": 2,
+    "threads": 4,
+    "l2_kib": 0,
+    "top_module": "vortex_physical_top",
+    "clock_hz": 100000000,
+    "platform": "sky130hd",
+    "hardware_modified": false,
+    "physical_signoff_reused": "deliverables/gpu-signoff/build/ (signoff_v3 + inc4)"
+  },
+  "measured_versions": {
+    "verilator": "Verilator 5.050 2026-07-01 rev v5.050",
+    "yosys": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-476-g1a23d1ffd-dirty)",
+    "openroad": "26Q3-2130-g90e29809c3",
+    "opensta": "3.1.0",
+    "orfs_commit": "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000",
+    "vortex_commit": "b8c5a24336026d9d029a67197160eee6b017f262 2026-09-30 02:22:25 -0700",
+    "llvm_vortex": "clang version 20.1.8 (https://github.com/vortexgpgpu/llvm.git a81a5957f4060a2474ac372ff9eb98a64491aa0f)",
+    "riscv32_gcc": "riscv32-unknown-elf-gcc (g2ee5e430018-dirty) 12.2.0",
+    "python_system": "Python 3.12.3",
+    "python_conda": "Python 3.13.13",
+    "os_pretty_name": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-44-generic"
+  },
+  "frozen_bindings_sha256": {
+    "SPEC.json": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20",
+    "vectors.jsonl": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "rubric.json": "cec54dce462d1fc81fac2325e11acec4166008a701577dd867f4e1db5dde885d",
+    "model-card.json": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a",
+    "ptq.npz": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "frozen_gpu_jsonl": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "student_mini_opt_bin": "0a9feffe4fdab32f2bb12cff20110ab736b1263c360f31a2f267c7462681c3c8",
+    "student_mini_cu": "5c1527d346b3940d7a7a852881cf4e2d78bffac00b826b76d71aaf5dee2c9af3",
+    "student_mini_baseline_cu": "d62638d7bdd21643c8a5b37bec28ba521cbf294fb2fd8ba85a07ec628183e5ba",
+    "rtlsim_trace_lib": "d9d958dfca72d6add3538e1f36b8f3d44189fb1d8f1907b48df4c0dca9aff6ce",
+    "rtlsim_notrace_lib": "d481bd760caa3d7f4fec144df9bdcd27a8f04067286d7b3dd53144d026c46685",
+    "post_signoff_final.odb": "808fc0c15ec219296d687c78f8b30cb71a4e0c25d4ae8d34324401696de0c6bb",
+    "gpu_vortex_pincmp_final.v": "4a86e1999497a3c95d06b0ec4383b9482093854d400edbb75ee7f1c34310ba1f",
+    "gpu_vortex_pincmp.spef": "b410279d5a68c861655abcc7bf601842a50d922d759aad576698f98a39cd7a8c",
+    "gpu_vortex_pincmp.sdc": "911ee845cc79c192eefa36a2abb036de7ba6a14dec7c05cd7a5a58a4cb67b3ec"
+  }
+}

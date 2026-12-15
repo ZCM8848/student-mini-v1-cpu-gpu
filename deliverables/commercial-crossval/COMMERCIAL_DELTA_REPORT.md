@@ -29,6 +29,11 @@ PrimeTime 独立分析 GPU `vortex_physical_top`：
 - 该发现也从侧面印证：CPU `signoff_v5_1r1w` 预留 >300 ps 时序裕量通过了商业 PT 考验，而未修改的 GPU 基线（开源仅 +46/+62 ps）因未预留足额跨工具裕量而在 PT 下落入轻微负裕量。
 - 详见 [`pt_gpu/PT_STA_REPORT.md`](pt_gpu/PT_STA_REPORT.md)。
 
+## 结论（GPU PrimeTime 多角 PVT 与 PrimeTime PX Vectorless 功耗）
+
+- **GPU 3-Corner PVT（StdCell TT/FF/SS × Macro TT）**：TT (`-0.10 / -0.18 ns`)、FF (Setup `MET` / Hold `-1.50 ns`)、SS (Setup `-9.61 ns`, $F_{\max} = 50.99\text{ MHz}$ / Hold `-1.71 ns`)。与 CPU 慢角 `51.60 MHz` 高度一致；修正原返回稿中将 OpenROAD TT 误记为 `-0.046 ns` 的笔误（实为 `+0.0459 ns`）。详见 [`pt_gpu_multicorner/PT_MULTICORNER_REPORT.md`](pt_gpu_multicorner/PT_MULTICORNER_REPORT.md)。
+- **GPU PrimeTime PX Vectorless 功耗**：实测 **`1.645 W`**（Internal `1.120 W` / Switch `0.524 W` / Leakage `0.454 mW`），较 OpenROAD Vectorless (`1.381 W`) 高 `+19.1%`，其中静态漏电 **`0.454 mW` 与 OpenROAD `0.453 mW` 误差仅 `0.2%`**。同批 3-SAIF 运行因 `PSW-218` 注解率为 `0%`，已诚实剔除。详见 [`pt_gpu_power/PT_POWER_REPORT.md`](pt_gpu_power/PT_POWER_REPORT.md)。
+
 ## 结论（Formality 等价性，CPU）
 
 Synopsys Formality 门级对门级（综合后网表 vs 布线后网表）：
@@ -70,6 +75,8 @@ Cadence Conformal LEC 门级对门级（综合后网表 vs 布线后网表）：
 
 - CPU PrimeTime STA：[`pt/PT_STA_REPORT.md`](pt/PT_STA_REPORT.md) + [`pt/*.rpt`](pt/)
 - GPU PrimeTime STA：[`pt_gpu/PT_STA_REPORT.md`](pt_gpu/PT_STA_REPORT.md) + [`pt_gpu/*.rpt`](pt_gpu/)
+- GPU PrimeTime 3 角 PVT：[`pt_gpu_multicorner/PT_MULTICORNER_REPORT.md`](pt_gpu_multicorner/PT_MULTICORNER_REPORT.md) + [`pt_gpu_multicorner/*/*.rpt`](pt_gpu_multicorner/)
+- GPU PrimeTime PX Vectorless 功耗：[`pt_gpu_power/PT_POWER_REPORT.md`](pt_gpu_power/PT_POWER_REPORT.md) + [`pt_gpu_power/power_vectorless.rpt`](pt_gpu_power/power_vectorless.rpt)
 - CPU Formality 等价性：[`formality/FM_REPORT.md`](formality/FM_REPORT.md)
 - CPU VCS RTL 功能回归（baseline 根号五 11/11）：[`vcs_rtl/VCS_RTL_REPORT.md`](vcs_rtl/VCS_RTL_REPORT.md)
 - GPU VCS SDF 仿真连通性（非功能回归）：[`vcs/VCS_REPORT.md`](vcs/VCS_REPORT.md)
@@ -79,5 +86,5 @@ Cadence Conformal LEC 门级对门级（综合后网表 vs 布线后网表）：
 ## 未完成项
 
 1. **Innovus 时序 / Tempus STA** — 受阻：远端服务器 Cadence 2021 缺 `genus` 可执行文件。
-2. **优化版 v5 的 VCS 功能回归** — 未做：VCS 只跑了 baseline RTL；优化版≡baseline 的 token 等价性已由 Formality + Conformal + Verilator 建立。
-3.（可选）GPU RTL-vs-Gate LEC、多角 PT（受限于 OpenRAM 宏仅有 TT 库）、CPU SPEF 命名对齐复跑。
+2. **GPU 商业形式等价性（Conformal / Formality）与 VCS Gate+SDF 功能协议测试** — 受阻：Conformal/Formality 遇 `sv2v` 层次引用报错，VCS Gate+SDF 遇 `rdata` X 态失败，已按清单 B4.3 如实记录而不包装为通过。
+3. **PrimeTime PX 3-SAIF 与优化版 v5 VCS 功能回归** — GPU PT SAIF 因 `PSW-218` (`0%` 注解) 未生效已剔除；CPU/GPU 全量 0-mismatch SAIF 与算子/Nano 闭环均由 OpenROAD + Verilator/gatesim 实测承担。

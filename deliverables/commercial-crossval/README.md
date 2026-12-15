@@ -1,6 +1,6 @@
 # Commercial Sign-off Cross-Validation
 
-本目录存放从商业 EDA 复核中**经筛选、审计与勘误后合入**的交叉验证证据（对应 6 套实测套件：Synopsys PrimeTime CPU/GPU STA、Synopsys Formality + Cadence Conformal CPU LEC、Synopsys VCS CPU baseline RTL 与 GPU SDF 连通性校验），用于补强 `student-mini-v1-cpu-gpu` 开源（OpenROAD / OpenSTA / OpenRCX）物理签核的可信度。
+本目录存放从商业 EDA 复核中**经筛选、审计与勘误后合入**的交叉验证证据（涵盖 Synopsys PrimeTime CPU/GPU TT STA、GPU PrimeTime 3 角 PVT、GPU PrimeTime PX Vectorless 功耗、Synopsys Formality + Cadence Conformal CPU LEC、Synopsys VCS CPU baseline RTL 与 GPU SDF 连通性校验），用于补强 `student-mini-v1-cpu-gpu` 开源（OpenROAD / OpenSTA / OpenRCX）物理签核的可信度。
 
 > **筛选说明（为何不包含 Innovus / Tempus）**：远端 EDA 服务器因缺少 Cadence `genus` 可执行文件导致 Tempus/Innovus 时序全部阻塞，且 Innovus 物理检查因未消歧的 DEF `USE POWER` PG 引脚声明与 LEF 规则口径差异报出非功能性伪影（CPU DRC 324 含 318 `met2 outOfDie` / GPU DRC 25）。本归档遵循“去伪存真、诚实边界”原则予以剔除，仅保留结论明确且日志可查的 6 套商业验证证据。
 
@@ -10,7 +10,8 @@
 
 | 阶段 | 工具 | 状态 | 说明 |
 |---|---|---|---|
-| Phase 1 — STA | Synopsys PrimeTime S-2021.06-SP3 | ✅ CPU + GPU 完成 | CPU：[`pt/PT_STA_REPORT.md`](pt/PT_STA_REPORT.md)；GPU：[`pt_gpu/PT_STA_REPORT.md`](pt_gpu/PT_STA_REPORT.md) |
+| Phase 1 — STA & 多角 | Synopsys PrimeTime S-2021.06-SP3 | ✅ CPU TT + GPU TT & 3 角 | CPU：[`pt/PT_STA_REPORT.md`](pt/PT_STA_REPORT.md)；GPU TT：[`pt_gpu/PT_STA_REPORT.md`](pt_gpu/PT_STA_REPORT.md)；GPU 3 角：[`pt_gpu_multicorner/PT_MULTICORNER_REPORT.md`](pt_gpu_multicorner/PT_MULTICORNER_REPORT.md) |
+| Phase 1b — 功耗 | Synopsys PrimeTime PX S-2021.06-SP3 | ✅ GPU Vectorless (剔除 0% SAIF) | GPU PX：[`pt_gpu_power/PT_POWER_REPORT.md`](pt_gpu_power/PT_POWER_REPORT.md)（Vectorless `1.645 W`，Leak `0.454 mW` 对齐 OpenROAD `0.453 mW`） |
 | Phase 2 — 等价性 | Synopsys Formality S-2021.06-SP3 | ✅ CPU 完成 | [`formality/FM_REPORT.md`](formality/FM_REPORT.md)（门级对门级，17,257 功能点等价） |
 | Phase 3 — 功能仿真 | Synopsys VCS 2020.12 | ✅ CPU baseline + 🟡 GPU SDF 连通性 | CPU：[`vcs_rtl/VCS_RTL_REPORT.md`](vcs_rtl/VCS_RTL_REPORT.md)（baseline 根号五 11/11 token）；GPU：[`vcs/VCS_REPORT.md`](vcs/VCS_REPORT.md)（395 MB PT SDF 反标与 200 周期编译/退出 sanity） |
 | Phase 4 — Cadence LEC | Cadence Conformal LEC 20.20 | ✅ CPU 完整等价 | [`conformal/CONFORMAL_REPORT.md`](conformal/CONFORMAL_REPORT.md)（16,327/16,327 可达点 Equivalent，0 Non-eq，0 PG 伪影） |
@@ -40,3 +41,7 @@
   - **GPU**：实查 `pt_gpu_console.log` 可确认 **`PARA-124 = 0`、`PARA-044 = 0`**，Top-20 setup（`513/513`）与 hold（`95/95`）节点 **100% 完整 RC 注解（`&`）**，跨工具 -148 / -239 ps 差异纯粹反映商业工具更保守的延迟模型。
 - **许可间歇性**：`LIC01` 偶发不可达，所有 PT/VCS 运行均带重试循环。
 - **Cadence 工具限制**：Innovus 与 Tempus 读取 Verilog 网表依赖 `genus`（该服务器缺失），已被剔除；Cadence Conformal LEC 不依赖 Genus，已完整通过（16,327 等价）。
+- **GPU 第二轮增补诚实剔除项**（对应清单 B4.3“未完成/局限”）：
+  - **PT PX 3-SAIF**：因 `-strip_path TOP/vortex_physical_top` 命中率 `0%`（`PSW-218`），仅保留有效的 `power_vectorless.rpt` 并剔除 3 份 SAIF 报告；
+  - **GPU Conformal / Formality LEC**：受限于 `project-banked.v` 中 `sv2v` 生成的跨模块层次引用（`Vortex.kmu_bus_in`）与未携带 Vortex IP 原源码，未达成有效比对（已保留客观记录说明，不入正面清单）；
+  - **GPU VCS Gate+SDF 功能测试**：`idle_status` 读出 `rdata=0x0000000X` FAIL，未入正面证据。

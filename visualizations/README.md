@@ -1,17 +1,17 @@
 # SOC 最终交付独立评测与可视化图库 (`visualizations/`)
 
-本目录承载为**最终技术报告与答辩展示（Slides）**构建的独立评测实验数据与 35 张科研级多维对比图版（每张均同步提供无损矢量 `.svg` 与高分栅格 `.png`），以及直接服务技术报告撰写的 Markdown / LaTeX 自动数据总表。
+本目录承载为**最终技术报告与答辩展示（Slides）**构建的独立评测实验数据与 37 张科研级多维对比图版（每张均同步提供无损矢量 `.svg` 与高分栅格 `.png`），以及直接服务技术报告撰写的 Markdown / LaTeX 自动数据总表。
 
-> **数据独立性与真实性声明**：本目录所有数值与图形**100% 实时计算并抽取自已推送至 GitHub `main` (`5f4a034`) 的最终 [`deliverables/`](../deliverables) 产物**与只读 [`source/`](../source) 冻结基线表，不复用任何旧版缓存实验结果；`deliverables/` 与 `source/` 原件完全只读未作任何篡改。
+> **数据独立性与真实性声明**：本目录所有数值与图形**100% 实时计算并抽取自最终 [`deliverables/`](../deliverables) 产物**与只读 [`source/`](../source) 冻结基线表，不复用任何旧版缓存实验结果；`deliverables/` 与 `source/` 原件完全只读未作任何篡改。
 
 ---
 
 ## 一、目录结构
 
-- [`gallery.html`](gallery.html)：全量 35 张图版可视化浏览页（按报告章节分组，含结论摘要与 PNG/SVG 直链）
-- [`report_tables.md`](report_tables.md) & [`report_tables.tex`](report_tables.tex)：由 `exp1`–`exp16` 自动导出的 12 组最终报告核心实测数据总表（Markdown 与 LaTeX `booktabs` 双格式，数值与图版 100% 同源）
+- [`gallery.html`](gallery.html)：全量 37 张图版可视化浏览页（按报告章节分组，含结论摘要与 PNG/SVG 直链）
+- [`report_tables.md`](report_tables.md) & [`report_tables.tex`](report_tables.tex)：由 `exp1`–`exp18` 自动导出的 14 组最终报告核心实测数据总表（Markdown 与 LaTeX `booktabs` 双格式，数值与图版 100% 同源）
 - [`metrics_survey.md`](metrics_survey.md)：学界与工业界（MLPerf Inference v4.1 / Tiny、ISSCC / JSSC / ISCA / Roofline）AI SoC 与 Edge LLM 评价指标调研及本项目映射
-- `experiments/`：面向最终交付物实时跑出的 16 组机读评测数据包：
+- `experiments/`：面向最终交付物实时跑出的 18 组机读评测数据包：
   - `exp1_ops_stats.json` — 1000 题算子统计（Paired Bootstrap 95% CI, Sign Test, 4 类分布, RTL/Gate 一致性, `MINI-31/32/33` 90/90 协议）
   - `exp2_nano_llm.json` — 13 会话 NanoChat LLM 服务指标（TTFT / TPOT / ITL 分位数, Prefill/Decode `tok/s`, $\sqrt{5}$ 对齐时间轴, 硬件 vs 墙钟）
   - `exp3_arch_ablation.json` — CPU/GPU 热点剖析, A0–A4 全消融与 Amdahl 协同, CPI/总线字节拆解, 门级 80/20 OLS 解析模型, Roofline 点位
@@ -28,8 +28,10 @@
   - `exp14_inst_dna_and_scaling.json` — Verilator P3 全 330 题 RV32IM 指令级周期 DNA 与 64-Bin 执行条形码（软浮点 `71.7%→10.2%`），以及自编译裸机维度 Scaling Law 扫描（$d \in [16..256]$）与 4 KB D-Cache 拐点观测
   - `exp15_edge_battery_hci.json` — 人类交互 HCI 响应红线（`23.3 ms` vs `100 ms` 线；`104.9 tok/s` vs `18 tok/s` 阅读线）与 CR2032 / 300 mAh / 500 mAh 边缘电池续航推演
   - `exp16_commercial_crossval.json` — 商业 EDA（Synopsys PrimeTime / Formality / VCS + Cadence Conformal）独立交叉验证统计、`42` 条同路径 STA 相关性对照及日志勘误审计边界
-- `scripts/`：零硬编码可并行复现脚本（`run_all.sh`、`common_viz.py`、`exp1`–`exp16`、`plot_group_a`–`k`、`export_report_tables.py`、`build_gallery.py`）
-- `figures/`：35 套出版级矢量与高分位图（`fig01`–`fig35`，共 70 个图片文件）
+  - `exp17_hand_model_vs_sim.json` — 第一性原理手算物理模型 vs EDA 签核仿真（`B1.1` Logical Effort `35` 级关键路径 vs OpenSTA、`B1.2` SPEF 广义 Elmore & `0.5RC` vs OpenRCX/STA、`B1.3` $\alpha C V^2 f$ vs 30-SAIF/PT PX、`B3.1` 建立/保持时间方程代换）
+  - `exp18_gpu_sw_opt.json` — GPU P3 纯软件优化（`1,000` 算子 `1.236×` / `p3_ok 2.390×`、`9` 变体消融、`13` 句 NanoChat `1.323×` & 能耗 `-23.8%`、PT 3-Corner PVT 与 PX Vectorless、双平台 A+D 满分对照）
+- `scripts/`：零硬编码可并行复现脚本（`run_all.sh`、`common_viz.py`、`exp1`–`exp18`、`plot_group_a`–`l`、`export_report_tables.py`、`build_gallery.py`）
+- `figures/`：37 套出版级矢量与高分位图（`fig01`–`fig37`，共 74 个图片文件）
 
 ---
 
@@ -72,6 +74,8 @@
 | 维度 Scaling 与 D-Cache 墙 | [`fig33_hidden_dim_scaling_dcache`](figures/fig33_hidden_dim_scaling_dcache.png) | 自编译裸机 d=16..256 提速与 MAC/cyc + 4 KB D-Cache 边界 | d=64 缓存墙前后均持续获得 3.1→4.3× 净增益 |
 | 边缘 HCI 红线与电池续航 | [`fig34_edge_hci_and_battery_autonomy`](figures/fig34_edge_hci_and_battery_autonomy.png) | TTFT/速率 vs Nielsen 100ms 与阅读线 + 三款微型电池轮数 | 500 mAh 跑 42.8 万轮 (142.9 天 @10q/h) |
 | 商业 EDA 独立交叉验证 | [`fig35_commercial_crossval`](figures/fig35_commercial_crossval.png) | PrimeTime 42 同路径相关性 + 双商业 LEC + 认证边界矩阵 | CPU PT +0.385/+0.279 ns MET；双重 LEC 0 功能失败 |
+| 第一性原理手算 vs EDA 仿真 | [`fig36_hand_models_vs_eda`](figures/fig36_hand_models_vs_eda.png) | Logical Effort 35 级 + Elmore 5 网 + $\alpha C V^2 f$ + 时序方程 | 量化 B1.1–B1.4 物理归因与 B3.1 建立/保持代换 |
+| GPU P3 纯软件优化与双平台总览 | [`fig37_gpu_p3_sw_opt_and_ablation`](figures/fig37_gpu_p3_sw_opt_and_ablation.png) | GPU 1000 算子 + 9 变体消融 + NanoChat 能耗 + PT 3-Corner | 不改硬件实现 GPU 10/10，双平台齐满 A+D |
 
 ---
 
@@ -80,7 +84,7 @@
 所有脚本通过 `Path(__file__).resolve().parents[2]` 动态定位工作区根目录，不含 `/mnt/hotmodels` 硬编码路径：
 
 ```bash
-# 从零并行重跑全部 16 个评测实验 + 35 张图版 + 12 张报告总表 + gallery 校验
+# 从零并行重跑全部 18 个评测实验 + 37 张图版 + 14 张报告总表 + gallery 校验
 bash visualizations/scripts/run_all.sh
 ```
 

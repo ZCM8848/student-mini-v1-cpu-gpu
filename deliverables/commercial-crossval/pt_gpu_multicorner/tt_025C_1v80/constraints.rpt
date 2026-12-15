@@ -1,0 +1,37 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+	-max_delay
+	-min_delay
+Design : vortex_physical_top
+Version: S-2021.06-SP3
+Date   : Tue Dec 15 11:39:28 2026
+****************************************
+
+
+   max_delay/setup ('core_clock' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[26]$_DFFE_PP_/D
+                                                             -0.10  (VIOLATED)
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[26]$_DFFE_PP_/D
+                                                             -0.02  (VIOLATED)
+
+
+   min_delay/hold ('core_clock' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/addr0[0]
+                                                             -0.18  (VIOLATED)
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][111]$_DFFE_PP_/DE
+                                                             -0.04  (VIOLATED)
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][167]$_DFFE_PP_/DE
+                                                             -0.03  (VIOLATED)
+   core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.mem_req_queue.g_depth_n.dp_ram.g_no_asic.g_sync.genblk1.g_auto.g_write_first.g_no_wren.ram[9][117]$_DFFE_PP_/DE
+                                                             -0.01  (VIOLATED)
+
+
+1

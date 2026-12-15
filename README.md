@@ -4,21 +4,21 @@
 
 - **只读原则**：`source/` 目录全程保持只读未改动（课程基线及自动评分基准）。
 - **CPU 主线（`deliverables/p3-optimize/`）**：围绕 VexRiscv RV32IM 的 NanoChat P3 专家算子与全芯片微架构优化，完成 **`signoff_v5_1r1w`**（Native 1R1W SRAM + `student_mini_native_dma_bridge` 硬件总线故障保护）全芯片无违例 100 MHz 物理签核、4 象限 4,000 次算子回归、52 会话 Nano 端到端闭环验证与 0-mismatch 30-SAIF 实测功耗分析。
-- **GPU 基线（`deliverables/gpu-signoff/`）**：在严格保持未修改原版 `vortex_physical_top`（2,062/2,062 寄存器阵列全同，0 处功能修改）前提下，完成 4 种全尺寸 OpenRAM 硬宏生成、100 MHz **`signoff_v3 + inc4`** 全芯片物理签核、1,000 条全算子 RTL/门级 0 失配联合仿真、13 会话 Nano 门级验证与 30-SAIF 实测功耗。
+- **GPU 主线（`deliverables/gpu-signoff/` + `deliverables/gpu-p3-optimize/`）**：在严格保持未修改原版 `vortex_physical_top`（2,062/2,062 寄存器阵列全同，0 处硬件修改，无需重签核）前提下，完成 4 种全尺寸 OpenRAM 硬宏生成、100 MHz **`signoff_v3 + inc4`** 全芯片物理签核；并进一步完成 **GPU P3 纯软件优化（`G_A4_p3_sw_opt`）**与全 1,000 题 RTL/门级 0 失配联合回放（geomean **`1.2358x`**，`p3_ok` **`2.3900x`**）、90 题 `MINI-31/32/33` 引脚级协议恢复、9 组消融、13 会话 Nano 门级验证（E2E geomean **`1.3228x`**，`sqrt5` `144.02 ms` / `188.03 mJ`）与 30-SAIF 实测功耗。
 
 ---
 
 ## 核心验收指标总览
 
-| 维度 | CPU 终版优化态（`signoff_v5_1r1w`） | GPU 未修改基线签核（`signoff_v3 + inc4`） |
+| 维度 | CPU 终版优化态（`signoff_v5_1r1w`） | GPU 终版（`signoff_v3 + inc4` 物理复用 + `G_A4_p3_sw_opt` 软件优化） |
 |---|---|---|
-| **工艺与目标频率** | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） |
-| **时序签核（OpenRCX SPEF）** | Setup WNS **+0.3122 ns** / Hold WNS **+0.3219 ns** / TNS **0.0** | Setup WNS **+0.0459 ns** / Hold WNS **+0.0623 ns** / TNS **0.0** |
+| **工艺与目标频率** | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`） | SKY130HD，100 MHz（10.0 ns，0 条 `set_false_path`，0 硬件改动） |
+| **时序签核（OpenRCX SPEF）** | Setup WNS **+0.3122 ns** / Hold WNS **+0.3219 ns** / TNS **0.0**（PT **+0.385 / +0.279 ns**） | Setup WNS **+0.0459 ns** / Hold WNS **+0.0623 ns** / TNS **0.0**（PT 跨工具 `-0.102 / -0.177 ns`） |
 | **物理规则与供电** | DRC **0** / Antenna **0** / PDN VDD & VSS **PASS** / 面积 9,019,202 um^2 (38%) | DRC **0** / Antenna **0** / Recovery & Removal **0 违例** / KLayout GDS 合并完成 |
-| **1,000 题算子回归** | **4,000 / 4,000 PASS**（4 象限）；门级总加速 geomean **1.8515x**（`p3_ok` **6.9737x**，无 >5% 回退） | RTL **1,000 / 1,000 PASS**；门级 **1,000 / 1,000 PASS**（178,531,625 周期，0 失配，0 竞争） |
-| **Nano 端到端闭环** | **52 / 52 PASS**（比特一致）；门级 E2E geomean **1.2398x**（总量 **1.2319x**，MoE-FFN **7.4195x**）；`sqrt5` **100.54 ms** | RTL **13 / 13** & 门级 **13 / 13** 比特一致；`sqrt5` RTL **185.89 ms**，门级 18,434,861 周期 0 失配 |
-| **实测功耗与能耗** | 30-SAIF 均值 **195.93 mW**（覆盖率 98.34%，0 失配），`sqrt5` **19.70 mJ**；无向量 **188.92 mW**（基线 163.00 mW） | 30-SAIF 均值 **1,304.98 mW**（100.0% 覆盖率），`sqrt5` **242.59 mJ**；无向量 **1,381.48 mW** |
-| **自动化评分 / 清单状态** | `RUBRIC_AUTO_CPU = 10 / 10`；全清单 0 异常 | 全清单 0 异常 |
+| **1,000 题算子回归** | **4,000 / 4,000 PASS**（4 象限）；门级总加速 geomean **1.8515x**（`p3_ok` **6.9737x**，无 >5% 回退） | **基线** RTL/门级 1,000 PASS (`178.53M` 拍)；**优化** RTL/门级 **1,000 / 1,000 PASS** (`124.46M` 拍 0 失配)，geomean **1.2358x**（`p3_ok` **2.3900x**，最大退化 +2.00%）+ **90/90** 协议恢复 |
+| **Nano 端到端闭环** | **52 / 52 PASS**（比特一致）；门级 E2E geomean **1.2398x**（总量 **1.2319x**，MoE-FFN **7.4195x**）；`sqrt5` **100.54 ms** | **13 / 13** 优前+优后 RTL/门级全比特一致；优后 E2E geomean **1.3228x**（`TTFT -31.4%`），`sqrt5` **144.02 ms**（门级 `14.41M` 拍 0 失配） |
+| **实测功耗与能耗** | 30-SAIF 均值 **195.93 mW**（覆盖率 98.34%，0 失配），`sqrt5` **19.70 mJ**；无向量 **188.92 mW**（基线 163.00 mW） | 基线 30-SAIF **1,304.98 mW** (`242.59 mJ`)；优后 30-SAIF **1,305.52 mW**（100% 覆盖 0 失配），`sqrt5` **188.03 mJ (-22.49%)**；无向量 **1,381.48 mW** (PT **1,645 mW**) |
+| **自动化评分 / 清单状态** | `RUBRIC_AUTO_CPU = 10 / 10`；全清单 0 异常 | `RUBRIC_AUTO_GPU = 10 / 10`；全清单 0 异常 |
 
 ---
 
@@ -28,7 +28,7 @@
 SOC/
 ├── README.md                                  # 本文件：项目总览与验收复现入口
 ├── source/                                    # [只读] 原始课程包、黄金向量、自动校验器与物理基线
-├── visualizations/                            # 论文/答辩级实验与可视化套件（35 图 SVG+PNG、16 项实验、12 张对比表与 gallery.html）
+├── visualizations/                            # 论文/答辩级实验与可视化套件（37 图 SVG+PNG、18 项实验、14 张对比表与 gallery.html）
 └── deliverables/
     ├── README.md                              # 交付目录总索引
     ├── ask-1plus1-cpu-gpu/                    # 第一阶段：NanoChat 功能/RTL/1,000 题基线对齐（1+1 & 根号五）
@@ -44,6 +44,7 @@ SOC/
     │   ├── build/                             # GPU 签核终版 DEF/GDS/SPEF/SDC/V 与 post_signoff_final.odb.gz
     │   ├── openram/staged/                    # 4 种全尺寸 OpenRAM 硬宏（v/lef/lib/gds，CPU/GPU 共用）
     │   └── gpu_evidence/                      # GPU 1,000 题门级回放、13 会话 Nano 与 30-SAIF 功耗证据
+    ├── gpu-p3-optimize/                       # GPU P3 纯软件优化（复用 signoff_v3+inc4，1,000+90 协议+13 Nano+9 消融+30 SAIF）
     └── commercial-crossval/                   # 商业 EDA 独立交叉验证（PrimeTime + Formality + Conformal + VCS）
 ```
 
@@ -83,8 +84,11 @@ python3 -B deliverables/p3-optimize/verify_release.py
 # 6) 只读 source/ 课程包核验（应输出 problem_count: 0）
 python3 -B source/student-mini-v1-cpu-gpu/verify_release.py
 
-# 7) 商业 EDA 独立交叉验证 38 项原始日志与报告
+# 7) 商业 EDA 独立交叉验证 59 项原始日志、报表与说明
 (cd deliverables/commercial-crossval && sha256sum -c COMMERCIAL_MANIFEST.sha256)
+
+# 8) GPU P3 纯软件优化 116 项交付证据与数值/报告一致性校验
+bash deliverables/gpu-p3-optimize/reproduce.sh --verify-only
 ```
 
 ### 3. Windows / WSL 跨平台换行符（CRLF/LF）注意事项

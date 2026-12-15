@@ -1,0 +1,48 @@
+****************************************
+Report : clock timing
+	-type summary
+Design : vortex_physical_top
+Version: S-2021.06-SP3
+Date   : Tue Dec 15 11:39:24 2026
+****************************************
+
+  Clock: core_clock                                            
+----------------------------------------------------------------------------
+  Maximum setup launch latency:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.buffer_r[49]$_DFFE_PP_/CLK
+                                                               8.33    rp-+
+
+  Minimum setup capture latency:
+      core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_32x1024_w4.u_macro/clk0
+                                                               4.77    rp-+
+
+  Minimum hold launch latency:
+      core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[12].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro/clk1
+                                                               4.72    fp-+
+
+  Maximum hold capture latency:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk0
+                                                               9.01    rp-+
+
+  Maximum active transition:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk1
+                                                               0.81    rp-+
+
+  Minimum active transition:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.mem_req_queue.g_depth_n.g_out_reg.data_out_r[507]$_DFFE_PP_/CLK
+                                                               0.03    rp-+
+
+  Maximum setup skew:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[49]$_DFFE_PP_/CLK
+                                                                       rp-+
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.core_rsp_xbar.g_fallback.xbar_switch.g_multi_inputs.g_multiple_outputs.g_xbar_arbs[0].xbar_arb.g_input_select.g_arbiter.g_out_buf[0].out_buf.genblk1.g_eb1.pipe_buffer.g_register.g_pipe_regs[0].pipe_register.g_pipe.genblk1.g_partial_reset.pipe_free[53]$_DFFE_PP_/CLK
+                                                               2.98    rp-+
+
+  Maximum hold skew:
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.reg_s0.g_pipe.genblk1.g_partial_reset.pipe_free[65]$_DFFE_PN_/CLK
+                                                                       rp-+
+      core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro/clk0
+                                                               3.89    rp-+
+----------------------------------------------------------------------------
+
+1
