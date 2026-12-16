@@ -1,0 +1,136 @@
+{
+  "group": "c",
+  "figures": [
+    {
+      "report_figure": "6",
+      "files": [
+        "group-c/fig06.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig37_gpu_p3_sw_opt_and_ablation.png",
+        "report/assets/figures-report/fig37_gpu_p3_sw_opt_and_ablation.png"
+      ],
+      "panels": [
+        "(a) 1000 个算子的基线/优化总周期（P1、P2、P3 正常、P3 异常、全部 1000），y 轴标签同时给出样本数与各组几何平均加速比。",
+        "(b) P3 330 题的 9 个消融变体总周期（A0–A4 累积启用、L1–L4 去掉单项），标注 L1/L2 相对 A4 的增幅与 A4 相对 A3 的 +0.48%。",
+        "(c) GPU NanoChat 的 13 段平均、√5 端到端、TTFT 均值、TPOT 均值的基线/优化对比。",
+        "(d) GPU NanoChat 的 √5 与 13 段总能耗（同 30-SAIF 平均功耗下 −22.5%、−23.8%），并注记 30-SAIF 均值与 54.76 mm² 网表未改动。"
+      ],
+      "caption": "同样的 54.76 mm² 网表、0 个硬件改动：1000 题几何平均 1.2358×，P3 正常用例 2.3900×，NanoChat 13 段端到端几何平均 1.3228×。9 个消融变体中，去掉 Q22 使 P3 330 题总周期增加 57.09%，去掉 Q5.11 增加 69.06%，而 S4 的 16 次手动展开反使总周期增加 0.48%。",
+      "suggested_caption": "同样的 54.76 mm² 网表、0 个硬件改动：1000 题几何平均 1.2358×，P3 正常用例 2.3900×，NanoChat 13 段端到端几何平均 1.3228×。9 个消融变体中，去掉 Q22 使 P3 330 题总周期增加 57.09%，去掉 Q5.11 增加 69.06%，而 S4 的 16 次手动展开反使总周期增加 0.48%。",
+      "source": "来源：report/assets/figures-native/group-c/fig06.png；数据：visualizations/experiments/exp18_gpu_sw_opt.json（op_and_group_breakdown、ablation_p3_330、nano_comparison、dual_platform_scorecard）；deliverables/gpu-p3-optimize/results/summary.json（54.76 mm² 网表未改动、13 段门级回放）。",
+      "source_line": "来源：report/assets/figures-native/group-c/fig06.png；数据：visualizations/experiments/exp18_gpu_sw_opt.json（op_and_group_breakdown、ablation_p3_330、nano_comparison、dual_platform_scorecard）；deliverables/gpu-p3-optimize/results/summary.json（54.76 mm² 网表未改动、13 段门级回放）。",
+      "data_sources": [
+        "visualizations/experiments/exp18_gpu_sw_opt.json（op_and_group_breakdown、ablation_p3_330、nano_comparison、dual_platform_scorecard）",
+        "report/data/exp18_gpu_sw_opt.json（与 experiments 版本 SHA-256 相同）",
+        "deliverables/gpu-p3-optimize/results/summary.json（nano_13、physical_and_power：13 段/sqrt5 回放、54.76 mm² 网表未改动）"
+      ],
+      "notes": "重绘自 exp18。保留旧图 A（1000 题周期与加速）、B（9 变体消融）、C（NanoChat 时延/能耗）的定量内容；删去旧图 D（双平台 A+D 评分卡与 PrimeTime 三工作角）——该面板以清单/表格为主，报告正文/附表已有对应内容，且不在本图图注的定量声明内。旧图 A 的 P3 All(330) 条略去，改列 All 1000，并在 y 轴标签同时给出 n 与几何平均。旧图 B 用 P3 正常用例几何平均作条长，新图改用 P3 330 题总周期，使 57.09%/69.06% 与 +0.48% 的变化可直接从数据读取（A4 相对 A3 = +0.478%，L4 去 dot16 = −0.48%）。能量面板的 −22.5%/−23.8% 与同功耗对比取自 exp18 的 gpu_base/gpu_opt。所有数值已由 verify_numbers.py 核对（36/36 项通过）。"
+    },
+    {
+      "report_figure": "10",
+      "files": [
+        "group-c/fig10.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig05_nano_13sessions_speedup.png",
+        "report/assets/figures-report/fig05_nano_13sessions_speedup.png"
+      ],
+      "panels": [
+        "(a) 13 段会话 CPU 门级端到端时延（TTFT Prefill + Decode 堆叠）的基线/候选对比，标注候选端到端时延与降幅。",
+        "(b) 逐会话端到端加速比：CPU 候选/CPU 基线（GM 1.2398×）与 CPU 候选/GPU 基线 RTL（GM 1.81×）。"
+      ],
+      "caption": "13 段会话、92 个输出 token，CPU 门级每段端到端时延缩短约 17–21%，整体端到端几何平均 1.2398×（合计 1080.18 → 876.82 ms）；逐题差异来自 P3 在每段中的占比与输出 token 数。",
+      "suggested_caption": "13 段会话、92 个输出 token，CPU 门级每段端到端时延缩短约 17–21%，整体端到端几何平均 1.2398×（合计 1080.18 → 876.82 ms）；逐题差异来自 P3 在每段中的占比与输出 token 数。",
+      "source": "来源：report/assets/figures-native/group-c/fig10.png；数据：visualizations/experiments/exp2_nano_llm.json（per_session_comparison、modes.cpu_base_gate、modes.cpu_cand_gate、headline）。",
+      "source_line": "来源：report/assets/figures-native/group-c/fig10.png；数据：visualizations/experiments/exp2_nano_llm.json（per_session_comparison、modes.cpu_base_gate、modes.cpu_cand_gate、headline）。",
+      "data_sources": [
+        "visualizations/experiments/exp2_nano_llm.json（per_session_comparison、modes.cpu_base_gate.sessions、modes.cpu_cand_gate.sessions、headline）"
+      ],
+      "notes": "重绘自 exp2。面板 (a) 只保留 CPU 基线与候选门级的绝对时延，避免 GPU RTL 绝对时延（最高 193.8 ms）压缩 CPU 每段 17–21% 的差异；GPU 对比以逐会话“CPU 候选 / GPU 基线 RTL”比值保留在面板 (b)（GM 1.81× 是逐会话比值的几何平均；报告正文的 1.80× 是总时间比 876.82/1582.07，二者不是同一统计量）。面板 (b) 的 GM 1.2398× 与 exp2 headline 一致。逐会话降幅 17.4–21.1%，合计 1080.18 → 876.82 ms，12 段冻结题 + √5 共 92/79 个输出 token，均已核对。"
+    },
+    {
+      "report_figure": "11",
+      "files": [
+        "group-c/fig11.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig06_llm_serving_distributions.png",
+        "report/assets/figures-report/fig06_llm_serving_distributions.png"
+      ],
+      "panels": [
+        "(a) TTFT 的 p50（柱）与 p95（须），CPU 基线门级、CPU 候选门级、GPU RTL 三模式。",
+        "(b) TPOT 的 p50 与 p95。",
+        "(c) ITL 的 p50 与 p95。",
+        "(d) Prefill p50、Decode p50、E2E 含 EOS、E2E 去 EOS 的吞吐率（tok/s）。"
+      ],
+      "caption": "CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms；输出吞吐从 85.2 tok/s 升到 104.9 tok/s。GPU 的绝对延迟更高（图中为 RTL 基线）；GPU 优化 RTL 相对自身基线的 1.32× 端到端提升见正文。",
+      "suggested_caption": "CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms；输出吞吐从 85.2 tok/s 升到 104.9 tok/s。GPU 的绝对延迟更高（图中为 RTL 基线）；GPU 优化 RTL 相对自身基线的 1.32× 端到端提升见正文。",
+      "source": "来源：report/assets/figures-native/group-c/fig11.png；数据：visualizations/experiments/exp2_nano_llm.json（modes.cpu_base_gate、modes.cpu_cand_gate、gpu_rtl 的 TTFT/TPOT/ITL 分位与吞吐）。",
+      "source_line": "来源：report/assets/figures-native/group-c/fig11.png；数据：visualizations/experiments/exp2_nano_llm.json（modes.cpu_base_gate、modes.cpu_cand_gate、gpu_rtl 的 TTFT/TPOT/ITL 分位与吞吐）。",
+      "data_sources": [
+        "visualizations/experiments/exp2_nano_llm.json（modes.cpu_base_gate、modes.cpu_cand_gate、gpu_rtl：ttft_ms_dist、tpot_ms_dist、itl_ms_dist、prefill_tok_s_dist、decode_tok_s_dist、overall_output_tok_per_s_with_eos、overall_output_tok_per_s_without_eos）"
+      ],
+      "notes": "仅使用 exp2 的三个模式；GPU 优化 RTL 的 TTFT/TPOT/ITL 分布未在 exp2 中发布，故未绘入（其聚合 TTFT/TPOT 与 30-SAIF 指标见 exp18；报告原图注中的 1.32× 端到端提升来自 exp18，不在本图内）。旧图以盒须同时画 min/p50/p95/max，新图统一为“柱=p50、须=p95”；TTFT/TPOT 各 13 个会话、ITL 为 79 个相邻间隔，均取自 exp2 的 *_ms_dist 字段；吞吐使用 Prefill/Decode 的 p50 与 overall_output_tok_per_s_with/without_eos。旧图的盒内注释与长说明框删除，解释留给正文。"
+    },
+    {
+      "report_figure": "12",
+      "files": [
+        "group-c/fig12.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig04_nano_sqrt5_timeline.png",
+        "report/assets/figures-report/fig04_nano_sqrt5_timeline.png"
+      ],
+      "panels": [
+        "(a) √5 会话 11 个 token 的芯片时间轴（Prefill + Decode + token 输出时刻），含 CPU 候选/基线的 RTL 与 Gate、GPU 基线 RTL 及 GPU 优化 RTL（后者仅按 TTFT/Decode 分段）。",
+        "(b) 各模式的芯片时间（ms）与 5 次中位仿真墙钟（s）在对数秒轴上的点—线对比，标注 CPU 候选门级的 ≈3,880× 差距。"
+      ],
+      "caption": "横轴为 100 MHz 下的芯片时间，而非主机耗时：CPU candidate Gate 的 11 个 token 在 100.5 ms 内完成，同一仿真在宿主机上取 5 次中位为 390.04 s，两者相差约 3,880 倍。图中另列 GPU 优化 RTL 的 144.0 ms 与 231.9 s 墙钟；该行没有逐 token 时间戳，仅按 TTFT/Decode 分段绘制。",
+      "suggested_caption": "横轴为 100 MHz 下的芯片时间，而非主机耗时：CPU candidate Gate 的 11 个 token 在 100.5 ms 内完成，同一仿真在宿主机上取 5 次中位为 390.04 s，两者相差约 3,880 倍。图中另列 GPU 优化 RTL 的 144.0 ms 与 231.9 s 墙钟；该行没有逐 token 时间戳，仅按 TTFT/Decode 分段绘制。",
+      "source": "来源：report/assets/figures-native/group-c/fig12.png；数据：visualizations/experiments/exp2_nano_llm.json（sqrt5_aligned 的 5 种模式）；deliverables/gpu-p3-optimize/results/summary.json（GPU 优化 RTL sqrt5 的周期、TTFT/TPOT 与 5 次中位墙钟）。",
+      "source_line": "来源：report/assets/figures-native/group-c/fig12.png；数据：visualizations/experiments/exp2_nano_llm.json（sqrt5_aligned 的 5 种模式）；deliverables/gpu-p3-optimize/results/summary.json（GPU 优化 RTL sqrt5 的周期、TTFT/TPOT 与 5 次中位墙钟）。",
+      "data_sources": [
+        "visualizations/experiments/exp2_nano_llm.json（sqrt5_aligned：cpu_base_rtl、cpu_cand_rtl、cpu_base_gate、cpu_cand_gate、gpu_rtl 的 e2e/ttft/step_cumulative_ms/wall_clock_5runs_s）",
+        "deliverables/gpu-p3-optimize/results/summary.json（nano_13.sqrt5：optimized_cycles、ttft_ms、tpot_ms、e2e_ms、wall_clock_runs_s）"
+      ],
+      "notes": "旧图含 CPU 候选/基线 RTL 与 Gate 及 GPU 基线 RTL 共 5 种模式；新图按报告正文表格加入 GPU 优化 RTL 的 sqrt5 数据（144.02 ms；墙钟 5 次中位 231.94 s，取自 deliverables/gpu-p3-optimize/results/summary.json 的 nano_13.sqrt5，并与 exp18 的 144.02 ms 一致）。GPU 优化 RTL 没有逐 token 累计时刻，因此该行仅绘 TTFT/Decode 分段并在行标签注明“仅分段”，其余 5 行保留 11 个 token 的竖线。CPU 候选门级 100.54 ms 与 390.04 s 之比为 3,879.4，图中按报告口径标 ≈3,880×。墙钟面板改用对数秒轴上的点—线对比，避免把 ms 与 s 混在同一线性刻度。"
+    },
+    {
+      "report_figure": "13",
+      "files": [
+        "group-c/fig13.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig10_power_30saif_breakdown.png",
+        "report/assets/figures-report/fig10_power_30saif_breakdown.png"
+      ],
+      "panels": [
+        "(a) CPU 候选 30-SAIF 平均功耗 Cell Internal / Switching / 漏电构成，以及 αCV²f 手算 63.77 mW 相对实测 Switching 的 +19.4% 对照。",
+        "(b) 同口径 30-SAIF 平均功耗：CPU 基线/候选 181.70/195.93 mW（+7.8%），GPU 基线/优化 1304.98/1305.52 mW（+0.04%），并标注 30 窗口范围。"
+      ],
+      "caption": "在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching、141.97 mW 为 Cell Internal（占 72.5%）；手算 αCV²f 63.77 mW 相对 Switching 偏高 19.4%。同口径下 CPU 候选较基线 181.70 mW 高 7.8%，GPU 基线与优化版本分别为 1304.98 与 1305.52 mW（+0.04%）。",
+      "suggested_caption": "在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching、141.97 mW 为 Cell Internal（占 72.5%）；手算 αCV²f 63.77 mW 相对 Switching 偏高 19.4%。同口径下 CPU 候选较基线 181.70 mW 高 7.8%，GPU 基线与优化版本分别为 1304.98 与 1305.52 mW（+0.04%）。",
+      "source": "来源：report/assets/figures-native/group-c/fig13.png；数据：visualizations/experiments/exp17_hand_model_vs_sim.json（b1_3_power_acv2f）、exp4_ppa_energy.json（saif_comparison）、exp18_gpu_sw_opt.json（nano_comparison 的 30-SAIF 均值）。",
+      "source_line": "来源：report/assets/figures-native/group-c/fig13.png；数据：visualizations/experiments/exp17_hand_model_vs_sim.json（b1_3_power_acv2f）、exp4_ppa_energy.json（saif_comparison）、exp18_gpu_sw_opt.json（nano_comparison 的 30-SAIF 均值）。",
+      "data_sources": [
+        "visualizations/experiments/exp17_hand_model_vs_sim.json（b1_3_power_acv2f：cpu_openroad_30saif_mw、cpu_hand_total_sw_mw、cpu_sw_err_pct）",
+        "visualizations/experiments/exp4_ppa_energy.json（saif_comparison：cpu_base_saif_mean_mw、cpu_cand_30_saif_mean_mw、cpu_cand_30_saif_range_mw、gpu_30_saif_range_mw）",
+        "visualizations/experiments/exp18_gpu_sw_opt.json（nano_comparison.gpu_base.saif30_mw、gpu_opt.saif30_mw）"
+      ],
+      "notes": "旧图包含 Vectorless/30-SAIF 对照与 30 窗口柱状分布。新图按图注聚焦 30-SAIF：面板 (a) 用 exp17 的分项（Cell Internal 141.97、Switching 53.39、Leakage 0.422、Total 195.93 mW）和手算 63.77 mW；面板 (b) 用 exp4 的 saif_comparison（CPU 181.70→195.93 mW）与 exp18 的 GPU 30-SAIF 1304.98→1305.52 mW。GPU 30-SAIF 未发布 internal/switching 分项，故只比较总功耗。30 窗口分布简化为范围注记（CPU 候选 192–202 mW；GPU 基线 1304.84–1305.08 mW），窗口逐点柱状图不再绘制。Vectorless 对照留给正文和表格。分项来自日志 3 位有效数字：141.97+53.39+0.422=195.78，与均值 195.93 相差 0.15 mW（舍入）；图中总量按 195.93 绘制，余量极小不可见。"
+    }
+  ],
+  "verification": {
+    "script": "group-c/verify_numbers.py",
+    "result": "36/36 PASS",
+    "image_widths_in_at_300dpi": {
+      "fig06": 6.423,
+      "fig10": 6.423,
+      "fig11": 6.387,
+      "fig12": 6.363,
+      "fig13": 6.4
+    },
+    "note": "按 165 mm 放置时缩放 1.012–1.021，8 pt 最小文字对应约 8.1–8.2 pt。"
+  }
+}

@@ -1,0 +1,205 @@
+/* ---- Continuous academic flow (new edition) ---- */
+@page {
+  size: A4; margin: 18mm 15mm 13mm;
+  @bottom-left { content: "两颗芯片，一种答案 · student-mini-v1 CPU + GPU"; font-family: "Microsoft YaHei", sans-serif; font-size: 8pt; color: #716b5e; vertical-align: top; padding-top: 2.5mm; }
+  @bottom-right { content: counter(page); font-family: "STSong", serif; font-size: 9pt; color: #716b5e; vertical-align: top; padding-top: 2mm; }
+}
+html, body { margin:0; padding:0; background:#fff !important; }
+body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif; font-size:10.5pt; line-height:1.5; -webkit-font-smoothing:auto; }
+.flow-doc { font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif; font-size:10.5pt; line-height:1.5; color:#1f2328; }
+.flow-doc .flow-section { margin:0 0 4mm; }
+.flow-doc .flow-section:last-child { margin-bottom:0; }
+.flow-doc .kicker { font-family:"Microsoft YaHei", sans-serif; font-size:8.6pt; letter-spacing:.16em; color:#a8402c; margin:0 0 2.2mm; break-after:avoid; }
+.flow-doc h1 { font-family:"STSong", "SimSun", serif; font-weight:700; font-size:18pt; line-height:1.35; margin:0 0 3.2mm; letter-spacing:.01em; break-after:avoid; }
+.flow-doc h2 { font-family:"STSong", "SimSun", serif; font-size:15pt; line-height:1.4; margin:5mm 0 2mm; }
+.flow-doc h3 { font-size:11.5pt; line-height:1.5; margin:4mm 0 1.4mm; color:#0f6662; }
+.flow-doc .lead, .flow-doc .deck { font-size:10.5pt; line-height:1.5; margin:0 0 3mm; max-width:none; }
+.flow-doc p { margin:0 0 2mm; line-height:1.5; text-align:justify; }
+.flow-doc p.small, .flow-doc p.tiny { font-size:10.5pt; line-height:1.5; color:#3f3a33; }
+.flow-doc strong { font-weight:700; }
+.flow-doc em { font-style:normal; color:#a8402c; font-weight:600; }
+
+/* Chapter openings */
+.flow-doc .chapter-head { display:flex; align-items:baseline; gap:4mm; margin:0 0 4mm; padding-top:3mm; border-top:1pt solid #a99e8b; break-after:avoid; }
+.flow-doc .chapter-num { font-family:"STSong", serif; font-size:30pt; line-height:1; color:#b54a32; }
+.flow-doc .chapter-title { font-family:"STSong", serif; font-size:20pt; color:#2a2620; line-height:1.3; }
+.flow-doc .chapter-head:first-child { margin-top:0; }
+
+/* Tables: body-size type in the new edition */
+.flow-doc table { font-size:10.5pt !important; line-height:1.55 !important; margin:2.2mm 0 1.8mm; }
+.flow-doc th, .flow-doc td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.3mm 1.5mm; overflow-wrap:anywhere; }
+.flow-doc th { font-weight:700; color:#3e372d; background:#f4efe4; border-bottom:.8pt solid #9c907c; }
+.flow-doc tr { break-inside:avoid; }
+.flow-doc thead { display:table-header-group; }
+.flow-doc .tbl-compact th, .flow-doc .tbl-compact td,
+.flow-doc .tbl-verycompact th, .flow-doc .tbl-verycompact td,
+.flow-doc .le-table th, .flow-doc .le-table td,
+.flow-doc .idx th, .flow-doc .idx td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.15mm 1.3mm; }
+.flow-doc .table-note { font-size:8.8pt; line-height:1.55; color:#6f6759; margin-top:1.5mm; }
+.flow-doc .receipt { font-size:9.5pt; line-height:1.55; padding:3.4mm; }
+.flow-doc .receipt .rrow { padding:1.4mm 0; }
+.flow-doc .term { font-size:9.2pt; line-height:1.55; padding:3.4mm 4mm; }
+
+/* Blocks and notes */
+.flow-doc .card { padding:3mm 3.4mm; }
+.flow-doc .note { font-size:10.5pt; line-height:1.5; padding:3mm 3.6mm; }
+.flow-doc .note .label { font-size:8.6pt; }
+.flow-doc .sidenote { font-size:8.8pt; line-height:1.6; color:#6f6759; }
+.flow-doc .large-label { font-size:9.5pt; }
+.flow-doc .stat .tag { font-size:8.2pt; }
+.flow-doc .stat .lab { font-size:8.8pt; line-height:1.5; }
+.flow-doc .label { font-size:8.6pt; }
+.flow-doc .smallcaps { font-size:8.2pt; }
+.flow-doc .pill { font-size:8.5pt; }
+.flow-doc .footnote { font-size:8.6pt; line-height:1.55; }
+.flow-doc .matrix { font-size:9.8pt; }
+.flow-doc .timeline .tl-key { font-size:8.5pt; }
+.flow-doc .timeline .tl-val { font-size:10.5pt; line-height:1.55; }
+.flow-doc .rowline .k { font-size:8.6pt; }
+.flow-doc .rowline .v { font-size:10.5pt; line-height:1.65; }
+.flow-doc .flow .step { font-size:9.2pt; line-height:1.55; }
+.flow-doc .flow .step b { font-size:9.6pt; }
+.flow-doc .flow .step small { font-size:8.6pt; }
+.flow-doc .kpi-strip .l { font-size:8.8pt; }
+.flow-doc .legend { font-size:8.4pt; }
+.flow-doc .bib { font-size:10pt; line-height:1.6; }
+.flow-doc .refgroup { font-size:8.8pt; }
+.flow-doc .poster .claim .t { font-size:10.5pt; line-height:1.6; }
+.flow-doc .poster .claim .n { font-size:16pt; }
+.flow-doc .poster-main td { padding:0; }
+.flow-doc .poster-chain span { font-size:9pt; line-height:1.5; }
+.flow-doc .poster-chain b { font-size:9.2pt; }
+.flow-doc .speedbars td { font-size:9.5pt; }
+.flow-doc .closing-wrap .closing-meta { font-size:8.8pt; }
+.flow-doc .closing-wrap .closing-meta span { font-size:8.2pt; }
+
+/* Figures */
+.flow-doc figure { margin:4mm 0 5mm; }
+.flow-doc .fig { border:0; background:transparent; padding:0; break-inside:avoid; }
+.flow-doc .fig img { width:100%; height:auto; }
+.flow-doc .fig.tall img { width:auto; max-width:100%; }
+.flow-doc .cap { font-size:9.6pt; line-height:1.55; margin-top:2mm; color:#3f3a33; }
+.flow-doc .src { font-size:8.2pt; line-height:1.55; color:#7b7365; margin-top:1.2mm; }
+.flow-doc .fullfig { height:auto; }
+.flow-doc .image-grid { gap:5mm; }
+.flow-doc .image-grid .cap { font-size:9pt; }
+.flow-doc .closing-wrap .cap { font-size:9.4pt; }
+.flow-doc .closing-wrap .src { font-size:8.2pt; }
+
+/* TOC section */
+.flow-doc .toc-section { }
+.flow-doc .toc-section h1 { font-size:24pt; }
+.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:5mm; }
+.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:1.35mm 0 1.15mm; font-size:10.5pt; break-inside:avoid; }
+.flow-doc .toc-title { font-size:10.5pt; line-height:1.4; color:#24282e; }
+.flow-doc .toc-title a { color:inherit; text-decoration:none; }
+.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:10.5pt; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
+.flow-doc .toc-part { margin:4mm 0 1mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:9.2pt; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
+.flow-doc .toc-part:first-child { margin-top:0; }
+
+/* Simplified poster/overview flow */
+.flow-doc .poster { height:auto; display:block; }
+.flow-doc .poster .grid { display:block; }
+.flow-doc .poster-main { margin-top:4mm; }
+.flow-doc .poster-main td { vertical-align:top; }
+.flow-doc .poster .top { margin-bottom:2mm; }
+
+/* Closing page: keep its visual language but remove the full-page hard height */
+.flow-doc .closing-section { }
+.flow-doc .closing-wrap { height:auto; min-height:0; padding:0; overflow:visible; display:block; }
+.flow-doc .closing-top h1 { font-size:28pt; }
+.flow-doc .closing-lead { font-size:10.5pt; line-height:1.7; max-width:none; margin-top:3mm; }
+.flow-doc .closing-figure { margin:5mm 0 2mm; }
+.flow-doc .closing-meta { margin-top:4mm; }
+
+/* P4: setup/hold cards must align (done in content too) */
+.flow-doc .setup-hold > .card { height:100%; }
+
+
+/* Orphans/widows and breaks */
+.flow-doc p { orphans:2; widows:2; }
+.flow-doc h1, .flow-doc h2, .flow-doc h3 { break-after:avoid; }
+.flow-doc table, .flow-doc figure { break-inside:auto; }
+
+/* In-table inline elements inherit the body table size */
+.flow-doc table :is(span, b, em, small, strong, i, code, a, sup, sub) { font-size:inherit !important; line-height:inherit !important; }
+/* Keep P4 setup/hold grid together */
+.flow-doc .setup-hold { break-inside:avoid; }
+/* Let the overview flow instead of pushing one giant layout row */
+.flow-doc .poster .top { break-after:avoid; }
+.flow-doc .poster-main tr, .flow-doc .poster-main td { break-inside:auto; }
+.flow-doc .poster-main .stat, .flow-doc .poster-main .claim { break-inside:avoid; }
+
+/* Inline figures: each figure stays with its caption; no element may overlap another element. */
+.flow-doc figure.fig { float: bottom; float-reference: page; width:100%; margin:3mm auto; }
+.flow-doc figure.fig img { width:150mm; max-width:100%; display:block; margin:0 auto; }
+
+
+
+
+
+
+
+
+
+/* The 2.2 table has six narrow columns and cannot sit in a half-width split at 10.5pt; stack its split. */
+.flow-doc #sec30 .split { display:block; }
+.flow-doc #sec30 .split > * { width:auto; }
+
+.flow-doc .grid2, .flow-doc .grid3, .flow-doc .grid4, .flow-doc .split, .flow-doc .split-rev { align-items: start; }
+.flow-doc .card, .flow-doc .note, .flow-doc .receipt, .flow-doc .term { break-inside: avoid; }
+
+/* Vertical flex stacks do not fragment in Chromium; use block flow with the same visual gap. */
+.flow-doc .stack { display:block; }
+.flow-doc .stack > * + * { margin-top:3.6mm; }
+
+/* Flattened academic flow: card boxes removed so text can break; figures are page floats. */
+.flow-doc .card, .flow-doc .note, .flow-doc .receipt, .flow-doc .term {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; break-inside: auto !important;
+}
+.flow-doc .grid2, .flow-doc .grid3, .flow-doc .grid4,
+.flow-doc .split, .flow-doc .split-rev { display: block; }
+.flow-doc .grid2 > * + *, .flow-doc .grid3 > * + *, .flow-doc .grid4 > * + *,
+.flow-doc .split > * + *, .flow-doc .split-rev > * + * { margin-top: 3mm; }
+
+
+/* Let multi-panel custom figures participate in page floats. */
+.flow-doc .image-grid { display:block; }
+.flow-doc .image-grid > * + * { margin-top:3mm; }
+/* Keep the closing figure at the top of its page so it cannot strand an almost-empty last page. */
+.flow-doc .closing-section figure.fig { float: top; float-reference: page; }
+
+/* Tighten the closing page so its quote and metadata stay on one page. */
+.flow-doc .closing-top h1 { font-size:24pt; }
+.flow-doc .closing-lead { line-height:1.55; margin-top:2mm; }
+.flow-doc .closing-quote { font-size:18pt; line-height:1.35; margin:2mm 0 3mm; padding-left:4mm; }
+.flow-doc .closing-meta { margin-top:2mm; gap:2mm 6mm; padding-top:3mm; }
+
+/* Avoid leaving the signoff-tool table heading orphaned at the bottom of page 67. */
+.flow-doc #sec56 h3 { break-after:auto !important; }
+
+/* The 35-row logic-effort table is intentionally compact; the rest of the tables stay at body size. */
+.flow-doc .le-table th, .flow-doc .le-table td { font-size:7.6pt !important; line-height:1.25 !important; padding:.55mm .65mm !important; }
+.flow-doc .le-table { font-size:7.6pt !important; line-height:1.25 !important; }
+/* The two overview diagrams in 1.1 were called out as oversized; keep them page-floated but reduce them. */
+.flow-doc #sec18 .grid2 figure.fig img { width:112mm; max-width:100%; height:auto; }
+
+/* The setup/hold pair was designed for side-by-side cards; in the continuous
+   layout that whole block must be splittable, otherwise page 43 opens with
+   a 150 mm hole before the timing tables. */
+.flow-doc .setup-hold { break-inside:auto !important; }
+.flow-doc .setup-hold > .card { height:auto; }
+
+/* Three-column reference list: the two-column 10 pt version spilled six entries
+   onto an almost empty final page. */
+.flow-doc .bib.threecol { column-count:3; column-gap:5mm; font-size:7.7pt; line-height:1.5; }
+.flow-doc .bib.threecol p { margin-bottom:1.5mm; }
+
+/* The dark terminal palette was retained after the boxes were flattened, leaving
+   warm light text on white. Use dark ink with the same semantic colors. */
+.flow-doc .term { color:#2b2a27 !important; }
+.flow-doc .term .prompt { color:#9f3a25 !important; }
+.flow-doc .term .dim { color:#4c5658 !important; }
+.flow-doc .term .ok { color:#2f6b4b !important; }
+.flow-doc .term .warn { color:#98361f !important; }

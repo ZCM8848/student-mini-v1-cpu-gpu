@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620">
+  <defs>
+    <style>text { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; fill: #1E1D1A; }</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A4740"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="620" fill="#FFFFFF"/>
+
+  <text x="10" y="228" font-size="28" font-weight="700">基线</text>
+  <text x="10" y="478" font-size="28" font-weight="700">优化</text>
+
+  <!-- baseline row -->
+  <g>
+    <rect x="70" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
+    <text x="134" y="213" font-size="28" text-anchor="middle">读</text>
+    <text x="134" y="248" font-size="28" text-anchor="middle">INT8</text>
+    <rect x="214" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
+    <text x="278" y="213" font-size="28" text-anchor="middle">转</text>
+    <text x="278" y="248" font-size="28" text-anchor="middle">FP32</text>
+    <rect x="358" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
+    <text x="422" y="213" font-size="28" text-anchor="middle">软浮点</text>
+    <text x="422" y="248" font-size="28" text-anchor="middle">除法</text>
+    <rect x="502" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
+    <text x="566" y="213" font-size="28" text-anchor="middle">Q5.11</text>
+    <text x="566" y="248" font-size="28" text-anchor="middle">缩放</text>
+    <rect x="646" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
+    <text x="710" y="213" font-size="28" text-anchor="middle">SiLU</text>
+    <text x="710" y="248" font-size="28" text-anchor="middle">回写</text>
+  </g>
+  <line x1="202" y1="220" x2="210" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="346" y1="220" x2="354" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="490" y1="220" x2="498" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="634" y1="220" x2="642" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- optimized row -->
+  <g>
+    <rect x="70" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
+    <text x="134" y="463" font-size="28" text-anchor="middle">预装</text>
+    <text x="134" y="498" font-size="28" text-anchor="middle">A/B</text>
+    <rect x="214" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
+    <text x="278" y="463" font-size="28" text-anchor="middle">VEX</text>
+    <text x="278" y="498" font-size="28" text-anchor="middle">dot16</text>
+    <rect x="358" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
+    <text x="422" y="463" font-size="28" text-anchor="middle">整数</text>
+    <text x="422" y="498" font-size="28" text-anchor="middle">移位</text>
+    <rect x="502" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
+    <text x="566" y="463" font-size="28" text-anchor="middle">LUT</text>
+    <text x="566" y="498" font-size="28" text-anchor="middle">SiLU</text>
+    <rect x="646" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
+    <text x="710" y="463" font-size="28" text-anchor="middle">写回</text>
+    <text x="710" y="498" font-size="28" text-anchor="middle">INT8</text>
+  </g>
+  <line x1="202" y1="470" x2="210" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="346" y1="470" x2="354" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="490" y1="470" x2="498" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="634" y1="470" x2="642" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

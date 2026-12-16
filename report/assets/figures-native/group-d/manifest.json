@@ -1,0 +1,124 @@
+{
+  "group": "group-d",
+  "report_figure_scope": [
+    "14",
+    "15",
+    "16",
+    "18",
+    "19"
+  ],
+  "generated_by": "group-d/make_figs.py",
+  "validation": "group-d/validate.py",
+  "style": "report/native/plot_style.py (apply_style, C, style_axes, save, panel_label); base 9 pt, all text ≥8 pt; 300 dpi white PNG; 165 mm width; no in-image overall title/caption/source",
+  "files_note": "files are relative to report/assets/figures-native/ (same convention as STYLE.md).",
+  "figures": [
+    {
+      "report_figure": "14",
+      "files": [
+        "group-d/fig14.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig36_hand_models_vs_eda.png"
+      ],
+      "panels": [
+        "(a) 逻辑努力：35 级关键路径手算 vs OpenSTA 门延迟（parity 散点）",
+        "(b) Elmore：5 条实测线网的 4 种 RC 时延估计（dot plot）",
+        "(c) 功耗：αCV²f 手算 vs EDA 的 Switching/Internal/Leakage 拆分",
+        "(d) 时序裕量：CPU/GPU Setup/Hold 在 OpenSTA 与 PrimeTime 下的对比"
+      ],
+      "caption": "四组手算模型与 EDA 对照。(a) 35 级关键路径的逻辑努力总和为 9.408 ns，OpenSTA 门延迟 8.206 ns（偏高 14.6%），逐级 MAPE 43.7%；(b) 5 条实测线网的 Elmore τ 平均偏高 9.5%，0.693τ 平均偏低 24.1%；(c) αCV²f 只覆盖外部开关功耗，CPU（30-SAIF）与 GPU（OpenROAD 无向量）的 Cell Internal 分别占 72.5% 与 74.2%；(d) GPU 的 Setup/Hold 裕量在 OpenSTA 下为 +0.046/+0.062 ns，在 PrimeTime TT 下转为 −0.10/−0.18 ns，而 CPU 在 OpenSTA 下为 +0.312/+0.322 ns。",
+      "suggested_caption": "四组手算模型与 EDA 对照。(a) 35 级关键路径的逻辑努力总和为 9.408 ns，OpenSTA 门延迟 8.206 ns（偏高 14.6%），逐级 MAPE 43.7%；(b) 5 条实测线网的 Elmore τ 平均偏高 9.5%，0.693τ 平均偏低 24.1%；(c) αCV²f 只覆盖外部开关功耗，CPU（30-SAIF）与 GPU（OpenROAD 无向量）的 Cell Internal 分别占 72.5% 与 74.2%；(d) GPU 的 Setup/Hold 裕量在 OpenSTA 下为 +0.046/+0.062 ns，在 PrimeTime TT 下转为 −0.10/−0.18 ns，而 CPU 在 OpenSTA 下为 +0.312/+0.322 ns。",
+      "source": "数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（SKY130HD Liberty、OpenSTA、OpenRCX SPEF、30-SAIF、PrimeTime PX）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "source_line": "数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（SKY130HD Liberty、OpenSTA、OpenRCX SPEF、30-SAIF、PrimeTime PX）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "data_sources": [
+        "visualizations/experiments/exp17_hand_model_vs_sim.json"
+      ],
+      "notes": "旧 4 面板重绘为 6.5×6.7 in（2×2），字号 8–9.5 pt，无总标题/图号/来源行。(a) 将旧 35×2 分组柱改为 parity 散点，只突出 10、27 两级（第 10 级 1.925 vs 0.713 ns），移除“大扇出 RC 屏蔽”长注释；(b) 将 5×4 分组柱改为每网 4 点 dot plot，平均误差移到图注，删除 R/C 标签；(c) 只保留 CPU 手算、CPU 30-SAIF、GPU 手算、GPU OpenROAD 无向量 4 根柱，删除 CPU OR 无向量、GPU 30-SAIF 与 GPU PrimeTime PX（原始数值仍可在 exp17 与图 13 查到）；(d) 删除旧 B3.1 公式表与 B1.4 四条归因，改为 OpenSTA/PrimeTime 裕量点图。校验：35 级求和 9.4077/8.206 ns；Elmore 均值 +9.46%/−24.13%/+1.99%（0.5RC 单网 −39%～+53% 留在正文）；Internal 占比按 JSON total 为 72.46%（CPU）/74.15%（GPU）；CPU 30-SAIF 堆叠分量和 195.78 mW 而 JSON total=195.93 mW，柱上按分量和标 195.8（与旧图一致）。注意：exp17 的 GPU PrimeTime 裕量为保留两位小数的 −0.10/−0.18 ns，正文引用原始报告为 −102/−177 ps，图中按 JSON 标注。"
+    },
+    {
+      "report_figure": "15",
+      "files": [
+        "group-d/fig15.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig32_rv32im_instruction_dna.png"
+      ],
+      "panels": [
+        "(a) P3 330 题周期构成（A0 vs A4，100% 水平堆叠）",
+        "(b) Case #670 的 64 个等周期切片执行 DNA（A0 在上、A4 在下）"
+      ],
+      "caption": "P3 330 题的周期构成：软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%，整型 ALU、访存与流水线停顿占比相应上升。Case #670 的 64 个等周期切片显示，A0 的 104,242 拍几乎被软浮点占满，A4 降至 19,261 拍（18.5%），剩余时间转为定点移位、访存与停顿。",
+      "suggested_caption": "P3 330 题的周期构成：软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%，整型 ALU、访存与流水线停顿占比相应上升。Case #670 的 64 个等周期切片显示，A0 的 104,242 拍几乎被软浮点占满，A4 降至 19,261 拍（18.5%），剩余时间转为定点移位、访存与停顿。",
+      "source": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（Verilator VexRiscv 逐周期退休指令解码与 64 段执行剖面）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "source_line": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（Verilator VexRiscv 逐周期退休指令解码与 64 段执行剖面）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "data_sources": [
+        "visualizations/experiments/exp14_inst_dna_and_scaling.json"
+      ],
+      "notes": "保留原图两个主题，重排为上 (a)、下 (b) 两行，6.5×5.1 in；7 类指令颜色与顺序不变；共享图例一次放在底部。(a) 只给占比 ≥7% 的扇区标数值（A0 的 71.7/12.7/7.7，A4 的 10.2/35.2/29.1/10.7/10.5），避免小扇区文字重叠；(b) 保留 64 段等周期切片，改为每段占比堆叠柱，去掉旧图标题/badge/结论框与“剩余主部”文字，解读留在正文。校验：周期占比和 A0=99.99%、A4=100.01%（原始百分比一位小数的舍入）；软浮点 71.68→10.19，周期 25,277,336→5,003,195（A4/A0=19.79%），Case #670 104,242→19,261（18.48%），软浮点周期降 97.19%。旧图图注中“优化后 77.8% 位于 exec_p3_body”属函数级数据，不在 exp14 中，本图未复现，需正文保留。"
+    },
+    {
+      "report_figure": "16",
+      "files": [
+        "group-d/fig16.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig09_cpi_traffic_roofline.png"
+      ],
+      "panels": [
+        "(a) A0→A4：周期降幅归因与总线字节降幅",
+        "(b) 门级 OLS 80/20 留出 MAPE",
+        "(c) Roofline：实测总线算术强度 vs 有效吞吐（全宽）"
+      ],
+      "caption": "A0→A4 的周期降幅中，指令数减少贡献 90.0%、CPI 改善贡献 10.0%，I+D 总线字节下降 75.8%。门级 OLS 模型的 80/20 留出 MAPE 为 P1 1.96%、P2 3.11%、P3 1.88%（R²≥0.9992）。Roofline 上 CPU P3 从 (0.0326, 0.0187) 移到 (0.2869, 0.1294)，有效吞吐提高 6.9 倍、总线算术强度提高 8.8 倍。",
+      "suggested_caption": "A0→A4 的周期降幅中，指令数减少贡献 90.0%、CPI 改善贡献 10.0%，I+D 总线字节下降 75.8%。门级 OLS 模型的 80/20 留出 MAPE 为 P1 1.96%、P2 3.11%、P3 1.88%（R²≥0.9992）。Roofline 上 CPU P3 从 (0.0326, 0.0187) 移到 (0.2869, 0.1294)，有效吞吐提高 6.9 倍、总线算术强度提高 8.8 倍。",
+      "source": "数据源：visualizations/experiments/exp3_arch_ablation.json（门级 CPI/总线拆解、80/20 OLS 模型与 Roofline 点）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "source_line": "数据源：visualizations/experiments/exp3_arch_ablation.json（门级 CPI/总线拆解、80/20 OLS 模型与 Roofline 点）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "data_sources": [
+        "visualizations/experiments/exp3_arch_ablation.json"
+      ],
+      "notes": "旧 3 窄面板改为上二下一（Roofline 全宽），6.5×6.3 in；删除旧图中的 A0→A4 计数器文字框、OLS 系数框、5% 阈值线、P3 5.6× 说明文字。校验：90.03/9.97/75.84/89.55%；OLS MAPE 1.9639/3.1069/1.8791%，R²=0.999463/0.999182/0.999349；Roofline CPU P3 点 (0.0326,0.0187)→(0.2869,0.1294)，吞吐比 6.92、OI 比 8.80、周期比 6.94。重要不一致：现报告图 16 图注（以及旧图）称“P3 在 Roofline 上向右上移动 5.6×”，但 roofline_points 给出的是 6.9× 吞吐/周期、8.8× OI；5.5× 实际来自 exp3 ablation 的 A4 P3-OK 几何均值 5.536×，与 Roofline 点不是同一口径。建议将图注改为 6.9×（吞吐）或同时写 OI×8.8，否则图注与图/数据不一致。"
+    },
+    {
+      "report_figure": "18",
+      "files": [
+        "group-d/fig18.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig26_sdf_timing_verification.png"
+      ],
+      "panels": [
+        "(a) 全芯片 Post-RCX SDF 延迟分布（IOPATH 与 RC 线网，0.60 ns 截断）",
+        "(b) p3_dot4 的 200 向量 SDF 反标门仿：输出稳定时间"
+      ],
+      "caption": "全芯片 67,301 个单元生成的 Post-RCX SDF 含 159,978 条单元 IOPATH 与 167,260 条 RC 线延迟；RC 线延迟的 78.3% 落在 0–0.025 ns。实际完成 $sdf_annotate 的只有 p3_dot4（13,892 单元、200 个向量），200/200 逐位一致，最慢稳定时间 5.713 ns，相对 100 MHz 的 10 ns 周期仍有 4.287 ns 裕量。全芯片 100 MHz 时序结论来自 STA，未采用全芯片时序后仿。",
+      "suggested_caption": "全芯片 67,301 个单元生成的 Post-RCX SDF 含 159,978 条单元 IOPATH 与 167,260 条 RC 线延迟；RC 线延迟的 78.3% 落在 0–0.025 ns。实际完成 $sdf_annotate 的只有 p3_dot4（13,892 单元、200 个向量），200/200 逐位一致，最慢稳定时间 5.713 ns，相对 100 MHz 的 10 ns 周期仍有 4.287 ns 裕量。全芯片 100 MHz 时序结论来自 STA，未采用全芯片时序后仿。",
+      "source": "数据源：visualizations/experiments/exp9_sdf_timing_sim.json（OpenROAD 全芯片 SDF 统计；Yosys+OpenSTA SKY130HD p3_dot4 SDF 与 Icarus -gspecify 门仿）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "source_line": "数据源：visualizations/experiments/exp9_sdf_timing_sim.json（OpenROAD 全芯片 SDF 统计；Yosys+OpenSTA SKY130HD p3_dot4 SDF 与 Icarus -gspecify 门仿）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "data_sources": [
+        "visualizations/experiments/exp9_sdf_timing_sim.json"
+      ],
+      "notes": "6.5×3.55 in 双面板；删除旧图的“全芯片 SDF 规模”条、绿色结论卡、67k+25 ROM 编译限制说明与 X 传播徽标，只保留必要数值（13,892 单元、200/200 一致、0 X/Z、max 5.713 ns、10 ns 周期）。纵轴采用对数占比，否则 RC 线网第一桶 78.3% 会把 IOPATH 的 1–9% 分布压扁；柱高已按各自弧段总数归一。截断说明：hist_counts 求和等于各自 count（159,978/167,260），说明末桶包含 >0.575 ns 的全部尾部（RC p99=5.774 ns、max 36.839 ns），并不只是 0.575–0.60 ns；图轴按旧图标注“0.60 ns 截断”。校验：67,301 cell blocks、159,978 IOPATH、167,260 interconnect、第一桶 78.32%、13,892 cells、200/200、0 X/Z、min 4.313/p50 5.015/p95 5.478/max 5.713 ns、裕量 4.287 ns。"
+    },
+    {
+      "report_figure": "19",
+      "files": [
+        "group-d/fig19.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig33_hidden_dim_scaling_dcache.png"
+      ],
+      "panels": [
+        "(a) 隐藏维度 d 扫描：端到端加速比与 dot16 边际收益",
+        "(b) 有效吞吐（MAC/拍）与 4 KiB D-Cache 溢出区"
+      ],
+      "caption": "隐藏维度 d 从 16 增至 256 时，dot16 方案相对 FP32 的加速比从 9.51× 降到 4.94×，但相对纯 SW 的边际收益从 3.06× 升到 4.32×。d≥64 起工作集（d²+d B）超过 4 KiB D-Cache，进入缓存溢出区；SW+dot16 的 CPI 由 d=32 的 2.32 升到 d=64 的 2.48、d=256 的 2.71，有效吞吐在约 0.37 MAC/拍处趋平。",
+      "suggested_caption": "隐藏维度 d 从 16 增至 256 时，dot16 方案相对 FP32 的加速比从 9.51× 降到 4.94×，但相对纯 SW 的边际收益从 3.06× 升到 4.32×。d≥64 起工作集（d²+d B）超过 4 KiB D-Cache，进入缓存溢出区；SW+dot16 的 CPI 由 d=32 的 2.32 升到 d=64 的 2.48、d=256 的 2.71，有效吞吐在约 0.37 MAC/拍处趋平。",
+      "source": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（VexRiscv_Full_4k + p3_dot4 裸机 RV32IM 微基准，d=16–256，逐位校验）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "source_line": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（VexRiscv_Full_4k + p3_dot4 裸机 RV32IM 微基准，d=16–256，逐位校验）；本图由 group-d/make_figs.py 从 JSON 重绘。",
+      "data_sources": [
+        "visualizations/experiments/exp14_inst_dna_and_scaling.json"
+      ],
+      "notes": "6.5×3.55 in 双面板，与旧图主题一致但放大字号与留白；删除旧图的 badge、结论框、图内“命中工作集区”等说明文字，把 CPI 拐点从旧图结论框改为 (b) 内一条 8 pt 注记。(a) 保留三条线；(b) 保留 dot16/纯 SW 两条 MAC/拍曲线，x 轴只标 16/32/64/128/256（48/96/192 为无标签次刻度，避免 128/192/256 文字重叠）。校验：d=16 的 dot16/sw/marginal = 9.509/3.106/3.061，d=256 = 4.936/1.144/4.316；fits_4kb_dcache 在 d=16/32/48 为 true，d=64 起为 false（工作集 4160 B > 4096 B），故溢出区从 d=64 开始画（dcache_knee_dim=64）；CPI（SW+dot16）d=32/64/256 = 2.324/2.482/2.705；MAC/拍 d=16/64/256 = 0.231/0.326/0.366；所有 d 的 bit_exact_sw_vs_dot16=true。"
+    }
+  ]
+}

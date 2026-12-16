@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Closing plate — 两颗芯片，一种答案</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { margin:0; padding:0; background:#fcf9f2; color:#1f2328; }
+  * { box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","Noto Sans SC",sans-serif; }
+  .back {
+    width:210mm; height:297mm; padding:14mm;
+    background:#fcf9f2 url("assets/figures-new/cover-art.png") no-repeat center center;
+    background-size:cover;
+  }
+  .panel {
+    width:100%; height:100%; background:rgba(252,249,242,.88);
+    border:.45pt solid #d8cebb; padding:14mm 16mm 9mm;
+    display:flex; flex-direction:column;
+  }
+  .kicker { font-size:7.5pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#a8754a; }
+  h1 { font-family:"STSong","SimSun",serif; font-size:22pt; font-weight:400; margin:2mm 0 0; color:#161b20; line-height:1.15; }
+  .rule { height:.5pt; background:#a99e8b; margin:5mm 0 4mm; }
+  figure { margin:0; }
+  figure img { display:block; width:146mm; max-width:100%; height:auto; margin:0 auto; }
+  .cap { font-size:9.3pt; line-height:1.55; color:#3f3a33; margin-top:2.5mm; }
+  .cap .n { color:#ad4630; font-family:"STSong","SimSun",serif; font-weight:700; margin-right:2mm; }
+  .src { font-size:7.7pt; line-height:1.45; color:#8b8170; margin-top:1.5mm; }
+  .spacer { flex:1 1 auto; min-height:4mm; }
+  .statement { font-family:"STSong","SimSun",serif; font-size:15pt; color:#5a5348; line-height:1.55; margin-top:6mm; border-left:2.2pt solid #b98b45; padding-left:4mm; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:6mm; border-top:.45pt solid #cfc2ad; padding-top:4mm; }
+  .stats b { display:block; font-family:"STSong","SimSun",serif; font-size:23pt; color:#1f2328; line-height:1.05; font-weight:400; }
+  .stats span { display:block; font-size:7.6pt; color:#6f6656; margin-top:1.5mm; line-height:1.4; }
+  .bottom { border-top:1.2pt solid #1f2328; padding-top:4mm; }
+  .bottom .small { font-size:7.6pt; letter-spacing:.12em; color:#a8754a; text-transform:uppercase; }
+  .bottom .title { font-family:"STSong","SimSun",serif; font-size:30pt; line-height:1.1; color:#161b20; margin-top:2mm; }
+  .bottom .title em { color:#ad4630; font-style:normal; }
+  .bottom .sub { font-family:"STSong","SimSun",serif; font-size:11pt; color:#5a5348; margin-top:2mm; line-height:1.5; }
+  .meta { display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 8mm; margin-top:4mm; font-size:7.8pt; color:#6f6656; line-height:1.55; }
+  .meta span { color:#9a8e7b; display:inline-block; width:15mm; }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:5mm; font-size:7.8pt; color:#8b8170; }
+  .foot .pg { font-family:"STSong","SimSun",serif; font-size:10pt; color:#1f2328; }
+</style>
+</head>
+<body>
+  <div class="back">
+    <div class="panel">
+      <div class="kicker">Closing plate / 图版 28</div>
+      <h1>标准单元互连与上层金属</h1>
+      <div class="rule"></div>
+      <figure>
+        <img src="assets/figures-new/std-cell-routing-clean.png" alt="标准单元行与多层金属布线">
+        <div class="cap"><span class="n">图 28</span><strong>标准单元行、本地互连与上层金属：共享的 met1 电源轨、met2 垂直分支和 met3 水平干线；空白区的 dummy fill 用于密度均匀化。</strong></div>
+        <div class="src">通用机制示意，非 VexRiscv / Vortex 版图提取。GPU 终版签核信号线长：met1 21.3 m、met2 19.3 m、met3 6.5 m、met4 2.7 m、met5 0 m，via 4,225,563 个（SIGNOFF_REPORT.md）。</div>
+      </figure>
+      <div class="statement">同一份 golden，同一个 100 MHz 时钟，同一套 SKY130HD 流程。</div>
+      <div class="stats">
+        <div><b>1.85×</b><span>CPU · 1000 题门级</span></div>
+        <div><b>1.24×</b><span>GPU · 1000 题纯软件</span></div>
+        <div><b>1000/1000</b><span>bit-exact 输出</span></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="bottom">
+        <div class="small">student-mini-v1 · SKY130HD · 100 MHz</div>
+        <div class="title">两颗芯片，<em>一种答案</em>。</div>
+        <div class="sub">VexRiscv RV32IM 与 Vortex GPU 的设计、验证、优化与代价</div>
+        <div class="meta">
+          <div><span>项目</span>student-mini-v1-cpu-gpu</div>
+          <div><span>工艺</span>SKY130HD · 100 MHz · 1.80 V · TT 25 °C</div>
+          <div><span>报告</span>2026 年 12 月 16 日</div>
+          <div><span>数据</span>source/ · deliverables/ · visualizations/</div>
+        </div>
+        <div class="foot"><span>两颗芯片，一种答案 · student-mini-v1 CPU + GPU</span><span class="pg">77</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

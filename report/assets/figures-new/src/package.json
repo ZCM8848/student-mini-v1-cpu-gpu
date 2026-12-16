@@ -1,0 +1,12 @@
+{
+  "name": "figures-new-render",
+  "private": true,
+  "type": "module",
+  "description": "SVG generators and rasterizer for figures-new",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

@@ -1,0 +1,2155 @@
+{
+  "schema_version": 1,
+  "ablation": {
+    "harness": "Bare-metal Core RTL (tb_core_profile_ablation @ VexRiscv_baseline vs VexRiscv_Full_4k+p3_dot4, 1-cycle zero-wait SRAM)",
+    "regression_gate_A4_vs_A0": {
+      "total_cases": 1000,
+      "reg_gt_5pct_count": 0,
+      "max_ratio_vs_a0": 1.0332,
+      "passed": true
+    },
+    "configs": {
+      "A0": {
+        "description": "Baseline RTL (m2sPipe intact) + Baseline SW (student_mini_scalar.c)",
+        "total_cycles": 33121895,
+        "total_instructions": 15834542,
+        "ipc": 0.4781,
+        "ibus_bytes": 19909280,
+        "dbus_bytes": 3948078,
+        "dot4_hw_txns": 0,
+        "speedup_total_vs_a0": 1.0,
+        "geomean_speedup_vs_a0": 1.0,
+        "reg_gt_5pct_count": 0,
+        "max_ratio_vs_a0": 1.0,
+        "reg_gt_5pct_examples": [],
+        "by_operator": {
+          "p1": {
+            "count": 330,
+            "ok_count": 260,
+            "total_cycles": 3508539,
+            "ok_cycles": 3452404,
+            "ok_avg_cycles": 13278.48,
+            "total_instructions": 1797960,
+            "ibus_bytes": 1094616,
+            "dbus_bytes": 663530,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0,
+            "speedup_ok_vs_a0": 1.0,
+            "geomean_speedup_vs_a0": 1.0,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0
+          },
+          "p2": {
+            "count": 340,
+            "ok_count": 260,
+            "total_cycles": 4295178,
+            "ok_cycles": 4233533,
+            "ok_avg_cycles": 16282.82,
+            "total_instructions": 2335614,
+            "ibus_bytes": 1206480,
+            "dbus_bytes": 801604,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0,
+            "speedup_ok_vs_a0": 1.0,
+            "geomean_speedup_vs_a0": 1.0,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0
+          },
+          "p3": {
+            "count": 330,
+            "ok_count": 250,
+            "total_cycles": 25318178,
+            "ok_cycles": 25251558,
+            "ok_avg_cycles": 101006.23,
+            "total_instructions": 11700968,
+            "ibus_bytes": 17608184,
+            "dbus_bytes": 2482944,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0,
+            "speedup_ok_vs_a0": 1.0,
+            "geomean_speedup_vs_a0": 1.0,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0
+          }
+        }
+      },
+      "A1": {
+        "description": "Candidate RTL (m2sPipe bypass) + Baseline SW (student_mini_scalar.c)",
+        "total_cycles": 33080535,
+        "total_instructions": 15834542,
+        "ipc": 0.4787,
+        "ibus_bytes": 19910240,
+        "dbus_bytes": 3948078,
+        "dot4_hw_txns": 0,
+        "speedup_total_vs_a0": 1.0013,
+        "geomean_speedup_vs_a0": 1.0022,
+        "reg_gt_5pct_count": 0,
+        "max_ratio_vs_a0": 0.9994,
+        "reg_gt_5pct_examples": [],
+        "by_operator": {
+          "p1": {
+            "count": 330,
+            "ok_count": 260,
+            "total_cycles": 3501763,
+            "ok_cycles": 3445875,
+            "ok_avg_cycles": 13253.37,
+            "total_instructions": 1797960,
+            "ibus_bytes": 1094620,
+            "dbus_bytes": 663530,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0019,
+            "speedup_ok_vs_a0": 1.0019,
+            "geomean_speedup_vs_a0": 1.0024,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 0.9989
+          },
+          "p2": {
+            "count": 340,
+            "ok_count": 260,
+            "total_cycles": 4287292,
+            "ok_cycles": 4225913,
+            "ok_avg_cycles": 16253.51,
+            "total_instructions": 2335614,
+            "ibus_bytes": 1207432,
+            "dbus_bytes": 801604,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0018,
+            "speedup_ok_vs_a0": 1.0018,
+            "geomean_speedup_vs_a0": 1.0024,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 0.9989
+          },
+          "p3": {
+            "count": 330,
+            "ok_count": 250,
+            "total_cycles": 25291480,
+            "ok_cycles": 25225155,
+            "ok_avg_cycles": 100900.62,
+            "total_instructions": 11700968,
+            "ibus_bytes": 17608188,
+            "dbus_bytes": 2482944,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0011,
+            "speedup_ok_vs_a0": 1.001,
+            "geomean_speedup_vs_a0": 1.0019,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 0.9994
+          }
+        }
+      },
+      "A2": {
+        "description": "Candidate RTL (m2sPipe bypass + dot16 MMIO) + SW w/ dot16 only",
+        "total_cycles": 31375501,
+        "total_instructions": 14009792,
+        "ipc": 0.4465,
+        "ibus_bytes": 23344896,
+        "dbus_bytes": 3844574,
+        "dot4_hw_txns": 121520,
+        "speedup_total_vs_a0": 1.0557,
+        "geomean_speedup_vs_a0": 1.0459,
+        "reg_gt_5pct_count": 10,
+        "max_ratio_vs_a0": 1.3028,
+        "reg_gt_5pct_examples": [
+          {
+            "ordinal": 950,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1341,
+            "cycles": 1746,
+            "ratio": 1.302
+          },
+          {
+            "ordinal": 951,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1377,
+            "cycles": 1772,
+            "ratio": 1.2869
+          },
+          {
+            "ordinal": 952,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1365,
+            "cycles": 1761,
+            "ratio": 1.2901
+          },
+          {
+            "ordinal": 953,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1377,
+            "cycles": 1772,
+            "ratio": 1.2869
+          },
+          {
+            "ordinal": 954,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1365,
+            "cycles": 1761,
+            "ratio": 1.2901
+          },
+          {
+            "ordinal": 955,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1377,
+            "cycles": 1772,
+            "ratio": 1.2869
+          },
+          {
+            "ordinal": 956,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1365,
+            "cycles": 1761,
+            "ratio": 1.2901
+          },
+          {
+            "ordinal": 957,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1377,
+            "cycles": 1772,
+            "ratio": 1.2869
+          },
+          {
+            "ordinal": 958,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1365,
+            "cycles": 1761,
+            "ratio": 1.2901
+          },
+          {
+            "ordinal": 959,
+            "case_id": "P3-MINI-30",
+            "operator": "p3",
+            "status": 6,
+            "a0_cycles": 1377,
+            "cycles": 1794,
+            "ratio": 1.3028
+          }
+        ],
+        "by_operator": {
+          "p1": {
+            "count": 330,
+            "ok_count": 260,
+            "total_cycles": 3456934,
+            "ok_cycles": 3410571,
+            "ok_avg_cycles": 13117.58,
+            "total_instructions": 1799800,
+            "ibus_bytes": 980080,
+            "dbus_bytes": 671594,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0149,
+            "speedup_ok_vs_a0": 1.0123,
+            "geomean_speedup_vs_a0": 1.0496,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0218
+          },
+          "p2": {
+            "count": 340,
+            "ok_count": 260,
+            "total_cycles": 4248697,
+            "ok_cycles": 4196641,
+            "ok_avg_cycles": 16140.93,
+            "total_instructions": 2337684,
+            "ibus_bytes": 1123604,
+            "dbus_bytes": 804868,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0109,
+            "speedup_ok_vs_a0": 1.0088,
+            "geomean_speedup_vs_a0": 1.0439,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.036
+          },
+          "p3": {
+            "count": 330,
+            "ok_count": 250,
+            "total_cycles": 23669870,
+            "ok_cycles": 23599178,
+            "ok_avg_cycles": 94396.71,
+            "total_instructions": 9872308,
+            "ibus_bytes": 21241212,
+            "dbus_bytes": 2368112,
+            "dot4_hw_txns": 121520,
+            "speedup_total_vs_a0": 1.0696,
+            "speedup_ok_vs_a0": 1.07,
+            "geomean_speedup_vs_a0": 1.0443,
+            "reg_gt_5pct_count": 10,
+            "max_ratio_vs_a0": 1.3028
+          }
+        }
+      },
+      "A3": {
+        "description": "Baseline RTL (m2sPipe intact) + P3 SW S1-S7 only (Option A split)",
+        "total_cycles": 15688958,
+        "total_instructions": 9077113,
+        "ipc": 0.5786,
+        "ibus_bytes": 3340640,
+        "dbus_bytes": 2675310,
+        "dot4_hw_txns": 0,
+        "speedup_total_vs_a0": 2.1112,
+        "geomean_speedup_vs_a0": 1.3661,
+        "reg_gt_5pct_count": 1,
+        "max_ratio_vs_a0": 1.0541,
+        "reg_gt_5pct_examples": [
+          {
+            "ordinal": 443,
+            "case_id": "P2-MINI-12",
+            "operator": "p2",
+            "status": 1,
+            "a0_cycles": 555,
+            "cycles": 585,
+            "ratio": 1.0541
+          }
+        ],
+        "by_operator": {
+          "p1": {
+            "count": 330,
+            "ok_count": 260,
+            "total_cycles": 3496935,
+            "ok_cycles": 3440845,
+            "ok_avg_cycles": 13234.02,
+            "total_instructions": 1798620,
+            "ibus_bytes": 1050592,
+            "dbus_bytes": 656490,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0033,
+            "speedup_ok_vs_a0": 1.0034,
+            "geomean_speedup_vs_a0": 1.0028,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0422
+          },
+          "p2": {
+            "count": 340,
+            "ok_count": 260,
+            "total_cycles": 4284559,
+            "ok_cycles": 4222856,
+            "ok_avg_cycles": 16241.75,
+            "total_instructions": 2336294,
+            "ibus_bytes": 1159872,
+            "dbus_bytes": 805828,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0025,
+            "speedup_ok_vs_a0": 1.0025,
+            "geomean_speedup_vs_a0": 1.0018,
+            "reg_gt_5pct_count": 1,
+            "max_ratio_vs_a0": 1.0541
+          },
+          "p3": {
+            "count": 330,
+            "ok_count": 250,
+            "total_cycles": 7907464,
+            "ok_cycles": 7854540,
+            "ok_avg_cycles": 31418.16,
+            "total_instructions": 4942199,
+            "ibus_bytes": 1130176,
+            "dbus_bytes": 1212992,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 3.2018,
+            "speedup_ok_vs_a0": 3.2149,
+            "geomean_speedup_vs_a0": 2.5619,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 0.8857
+          }
+        }
+      },
+      "A4": {
+        "description": "Candidate RTL (m2sPipe bypass + dot16) + Full P3 SW S1-S7 (Option A split)",
+        "total_cycles": 12373443,
+        "total_instructions": 6903995,
+        "ipc": 0.558,
+        "ibus_bytes": 3293920,
+        "dbus_bytes": 2469774,
+        "dot4_hw_txns": 119840,
+        "speedup_total_vs_a0": 2.6769,
+        "geomean_speedup_vs_a0": 1.5591,
+        "reg_gt_5pct_count": 0,
+        "max_ratio_vs_a0": 1.0332,
+        "reg_gt_5pct_examples": [],
+        "by_operator": {
+          "p1": {
+            "count": 330,
+            "ok_count": 260,
+            "total_cycles": 3486258,
+            "ok_cycles": 3429763,
+            "ok_avg_cycles": 13191.4,
+            "total_instructions": 1798620,
+            "ibus_bytes": 1050592,
+            "dbus_bytes": 655402,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.0064,
+            "speedup_ok_vs_a0": 1.0066,
+            "geomean_speedup_vs_a0": 1.0041,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0331
+          },
+          "p2": {
+            "count": 340,
+            "ok_count": 260,
+            "total_cycles": 4269746,
+            "ok_cycles": 4207680,
+            "ok_avg_cycles": 16183.38,
+            "total_instructions": 2336294,
+            "ibus_bytes": 1159840,
+            "dbus_bytes": 797508,
+            "dot4_hw_txns": 0,
+            "speedup_total_vs_a0": 1.006,
+            "speedup_ok_vs_a0": 1.0061,
+            "geomean_speedup_vs_a0": 1.003,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 1.0332
+          },
+          "p3": {
+            "count": 330,
+            "ok_count": 250,
+            "total_cycles": 4617439,
+            "ok_cycles": 4561381,
+            "ok_avg_cycles": 18245.52,
+            "total_instructions": 2769081,
+            "ibus_bytes": 1083488,
+            "dbus_bytes": 1016864,
+            "dot4_hw_txns": 119840,
+            "speedup_total_vs_a0": 5.4832,
+            "speedup_ok_vs_a0": 5.5359,
+            "geomean_speedup_vs_a0": 3.8134,
+            "reg_gt_5pct_count": 0,
+            "max_ratio_vs_a0": 0.8992
+          }
+        }
+      }
+    },
+    "amdahl_analysis": {
+      "p3_ok_250": {
+        "A0_cycles": 25251558,
+        "A1_m2s_bypass_cycles": 25225155,
+        "A2_m2s_dot16_cycles": 23599178,
+        "A3_sw_only_cycles": 7854540,
+        "A4_full_cand_cycles": 4561381,
+        "m2s_bypass_only_speedup": 1.001,
+        "hw_dot16_marginal_over_sw": 1.722,
+        "sw_marginal_over_hw": 5.1737,
+        "combined_speedup_A4_vs_A0": 5.5359,
+        "naive_multiplicative_estimate_A2_x_A3": 3.4399,
+        "explanation": "A2 adds dot16 on top of scalar float/div bottlenecks (small 1.07x marginal gain when Amdahl-limited by scalar SW); A3 removes scalar float/q5/q22/silu bottlenecks (3.21x gain), exposing raw INT8 MACs as 42% of remaining P3 runtime, where hardware dot16 gives an additional 1.72x over A3 to reach 5.536x combined on P3 OK."
+      },
+      "p3_all_330": {
+        "A1": 1.0011,
+        "A2": 1.0696,
+        "A3": 3.2018,
+        "A4": 5.4832
+      }
+    }
+  },
+  "cpu_profiling": {
+    "method": "Exact cycle-by-cycle RTL PC sampling of VexRiscv lastStagePc & lastStageIsFiring mapped to ELF symbols",
+    "baseline_A0": {
+      "p1": {
+        "total_profiled_cycles": 3569820,
+        "total_profiled_instructions": 1825370,
+        "functions": [
+          {
+            "name": "student_mini_execute",
+            "cycles": 1072302,
+            "cycle_pct": 30.04,
+            "instructions": 614064,
+            "inst_pct": 33.64,
+            "cpi": 1.746
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 611192,
+            "cycle_pct": 17.12,
+            "instructions": 463014,
+            "inst_pct": 25.37,
+            "cpi": 1.32
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 518870,
+            "cycle_pct": 14.53,
+            "instructions": 121479,
+            "inst_pct": 6.66,
+            "cpi": 4.271
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 477505,
+            "cycle_pct": 13.38,
+            "instructions": 112019,
+            "inst_pct": 6.14,
+            "cpi": 4.263
+          },
+          {
+            "name": "memset",
+            "cycles": 308130,
+            "cycle_pct": 8.63,
+            "instructions": 230870,
+            "inst_pct": 12.65,
+            "cpi": 1.335
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 118492,
+            "cycle_pct": 3.32,
+            "instructions": 52240,
+            "inst_pct": 2.86,
+            "cpi": 2.268
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 93821,
+            "cycle_pct": 2.63,
+            "instructions": 70853,
+            "inst_pct": 3.88,
+            "cpi": 1.324
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 89660,
+            "cycle_pct": 2.51,
+            "instructions": 38290,
+            "inst_pct": 2.1,
+            "cpi": 2.342
+          },
+          {
+            "name": "main",
+            "cycles": 75863,
+            "cycle_pct": 2.13,
+            "instructions": 31370,
+            "inst_pct": 1.72,
+            "cpi": 2.418
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 70261,
+            "cycle_pct": 1.97,
+            "instructions": 35078,
+            "inst_pct": 1.92,
+            "cpi": 2.003
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 64010,
+            "cycle_pct": 1.79,
+            "instructions": 26220,
+            "inst_pct": 1.44,
+            "cpi": 2.441
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 39635,
+            "cycle_pct": 1.11,
+            "instructions": 23254,
+            "inst_pct": 1.27,
+            "cpi": 1.704
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 26315,
+            "cycle_pct": 0.74,
+            "instructions": 5319,
+            "inst_pct": 0.29,
+            "cpi": 4.947
+          },
+          {
+            "name": "word",
+            "cycles": 3764,
+            "cycle_pct": 0.11,
+            "instructions": 1300,
+            "inst_pct": 0.07,
+            "cpi": 2.895
+          }
+        ]
+      },
+      "p2": {
+        "total_profiled_cycles": 4488168,
+        "total_profiled_instructions": 2376619,
+        "functions": [
+          {
+            "name": "student_mini_execute",
+            "cycles": 1581005,
+            "cycle_pct": 35.23,
+            "instructions": 958684,
+            "inst_pct": 40.34,
+            "cpi": 1.649
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 628415,
+            "cycle_pct": 14.0,
+            "instructions": 448584,
+            "inst_pct": 18.87,
+            "cpi": 1.401
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 492330,
+            "cycle_pct": 10.97,
+            "instructions": 115943,
+            "inst_pct": 4.88,
+            "cpi": 4.246
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 461999,
+            "cycle_pct": 10.29,
+            "instructions": 106999,
+            "inst_pct": 4.5,
+            "cpi": 4.318
+          },
+          {
+            "name": "memset",
+            "cycles": 380330,
+            "cycle_pct": 8.47,
+            "instructions": 280110,
+            "inst_pct": 11.79,
+            "cpi": 1.358
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 261682,
+            "cycle_pct": 5.83,
+            "instructions": 138733,
+            "inst_pct": 5.84,
+            "cpi": 1.886
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 177190,
+            "cycle_pct": 3.95,
+            "instructions": 87140,
+            "inst_pct": 3.67,
+            "cpi": 2.033
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 123652,
+            "cycle_pct": 2.76,
+            "instructions": 52670,
+            "inst_pct": 2.22,
+            "cpi": 2.348
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 87638,
+            "cycle_pct": 1.95,
+            "instructions": 65838,
+            "inst_pct": 2.77,
+            "cpi": 1.331
+          },
+          {
+            "name": "main",
+            "cycles": 68970,
+            "cycle_pct": 1.54,
+            "instructions": 26400,
+            "inst_pct": 1.11,
+            "cpi": 2.612
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 60689,
+            "cycle_pct": 1.35,
+            "instructions": 16416,
+            "inst_pct": 0.69,
+            "cpi": 3.697
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 59764,
+            "cycle_pct": 1.33,
+            "instructions": 31832,
+            "inst_pct": 1.34,
+            "cpi": 1.877
+          },
+          {
+            "name": "course_q22_requantize_int8",
+            "cycles": 45484,
+            "cycle_pct": 1.01,
+            "instructions": 18302,
+            "inst_pct": 0.77,
+            "cpi": 2.485
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 36774,
+            "cycle_pct": 0.82,
+            "instructions": 21683,
+            "inst_pct": 0.91,
+            "cpi": 1.696
+          },
+          {
+            "name": "course_silu_q11",
+            "cycles": 16009,
+            "cycle_pct": 0.36,
+            "instructions": 3425,
+            "inst_pct": 0.14,
+            "cpi": 4.674
+          },
+          {
+            "name": "__nesf2",
+            "cycles": 4490,
+            "cycle_pct": 0.1,
+            "instructions": 2560,
+            "inst_pct": 0.11,
+            "cpi": 1.754
+          },
+          {
+            "name": "word",
+            "cycles": 1747,
+            "cycle_pct": 0.04,
+            "instructions": 1300,
+            "inst_pct": 0.05,
+            "cpi": 1.344
+          }
+        ]
+      },
+      "p3": {
+        "total_profiled_cycles": 25277336,
+        "total_profiled_instructions": 11738403,
+        "functions": [
+          {
+            "name": "student_mini_execute",
+            "cycles": 6890395,
+            "cycle_pct": 27.26,
+            "instructions": 3781009,
+            "inst_pct": 32.21,
+            "cpi": 1.822
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 4759662,
+            "cycle_pct": 18.83,
+            "instructions": 2413973,
+            "inst_pct": 20.56,
+            "cpi": 1.972
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 3397804,
+            "cycle_pct": 13.44,
+            "instructions": 1400620,
+            "inst_pct": 11.93,
+            "cpi": 2.426
+          },
+          {
+            "name": "course_q22_requantize_int8",
+            "cycles": 2172433,
+            "cycle_pct": 8.59,
+            "instructions": 875962,
+            "inst_pct": 7.46,
+            "cpi": 2.48
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 1860260,
+            "cycle_pct": 7.36,
+            "instructions": 1026550,
+            "inst_pct": 8.75,
+            "cpi": 1.812
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 1659694,
+            "cycle_pct": 6.57,
+            "instructions": 417650,
+            "inst_pct": 3.56,
+            "cpi": 3.974
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 1601001,
+            "cycle_pct": 6.33,
+            "instructions": 386097,
+            "inst_pct": 3.29,
+            "cpi": 4.147
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 1091278,
+            "cycle_pct": 4.32,
+            "instructions": 563040,
+            "inst_pct": 4.8,
+            "cpi": 1.938
+          },
+          {
+            "name": "course_silu_q11",
+            "cycles": 734618,
+            "cycle_pct": 2.91,
+            "instructions": 162522,
+            "inst_pct": 1.38,
+            "cpi": 4.52
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 319748,
+            "cycle_pct": 1.26,
+            "instructions": 229567,
+            "inst_pct": 1.96,
+            "cpi": 1.393
+          },
+          {
+            "name": "__nesf2",
+            "cycles": 210480,
+            "cycle_pct": 0.83,
+            "instructions": 123840,
+            "inst_pct": 1.05,
+            "cpi": 1.7
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 172478,
+            "cycle_pct": 0.68,
+            "instructions": 102264,
+            "inst_pct": 0.87,
+            "cpi": 1.687
+          },
+          {
+            "name": "memset",
+            "cycles": 152586,
+            "cycle_pct": 0.6,
+            "instructions": 113270,
+            "inst_pct": 0.96,
+            "cpi": 1.347
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 125533,
+            "cycle_pct": 0.5,
+            "instructions": 77873,
+            "inst_pct": 0.66,
+            "cpi": 1.612
+          },
+          {
+            "name": "main",
+            "cycles": 113458,
+            "cycle_pct": 0.45,
+            "instructions": 60080,
+            "inst_pct": 0.51,
+            "cpi": 1.888
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 14184,
+            "cycle_pct": 0.06,
+            "instructions": 2786,
+            "inst_pct": 0.02,
+            "cpi": 5.091
+          },
+          {
+            "name": "word",
+            "cycles": 1724,
+            "cycle_pct": 0.01,
+            "instructions": 1300,
+            "inst_pct": 0.01,
+            "cpi": 1.326
+          }
+        ]
+      }
+    },
+    "candidate_A4": {
+      "p1": {
+        "total_profiled_cycles": 3547991,
+        "total_profiled_instructions": 1825700,
+        "functions": [
+          {
+            "name": "student_mini_execute_baseline",
+            "cycles": 1056334,
+            "cycle_pct": 29.77,
+            "instructions": 614064,
+            "inst_pct": 33.63,
+            "cpi": 1.72
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 613410,
+            "cycle_pct": 17.29,
+            "instructions": 463014,
+            "inst_pct": 25.36,
+            "cpi": 1.325
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 510101,
+            "cycle_pct": 14.38,
+            "instructions": 121479,
+            "inst_pct": 6.65,
+            "cpi": 4.199
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 480009,
+            "cycle_pct": 13.53,
+            "instructions": 112019,
+            "inst_pct": 6.14,
+            "cpi": 4.285
+          },
+          {
+            "name": "memset",
+            "cycles": 308130,
+            "cycle_pct": 8.68,
+            "instructions": 230870,
+            "inst_pct": 12.65,
+            "cpi": 1.335
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 114098,
+            "cycle_pct": 3.22,
+            "instructions": 52240,
+            "inst_pct": 2.86,
+            "cpi": 2.184
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 93794,
+            "cycle_pct": 2.64,
+            "instructions": 70853,
+            "inst_pct": 3.88,
+            "cpi": 1.324
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 89660,
+            "cycle_pct": 2.53,
+            "instructions": 38290,
+            "inst_pct": 2.1,
+            "cpi": 2.342
+          },
+          {
+            "name": "main",
+            "cycles": 79333,
+            "cycle_pct": 2.24,
+            "instructions": 31700,
+            "inst_pct": 1.74,
+            "cpi": 2.503
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 67858,
+            "cycle_pct": 1.91,
+            "instructions": 26220,
+            "inst_pct": 1.44,
+            "cpi": 2.588
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 67325,
+            "cycle_pct": 1.9,
+            "instructions": 35078,
+            "inst_pct": 1.92,
+            "cpi": 1.919
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 39635,
+            "cycle_pct": 1.12,
+            "instructions": 23254,
+            "inst_pct": 1.27,
+            "cpi": 1.704
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 22466,
+            "cycle_pct": 0.63,
+            "instructions": 5319,
+            "inst_pct": 0.29,
+            "cpi": 4.224
+          },
+          {
+            "name": "word",
+            "cycles": 3860,
+            "cycle_pct": 0.11,
+            "instructions": 1300,
+            "inst_pct": 0.07,
+            "cpi": 2.969
+          },
+          {
+            "name": "exec_p3_body",
+            "cycles": 1978,
+            "cycle_pct": 0.06,
+            "instructions": 0,
+            "inst_pct": 0.0,
+            "cpi": null
+          }
+        ]
+      },
+      "p2": {
+        "total_profiled_cycles": 4048431,
+        "total_profiled_instructions": 2197033,
+        "functions": [
+          {
+            "name": "student_mini_execute_baseline",
+            "cycles": 1423403,
+            "cycle_pct": 35.16,
+            "instructions": 881114,
+            "inst_pct": 40.1,
+            "cpi": 1.615
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 535991,
+            "cycle_pct": 13.24,
+            "instructions": 402124,
+            "inst_pct": 18.3,
+            "cpi": 1.333
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 451303,
+            "cycle_pct": 11.15,
+            "instructions": 107463,
+            "inst_pct": 4.89,
+            "cpi": 4.2
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 428773,
+            "cycle_pct": 10.59,
+            "instructions": 99159,
+            "inst_pct": 4.51,
+            "cpi": 4.324
+          },
+          {
+            "name": "memset",
+            "cycles": 380546,
+            "cycle_pct": 9.4,
+            "instructions": 280110,
+            "inst_pct": 12.75,
+            "cpi": 1.359
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 185664,
+            "cycle_pct": 4.59,
+            "instructions": 109633,
+            "inst_pct": 4.99,
+            "cpi": 1.694
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 139638,
+            "cycle_pct": 3.45,
+            "instructions": 66500,
+            "inst_pct": 3.03,
+            "cpi": 2.1
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 104328,
+            "cycle_pct": 2.58,
+            "instructions": 41630,
+            "inst_pct": 1.89,
+            "cpi": 2.506
+          },
+          {
+            "name": "exec_p3_body",
+            "cycles": 92366,
+            "cycle_pct": 2.28,
+            "instructions": 52240,
+            "inst_pct": 2.38,
+            "cpi": 1.768
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 80799,
+            "cycle_pct": 2.0,
+            "instructions": 60878,
+            "inst_pct": 2.77,
+            "cpi": 1.327
+          },
+          {
+            "name": "main",
+            "cycles": 76471,
+            "cycle_pct": 1.89,
+            "instructions": 26770,
+            "inst_pct": 1.22,
+            "cpi": 2.857
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 54172,
+            "cycle_pct": 1.34,
+            "instructions": 16416,
+            "inst_pct": 0.75,
+            "cpi": 3.3
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 54048,
+            "cycle_pct": 1.34,
+            "instructions": 29592,
+            "inst_pct": 1.35,
+            "cpi": 1.826
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 34034,
+            "cycle_pct": 0.84,
+            "instructions": 20004,
+            "inst_pct": 0.91,
+            "cpi": 1.701
+          },
+          {
+            "name": "exec_p3_entry",
+            "cycles": 4865,
+            "cycle_pct": 0.12,
+            "instructions": 1940,
+            "inst_pct": 0.09,
+            "cpi": 2.508
+          },
+          {
+            "name": "word",
+            "cycles": 1734,
+            "cycle_pct": 0.04,
+            "instructions": 1300,
+            "inst_pct": 0.06,
+            "cpi": 1.334
+          },
+          {
+            "name": "__nesf2",
+            "cycles": 296,
+            "cycle_pct": 0.01,
+            "instructions": 160,
+            "inst_pct": 0.01,
+            "cpi": 1.85
+          }
+        ]
+      },
+      "p3": {
+        "total_profiled_cycles": 5003195,
+        "total_profiled_instructions": 2986112,
+        "functions": [
+          {
+            "name": "exec_p3_body",
+            "cycles": 3893233,
+            "cycle_pct": 77.81,
+            "instructions": 2367931,
+            "inst_pct": 79.3,
+            "cpi": 1.644
+          },
+          {
+            "name": "__mulsf3",
+            "cycles": 231418,
+            "cycle_pct": 4.63,
+            "instructions": 151500,
+            "inst_pct": 5.07,
+            "cpi": 1.528
+          },
+          {
+            "name": "student_mini_execute_baseline",
+            "cycles": 164601,
+            "cycle_pct": 3.29,
+            "instructions": 110829,
+            "inst_pct": 3.71,
+            "cpi": 1.485
+          },
+          {
+            "name": "memset",
+            "cycles": 159810,
+            "cycle_pct": 3.19,
+            "instructions": 113270,
+            "inst_pct": 3.79,
+            "cpi": 1.411
+          },
+          {
+            "name": "exec_p3_entry",
+            "cycles": 138618,
+            "cycle_pct": 2.77,
+            "instructions": 57810,
+            "inst_pct": 1.94,
+            "cpi": 2.398
+          },
+          {
+            "name": "main",
+            "cycles": 136913,
+            "cycle_pct": 2.74,
+            "instructions": 61370,
+            "inst_pct": 2.06,
+            "cpi": 2.231
+          },
+          {
+            "name": "__gtsf2",
+            "cycles": 65240,
+            "cycle_pct": 1.3,
+            "instructions": 35830,
+            "inst_pct": 1.2,
+            "cpi": 1.821
+          },
+          {
+            "name": "__ltsf2",
+            "cycles": 62040,
+            "cycle_pct": 1.24,
+            "instructions": 33120,
+            "inst_pct": 1.11,
+            "cpi": 1.873
+          },
+          {
+            "name": "__udivdi3",
+            "cycles": 47621,
+            "cycle_pct": 0.95,
+            "instructions": 10610,
+            "inst_pct": 0.36,
+            "cpi": 4.488
+          },
+          {
+            "name": "__umoddi3",
+            "cycles": 45294,
+            "cycle_pct": 0.91,
+            "instructions": 9777,
+            "inst_pct": 0.33,
+            "cpi": 4.633
+          },
+          {
+            "name": "course_int32_scale_to_q5_11",
+            "cycles": 22280,
+            "cycle_pct": 0.45,
+            "instructions": 14510,
+            "inst_pct": 0.49,
+            "cpi": 1.535
+          },
+          {
+            "name": "__nesf2",
+            "cycles": 13620,
+            "cycle_pct": 0.27,
+            "instructions": 7740,
+            "inst_pct": 0.26,
+            "cpi": 1.76
+          },
+          {
+            "name": "course_exp_neg_q15",
+            "cycles": 8503,
+            "cycle_pct": 0.17,
+            "instructions": 2786,
+            "inst_pct": 0.09,
+            "cpi": 3.052
+          },
+          {
+            "name": "__floatsisf",
+            "cycles": 6582,
+            "cycle_pct": 0.13,
+            "instructions": 4960,
+            "inst_pct": 0.17,
+            "cpi": 1.327
+          },
+          {
+            "name": "__clzsi2",
+            "cycles": 4375,
+            "cycle_pct": 0.09,
+            "instructions": 2466,
+            "inst_pct": 0.08,
+            "cpi": 1.774
+          },
+          {
+            "name": "course_bf16_rne_bits",
+            "cycles": 2727,
+            "cycle_pct": 0.05,
+            "instructions": 1603,
+            "inst_pct": 0.05,
+            "cpi": 1.701
+          },
+          {
+            "name": "word",
+            "cycles": 320,
+            "cycle_pct": 0.01,
+            "instructions": 0,
+            "inst_pct": 0.0,
+            "cpi": null
+          }
+        ]
+      }
+    },
+    "core_nano_13sessions": {
+      "session_count": 13,
+      "token_mismatches": 0,
+      "baseline_total_cycles": 93975170,
+      "candidate_total_cycles": 79938236,
+      "speedup_total": 1.1756,
+      "sqrt5_wall_clock_5runs": {
+        "baseline_seconds": [
+          5.140928,
+          6.116399,
+          5.030676,
+          5.272999,
+          6.015385
+        ],
+        "baseline_median_s": 5.273,
+        "candidate_seconds": [
+          4.644167,
+          6.981838,
+          5.224397,
+          5.374882,
+          4.694633
+        ],
+        "candidate_median_s": 5.2244
+      }
+    }
+  },
+  "gpu_profiling": {
+    "method": "Exact Vortex SimX commit-PC histogram (eop committed instructions) mapped to compiled kernel ELF symbol table",
+    "by_operator": {
+      "p1": {
+        "ordinals": [
+          0,
+          10
+        ],
+        "total_warp_instrs": 19443,
+        "total_thread_instrs": 19443,
+        "functions": [
+          {
+            "name": "__udivdi3",
+            "warp_instrs": 11549,
+            "warp_pct": 59.399,
+            "thread_instrs": 11549,
+            "thread_pct": 59.399
+          },
+          {
+            "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+            "warp_instrs": 4182,
+            "warp_pct": 21.509,
+            "thread_instrs": 4182,
+            "thread_pct": 21.509
+          },
+          {
+            "name": "memcpy",
+            "warp_instrs": 1296,
+            "warp_pct": 6.666,
+            "thread_instrs": 1296,
+            "thread_pct": 6.666
+          },
+          {
+            "name": "memset",
+            "warp_instrs": 620,
+            "warp_pct": 3.189,
+            "thread_instrs": 620,
+            "thread_pct": 3.189
+          },
+          {
+            "name": "__libc_init_array",
+            "warp_instrs": 480,
+            "warp_pct": 2.469,
+            "thread_instrs": 480,
+            "thread_pct": 2.469
+          },
+          {
+            "name": "__init_tls",
+            "warp_instrs": 400,
+            "warp_pct": 2.057,
+            "thread_instrs": 400,
+            "thread_pct": 2.057
+          },
+          {
+            "name": "__vx_cta_entry",
+            "warp_instrs": 380,
+            "warp_pct": 1.954,
+            "thread_instrs": 380,
+            "thread_pct": 1.954
+          },
+          {
+            "name": "__vx_kernel_setup",
+            "warp_instrs": 260,
+            "warp_pct": 1.337,
+            "thread_instrs": 260,
+            "thread_pct": 1.337
+          },
+          {
+            "name": "__chip_var_info___chipspv_device_heap",
+            "warp_instrs": 30,
+            "warp_pct": 0.154,
+            "thread_instrs": 30,
+            "thread_pct": 0.154
+          },
+          {
+            "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 30,
+            "warp_pct": 0.154,
+            "thread_instrs": 30,
+            "thread_pct": 0.154
+          },
+          {
+            "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 30,
+            "warp_pct": 0.154,
+            "thread_instrs": 30,
+            "thread_pct": 0.154
+          },
+          {
+            "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 14,
+            "warp_pct": 0.072,
+            "thread_instrs": 14,
+            "thread_pct": 0.072
+          },
+          {
+            "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 14,
+            "warp_pct": 0.072,
+            "thread_instrs": 14,
+            "thread_pct": 0.072
+          },
+          {
+            "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.062,
+            "thread_instrs": 12,
+            "thread_pct": 0.062
+          },
+          {
+            "name": "__chip_reset_non_symbols",
+            "warp_instrs": 2,
+            "warp_pct": 0.01,
+            "thread_instrs": 2,
+            "thread_pct": 0.01
+          }
+        ]
+      },
+      "p2": {
+        "ordinals": [
+          330,
+          340
+        ],
+        "total_warp_instrs": 20437,
+        "total_thread_instrs": 20437,
+        "functions": [
+          {
+            "name": "__udivdi3",
+            "warp_instrs": 12216,
+            "warp_pct": 59.774,
+            "thread_instrs": 12216,
+            "thread_pct": 59.774
+          },
+          {
+            "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+            "warp_instrs": 4427,
+            "warp_pct": 21.662,
+            "thread_instrs": 4427,
+            "thread_pct": 21.662
+          },
+          {
+            "name": "memcpy",
+            "warp_instrs": 1296,
+            "warp_pct": 6.341,
+            "thread_instrs": 1296,
+            "thread_pct": 6.341
+          },
+          {
+            "name": "memset",
+            "warp_instrs": 702,
+            "warp_pct": 3.435,
+            "thread_instrs": 702,
+            "thread_pct": 3.435
+          },
+          {
+            "name": "__libc_init_array",
+            "warp_instrs": 480,
+            "warp_pct": 2.349,
+            "thread_instrs": 480,
+            "thread_pct": 2.349
+          },
+          {
+            "name": "__init_tls",
+            "warp_instrs": 400,
+            "warp_pct": 1.957,
+            "thread_instrs": 400,
+            "thread_pct": 1.957
+          },
+          {
+            "name": "__vx_cta_entry",
+            "warp_instrs": 380,
+            "warp_pct": 1.859,
+            "thread_instrs": 380,
+            "thread_pct": 1.859
+          },
+          {
+            "name": "__vx_kernel_setup",
+            "warp_instrs": 260,
+            "warp_pct": 1.272,
+            "thread_instrs": 260,
+            "thread_pct": 1.272
+          },
+          {
+            "name": "__chip_var_info___chipspv_device_heap",
+            "warp_instrs": 30,
+            "warp_pct": 0.147,
+            "thread_instrs": 30,
+            "thread_pct": 0.147
+          },
+          {
+            "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 30,
+            "warp_pct": 0.147,
+            "thread_instrs": 30,
+            "thread_pct": 0.147
+          },
+          {
+            "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 30,
+            "warp_pct": 0.147,
+            "thread_instrs": 30,
+            "thread_pct": 0.147
+          },
+          {
+            "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 14,
+            "warp_pct": 0.069,
+            "thread_instrs": 14,
+            "thread_pct": 0.069
+          },
+          {
+            "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 14,
+            "warp_pct": 0.069,
+            "thread_instrs": 14,
+            "thread_pct": 0.069
+          },
+          {
+            "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+            "warp_instrs": 12,
+            "warp_pct": 0.059,
+            "thread_instrs": 12,
+            "thread_pct": 0.059
+          },
+          {
+            "name": "__chip_reset_non_symbols",
+            "warp_instrs": 2,
+            "warp_pct": 0.01,
+            "thread_instrs": 2,
+            "thread_pct": 0.01
+          }
+        ]
+      },
+      "p3": {
+        "ordinals": [
+          660,
+          670,
+          700,
+          800
+        ],
+        "total_warp_instrs": 122374,
+        "total_thread_instrs": 122374,
+        "functions": [
+          {
+            "name": "student_mini_kernel(unsigned short const*, short const*, unsigned char const*, student_mini_result*)",
+            "warp_instrs": 116118,
+            "warp_pct": 94.888,
+            "thread_instrs": 116118,
+            "thread_pct": 94.888
+          },
+          {
+            "name": "memcpy",
+            "warp_instrs": 2080,
+            "warp_pct": 1.7,
+            "thread_instrs": 2080,
+            "thread_pct": 1.7
+          },
+          {
+            "name": "__libc_init_array",
+            "warp_instrs": 960,
+            "warp_pct": 0.784,
+            "thread_instrs": 960,
+            "thread_pct": 0.784
+          },
+          {
+            "name": "__init_tls",
+            "warp_instrs": 800,
+            "warp_pct": 0.654,
+            "thread_instrs": 800,
+            "thread_pct": 0.654
+          },
+          {
+            "name": "__vx_cta_entry",
+            "warp_instrs": 760,
+            "warp_pct": 0.621,
+            "thread_instrs": 760,
+            "thread_pct": 0.621
+          },
+          {
+            "name": "memset",
+            "warp_instrs": 584,
+            "warp_pct": 0.477,
+            "thread_instrs": 584,
+            "thread_pct": 0.477
+          },
+          {
+            "name": "__vx_kernel_setup",
+            "warp_instrs": 520,
+            "warp_pct": 0.425,
+            "thread_instrs": 520,
+            "thread_pct": 0.425
+          },
+          {
+            "name": "__chip_var_info___chipspv_device_heap",
+            "warp_instrs": 60,
+            "warp_pct": 0.049,
+            "thread_instrs": 60,
+            "thread_pct": 0.049
+          },
+          {
+            "name": "__chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 60,
+            "warp_pct": 0.049,
+            "thread_instrs": 60,
+            "thread_pct": 0.049
+          },
+          {
+            "name": "__chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 60,
+            "warp_pct": 0.049,
+            "thread_instrs": 60,
+            "thread_pct": 0.049
+          },
+          {
+            "name": "__chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 28,
+            "warp_pct": 0.023,
+            "thread_instrs": 28,
+            "thread_pct": 0.023
+          },
+          {
+            "name": "__chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 28,
+            "warp_pct": 0.023,
+            "thread_instrs": 28,
+            "thread_pct": 0.023
+          },
+          {
+            "name": "__vx_kentry___vx_tramp__Z19student_mini_kernelPKtPKsPKhP19student_mini_result",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_reset_non_symbols",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__chip_var_bind___chipspv_device_heap",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info___chipspv_device_heap",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL18gpu_exp_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_info__ZL19gpu_silu_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL18gpu_exp_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_bind__ZL19gpu_silu_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL18gpu_exp_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__vx_kentry___vx_tramp___chip_var_init__ZL19gpu_silu_lut_device",
+            "warp_instrs": 24,
+            "warp_pct": 0.02,
+            "thread_instrs": 24,
+            "thread_pct": 0.02
+          },
+          {
+            "name": "__chip_reset_non_symbols",
+            "warp_instrs": 4,
+            "warp_pct": 0.003,
+            "thread_instrs": 4,
+            "thread_pct": 0.003
+          }
+        ]
+      }
+    },
+    "rtl_1000_cycle_share": {
+      "p1": {
+        "cycles": 36472097,
+        "share_pct": 20.83
+      },
+      "p2": {
+        "cycles": 42987629,
+        "share_pct": 24.55
+      },
+      "p3": {
+        "cycles": 95662622,
+        "share_pct": 54.63
+      }
+    }
+  },
+  "cpi_bus_decomposition": {
+    "overall": {
+      "a0_cycles": 33121895,
+      "a4_cycles": 12373443,
+      "a0_instructions": 15834542,
+      "a4_instructions": 6903995,
+      "a0_cpi": 2.0917,
+      "a4_cpi": 1.7922,
+      "a0_bus_bytes": 23857358,
+      "a4_bus_bytes": 5763694,
+      "bus_reduction_pct": 75.84,
+      "delta_cycles": -20748452,
+      "instr_reduction_cycles": -18680467.0,
+      "cpi_improvement_cycles": -2067985.0,
+      "instr_share_pct": 90.03,
+      "cpi_share_pct": 9.97
+    },
+    "by_operator": {
+      "p1": {
+        "a0_cycles": 3508539,
+        "a4_cycles": 3486258,
+        "a0_instructions": 1797960,
+        "a4_instructions": 1798620,
+        "a0_cpi": 1.9514,
+        "a4_cpi": 1.9383,
+        "a0_bus_bytes": 1758146,
+        "a4_bus_bytes": 1705994,
+        "bus_reduction_pct": 2.97,
+        "delta_cycles": -22281,
+        "instr_reduction_cycles": 1287.9,
+        "cpi_improvement_cycles": -23568.9,
+        "instr_share_pct": -5.78,
+        "cpi_share_pct": 105.78
+      },
+      "p2": {
+        "a0_cycles": 4295178,
+        "a4_cycles": 4269746,
+        "a0_instructions": 2335614,
+        "a4_instructions": 2336294,
+        "a0_cpi": 1.839,
+        "a4_cpi": 1.8276,
+        "a0_bus_bytes": 2008084,
+        "a4_bus_bytes": 1957348,
+        "bus_reduction_pct": 2.53,
+        "delta_cycles": -25432,
+        "instr_reduction_cycles": 1250.5,
+        "cpi_improvement_cycles": -26682.5,
+        "instr_share_pct": -4.92,
+        "cpi_share_pct": 104.92
+      },
+      "p3": {
+        "a0_cycles": 25318178,
+        "a4_cycles": 4617439,
+        "a0_instructions": 11700968,
+        "a4_instructions": 2769081,
+        "a0_cpi": 2.1638,
+        "a4_cpi": 1.6675,
+        "a0_bus_bytes": 20091128,
+        "a4_bus_bytes": 2100352,
+        "bus_reduction_pct": 89.55,
+        "delta_cycles": -20700739,
+        "instr_reduction_cycles": -19326529.6,
+        "cpi_improvement_cycles": -1374209.4,
+        "instr_share_pct": 93.36,
+        "cpi_share_pct": 6.64
+      }
+    }
+  },
+  "analytical_cycle_model_gate": {
+    "candidate": {
+      "p1": {
+        "train_count": 266,
+        "test_count": 64,
+        "beta_intercept": -249.9752,
+        "beta_per_instr": 1.395955,
+        "beta_per_bus_byte": 0.861814,
+        "std_coeff_instr": 0.668,
+        "std_coeff_bus": 0.3411,
+        "holdout_mape_pct": 1.9639,
+        "holdout_median_ape_pct": 0.8754,
+        "holdout_r2": 0.999463
+      },
+      "p2": {
+        "train_count": 272,
+        "test_count": 68,
+        "beta_intercept": -184.9746,
+        "beta_per_instr": 1.253598,
+        "beta_per_bus_byte": 0.957883,
+        "std_coeff_instr": 0.6517,
+        "std_coeff_bus": 0.3568,
+        "holdout_mape_pct": 3.1069,
+        "holdout_median_ape_pct": 1.3654,
+        "holdout_r2": 0.999182
+      },
+      "p3": {
+        "train_count": 268,
+        "test_count": 62,
+        "beta_intercept": 3.2157,
+        "beta_per_instr": 1.271489,
+        "beta_per_bus_byte": 0.738378,
+        "std_coeff_instr": 0.6759,
+        "std_coeff_bus": 0.3265,
+        "holdout_mape_pct": 1.8791,
+        "holdout_median_ape_pct": 0.8882,
+        "holdout_r2": 0.999349
+      }
+    },
+    "baseline": {
+      "p1": {
+        "train_count": 266,
+        "test_count": 64,
+        "beta_intercept": -257.2374,
+        "beta_per_instr": 1.351072,
+        "beta_per_bus_byte": 1.070614,
+        "std_coeff_instr": 0.6083,
+        "std_coeff_bus": 0.4003,
+        "holdout_mape_pct": 1.9188,
+        "holdout_median_ape_pct": 0.8027,
+        "holdout_r2": 0.999261
+      },
+      "p2": {
+        "train_count": 272,
+        "test_count": 68,
+        "beta_intercept": -182.3952,
+        "beta_per_instr": 1.193411,
+        "beta_per_bus_byte": 1.172702,
+        "std_coeff_instr": 0.5849,
+        "std_coeff_bus": 0.4231,
+        "holdout_mape_pct": 2.7477,
+        "holdout_median_ape_pct": 1.2793,
+        "holdout_r2": 0.999291
+      },
+      "p3": {
+        "train_count": 268,
+        "test_count": 62,
+        "beta_intercept": -140.2984,
+        "beta_per_instr": 1.468344,
+        "beta_per_bus_byte": 0.895221,
+        "std_coeff_instr": 0.488,
+        "std_coeff_bus": 0.5124,
+        "holdout_mape_pct": 0.5972,
+        "holdout_median_ape_pct": 0.2472,
+        "holdout_r2": 0.999835
+      }
+    }
+  },
+  "roofline_points": [
+    {
+      "platform": "CPU Baseline (Gate)",
+      "operator": "P1",
+      "total_cycles": 4332583,
+      "total_bus_bytes": 1855122,
+      "ideal_oi_ops_per_byte": 0.713,
+      "measured_oi_ops_per_bus_byte": 0.0317,
+      "ops_per_cycle": 0.0136,
+      "gops_at_100mhz": 0.00136
+    },
+    {
+      "platform": "CPU Baseline (Gate)",
+      "operator": "P2",
+      "total_cycles": 5192290,
+      "total_bus_bytes": 2099316,
+      "ideal_oi_ops_per_byte": 0.948,
+      "measured_oi_ops_per_bus_byte": 0.0398,
+      "ops_per_cycle": 0.0161,
+      "gops_at_100mhz": 0.00161
+    },
+    {
+      "platform": "CPU Baseline (Gate)",
+      "operator": "P3",
+      "total_cycles": 35130459,
+      "total_bus_bytes": 20090120,
+      "ideal_oi_ops_per_byte": 1.967,
+      "measured_oi_ops_per_bus_byte": 0.0326,
+      "ops_per_cycle": 0.0187,
+      "gops_at_100mhz": 0.00187
+    },
+    {
+      "platform": "CPU Candidate v5 (Gate)",
+      "operator": "P1",
+      "total_cycles": 4034937,
+      "total_bus_bytes": 1860722,
+      "ideal_oi_ops_per_byte": 0.713,
+      "measured_oi_ops_per_bus_byte": 0.0316,
+      "ops_per_cycle": 0.0146,
+      "gops_at_100mhz": 0.00146
+    },
+    {
+      "platform": "CPU Candidate v5 (Gate)",
+      "operator": "P2",
+      "total_cycles": 4844563,
+      "total_bus_bytes": 2059348,
+      "ideal_oi_ops_per_byte": 0.948,
+      "measured_oi_ops_per_bus_byte": 0.0406,
+      "ops_per_cycle": 0.0172,
+      "gops_at_100mhz": 0.00172
+    },
+    {
+      "platform": "CPU Candidate v5 (Gate)",
+      "operator": "P3",
+      "total_cycles": 5064757,
+      "total_bus_bytes": 2284056,
+      "ideal_oi_ops_per_byte": 1.967,
+      "measured_oi_ops_per_bus_byte": 0.2869,
+      "ops_per_cycle": 0.1294,
+      "gops_at_100mhz": 0.01294
+    },
+    {
+      "platform": "GPU Baseline (RTL)",
+      "operator": "P1",
+      "total_cycles": 36472097,
+      "total_bus_bytes": 12170744,
+      "ideal_oi_ops_per_byte": 0.713,
+      "measured_oi_ops_per_bus_byte": 0.0048,
+      "ops_per_cycle": 0.0016,
+      "gops_at_100mhz": 0.00016
+    },
+    {
+      "platform": "GPU Baseline (RTL)",
+      "operator": "P2",
+      "total_cycles": 42987629,
+      "total_bus_bytes": 13474832,
+      "ideal_oi_ops_per_byte": 0.948,
+      "measured_oi_ops_per_bus_byte": 0.0062,
+      "ops_per_cycle": 0.0019,
+      "gops_at_100mhz": 0.00019
+    },
+    {
+      "platform": "GPU Baseline (RTL)",
+      "operator": "P3",
+      "total_cycles": 95662622,
+      "total_bus_bytes": 17843200,
+      "ideal_oi_ops_per_byte": 1.967,
+      "measured_oi_ops_per_bus_byte": 0.0367,
+      "ops_per_cycle": 0.0069,
+      "gops_at_100mhz": 0.00069
+    }
+  ],
+  "roofline_ceilings_100mhz": {
+    "cpu_scalar_peak_ops_per_cyc": 1.0,
+    "cpu_dot16_peak_ops_per_cyc": 16.0,
+    "cpu_sdram_bus_bw_gb_s": 0.4,
+    "gpu_simt_8t_peak_ops_per_cyc": 8.0
+  }
+}

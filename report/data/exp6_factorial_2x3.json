@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "harness": "Fresh Verilator 2^3 Orthogonal Core RTL Build (VexRiscv_baseline vs VexRiscv_Full_4k + p3_dot4.v + fw_a0..a4)",
+  "corners_present": 8,
+  "per_corner": {
+    "(0, 0, 0)": {
+      "f1_m2s_bypass": 0,
+      "f2_dot16": 0,
+      "f3_sw_s1_s7": 0,
+      "label": "A0 (000)",
+      "description": "Baseline RTL + Baseline SW",
+      "total_cycles": 33121895,
+      "p3_total_cycles": 25177028,
+      "speedup_total_vs_a0": 1.0,
+      "p3_speedup_total_vs_a0": 1.0,
+      "geomean_vs_a0": 1.0,
+      "p3_geomean_vs_a0": 1.0,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 0,
+      "dot4_hw_txns": 0
+    },
+    "(1, 0, 0)": {
+      "f1_m2s_bypass": 1,
+      "f2_dot16": 0,
+      "f3_sw_s1_s7": 0,
+      "label": "A1 (100)",
+      "description": "m2sPipe Bypass + Baseline SW",
+      "total_cycles": 33080535,
+      "p3_total_cycles": 25150258,
+      "speedup_total_vs_a0": 1.00125,
+      "p3_speedup_total_vs_a0": 1.001064,
+      "geomean_vs_a0": 1.002241,
+      "p3_geomean_vs_a0": 1.001904,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 0,
+      "dot4_hw_txns": 0
+    },
+    "(0, 1, 0)": {
+      "f1_m2s_bypass": 0,
+      "f2_dot16": 1,
+      "f3_sw_s1_s7": 0,
+      "label": "C010",
+      "description": "Base RTL + dot16 HW + dot16-only SW",
+      "total_cycles": 31421522,
+      "p3_total_cycles": 23586429,
+      "speedup_total_vs_a0": 1.054115,
+      "p3_speedup_total_vs_a0": 1.067437,
+      "geomean_vs_a0": 1.043367,
+      "p3_geomean_vs_a0": 1.040638,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 14,
+      "dot4_hw_txns": 121520
+    },
+    "(1, 1, 0)": {
+      "f1_m2s_bypass": 1,
+      "f2_dot16": 1,
+      "f3_sw_s1_s7": 0,
+      "label": "A2 (110)",
+      "description": "m2sPipe + dot16 HW + dot16-only SW",
+      "total_cycles": 31375501,
+      "p3_total_cycles": 23555045,
+      "speedup_total_vs_a0": 1.055661,
+      "p3_speedup_total_vs_a0": 1.068859,
+      "geomean_vs_a0": 1.04593,
+      "p3_geomean_vs_a0": 1.042765,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 10,
+      "dot4_hw_txns": 121520
+    },
+    "(0, 0, 1)": {
+      "f1_m2s_bypass": 0,
+      "f2_dot16": 0,
+      "f3_sw_s1_s7": 1,
+      "label": "A3 (001)",
+      "description": "Base RTL + SW S1-S7 (no dot16)",
+      "total_cycles": 15688958,
+      "p3_total_cycles": 8118279,
+      "speedup_total_vs_a0": 2.11116,
+      "p3_speedup_total_vs_a0": 3.101277,
+      "geomean_vs_a0": 1.366091,
+      "p3_geomean_vs_a0": 2.478211,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 1,
+      "dot4_hw_txns": 0
+    },
+    "(1, 0, 1)": {
+      "f1_m2s_bypass": 1,
+      "f2_dot16": 0,
+      "f3_sw_s1_s7": 1,
+      "label": "C101",
+      "description": "m2sPipe + SW S1-S7 (no dot16)",
+      "total_cycles": 15644149,
+      "p3_total_cycles": 8089199,
+      "speedup_total_vs_a0": 2.117207,
+      "p3_speedup_total_vs_a0": 3.112425,
+      "geomean_vs_a0": 1.370004,
+      "p3_geomean_vs_a0": 2.487663,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 0,
+      "dot4_hw_txns": 0
+    },
+    "(0, 1, 1)": {
+      "f1_m2s_bypass": 0,
+      "f2_dot16": 1,
+      "f3_sw_s1_s7": 1,
+      "label": "C011",
+      "description": "Base RTL + dot16 HW + Full SW S1-S7",
+      "total_cycles": 12435806,
+      "p3_total_cycles": 4937526,
+      "speedup_total_vs_a0": 2.66343,
+      "p3_speedup_total_vs_a0": 5.099118,
+      "geomean_vs_a0": 1.551827,
+      "p3_geomean_vs_a0": 3.605915,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 0,
+      "dot4_hw_txns": 119840
+    },
+    "(1, 1, 1)": {
+      "f1_m2s_bypass": 1,
+      "f2_dot16": 1,
+      "f3_sw_s1_s7": 1,
+      "label": "A4 (111)",
+      "description": "m2sPipe + dot16 HW + Full SW (Promoted)",
+      "total_cycles": 12373443,
+      "p3_total_cycles": 4890697,
+      "speedup_total_vs_a0": 2.676854,
+      "p3_speedup_total_vs_a0": 5.147943,
+      "geomean_vs_a0": 1.559051,
+      "p3_geomean_vs_a0": 3.637889,
+      "bit_mismatches_vs_a0": 0,
+      "reg_gt_5pct_count": 0,
+      "dot4_hw_txns": 119840
+    }
+  },
+  "yates_effects_all1000": {
+    "F1_m2s": {
+      "title": "F1: m2sPipe \u65c1\u8def",
+      "delta_cycles": -48638.2,
+      "pct_of_a0": -0.147
+    },
+    "F2_dot16": {
+      "title": "F2: dot16 \u786c\u4ef6/\u63a5\u53e3\u4f7f\u80fd",
+      "delta_cycles": -2482316.2,
+      "pct_of_a0": -7.494
+    },
+    "F3_sw": {
+      "title": "F3: SW \u5b9a\u70b9\u5316/S1-S7",
+      "delta_cycles": -18214274.2,
+      "pct_of_a0": -54.992
+    },
+    "F1xF2": {
+      "title": "F1\u00d7F2 \u4ea4\u4e92",
+      "delta_cycles": -5553.8,
+      "pct_of_a0": -0.017
+    },
+    "F1xF3": {
+      "title": "F1\u00d7F3 \u4ea4\u4e92",
+      "delta_cycles": -4947.8,
+      "pct_of_a0": -0.015
+    },
+    "F2xF3": {
+      "title": "F2\u00d7F3 (dot16\u00d7SW \u8d85\u53ef\u52a0)",
+      "delta_cycles": -779612.8,
+      "pct_of_a0": -2.354
+    },
+    "F1xF2xF3": {
+      "title": "F1\u00d7F2\u00d7F3 \u4e09\u9636\u4ea4\u4e92",
+      "delta_cycles": -3223.2,
+      "pct_of_a0": -0.01
+    }
+  },
+  "yates_effects_p3": {
+    "F1_m2s": {
+      "title": "F1: m2sPipe \u65c1\u8def",
+      "delta_cycles": -33515.8,
+      "pct_of_a0": -0.133
+    },
+    "F2_dot16": {
+      "title": "F2: dot16 \u786c\u4ef6/\u63a5\u53e3\u4f7f\u80fd",
+      "delta_cycles": -2391266.8,
+      "pct_of_a0": -9.498
+    },
+    "F3_sw": {
+      "title": "F3: SW \u5b9a\u70b9\u5316/S1-S7",
+      "delta_cycles": -17858264.8,
+      "pct_of_a0": -70.931
+    },
+    "F1xF2": {
+      "title": "F1\u00d7F2 \u4ea4\u4e92",
+      "delta_cycles": -5590.8,
+      "pct_of_a0": -0.022
+    },
+    "F1xF3": {
+      "title": "F1\u00d7F3 \u4ea4\u4e92",
+      "delta_cycles": -4438.8,
+      "pct_of_a0": -0.018
+    },
+    "F2xF3": {
+      "title": "F2\u00d7F3 (dot16\u00d7SW \u8d85\u53ef\u52a0)",
+      "delta_cycles": -798360.8,
+      "pct_of_a0": -3.171
+    },
+    "F1xF2xF3": {
+      "title": "F1\u00d7F2\u00d7F3 \u4e09\u9636\u4ea4\u4e92",
+      "delta_cycles": -3283.8,
+      "pct_of_a0": -0.013
+    }
+  }
+}

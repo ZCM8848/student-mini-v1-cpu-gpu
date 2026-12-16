@@ -1,0 +1,159 @@
+{
+  "group": "b",
+  "script": "group-b/make_figures.py",
+  "validation_script": "group-b/validate.py",
+  "style": "report/native/plot_style.py",
+  "figures": [
+    {
+      "report_figure": "5",
+      "files": [
+        "group-b/fig05.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig08_ablation_amdahl_synergy.png"
+      ],
+      "panels": [
+        "(a) A0–A4 五档消融（RTL，1000 题）：All-1000 几何平均与 P3 正常 250 题加速比（横向分组柱）",
+        "(b) P3 正常 250 题总周期：A0 / A2 / A3 / 朴素 A2×A3 / A4，附协同量标注"
+      ],
+      "caption": "CPU 五档消融（RTL，1000 题）：启用硬件组合（m2sPipe+dot16，A2）时 P3 正常用例为 1.07×；仅修改软件 S1–S7（A3）为 3.21×；两者同时启用（A4）为 5.54×，全集几何平均 1.56×。A2 与 A3 的 P3_ok 加速比朴素相乘仅给出 3.44×，实测高 60.9%；硬件组合的边际增益由 A0→A2 的 +7.0% 放大到 A3→A4 的 +72.2%。",
+      "source": "来源：重绘自 exp3_arch_ablation.json（ablation.configs、amdahl_analysis.p3_ok_250）；替代 visualizations/figures/fig08_ablation_amdahl_synergy.png；脚本 report/assets/figures-native/group-b/make_figures.py。",
+      "data_sources": [
+        "visualizations/experiments/exp3_arch_ablation.json",
+        "report/data/exp3_arch_ablation.json"
+      ],
+      "notes": "旧图顶栏/徽标/页脚和说明性长块已删除；A0–A4 全部数值与 P3-OK 周期（25.25M / 23.60M / 7.85M / 7.34M / 4.56M）逐项核对 exp3。朴素预期周期 = A0_cycles / naive_multiplicative_estimate_A2_x_A3；'P3 正常' 为 P3 中 250 道正常用例（by_operator.p3.ok_count）。+60.9% = A4/naive − 1，+7.0% = A2/A0 − 1，+72.2% = A4/A3 − 1。当前图注（1.07×/3.21×/5.54×/3.44×/60.9%）全部成立。",
+      "pixel_size": [
+        1948,
+        1059
+      ],
+      "dpi": 300,
+      "width_mm": 164.9,
+      "height_mm": 89.7
+    },
+    {
+      "report_figure": "7",
+      "files": [
+        "group-b/fig07.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig01_ops_geomean_ci.png"
+      ],
+      "panels": [
+        "(a) CPU 门级（v5）P1/P2/P3/All-1000 几何平均加速比与 95% CI",
+        "(b) GPU 优化版 P1/P2/P3 全部/P3 正常 250 题/All-1000 几何平均加速比与 95% CI",
+        "(c) CPU 与 GPU 1000 题总硬件周期优化前后对比（M Cycles @100 MHz）"
+      ],
+      "caption": "CPU 门级（v5）1000 题几何平均 1.8515×（P3 5.56×），GPU 优化版 1.2358×（P3 正常 250 题 2.39×）；误差线为 95% Bootstrap CI（N=2000，seed=42）。全集总周期分别由 44.66M 降至 13.94M（3.20×）与由 175.12M 降至 121.05M（1.45×），加速主要集中于 P3。",
+      "source": "来源：重绘自 exp1_ops_stats.json（cpu_gate_vs_base、per_record）与 gpu-p3-optimize/results/optimized/rtl/gpu.json（records、groups、total_cycles_*）；替代 visualizations/figures/fig01_ops_geomean_ci.png；脚本 report/assets/figures-native/group-b/make_figures.py。",
+      "data_sources": [
+        "visualizations/experiments/exp1_ops_stats.json",
+        "deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json",
+        "report/data/gpu_summary.json"
+      ],
+      "notes": "CPU 侧直接使用 exp1 存储的 gate 几何平均与 95% CI；旧图 CPU RTL 系列（All-1000 1.68×）因正文图注未引用而省略。GPU 的 95% CI 由 gpu.json 的 1000 条逐题记录按与 CPU 相同的 Paired Bootstrap（N=2000，seed=42）重算；用同法重算 CPU CI 与 exp1 存储值一致到约 0.002 以内。旧图右侧对数刻度总周期柱改为底部 (c) 面板（线性 M Cycles），保留 44.66M→13.94M 与 175.12M→121.05M。GPU 全 1000 题 1.2358×、P3 全部 1.9264×、P3 正常 2.3900× 均与 gpu.json/report gpu_summary.json 一致。当前图注（1.8515×/5.56×/1.2358×/2.39×/3.20×/1.45×）全部成立。",
+      "pixel_size": [
+        1935,
+        1344
+      ],
+      "dpi": 300,
+      "width_mm": 163.8,
+      "height_mm": 113.8
+    },
+    {
+      "report_figure": "8",
+      "files": [
+        "group-b/fig08.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig02_ops_1000_strip_cdf.png"
+      ],
+      "panels": [
+        "(a) CPU 门级 1000 题逐题加速比条带（按算子分组，全部点展示）",
+        "(b) GPU 优化版 1000 题逐题加速比条带（全部点展示）",
+        "(c) 经验累积分布：CPU/GPU 全部 1000 题（实线）与 P3 330 题（虚线）"
+      ],
+      "caption": "CPU 门级与 GPU 优化版各 1000 题逐题加速比全部展示（未抽样）：CPU 门级 25 题略低于 1.0×（最大 +0.95%），GPU 750 题略慢（最大 +2.00%），两平台均无题低于 0.95×。P1/P2 集中在 1.0× 附近，P3 显著右移；GPU 的 750 个微慢点来自代码布局与 I-cache 偏移，未削减 P3 的输入规模。",
+      "source": "来源：重绘自 exp1_ops_stats.json（per_record 1000 条）与 gpu-p3-optimize/results/optimized/rtl/gpu.json（records 1000 条）；替代 visualizations/figures/fig02_ops_1000_strip_cdf.png；脚本 report/assets/figures-native/group-b/make_figures.py。",
+      "data_sources": [
+        "visualizations/experiments/exp1_ops_stats.json",
+        "deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json"
+      ],
+      "notes": "旧图 C 面板（RTL vs 门级逐题周期一致性散点）与 5% 退化禁区阴影删除（正文图注未引用）；新增 GPU 1000 条逐题条带与 '全部/P3' ECDF。条带横轴为按算子分组的确定性抖动（不改变数值；每平台 1000 点全部绘制）。旧图内 'P3 中位数 5.69×' 无法由当前 exp1 复现（CPU 门级 P3 全部 330 中位数 6.81×；RTL 5.94×；门级 P3 正常 250 为 6.87×、RTL 5.99×），新图未写入中位数。注意：现正文图注 'CPU 与 GPU 的绝大部分题落在 1.0–2.4× 之间' 与数据不符（CPU 655/1000；GPU 200/1000，且 750/1000 位于 1.0× 以下），建议按本 manifest 图注改写，详见 NOTES.md。",
+      "pixel_size": [
+        1935,
+        1884
+      ],
+      "dpi": 300,
+      "width_mm": 163.8,
+      "height_mm": 159.5
+    },
+    {
+      "report_figure": "9",
+      "files": [
+        "group-b/fig09.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig03_category_matrix_protocol.png"
+      ],
+      "panels": [
+        "(a) 四类用例 CPU 门级与 GPU 几何平均加速比及 95% CI；x 轴下方给出各类通过数",
+        "(b) 协议与复位资格矩阵：MINI-31/32/33 × CPU RTL / CPU Gate / GPU 的通过数"
+      ],
+      "caption": "四类用例（基础 360、数值边界 360、布局/非法 180、协议/恢复 100）在 CPU 门级与 GPU 上全部通过；按类几何平均 CPU 为 1.91× / 2.00× / 1.48× / 1.87×，GPU 为 1.27× / 1.34× / 0.98× / 1.29×（误差线 95% CI）。协议资格 MINI-31/32/33 在 CPU RTL、CPU Gate 与 GPU 上均为 30/30，合计 90/90，稳定性违例 0。",
+      "source": "来源：重绘自 exp1_ops_stats.json（cpu_gate_vs_base 分类、cpu_protocol_mini_31_32_33）、gpu-p3-optimize/results/optimized/rtl/gpu.json（categories、records）、report/data/gpu_summary.json（protocol_qualification）、report/data/cpu_summary.json（ops_passed）；替代 visualizations/figures/fig03_category_matrix_protocol.png；脚本 report/assets/figures-native/group-b/make_figures.py。",
+      "data_sources": [
+        "visualizations/experiments/exp1_ops_stats.json",
+        "deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json",
+        "report/data/cpu_summary.json",
+        "report/data/gpu_summary.json"
+      ],
+      "notes": "旧图 A 面板的每类平均时延（µs）文字与 B 面板的描述性卡片删除；四类通过数改为 x 轴下方一行。GPU 分类几何平均由 optimized/rtl/gpu.json 逐题记录重算（exp1 仅含 GPU 基线分类）；GPU 'layout_invalid' 分类几何平均 0.98× 为真实数据（P3 非法用例的固件开销）。协议矩阵新增 GPU 列（旧图只有 CPU RTL/Gate），通过数逐项核对 exp1 与 gpu_summary.json。CPU 分类通过数由 cpu_summary 的 1000/1000 与四类划分 360+360+180+100 推得（每类 passed=count）。现图注 '全部达到 100%' 与 '90/90' 成立；'图中每根柱子都来自逐题结果' 需微调（协议资格现为矩阵而非柱）。",
+      "pixel_size": [
+        1924,
+        1059
+      ],
+      "dpi": 300,
+      "width_mm": 162.9,
+      "height_mm": 89.7
+    },
+    {
+      "report_figure": "17",
+      "files": [
+        "group-b/fig17.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig23_factorial_2x3_orthogonal.png"
+      ],
+      "panels": [
+        "(a) 2³ 全 8 个正交配置角：All-1000 几何平均（浅柱）与总周期加速比（深柱）",
+        "(b) Yates 主效应与交互效应（占 A0 总周期，负值 = 节省周期；F3/F2/F2×F3 附 P3 口径）"
+      ],
+      "caption": "8 个正交配置角（F1 m2sPipe 旁路 × F2 dot16 × F3 软件 S1–S7）全部实跑，0/1000 失配；总周期加速比由 1.00× 到 2.68×，全 1000 题几何平均为 1.00–1.56×。Yates 分解（占 A0 总周期）显示 F3 主导 −54.99%、F2 为 −7.49%，唯一显著交互 F2×F3 为 −2.35%（P3 口径 −3.17%），其余交互幅度均 ≤0.02%。",
+      "source": "来源：重绘自 exp6_factorial_2x3.json（per_corner、yates_effects_all1000、yates_effects_p3）；替代 visualizations/figures/fig23_factorial_2x3_orthogonal.png；脚本 report/assets/figures-native/group-b/make_figures.py。",
+      "data_sources": [
+        "visualizations/experiments/exp6_factorial_2x3.json",
+        "report/data/exp6_factorial_2x3.json"
+      ],
+      "notes": "旧图 A 面板改为整行宽度以容纳 8 角×2 柱；浅柱（All-1000 几何平均）保留高度、不再逐柱标数值，避免相邻标签相碰；总周期数值与 Yates 分解均来自 exp6，P3 口径在 F3/F2/F2×F3 标签中给出。旧图底部 '关键对照 {0,1,1} 12.44M vs {1,1,1} 12.37M' 徽标式横条删除（数据仍可从 per_corner 复核：12,435,806 vs 12,373,443 拍）。当前图注全部成立（F1 主效应 −0.15% 不显著，其余交互 −0.02%/−0.01%/−0.01%）。",
+      "pixel_size": [
+        1935,
+        1854
+      ],
+      "dpi": 300,
+      "width_mm": 163.8,
+      "height_mm": 157
+    }
+  ],
+  "rendered": {
+    "format": "PNG",
+    "dpi": 300,
+    "background": "white",
+    "nominal_width_mm": 165,
+    "base_font_pt": 9,
+    "min_font_pt": 8,
+    "tick_font_pt": 8.5,
+    "panel_title_font_pt": 9.5,
+    "note": "所有图宽 6.41–6.49 in（≤165 mm），放入 165 mm 版心不缩小；字号为 300 dpi 下的名义值。"
+  }
+}

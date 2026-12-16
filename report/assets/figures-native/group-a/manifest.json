@@ -1,0 +1,87 @@
+{
+  "group": "group-a",
+  "directory": "report/assets/figures-native/group-a",
+  "figures": [
+    {
+      "report_figure": "1",
+      "files": [
+        "group-a/fig01.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig13_dual_die_floorplan_scale.png"
+      ],
+      "panels": [
+        "(a) 同比例物理版图（CPU 与 GPU，1 mm 比例尺）",
+        "(b) 硅片面积账本（硬核宏 / 其余已放置 / 未放置与填充）",
+        "(c) 硬核宏面积构成（CPU 与 GPU 各 37 颗）"
+      ],
+      "caption": "同比例尺下，GPU 裸片 54.76 mm² 是 CPU 23.92 mm² 的 2.29 倍；CPU 的 12 颗 1R1W SRAM 与 25 颗 ROM bank 占其有效放置面积的 86.5%，GPU 的 37 颗 SRAM 宏占 52.0%。两者的有效放置比例分别为 38% 与 30%，面积构成不同，因而无法套用同一套优化方案。",
+      "source": "来源：visualizations/experiments/exp5_physical_sta.json（cpu_def_geometry、gpu_def_geometry、physical_summary）；面积口径与 exp11_cpu_gds_and_area.json 交叉核对一致。",
+      "data_sources": [
+        "visualizations/experiments/exp5_physical_sta.json — cpu_physical_summary, gpu_physical_summary, cpu_def_geometry, gpu_def_geometry",
+        "visualizations/experiments/exp11_cpu_gds_and_area.json — summary_totals_um2, odb_categories（仅交叉核对，未作图）"
+      ],
+      "notes": "按 exp5 的 DEF 几何与面积 JSON 重新绘制；未读取/裁切/描摹旧图。物理版图面板用 1 mm 比例尺，绘出 CPU 37 个宏与 GPU 37 个宏的真实坐标和尺寸；为可读性删除了旧图右侧的实例数/线长/通孔文字块。'其余已放置' = design_area − 宏面积（标准单元、时钟、缓冲、Tap、天线等）；'未放置 / 填充' = 裸片面积 − design_area（Filler 与空白）。核对：CPU 宏占有效放置 86.55%（7.8061/9.0192 mm²），宏占裸片 32.63%，与 exp11 的 macros_pct_of_die=32.63 一致；GPU 宏 8.4638 mm² 占有效放置 51.97%；GPU/CPU 裸片比 54.76/23.92=2.289。"
+    },
+    {
+      "report_figure": "2",
+      "files": [
+        "group-a/fig02.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig22_four_quadrant_cross_layer.png"
+      ],
+      "panels": [
+        "(a) 四象限总周期（RTL/Gate × 基线/候选，含 P1/P2/P3 分解）",
+        "(b) 门级相对 RTL 的周期差（P1/P2/P3/全量 1000）",
+        "(c) NanoChat 13 会话四象限总周期"
+      ],
+      "caption": "CPU 1000 题在四个象限的总周期依次为 39.46M（基线 RTL）、44.66M（基线 Gate）、13.95M（候选 RTL）与 13.94M（候选 Gate）；基线门级比 RTL 多 5.19M 拍（+13.2%）。候选两层总周期仅差 1,861 拍（−0.01%），逐题差异正负相抵，并非逐题零差。NanoChat 13 会话呈相同形态：基线 102.00M→108.02M，候选 87.67M→87.68M。",
+      "source": "来源：visualizations/experiments/exp1_ops_stats.json 与 exp2_nano_llm.json；四象限总周期与 deliverables/p3-optimize/cpu_evidence/results/summary.json 一致。",
+      "data_sources": [
+        "visualizations/experiments/exp1_ops_stats.json — cpu_rtl_vs_base, cpu_gate_vs_base, per_record",
+        "visualizations/experiments/exp2_nano_llm.json — modes.*.total_cycles",
+        "deliverables/p3-optimize/cpu_evidence/results/summary.json — soc_4grid 四象限总周期（交叉核对）"
+      ],
+      "notes": "数据核对：四象限总周期 39,462,786 / 44,655,332 / 13,946,118 / 13,944,257 与 summary.json 完全一致；面板 (b) 的逐算子开销比由同一组总数计算。重要口径提示：报告当前图注与旁注称候选 RTL 与 Gate '逐题 0 周期差'，但 exp1_ops_stats.json 的 per_record 与 results/candidate/*/*.jsonl 显示 570/1000 题周期不同，cand Gate−RTL 合计 −1,861 拍，逐题差值在 −1,751…+1,775 拍间正负相抵；1000 题的指令数与输出 bits 完全相同。CPU_FINAL_REPORT.md §06 另提到一套 10 分片运行的 diffs_vs_rtl=0，但该套逐题结果未存放在 results/ 下，无法用现有文件复核；图上只按现有数据表述总差 −0.01%，建议同步修订图注/旁注或补入 10 分片数据。旧图的图内大标题、结论横条与 '✓' 类标注已移除。"
+    },
+    {
+      "report_figure": "3",
+      "files": [
+        "group-a/fig03.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig24_hw_waveform_traces.png"
+      ],
+      "panels": [
+        "(a) p3_dot4 Wishbone 突发（18 周期）",
+        "(b) MINI-32 UART 反压（C1240–C1285）",
+        "(c) MINI-33 异步复位（C1995–C2040）"
+      ],
+      "caption": "p3_dot4 预装 A[0..3] 后，两轮各以 4 次写 B 加 1 次单拍读完成，读回 13 与 −2；MINI-32 的 ready 连续 17 个周期为低，valid=1 且数据 0x7b 保持不变，C1257 握手。MINI-33 在 C2004–C2018 将 asic_reset_i 拉高 15 个采样周期，期间数据总线保持 0x3a。",
+      "source": "来源：visualizations/experiments/exp7_waveform_traces.json（Verilator 逐周期 RTL 轨迹）。",
+      "data_sources": [
+        "visualizations/experiments/exp7_waveform_traces.json — dot4_wishbone_burst（18 拍）, mini32_uart_backpressure（46 拍）, mini33_async_reset_recovery（46 拍）"
+      ],
+      "notes": "三个窗口保留 exp7 的全部采样（18/46/46 周期），逐拍重建；adr 用两位十六进制显示，cyc&stb=0 的周期按 idle 高阻线表示；dat_miso 仅在读周期标注读数（写周期为无关值，原始 JSON 仍保留逐拍值）。核对：C10 读回 13、C15 读回 −2，ack 与 cyc&stb 逐拍相同；MINI-32 ready=0 共 17 拍（C1240–C1256）、C1257 首次 ready=1；MINI-33 reset=1 为 C2004–C2018 共 15 个采样周期，旧图与报告文字记为 16 周期，exp7 原始 JSON 实际只采到 15 个高电平周期（src_valid 在 C2002 有一个 1 拍脉冲）。图中按数据标为 15 拍；如报告正文需保持 16 周期口径，请注明为设计值或补做核对。exp7 中没有 MINI-31 随机握手轨迹，旧图同样没有；报告图注提到的'随机握手'不在本图证据范围内。旧图中的'✓'、'golden 逐位一致'、'Gate 90/90' 与总停顿数等汇总/结论文字已移除，留给正文。"
+    },
+    {
+      "report_figure": "22",
+      "files": [
+        "group-a/fig22.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig21_candidate_genealogy.png"
+      ],
+      "panels": [
+        "单面板：核心 RTL 消融（A0–A4）与全芯片签核（signoff_v4、signoff_v5_1r1w）的候选演进、淘汰与晋升流程"
+      ],
+      "caption": "CPU 核心候选从 A0 出发：A1（仅 m2sPipe 旁路）与 A3（仅纯软件 S1–S7）平行探索，A2（m2sPipe+dot16，未改软件）因 10 例 >5% 退化未晋级，A3 因 1 例（1.0541×）未过门限暂缓。在 A3 基础上加入 m2sPipe 与 dot16 的 A4 达到 1.5591×、0 例 >5% 退化；全芯片 signoff_v4 因 1RW 映射与缺 DMA_BYTES 归档，由通过 16/16 项晋升检查的 signoff_v5_1r1w 取代。",
+      "source": "来源：deliverables/p3-optimize/cpu_evidence/results/candidates.json。",
+      "data_sources": [
+        "deliverables/p3-optimize/cpu_evidence/results/candidates.json — entries[].{id, status, parent, description, cycles_1000_ops, geomean_speedup_vs_a0, reg_gt_5pct_count, max_ratio_vs_a0, promotion_gates}"
+      ],
+      "notes": "按 candidates.json 的 parent 字段绘制父链：A0→A1→A2、A0→A3→A4、A4→signoff_v4 与 A4→signoff_v5_1r1w。卡内周期条以 A0 的 33,121,895 拍为满刻度；A2/A3/A4 的 >5% 退化例数与最坏比值均直接取自 JSON。为版面可读性缩短了描述：A4 卡的 'SW' 对应 A3 卡的 S1–S7 软件优化，v5 卡概述为 1R1W SRAM + dot16 + DMA；v5 的 16 个方块表示 16 项 promotion_gates 全部为 true。旧图中的 P3 提速（5.54×）、门级 1.85×、协议 90/90、Nano 逐位一致等 candidates.json 之外或过长的文字块已移除；这些数值在报告表格/正文中保留。"
+    }
+  ]
+}

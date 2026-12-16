@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "group": "group-e",
+  "generated_by": "report/assets/figures-native/group-e/plot_group_e.py",
+  "python": "C:\\Users\\Casey\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+  "figures": [
+    {
+      "report_figure": "23",
+      "files": [
+        "group-e/fig23.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig11_energy_per_op_and_token.png"
+      ],
+      "panels": [
+        "(a) P1/P2/P3 单次算子平均能耗（CPU 基线、CPU 候选 v5、GPU 签核，µJ，对数轴）",
+        "(b) NanoChat 13 段会话每输出 token 能量（含/去 EOS；CPU 基线/候选、GPU 基线/优化，mJ/tok）",
+        "(c) NanoChat √5 问答每输出 token 能量（含/去 EOS；同上）"
+      ],
+      "caption": "CPU 的 30-SAIF 平均功率由 181.70 mW 升至 195.93 mW（+7.8%），但 P3 单次算子能量由 195.9 µJ 降至 30.9 µJ（−84.2%），13 段会话总能量由 196.27 mJ 降至 171.80 mJ（−12.5%）；GPU 的功率几乎不变，13 段总能量下降 23.8%，sqrt5 单次能量下降 22.49%。每输出 token 能量与总能量同比例变化（输出 token 数不变）。",
+      "source": "来源：assets/figures-native/group-e/fig23.png（按数据重绘）；数据：visualizations/experiments/exp4_ppa_energy.json、exp18_gpu_sw_opt.json。",
+      "data_sources": [
+        "visualizations/experiments/exp4_ppa_energy.json",
+        "visualizations/experiments/exp18_gpu_sw_opt.json"
+      ],
+      "notes": "数据核对：P3 单次能耗 CPU 195.907→30.910 µJ（−84.22%）；CPU 30-SAIF 平均功率 181.704→195.933 mW（+7.83%）；13 段总能量 CPU 196.27→171.80 mJ（−12.47%）、GPU 2064.56→1572.59 mJ（−23.83%）；sqrt5 GPU 242.59→188.03 mJ（−22.49%），均与 exp4/exp18 原值一致。GPU 优化仅有总能量，panel (b)(c) 的每 token 能量按原输出 token 数（13 段 92/79，√5 11/10）相除得到；GPU 无分算子优化能耗，panel (a) 仍用 GPU 签核基线。原图每 token 面板的'去 EOS'两组保留并拆为两个分面；原图标题句中的平均功率信息改由正文/图注承担，图内不重复。旧 PNG/SVG 仅用于理解数据，未读取、裁切、描摹或嵌入。"
+    },
+    {
+      "report_figure": "24",
+      "files": [
+        "group-e/fig24.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig15_sta_slack_critical_path.png"
+      ],
+      "panels": [
+        "(a) Top-1000 Setup/Hold 端点裕量直方图（Post-RCX SPEF）",
+        "(b) 100 MHz 签核 WNS：CPU 与 GPU（OpenSTA，均 MET）",
+        "(c) 最差 Setup 路径延迟构成：到达 12.27 ns、要求 12.58 ns、裕量 +0.312 ns"
+      ],
+      "caption": "Top-1000 Setup/Hold 路径的裕量分布全为正（Setup 最小 +0.312 ns、Hold 最小 +0.322 ns）；最差 Setup 路径到达时间 12.27 ns、要求 12.58 ns、裕量 +0.312 ns，其中发射时钟树 3.26 ns、缓冲/驱动 3.57 ns、RCX 金属线 0.80 ns。100 MHz 在 TT 下闭合。",
+      "source": "来源：assets/figures-native/group-e/fig24.png（按数据重绘）；数据：visualizations/experiments/exp5_physical_sta.json、deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt、deliverables/gpu-signoff/build/sta_signoff.rpt。",
+      "data_sources": [
+        "visualizations/experiments/exp5_physical_sta.json",
+        "deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt",
+        "deliverables/gpu-signoff/build/sta_signoff.rpt"
+      ],
+      "notes": "与真实 STA 报告核对：sta_signoff.rpt 的 SETUP_WNS=0.31216718982227437、HOLD_WNS=0.32191183962961184；最差路径数据到达 12.266 ns、要求 12.578 ns、slack 0.312；GPU sta_signoff.rpt 的 SETUP_WNS=0.045872640318038935、HOLD_WNS=0.06230927061786911，与图中数值一致。临界路径分段取自 exp5 critical_path.summary（launch_clock 3.26、clk_to_q 0.35、logic 4.26、buffer 3.57、wire 0.80 ns），分项合计 12.24 ns，与 12.27 ns 到达时间相差 0.03 ns 来自四舍五入；绘制按 12.27 ns 归一并在图内注明。Top-1000 为端点记录（非全部路径），直方图分箱 0.05 ns。原图 C 面板的 CPU/GPU WNS 对照保留为 panel (b)。旧图仅用于理解数据，未读取或嵌入。"
+    },
+    {
+      "report_figure": "25",
+      "files": [
+        "group-e/fig25.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig35_commercial_crossval.png"
+      ],
+      "panels": [
+        "(a) 4 组 WNS 哑铃图：OpenSTA vs PrimeTime（CPU/GPU × Setup/Hold）",
+        "(b) 42 条匹配关键路径的 OpenSTA–PrimeTime Slack 散点",
+        "(c) CPU 门级形式等价：Formality 17,257 点、Conformal 16,327 点",
+        "(d) 其他商业复核与排除项：VCS、GPU 商业 LEC、Innovus/Tempus、SPEF 注解"
+      ],
+      "caption": "CPU v5 的 WNS 经 PrimeTime 复核为 +0.385/+0.279 ns（OpenSTA 为 +0.312/+0.322 ns），Formality 17,257 个功能点与 Conformal 16,327 个可达点均确认等价；GPU 基线在 OpenSTA 为 +0.0459/+0.0623 ns，而 PrimeTime 为 −0.102/−0.177 ns。42 条同路径 Slack 中，GPU 的临界裕量是两套工具分歧的主要来源。",
+      "source": "来源：assets/figures-native/group-e/fig25.png（按数据重绘）；数据：visualizations/experiments/exp16_commercial_crossval.json、deliverables/commercial-crossval/。",
+      "data_sources": [
+        "visualizations/experiments/exp16_commercial_crossval.json",
+        "deliverables/commercial-crossval/pt/PT_STA_REPORT.md",
+        "deliverables/commercial-crossval/pt_gpu/PT_STA_REPORT.md",
+        "deliverables/commercial-crossval/README.md",
+        "deliverables/commercial-crossval/COMMERCIAL_DELTA_REPORT.md"
+      ],
+      "notes": "WNS、42 条匹配路径和 LEC 计数均来自 exp16_commercial_crossval.json，并与 PT_STA_REPORT.md 核对（CPU +0.385294/+0.278770 ns；GPU −0.101818/−0.176690 ns）；PT−O 差值依次为 +73/−43/−148/−239 ps。匹配路径构成：CPU setup 5、CPU hold 9、GPU setup 14、GPU hold 14。GPU 商业 LEC 未完成；不同来源对原因表述不一致（README/COMMERCIAL_DELTA_REPORT 称 sv2v 层次引用导致未达成有效比对；report/content-3、content-5 与 content-enrich 称 OOM/超时），图内仅标'未完成（未达成有效比对）'，未写原因。VCS CPU 对象为 baseline sim.v（非 v5），GPU 为门级 + PT SDF 200 周期连通性 sanity，非功能回归，均按 exp16 scope 标注。原图的三栏海量小字已压缩为 (c)(d) 两个紧凑面板，保留 Formality 20+30 个 ROM PG 伪影、Conformal 63 个对称不可达 DFF、Innovus/Tempus 剔除与 SPEF 注解边界；原图'未运行（缺 mapped.v）'的旧表述不再使用。旧 PNG/SVG 未读取或嵌入。"
+    },
+    {
+      "report_figure": "26",
+      "files": [
+        "group-e/fig26.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig28_cpu_gds_and_area_breakdown.png"
+      ],
+      "panels": [
+        "(a) CPU Die 宏布局原生示意图（5.20 × 4.60 mm，按 DEF 宏坐标绘制）",
+        "(b) Die 面积构成：SRAM/ROM 宏、有效标准单元、Filler、Tap、留白/布线",
+        "(c) 有效标准单元 0.991 mm² 的 ODB 分项，以及独立 Yosys 口径的 p3_dot4 面积"
+      ],
+      "caption": "CPU 的 37 颗硬宏占 7.806 mm²（32.6% 裸片），有效标准单元只有 0.991 mm²（4.1%），Filler/Tap 占 12.282 mm²（51.3%），其余 2.841 mm² 为留白与布线通道。dot16 占 79,516 µm²（裸片 0.332% / 有效逻辑 8.02%）；硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，完整 A4 才达到 P3 5.56×。",
+      "source": "来源：assets/figures-native/group-e/fig26.png（按数据重绘）；数据：visualizations/experiments/exp11_cpu_gds_and_area.json、exp5_physical_sta.json。",
+      "data_sources": [
+        "visualizations/experiments/exp11_cpu_gds_and_area.json",
+        "visualizations/experiments/exp5_physical_sta.json"
+      ],
+      "notes": "数据核对：37 颗宏 7.806 mm²（12×SRAM 5.556 + 25×ROM 2.250）；有效标准单元 0.991 mm²；Filler 12.060 + Tap 0.222 = 12.282 mm²；其余 2.841 mm² = 23.920 − 已计入实例合计，系留白/布线通道/芯片边缘，旧图未单列该项。有效标准单元的 7 项 ODB 分项合计 990,910.36 µm²，与 exp11 active_std_cells_um2 完全一致。p3_dot4 79,516.26 µm² 为 Yosys SKY130HD 独立综合口径（256 FFs + 16-MAC 树），不与 ODB 分项相加；8.02% 为占有效标准单元比例、0.332% 为占裸片比例。panel (a) 为按 exp5 cpu_def_geometry 报告的宏坐标新绘的原生示意图，绿色加号处的 dot4 中心取自 exp11 dot4_cluster_center_um；未使用、裁剪或描摹旧 KLayout 渲染图。原图 ROI 文案（P3 5.56×、−84.2%、EDP −28.9% 等）未入图，保留在正文/图注。"
+    },
+    {
+      "report_figure": "27",
+      "files": [
+        "group-e/fig27.png"
+      ],
+      "old_files": [
+        "visualizations/figures/fig34_edge_hci_and_battery_autonomy.png"
+      ],
+      "panels": [
+        "(a) HCI 包络：TTFT p50（横线为最大 TTFT）与输出吞吐，附 100 ms、18 tok/s、7 tok/s 参考线",
+        "(b) 三种电池（CR2032 220 mAh、手表 300 mAh、穿戴 500 mAh）的 10 问/小时间歇可执行轮数"
+      ],
+      "caption": "CPU 候选的 TTFT p50 为 23.3 ms，低于 Nielsen 100 ms 的“瞬时感知”线 4.3 倍；输出 104.9 tok/s，高于人类快速阅读线 18 tok/s 的 5.8 倍；500 mAh 电池的连续活动能量可折算约 42.8 万轮（不含待机）；若按 10 问/小时并计入 0.422 mW 待机，约可维持 142.9 天（约 34,286 问）。两种口径不能合并。",
+      "source": "来源：assets/figures-native/group-e/fig27.png（按数据重绘）；数据：visualizations/experiments/exp15_edge_battery_hci.json。",
+      "data_sources": [
+        "visualizations/experiments/exp15_edge_battery_hci.json"
+      ],
+      "notes": "HCI 阈值（100 ms、18 tok/s、7 tok/s）、TTFT p50/max 与 output_tok_s 均取自 exp15。电池 9 组数值均取自 battery_model.autonomy；500 mAh CPU 候选的连续活动容量为 428.37k 轮（不含待机）；在 10 问/小时并计入 0.422 mW 待机时，约 142.86 天（约 34.3k 问）。模型含 85% DC-DC 效率与 0.422/0.4533 mW 保持漏电待机，不含片外 DRAM 刷新与 IO，属模型推演而非实测续航。核对值：CPU 候选 TTFT p50=23.3019 ms、output=104.9242 tok/s；原图的两面板布局保留，但将图例移至面板上方、注释置于左上空白，避免覆盖柱值；原图 ROI/边界长句改由图注/正文承担。旧 PNG/SVG 未读取或嵌入。"
+    }
+  ]
+}
