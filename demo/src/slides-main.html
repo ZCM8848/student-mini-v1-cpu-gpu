@@ -1,0 +1,1355 @@
+<section data-short="封面：两颗芯片，一种答案" data-jump-group="01 开场与结论" class="slide cover bare" id="s1" data-chapter="封面" data-kicker="COVER" data-title="两颗芯片，一种答案" data-sub="VexRiscv RV32IM × Vortex GPU · 团队答辩" data-time="0:00–0:05">
+  <div class="cover-inner">
+    <div class="cover-course"><strong>数字集成电路设计与分析</strong><span>2026 秋季 · 期末答辩</span></div>
+    <div class="cover-kicker">STUDENT-MINI-V1 / CPU + GPU · TEAM DEFENSE</div>
+    <h1><span class="line"><span>两颗芯片，</span></span><span class="line"><span>一种答案</span></span></h1>
+    <p class="cover-sub">VexRiscv RV32IM 与 Vortex GPU 在 SKY130HD、100 MHz、1.80 V 下的设计、验证、优化与代价</p>
+    <div class="cover-rule"></div>
+    <dl class="cover-meta">
+      <dt>项目</dt><dd>student-mini-v1-cpu-gpu · NanoChat MoE 异构 SoC</dd>
+      <dt>工艺 / 目标</dt><dd>SKY130HD · 100 MHz · TT 25 °C · 1.80 V</dd>
+      <dt>答辩形式</dt><dd>5 分钟陈述 + 5 分钟问答（同学 3 min / 老师 2 min）</dd>
+      <dt>数据来源</dt><dd>source/ · deliverables/ · report/ · 全部可回查</dd>
+    </dl>
+    <div class="cover-team">
+      <span class="ct-k">团队成员 / TEAM</span>
+      <div class="ct-names">
+        <b><i>01</i>张宸铭</b>
+        <b><i>02</i>葛罡</b>
+        <b><i>03</i>田家臣</b>
+        <b><i>04</i>杨文涛</b>
+        <b><i>05</i>沈若涵</b>
+        <b><i>06</i>李首项</b>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-tagline">设计 · 验证 · 建模 · 优化</div>
+      <div class="cover-defense"><i></i>团队答辩 · 5 + 5 min</div>
+    </div>
+  </div>
+  <div class="hero-host js-hero" data-variant="cover"></div>
+  <template class="slide-notes">
+    <p><strong>【0:00–0:05 · 开场】</strong>各位老师、同学好。我们汇报的题目是《两颗芯片，一种答案》。同一套 SKY130HD、100 MHz 工艺条件下，VexRiscv CPU 和 Vortex GPU 两条完全不同的优化路径，最后在同一个 golden 上得到了逐位一致的结果。</p>
+    <p>接下来 5 分钟：先介绍六位成员的工作方向，再给结论与验证，然后讲瓶颈、优化、模型对照与代价；最后留 1 分钟给问答。</p>
+  </template>
+</section>
+
+<section class="slide" id="t1" data-chapter="01 · 团队工作总览" data-kicker="TEAM OVERVIEW / SIX MEMBERS · FOUR DIRECTIONS" data-title="团队工作总览：六位成员，四个方向" data-sub="硬件/架构 · 软件/编译 · 物理实现/重签核 · 验证/模型/签核交付；张宸铭（组长主线）+ 五位组员" data-time="0:05–0:14" data-jump-group="01 开场与结论" data-short="团队工作总览：四个方向">
+  <img class="t1-git-bg" src="assets/team-git-tree.svg" alt="" aria-hidden="true">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">TEAM OVERVIEW / FOUR DIRECTIONS <span class="k-sep">/</span> <span class="k-extra">先看全组工作分类，再进入结论与数据</span></div>
+      <h1 class="title" style="font-size:42px">六位成员，一张路线图：<span class="accent">改了哪四个方向</span></h1>
+      <p class="deck" style="font-size:15.5px;line-height:1.5;margin-bottom:12px">我们围绕同一对芯片协同：有人把加速做进硬件，有人把格式转换从软件里拿掉，有人重建物理版图与签核，有人把模型、证据与交付链闭合。</p>
+      <div class="team-ov-grid">
+        <div class="card flat team-ov-card" data-reveal style="--d:40ms">
+          <div class="tov-head"><b>硬件 / 架构</b><span>01 · HARDWARE</span></div>
+          <div class="tov-tag">把关键路径做进芯片：新单元、新指令与软硬协同</div>
+          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>田家臣 · tjc866</span></div>
+          <ul class="tov-list">
+            <li><b>张宸铭（ZCM8848 团队主线）：</b>CPU v5 软硬协同终版——m2sPipe 旁路 + p3_dot4 dot16（16-MAC）+ 固件 S1–S7，团队主线 <b>1.8515×</b> 的最终集成与交付。</li>
+            <li><b>田家臣（tjc866）：</b>CPU P3 重量化 Q5.11/RQ8 内存映射硬件单元 + GPU custom-2 指令；个人分支 CPU <b>1.324×</b> / GPU <b>1.178×</b>，并做门级回放与单元级签核。</li>
+            <li>共同点：改动落在数据格式往返与重复换算上；用 RTL/Gate 逐位一致与资源副作用证明收益。</li>
+          </ul>
+          <div class="tov-foot">团队终版 1.8515× · 分支 1.324× / 1.178×</div>
+        </div>
+
+        <div class="card flat team-ov-card t2" data-reveal style="--d:90ms">
+          <div class="tov-head"><b>软件 / 编译</b><span>02 · SOFTWARE</span></div>
+          <div class="tov-tag">不改或极少改硬件：编译档、内核改写与精确整数快路径</div>
+          <div class="tov-members"><span>李首项 · dhfhfkdvfj</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>葛罡 · Qunqing321</span></div>
+          <ul class="tov-list">
+            <li><b>李首项：</b>CPU 编译档 <code>-Os→-O2b</code>（含 LTO）+ GPU 内核 G1–G5 改写；个人分支 CPU <b>1.3048×</b> / GPU <b>1.3959×</b>，0 题变慢，双平台 NanoChat 12/12 token。</li>
+            <li><b>杨文涛：</b>CPU/GPU P3 fast-numeric 设备端/固件精确移位、RNE 与 32 位 divu；GPU 1000 题几何 <b>1.25750×</b>，P3 1.97605×。</li>
+            <li><b>沈若涵：</b>CPU P3 精确整数算术 T1 循环外提 + T2 无 64 位除法；分支 P3 总周期比 <b>2.918×</b>、逐题几何 2.3614×。</li>
+            <li><b>葛罡：</b>GPU P3 软件候选 fast-RNE + route-zero；候选 1000/1000，几何 <b>1.25741×</b>（P3 1.86269×）。</li>
+            <li><b>张宸铭（团队主线）：</b>GPU 纯软终版 <b>1.2358×</b>、0 处 RTL 改动、0 面积增量。</li>
+          </ul>
+          <div class="tov-foot">分支独立口径 · 零 RTL 或最小硬件改动</div>
+        </div>
+
+        <div class="card flat team-ov-card t3" data-reveal style="--d:140ms">
+          <div class="tov-head"><b>物理实现 / 重签核</b><span>03 · SILICON</span></div>
+          <div class="tov-tag">把版图、时序、天线与 DRC 闭合到可签核状态</div>
+          <div class="tov-members"><span>葛罡 · Qunqing321</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>田家臣 · tjc866</span></div>
+          <ul class="tov-list">
+            <li><b>葛罡：</b>GPU q0–q3 + top 基线重签核、30-workload 功耗（1179.81 vs 1263.79 mW）、协议 90/90 与 Nano SimX 12/12。</li>
+            <li><b>杨文涛：</b>CPU A2 独立物理（13 ROM + 15 SRAM，真实 SPEF <b>+0.029/+0.119 ns</b>）与 GPU 顶层 v3（10000 µm，DRC 0、天线 762→0、真 top SPEF）。</li>
+            <li><b>沈若涵：</b>方案2 CPU 重签核（13 SRAM 宏扁平 + DFI 边界，DRC/天线 0、VDD/VSS PASS，面积 10.409 mm²，setup +0.0218 / hold +0.2024 ns）。</li>
+            <li><b>田家臣：</b>CPU/GPU 单元级物理晋升与整芯片 P&amp;R 探索；<b>张宸铭（团队主线）：</b>CPU v5 + GPU 终版签核与商业 EDA 复核。</li>
+          </ul>
+          <div class="tov-foot">DRC / Antenna 0/0 · 三仓库独立实现边界</div>
+        </div>
+
+        <div class="card flat team-ov-card t4" data-reveal style="--d:190ms">
+          <div class="tov-head"><b>验证 / 模型 / 交付</b><span>04 · EVIDENCE</span></div>
+          <div class="tov-tag">同一把尺子：逐位正确、手算对照、可复现与诚实披露</div>
+          <div class="tov-members"><span>全员协作</span><span>张宸铭 · 组长主线</span></div>
+          <ul class="tov-list">
+            <li><b>全员共同：</b>1,000 题 × 10 seed × 4 执行点 = <b>8,000/8,000</b> 逐位通过；协议 90+90/90；Nano CPU 52/52、GPU 52/52，0 token 失配。</li>
+            <li><b>各仓库自证：</b>门级回放 0 失配、SAIF 功耗与一键校验（tjc866 <code>verify_all</code> 6/6 · 沈若涵 15/15 · 杨文涛 <code>verify_submission</code> all_pass）。</li>
+            <li><b>模型与手算：</b>逻辑努力 35 级、Elmore 5 网、αCV²f 与 Setup/Hold 方程全部与 EDA 原始报告对照，偏差如实解释。</li>
+            <li><b>张宸铭（团队主线）：</b>商业 EDA 复核（PrimeTime / Formality / Conformal / VCS，59 项有效证据 SHA-256 锁定）、最终 78 页报告与本演示。</li>
+          </ul>
+          <div class="tov-foot">逐位一致 · 原始证据可回查 · 未完成边界公开</div>
+        </div>
+      </div>
+
+      <div class="team-ov-band" data-reveal style="--d:240ms">
+        <div class="tob-main"><b>口径先写清：</b>团队终版由组长张宸铭（仓库 ZCM8848）集成；五位组员仓库是独立分支 / 候选路线，独立口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>。成员贡献档案与逐项边界见问答备用 A12–A13；队内分工与陈述人数不加分也不扣分。</div>
+        <div class="tob-pills"><span class="pill">A12–A13 贡献档案</span><span class="pill">四个方向 · 协同闭环</span></div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：成员仓库 README / REPORT / 证据索引（2026-12-17 克隆）· 团队主线报告与 59 项商业复核证据 · 每位成员的数字均为各自仓库自报口径</span><span class="src-r">团队工作总览 · 主陈述 02 / 21</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【0:05–0:14 · 团队工作总览】</strong>先用十秒把全组工作分成四个方向。硬件/架构：张宸铭（组长主线）做 CPU v5 软硬协同终版，田家臣做 P3 硬件单元与 GPU custom-2 指令；软件/编译：李首项改编译档和 GPU 内核，杨文涛、沈若涵、葛罡分别做 CPU/GPU 的精确整数快路径与软件候选，张宸铭主线是 GPU 纯软终版；物理实现/重签核：葛罡做 GPU 基线重签核，杨文涛做 CPU A2 与 GPU 顶层 v3，沈若涵做方案2 CPU 重签核，田家臣做单元级晋升，张宸铭主线完成 CPU v5 与 GPU 终版签核和商业 EDA 复核；验证/模型/交付由全员共同完成逐位验证、门级回放、手算模型和张宸铭主线的 78 页报告与 59 项商业证据。</p>
+    <p>口径先说清：五位组员仓库是独立分支/候选路线，不与团队终版 1.8515× / 1.2358× 混算；详见 A12–A13。分工与陈述人数按团队清单不加分也不扣分。接下来看结论。</p>
+  </template>
+</section>
+
+<section data-short="先把结论放在桌上" data-jump-group="01 开场与结论" class="slide" id="s2" data-chapter="01 · 结论先行" data-kicker="EXECUTIVE SUMMARY" data-title="先把结论放在桌上" data-sub="4 组数字 + 一条证据链：8,000/8,000 · 1.8515× · 1.2358× · 0 mismatch" data-time="0:14–0:24">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">EXECUTIVE SUMMARY <span class="k-sep">/</span> <span class="k-extra">先把结论放在桌上</span></div>
+      <h1 class="title">先把结论放在<span class="accent">桌上</span></h1>
+      <p class="deck">同一份 golden、同一个 <strong>100 MHz</strong>、同一套逐位比较：先给四组结果，再给背后的验证、模型与代价。</p>
+      <div class="kpi-grid">
+        <div class="kpi" data-reveal style="--d:40ms">
+          <div class="kidx">01 / 04</div>
+          <div class="ktag">CORRECTNESS · 验证</div>
+          <div class="knum"><span class="count" data-val="8,000" data-sep="1">8,000</span><span class="den">/ 8,000</span></div>
+          <div class="klab"><b>2 平台 × 4 执行点 × 1,000 题</b>逐位通过；另有 CPU / GPU 各 <b>90 题</b>协议恢复。</div>
+          <div class="kfoot">golden: vectors.jsonl · sessions.json</div>
+        </div>
+        <div class="kpi teal-k" data-reveal style="--d:120ms">
+          <div class="kidx">02 / 04</div>
+          <div class="ktag">CPU · 1000 题</div>
+          <div class="knum"><span class="count" data-val="1.8515" data-dec="4">1.8515</span><span class="unit">×</span></div>
+          <div class="klab">门级几何平均；P3 正常用例 <b>6.9737×</b>；门级总周期 44.66M → 13.94M（<b>3.2024×</b>）。</div>
+          <div class="kfoot">signoff_v5_1r1w · Gate 0 失配</div>
+        </div>
+        <div class="kpi gold-k" data-reveal style="--d:200ms">
+          <div class="kidx">03 / 04</div>
+          <div class="ktag">GPU · 1000 题</div>
+          <div class="knum"><span class="count" data-val="1.2358" data-dec="4">1.2358</span><span class="unit">×</span></div>
+          <div class="klab">纯软件、<b>0 处 RTL 改动</b>；P3 正常用例 <b>2.3900×</b>；门级总周期 178.53M → 124.46M。</div>
+          <div class="kfoot">G_A4_p3_sw_opt · 0 失配</div>
+        </div>
+        <div class="kpi ink-k" data-reveal style="--d:280ms">
+          <div class="kidx">04 / 04</div>
+          <div class="ktag">NANOCHAT · 一致性</div>
+          <div class="knum"><span class="count" data-val="0">0</span><span class="den">mismatch</span></div>
+          <div class="klab">13 段会话 × 4 执行点：<b>CPU 52/52、GPU 52/52</b>逐 token 一致；√5 在两端得到同一串 token。</div>
+          <div class="kfoot">含 EOS 92 token · 权重冻结</div>
+        </div>
+      </div>
+      <div class="thesis-band" data-reveal style="--d:360ms">
+        <div class="tb-main">CPU 把面积换成时间（实例面积 +1.17%），GPU 把代码换成时间（0 面积增量）。<em>路径不同，答案相同。</em></div>
+        <div class="tb-side"><b>一句话结论 / THESIS</b>固定输入与种子，四个执行点逐题保留；每个数字都能落到文件路径与 SHA-256。</div>
+      </div>
+      <div class="summary-strip" data-reveal style="--d:440ms">
+        <div class="summary-item"><span class="si-k">四个执行点</span><span class="si-v">base RTL / Gate → cand RTL / Gate；每用例 10 seed，逐位一致</span></div>
+        <div class="summary-item"><span class="si-k">模型对照</span><span class="si-v">逻辑努力 · Elmore · αCV²f · Setup/Hold 方程，全部与 EDA 原始报告对照</span></div>
+        <div class="summary-item"><span class="si-k">证据链</span><span class="si-v">原始 JSON / 日志 · seed 1..10 保留 · SHA-256 绑定 · 一键复现</span></div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：report 摘要 p.2 / 一页看懂 p.5 · cpu_evidence/results/summary.json · gpu-p3-optimize/results/summary.json</span><span class="src-r">SKY130HD · 100 MHz · 1.80 V</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【0:14–0:24 · 结论】</strong>先把结论放在桌上，四组数字。</p>
+    <p>第一，验证：两个平台、四个执行点、各 1,000 题，合计 <em>8,000 / 8,000</em> 全部逐位通过，另外各有 90 题协议恢复。</p>
+    <p>第二，CPU 的 1,000 题门级几何平均 <em>1.8515×</em>，P3 正常用例 6.9737×；第三，GPU 纯软件、零 RTL 改动，<em>1.2358×</em>，P3 正常用例 2.3900×。</p>
+    <p>第四，NanoChat 13 段会话在 CPU / GPU 各自四个执行点都是 52/52，<em>0 token 失配</em>。总结一句：CPU 用面积换时间，GPU 用代码换时间，路径不同、答案相同。</p>
+  </template>
+</section>
+
+<section data-short="两种微架构：CPU 与 GPU" data-jump-group="01 开场与结论" class="slide" id="s3" data-chapter="01 · 研究对象" data-kicker="01 / TWO PLATFORMS" data-title="两种微架构，各自回答同一道题" data-sub="VexRiscv CPU vs Vortex GPU：同一工艺、同一时钟、各自相对自身基线" data-time="0:24–0:33">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">01 / TWO PLATFORMS <span class="k-sep">/</span> <span class="k-extra">同一把尺</span></div>
+      <h1 class="title">两种微架构，各自回答<span class="accent">同一道题</span></h1>
+      <p class="deck">同一套 SKY130HD 晶圆上集成两种微架构，用同一套负载评估；两者都工作在 100 MHz，但周期开销的来源截然不同。下一页先打开它们的真实物理版图，看时序、功耗与代价落在哪里。</p>
+      <div class="proto">
+        <div class="stack">
+          <div class="card rust plat-card" data-reveal style="--d:40ms">
+            <div class="plat-head"><div class="plat-name">VexRiscv CPU<small>RV32IM</small></div><span class="pill rust">1 hart · 无 FPU</span></div>
+            <div class="plat-sub">4 KiB I$ + 4 KiB D$ · L2 8 KiB · 无硬件浮点</div>
+            <div class="spec-row">
+              <div class="spec-box"><b>23.92 mm²</b><span>裸片 5.2 × 4.6 mm</span></div>
+              <div class="spec-box"><b>44.66M</b><span>基线 Gate 周期</span></div>
+              <div class="spec-box"><b>37 颗</b><span>25 ROM + 12 SRAM</span></div>
+              <div class="spec-box"><b>38%</b><span>利用率 · 321+2 引脚</span></div>
+            </div>
+            <p>标量整数 + libgcc 软浮点：一次 Q5.11 缩放、一次 64 位除法，对应一串函数调用。</p>
+          </div>
+          <div class="card teal plat-card" data-reveal style="--d:120ms">
+            <div class="plat-head"><div class="plat-name">Vortex GPU<small>RV32IMAF</small></div><span class="pill teal">1c · 2w · 4t（8 槽）</span></div>
+            <div class="plat-sub">无 L2 · 37 颗 SRAM 宏（32 / 64 / 80 位宽）</div>
+            <div class="spec-row">
+              <div class="spec-box"><b>54.76 mm²</b><span>裸片 7.4 × 7.4 mm</span></div>
+              <div class="spec-box"><b>175.12M</b><span>基线 RTL 周期</span></div>
+              <div class="spec-box"><b>37 颗</b><span>全 SRAM 硬宏</span></div>
+              <div class="spec-box"><b>30%</b><span>利用率 · 426,928 实例</span></div>
+            </div>
+            <p>有硬件浮点，但 64 位除仍是软除；P1/P2 中 __udivdi3 占近六成，P3 kernel 本身占 94.9%。</p>
+          </div>
+          <div class="note rust-line" data-reveal style="--d:200ms">
+            <span class="label">比较口径 / 同一把尺</span>
+            不把 44.66M 与 175.12M 直接说成“CPU 快 3.9×”：缓存、内存协议、线程模型与指令集均不同。所有加速比只做<b>平台内相对自身基线</b>，以同一份 golden 约束正确性。
+          </div>
+        </div>
+        <div class="die-stage real-die-stage" data-reveal="scale" style="--d:100ms">
+          <div class="real-die-head"><b>REAL LAYOUTS / 真实物理版图</b><span>SKY130HD · 100 MHz · 同一工艺</span></div>
+          <div class="real-die-grid">
+            <figure class="real-die-card">
+              <div class="real-die-img"><img src="assets/cpu_v5_klayout_full_die.png" alt="CPU v5 KLayout GDS 真实版图渲染：37 颗硬宏与标准单元行、电源与信号布线"></div>
+              <figcaption><b>VexRiscv CPU v5</b><span>23.92 mm² · 5.2 × 4.6 mm · 37 颗硬宏<br>真实 KLayout GDS 渲染</span></figcaption>
+            </figure>
+            <figure class="real-die-card">
+              <div class="real-die-img"><img src="assets/gpu_vortex_top_view.png" alt="Vortex GPU 真实物理版图俯视图：7.4 × 7.4 mm，由 gpu_vortex_pincmp.gds 顶层金属层渲染，37 颗 SRAM 宏"></div>
+              <figcaption><b>Vortex GPU</b><span>54.76 mm² · 7.4 × 7.4 mm · 37 颗 SRAM 宏<br>真实 GDS 俯视渲染（met2–met5 布线与宏阵列）</span></figcaption>
+            </figure>
+          </div>
+          <div class="ratio-plate">
+            <div class="rp-k">RELATIVE DIE AREA · 裸片面积比</div>
+            <div class="rp-v">2.29 : 1 <small>GPU : CPU</small></div>
+            <div class="rp-s">54.76 mm² : 23.92 mm² · 边长约 4.89 / 7.40 mm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：SPEC.json memory_layout · exp5_physical_sta.json · 图 1 / p.6 · CPU：report 图 28 / p.58 真实 KLayout GDS 渲染；GPU：gpu_vortex_top_view.png（由 gpu_vortex_pincmp.gds 顶层 met2–met5 布线俯视渲染 + DEF/LEF 37 颗宏位置）</span><span class="src-r">共同工艺：SKY130HD · 100 MHz</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【0:24–0:33 · 研究对象】</strong>先看对象。左边 CPU 是 VexRiscv RV32IM，单 hart、4 KiB I/D cache、没有 FPU，23.92 平方毫米；37 颗硬宏里 25 颗 ROM、12 颗 1R1W SRAM，利用率 38%。右边 GPU 是 Vortex，1 core / 2 warps / 4 threads、8 个执行槽，54.76 平方毫米，是 CPU 的 2.29 倍。右侧两张都是真实物理版图的俯视图：CPU v5 的 KLayout GDS 渲染和 GPU 的 GDS 顶层金属层渲染，面积比 2.29 : 1。</p>
+    <p>GPU 有硬件浮点，但 64 位除仍是软除。下一页先把 CPU v5 的真实版图拆到标准单元行，看物理层序怎样支撑后面的时序、功耗、天线与签核。</p>
+    <p>特别说明口径：CPU 基线门级 44.66M 周期、GPU 基线 RTL 175.12M 周期，这两组数字不能直接说成 CPU 快 3.9 倍；缓存、协议、线程、ISA 都不同。我们只做各自相对自身基线的比较，用同一份 golden 保证答案一致。</p>
+  </template>
+</section>
+
+<section class="slide" id="p1" data-chapter="02 · 从微架构到物理版图 ①" data-kicker="PHYSICAL 01 / FROM DIE TO CELL ROW" data-title="从一颗真实硅片，拆到一排标准单元" data-sub="承接上页：两颗微架构的 SKY130HD 真实版图 → 有源区 → 多晶硅 → li1 → met1 电源轨 → met2 垂直分支 → met3 水平干线" data-time="0:33–0:51" data-jump-group="02 硅片到单元行 · 物理版图" data-short="爆炸图：从版图到标准单元行" data-backend="1">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">PHYSICAL 01 / FROM DIE TO CELL ROW <span class="k-sep">/</span> <span class="k-extra">承接上页：从两颗微架构到真实版图 · 拖动滑块 / 点击层名拆解</span></div>
+      <h1 class="title">从一颗真实硅片，拆到<span class="accent-t">一排标准单元</span></h1>
+      <p class="deck">上一页看到两颗芯片的规格、面积与真实版图；现在把 CPU v5 的物理实现打开，从整颗芯片、硬宏与布线一路拆到标准单元行的七层结构——后面的时序、功耗、天线与代价，都要落回这些金属层和通孔上。</p>
+      <div class="explode-layout">
+        <aside class="die-card" data-reveal>
+          <div class="dc-head"><span class="dc-tag">REAL DIE · KLayout GDS</span><span class="dc-chip">CPU v5</span></div>
+          <div class="dc-img-wrap">
+            <img src="assets/cpu_v5_klayout_full_die.png" alt="CPU v5 KLayout GDS 真实版图渲染">
+            <div class="dc-zoom" aria-hidden="true"><span>放大 → 单元行</span></div>
+          </div>
+          <div class="dc-meta">
+            <div><b>23.92 mm²</b><span>裸片 5.2 × 4.6 mm</span></div>
+            <div><b>37 颗</b><span>25 ROM + 12 SRAM</span></div>
+            <div><b>0.33%</b><span>dot16 占裸片</span></div>
+          </div>
+          <p class="dc-note">真实版图：37 颗硬宏占 32.6% 裸片，有效标准单元 0.991 mm²。右侧把单元行放大成可拆解的爆炸示意——内部纹理按 SKY130HD 单元行与金属层序重绘，不是单颗单元的版图提取。</p>
+        </aside>
+        <div class="card explode-card" data-reveal="right" style="--d:80ms">
+          <div class="ex-toolbar">
+            <div class="ex-title"><span class="large-label">STANDARD-CELL ROW · 爆炸视图</span><span class="pill rust" id="exModePill">全部 7 层</span></div>
+            <div class="ex-tools">
+              <button type="button" class="ex-btn" id="exReplayBtn" title="重播爆炸动画">↻ 重播拆解</button>
+              <label class="ex-slider" for="exSlider"><span>爆炸程度</span><input id="exSlider" type="range" min="0" max="100" value="100" step="1"><b id="exSliderVal">100%</b></label>
+            </div>
+          </div>
+          <div class="ex-chips" id="exChips" role="tablist" aria-label="选择芯片层">
+            <button type="button" class="ex-chip active" data-layer="all" role="tab" aria-selected="true">全部</button>
+            <button type="button" class="ex-chip" data-layer="substrate" role="tab" aria-selected="false">硅片 / 阱</button>
+            <button type="button" class="ex-chip" data-layer="active" role="tab" aria-selected="false">有源区</button>
+            <button type="button" class="ex-chip" data-layer="poly" role="tab" aria-selected="false">多晶硅</button>
+            <button type="button" class="ex-chip" data-layer="li1" role="tab" aria-selected="false">li1</button>
+            <button type="button" class="ex-chip" data-layer="met1" role="tab" aria-selected="false">met1 电源轨</button>
+            <button type="button" class="ex-chip" data-layer="met2" role="tab" aria-selected="false">met2 垂直</button>
+            <button type="button" class="ex-chip" data-layer="met3" role="tab" aria-selected="false">met3 水平</button>
+          </div>
+          <div class="explode-stage" id="explodeStage" data-focus="all" data-base-y="322">
+            <div class="explode-svg-host" id="explodeHost"></div>
+          </div>
+          <div class="ex-info" id="exInfo">
+            <div class="ex-info-k" id="exInfoK">全部层 · 标准单元行</div>
+            <div class="ex-info-v" id="exInfoV">等高单元并排、met1 电源轨在行边界共享；met2 走 Y、met3 走 X，交叉处按需打 via；空白区铺 dummy fill 平衡金属密度，改善 CMP 均匀性。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：report 图 28 / p.58（CPU v5 KLayout GDS 真实渲染）· exp8_physical_extras.json（CPU 6.75 m / 562,107 vias；GPU 49.86 m / 4,225,563 vias）· 图版 01/03</span><span class="src-r">右侧为单元行/金属层序示意（schematic, not to scale），不替代版图提取与 DRC</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【0:33–0:51 · 从微架构到物理版图 ① 硅片 → 标准单元行】</strong>上一页看到 CPU 与 GPU 的规格、面积和两张真实物理版图；现在先不急着讲优化，把 CPU v5 的版图打开，看看物理实现长什么样。左边是 CPU v5 的真实 KLayout GDS 版图，23.92 平方毫米、37 颗硬宏；右边把标准单元行做成了可拆解的爆炸视图。您可以在右侧拖动“爆炸程度”滑块，或者点击层名逐层看。</p>
+    <p>从下往上是七层：第一层硅片 p-sub / n-well；第二层有源区，n+ / p+ 扩散形成源漏；第三层多晶硅栅极；第四层 li1 本地互连，把晶体管就近连起来；第五层 met1，两条电源轨 VPWR / VGND 在行边界贯通，供整行单元取电；第六层 met2 沿 Y 方向走垂直分支；第七层 met3 沿 X 方向走水平干线。</p>
+    <p>记住三个直觉：<em>单元等高并排，met1 电源轨共享</em>；<em>met2 与 met3 正交布线，交叉处才打 via</em>；<em>空白区铺 dummy fill 平衡金属密度，改善 CMP 均匀性</em>。GPU 终版 54.76 平方毫米上有 49.86 米布线、4,225,563 个通孔；CPU 也有 6.75 米布线、562,107 个通孔。后面讲到的时序、功耗、天线和签核，最后都要落回这些金属线和通孔上。</p>
+  </template>
+</section>
+
+<section class="slide" id="s4" data-chapter="03 · 数值与验证" data-kicker="03 / THREE OPERATORS & BIT-EXACT" data-title="三类算子：一条数据流，一条逐位合同" data-sub="P1 Prefill / P2 Decode / P3 MoE FFN · 逐位一致 bit-exact · 改一条舍入规则就会改变结果" data-time="0:51–1:02" data-jump-group="03 验证与优化" data-short="三类算子与逐位合同">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">03 / THREE OPERATORS <span class="k-sep">/</span> <span class="k-extra">一条数据流，一条逐位合同</span></div>
+      <h1 class="title">三类算子：一条数据流，一条<span class="accent">逐位合同</span></h1>
+      <p class="deck">先别被格式名字吓到：LLM 一轮推理只做三件事——P1 读整段 prompt、P2 读 KV cache、P3 走 MoE 专家。难点不在“算”，而在每一步都不能“差一位”。</p>
+      <div class="op-simple-grid">
+        <div class="card rust op-simple" data-reveal style="--d:40ms">
+          <div class="op-top"><div class="op-name">P1<small>Prefill / Attention</small></div><span class="pill rust">QKᵀ · 整段 prompt</span></div>
+          <div class="op-sub">330 题 · 一次处理整段输入</div>
+          <div class="op-flow">
+            <span class="flow-chip"><b>INT8</b> Q / K</span><span class="flow-chip">点积 · <b>INT32</b></span><span class="flow-chip">分数 · <b>Q5.11</b></span><span class="flow-chip">exp 查表 · <b>Q1.15</b></span><span class="flow-chip">Top-K <small>K ≤ 4</small></span><span class="flow-chip"><b>BF16</b> 输出</span>
+          </div>
+          <p class="op-desc">读整段 prompt；Top-K 保持稳定：分数降序、token id 升序。</p>
+          <div class="op-stat"><span>题型</span><span><b>330</b> 题</span></div>
+        </div>
+        <div class="card gold op-simple" data-reveal style="--d:120ms">
+          <div class="op-top"><div class="op-name">P2<small>Decode / KV cache</small></div><span class="pill gold">单 token · 切 split</span></div>
+          <div class="op-sub">340 题 · 每生成一个 token 读全部历史 KV</div>
+          <div class="op-flow">
+            <span class="flow-chip"><b>Q</b> + KV cache</span><span class="flow-chip">点积 · <b>INT32</b></span><span class="flow-chip">softmax · <b>Q1.15</b></span><span class="flow-chip">split ∈ {1,2,4}</span><span class="flow-chip">按 ID 升序合并</span><span class="flow-chip"><b>BF16</b> 输出</span>
+          </div>
+          <p class="op-desc">并行切分不改变结果：合并顺序固定，浮点不重结合。</p>
+          <div class="op-stat"><span>题型</span><span><b>340</b> 题</span></div>
+        </div>
+        <div class="card rust op-simple p3" data-reveal style="--d:200ms">
+          <div class="op-top"><div class="op-name">P3<small>MoE FFN</small></div><span class="pill rust">主战场 · W8A8</span></div>
+          <div class="op-sub">330 题 · 16 维内积 · 768 次 INT8 MAC</div>
+          <div class="op-flow">
+            <span class="flow-chip"><b>INT8</b> x / W</span><span class="flow-chip">16 维点积 · <b>INT32</b></span><span class="flow-chip"><b>Q5.11</b></span><span class="flow-chip"><b>SiLU</b> LUT</span><span class="flow-chip">Q22 → <b>INT8 RNE + 饱和</b></span><span class="flow-chip">down → <b>BF16</b></span>
+          </div>
+          <p class="op-desc">768 次 MAC 并非最难；难在 SiLU 与 Q22→INT8 两次“非线性 + 再量化”。</p>
+          <div class="op-stat"><span>正常 + 边界/非法</span><span><b>250</b> + 80 题</span></div>
+        </div>
+      </div>
+      <div class="bitexact-band" data-reveal style="--d:280ms">
+        <div class="bx-left">
+          <div class="bx-k"><span class="bul"></span>逐位合同 / BIT-EXACT</div>
+          <div class="bx-flow">
+            <span class="bx-step"><b>INT8</b>输入</span><span class="bx-arrow">→</span>
+            <span class="bx-step"><b>INT32</b>点积不提前饱和</span><span class="bx-arrow">→</span>
+            <span class="bx-step"><b>RNE</b>就近舍入 + 饱和</span><span class="bx-arrow">→</span>
+            <span class="bx-step"><b>BF16</b>逐位输出</span>
+          </div>
+        </div>
+        <div class="bx-right">
+          <div class="bx-r-k">改一条规则会怎样？</div>
+          <div class="bx-fact"><b>22.16%</b><span>BF16 RNE→RTZ：7,840 个输出中 1,737 位变化</span></div>
+          <div class="bx-fact"><b>16.33%</b><span>Q5.11→Q5.7：15,680 个中间值中 2,560 个变化</span></div>
+          <div class="bx-fact"><b>56/306</b><span>Q22 去移位保护：306 个边界中 56 个误量化</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：SPEC.json numeric · operator_scalar.c · 报告 §0.2–0.3 / §3.2 · exp19_format_and_migration.json · 完整格式表与敏感性实验见附录 A6</span><span class="src-r">不设容差 · 任何一项不同即记失配</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【0:51–1:02 · 三类算子与逐位合同】</strong>先别看公式，用一句话理解三个算子：P1 读整段 prompt，Q 和 K 做点积，softmax 后做稳定的 Top-K；P2 每生成一个 token，读全部历史 KV cache，支持 split 1/2/4，合并顺序固定；P3 是 MoE 的 16 维小专家，768 次 INT8 乘加，中间夹 SiLU 和一次再量化。</p>
+    <p>最难的不是算，而是<em>逐位一致</em>：INT8 输入、INT32 累加不提前饱和、就近舍入 RNE 再饱和、最后 BF16 输出。改一条规则会怎样？BF16 改成截断，7,840 个输出里 1,737 个位改变，22.16%；Q5.11 降到 Q5.7，16.33% 的中间值变化；Q22 去掉移位保护，306 个边界里 56 个错。我们的输出不设容差，每一位都必须对上。</p>
+  </template>
+</section>
+
+<section data-short="四个执行点，8,000 次逐位比较" data-jump-group="03 验证与优化" class="slide" id="s5" data-chapter="03 · 数值与验证" data-kicker="0.4 / VALIDATION" data-title="四个执行点，8,000 次逐位比较" data-sub="CPU/GPU × baseline/candidate × RTL/Gate × 1,000 题 · 每用例 10 seeds · 0 mismatch" data-time="1:02–1:15">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">03 / FOUR QUADRANTS <span class="k-sep">/</span> <span class="k-extra">逐位验证</span></div>
+      <h1 class="title">四个执行点，<span class="accent">8,000 次</span>逐位比较</h1>
+      <p class="deck">同一批 1,000 题在 <strong>4 个执行点</strong>各跑一遍：优化前 / 优化后 × RTL / 布线后门级。每一题 10 个 seed 都在每一处逐位一致，才算通过。</p>
+      <div class="val-grid">
+        <div class="val-left">
+          <div class="card flat" data-reveal style="--d:40ms">
+            <table class="data-table compact">
+              <thead><tr><th>平台 / 执行点</th><th class="r">1000 题总周期</th><th class="r">通过</th><th class="r">相对自身基线</th></tr></thead>
+              <tbody>
+                <tr><td>CPU · baseline RTL</td><td class="r">39,462,786</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.0000×</td></tr>
+                <tr><td>CPU · baseline Gate</td><td class="r">44,655,332</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.0000×</td></tr>
+                <tr><td>CPU · candidate RTL</td><td class="r">13,946,118</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.6842×</td></tr>
+                <tr class="hl"><td>CPU · candidate Gate</td><td class="r"><b>13,944,257</b></td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r"><b>1.8515×</b></td></tr>
+                <tr><td>GPU · baseline RTL</td><td class="r">175,122,348</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.0000×</td></tr>
+                <tr><td>GPU · baseline Gate</td><td class="r">178,531,625</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.0000×</td></tr>
+                <tr><td>GPU · candidate RTL</td><td class="r">121,050,601</td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r">1.2358×</td></tr>
+                <tr class="hl-teal"><td>GPU · candidate Gate</td><td class="r"><b>124,457,401</b></td><td class="r"><span class="tag-ok">1000/1000</span></td><td class="r"><b>1.2358×</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cat-bars" data-reveal style="--d:120ms">
+            <div class="cat-box"><div class="cb-t"><span>基本功能 01–12</span><b>360/360</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--bar:var(--teal)"></div></div></div>
+            <div class="cat-box"><div class="cb-t"><span>数值边界 13–24</span><b>360/360</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--bar:var(--teal)"></div></div></div>
+            <div class="cat-box"><div class="cb-t"><span>非法输入 25–30</span><b>180/180</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--bar:var(--teal)"></div></div></div>
+            <div class="cat-box"><div class="cb-t"><span>协议恢复 31–34</span><b>100/100</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--bar:var(--teal)"></div></div></div>
+          </div>
+          <div class="note teal-line" data-reveal style="--d:180ms">
+            <span class="label">“通过”的构成，不把不支持算进来</span>
+            770 条正常数值 + 200 条预期校验异常 + 30 条 BUS_ERROR = 1,000；基本组含 50 条预期 BAD_LENGTH / BAD_DESCRIPTOR。CPU 的 30 条 BUS_ERROR 由真实 DMA 事务触发 status=5、dma_bytes=16。
+          </div>
+        </div>
+        <div class="val-right">
+          <div class="card teal val-hero" data-reveal="right" style="--d:80ms">
+            <div class="vh-num">8,000<small> / 8,000</small></div>
+            <div class="vh-lab"><b>4 个执行点 × 2 个平台 × 1,000 题</b>。逐 seed 比较 BF16 位模式、返回 status、Nano token / hidden / logits；<b>不设容差</b>。</div>
+          </div>
+          <div class="pass-row" data-reveal style="--d:140ms">
+            <span class="pill teal">CPU 协议 RTL 90/90</span><span class="pill teal">CPU 协议 Gate 90/90</span><span class="pill gold">GPU 协议 90/90</span><span class="pill rust">Nano CPU 52/52</span><span class="pill rust">Nano GPU 52/52</span>
+          </div>
+          <div class="card tint golden-card" data-reveal="right" style="--d:200ms">
+            <h4>标准答案从哪里来，怎么比？</h4>
+            <p>golden 由工作包<b>外部给定</b>，不是本项目模型或仿真生成。算子：100 模板 × 10 seed（1..10）= 1,000 题；会话：12 道冻结题 + √5 输入变体。</p>
+            <div class="hashline"><b>算子 golden</b><span>vectors.jsonl</span><code>b96fc48d…</code></div>
+            <div class="hashline"><b>冻结会话</b><span>sessions.json</span><code>0a815042…</code></div>
+            <div class="hashline"><b>模型权重</b><span>ptq.npz</span><code>809472c0…</code></div>
+            <div class="pass-row" style="margin:8px 0 7px"><span class="pill teal">BF16 位模式</span><span class="pill teal">返回状态</span><span class="pill gold">每步 hidden</span><span class="pill gold">256 维 logits</span></div>
+            <p>逐位比较对象：每个 seed 的 <b>BF16 位模式</b>、返回状态、每步 hidden 与 256 维 logits；任何一项不同即记一次失配。Nano 权重冻结，逐 step 真实生成，<code>runtime_answer_lookup = false</code>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：vectors.jsonl SHA b96fc48d… · sessions.json SHA 0a815042… · CPU/GPU summary.json · 图 2 / p.9</span><span class="src-r">80,000 次逐 seed 运行 · 8,000 次用例级比较</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【1:02–1:15 · 验证】</strong>验证是四个执行点：优化前 RTL、优化前门级、优化后 RTL、优化后门级。两个平台各 1,000 题，合计 <em>8,000 / 8,000</em> 全部通过。</p>
+    <p>每一题有 10 个 seed，10 个 seed 在所有执行点都逐位一致才算通过；总计 80,000 次逐 seed 运行、8,000 次用例级比较。四类题：基本 360、数值边界 360、非法输入 180、协议 100，全部 100%。另有 CPU 协议 RTL 90/90、Gate 90/90，GPU 90/90；Nano CPU 52/52、GPU 52/52。</p>
+    <p>标准答案来自外部给定的 golden，不是我们模型生成的。算子比 BF16 位模式、status；会话比 token、每步 hidden 和 logits；不设容差。通过里包含 770 条正常数值、200 条预期异常、30 条真实总线错误，我们没把“不支持”算进通过。</p>
+  </template>
+</section>
+
+<section data-short="瓶颈：时间不在 768 次 MAC" data-jump-group="03 验证与优化" class="slide" id="s6" data-chapter="04 · 瓶颈定位" data-kicker="04 / WHERE THE TIME GOES" data-title="时间不在 768 次 MAC 上" data-sub="CPU P3 占总周期 75.83%，软浮点 71.7%；GPU P1/P2 __udivdi3 ≈59.4%/59.8%" data-time="1:15–1:28">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">04 / WHERE THE TIME GOES <span class="k-sep">/</span> <span class="k-extra">瓶颈定位</span></div>
+      <h1 class="title">时间不在 768 次 <span class="accent">MAC</span> 上</h1>
+      <p class="deck">周期剖面先回答“哪里慢”，再决定“先改什么”：CPU 的 P3 占 1,000 题总周期 <strong>75.83%</strong>；GPU 的 P1/P2 近六成是 64 位软除。</p>
+      <div class="bn-grid">
+        <div class="card rust bn-card" data-reveal style="--d:40ms">
+          <div class="bn-head">
+            <div><h3>CPU · A0 的 P3 周期去向</h3><p>P3 占全 1000 题总周期 75.83%（25,277,336 / 33,335,324）；以下占比以 P3 内部周期为分母。</p></div>
+            <span class="pill rust">profiling 采样</span>
+          </div>
+          <div class="bn-total">
+            <div class="bt-big"><span class="count" data-val="75.83" data-dec="2">75.83</span>%</div>
+            <div class="bt-txt"><b>P3 占全集总周期</b><br>剩余 P1 + P2 合计仅 24.17%；P3 的 330 题中主要是转换与软除法。</div>
+          </div>
+          <div class="bar-row"><span class="blab">student_mini_execute</span><div class="bar-track"><div class="bar-fill" style="--w:27.26%;--d:120ms;--bar:var(--rust)"></div></div><span class="bar-val">27.26%</span></div>
+          <div class="bar-row"><span class="blab">__mulsf3 / 软浮点</span><div class="bar-track"><div class="bar-fill" style="--w:18.83%;--d:180ms;--bar:var(--rust)"></div></div><span class="bar-val">18.83%</span></div>
+          <div class="bar-row"><span class="blab">q5.11 缩放 / 转换</span><div class="bar-track"><div class="bar-fill" style="--w:13.44%;--d:240ms;--bar:#ca6a50"></div></div><span class="bar-val">13.44%</span></div>
+          <div class="bar-row"><span class="blab">q22 反量化</span><div class="bar-track"><div class="bar-fill" style="--w:8.59%;--d:300ms;--bar:#d08a72"></div></div><span class="bar-val">8.59%</span></div>
+          <div class="bar-row"><span class="blab">__gtsf2 浮点比较</span><div class="bar-track"><div class="bar-fill" style="--w:7.36%;--d:360ms;--bar:#dba28e"></div></div><span class="bar-val">7.36%</span></div>
+          <div class="bn-foot">A0 → A4（profiling）：P3 总周期 25.28M → 5.00M（−80.2%，5.05×）· 软浮点指令占比 71.7% → 10.2%</div>
+        </div>
+        <div class="card teal bn-card" data-reveal style="--d:120ms">
+          <div class="bn-head">
+            <div><h3>GPU · 各算子内部功能占比</h3><p>P1/P2 是 __udivdi3；P3 是 kernel 本身（64 位软除被编译器内联）。</p></div>
+            <span class="pill teal">profiling 采样</span>
+          </div>
+          <div class="bn-total teal-total">
+            <div class="bt-big">59.4%<span style="color:var(--soft);font-weight:400"> / </span>59.8%</div>
+            <div class="bt-txt"><b>P1 / P2 的 __udivdi3 指令占比</b><br>P3 中 student_mini_kernel 占 94.9%；另一条独立读数：P3 占全集总周期 54.6%。</div>
+          </div>
+          <div class="bar-row"><span class="blab">P1 · __udivdi3</span><div class="bar-track"><div class="bar-fill" style="--w:59.4%;--d:140ms;--bar:var(--teal)"></div></div><span class="bar-val">59.4%</span></div>
+          <div class="bar-row"><span class="blab">P2 · __udivdi3</span><div class="bar-track"><div class="bar-fill" style="--w:59.8%;--d:200ms;--bar:var(--teal)"></div></div><span class="bar-val">59.8%</span></div>
+          <div class="bar-row"><span class="blab">P3 · student_mini_kernel</span><div class="bar-track"><div class="bar-fill" style="--w:94.9%;--d:260ms;--bar:#0f6662"></div></div><span class="bar-val">94.9%</span></div>
+          <div class="bar-row"><span class="blab">P3 占 1000 题总周期</span><div class="bar-track"><div class="bar-fill" style="--w:54.6%;--d:320ms;--bar:var(--gold)"></div></div><span class="bar-val">54.6%</span></div>
+          <div class="note teal-line" style="margin-top:8px;padding:9px 11px;font-size:12.3px">
+            <span class="label">分母不同，不能相加</span>
+            P1/P2/P3 的 59.4% / 59.8% / 94.9% 各自以该算子为分母；54.6% 是另一条独立读数。GPU 8 个执行槽未被吃满：这些算子以标量控制流为主。
+          </div>
+          <div class="bn-foot" style="margin-top:auto">来源：gpu_profiling.json · 原图 fig07_profiling_hotspots.png</div>
+        </div>
+      </div>
+      <div class="bn-bottom" data-reveal style="--d:220ms">
+        <div class="note rust-line">
+          <span class="label">瓶颈决定实验顺序 / WHY PROFILE FIRST</span>
+          若无这张剖面，最直接的方案是加 16-MAC；但 <b>A2（m2sPipe + dot16，不改软件）的 P3 正常用例只有 1.07×</b>，10 个短用例反而慢 &gt;5%。软件先清除软浮点与除法，dot16 才能接手剩下的 MAC。
+        </div>
+        <div class="mini-take"><b>1.07× → 5.54×</b><span>A2 仅硬件 → A4 软硬协同<br>P3 正常用例（P3_ok）加速比</span></div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：cpu_profiling.json · gpu_profiling.json · 图 7 / p.17 · 两组百分比分母不同，图内分别标注。</span><span class="src-r">周期级 PC 采样 · 裸核 1000 题</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【1:15–1:28 · 瓶颈】</strong>优化从剖面开始，不从“最想改的模块”开始。</p>
+    <p>CPU 的 P3 占 1,000 题总周期 75.83%；在 P3 内部，student_mini_execute 27.26%、软浮点 __mulsf3 18.83%、Q5.11 缩放 13.44%、Q22 反量化 8.59%、浮点比较 7.36%。软浮点指令占 P3 的 71.7%。</p>
+    <p>GPU 的 P1/P2 近六成是 __udivdi3；P3 kernel 本身 94.9%。注意像素分母：P1/P2/P3 的函数占比各自以该算子为分母，P3 占全集 54.6% 是另一条读数，不能相加。</p>
+    <p>因此直接方案的后果可以验证：只加 m2sPipe + dot16、不改软件，A2 的 P3 正常用例只有 1.07×，10 个短用例还慢超过 5%。所以先改软件，再让 dot16 接手 MAC。</p>
+  </template>
+</section>
+
+<section data-short="CPU 三处改动：旁路 / dot16 / S7" data-jump-group="03 验证与优化" class="slide" id="s7" data-chapter="04 · CPU 优化" data-kicker="1.1 / CPU · THREE CHANGES" data-title="一处旁路、一块 16-MAC、固件七步" data-sub="m2sPipe bypass · p3_dot4 dot16 @ 0xF0001000 · S1–S7 固件 · 13,892 门 / 79,516 µm²" data-time="1:28–1:41">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">05 / CPU: THREE CHANGES <span class="k-sep">/</span> <span class="k-extra">改动边界之内</span></div>
+      <h1 class="title">一处旁路、一块 <span class="accent">16-MAC</span>、固件七步</h1>
+      <p class="deck">CPU 只改三处：m2sPipe 气泡旁路、挂在 Wishbone 上的 16-MAC 加速器、P3 固件 S1–S7；缓存结构、外设地址与 321 根信号引脚均未动。</p>
+      <div class="change-grid">
+        <div class="card rust change-card t1" data-reveal style="--d:40ms">
+          <div class="change-head"><span class="change-num">01</span><span class="change-title">m2sPipe 旁路</span></div>
+          <p>VexRiscv 的存储响应寄存器级会在访存后制造空拍。旁路 <code>s2mPipe_rValid/rData</code>，取指与访存不再各等一拍。</p>
+          <div class="change-metric"><span>单看约 <b>+0.2%</b></span><span>为 dot16 清空气泡</span></div>
+        </div>
+        <div class="card teal change-card t2" data-reveal style="--d:120ms">
+          <div class="change-head"><span class="change-num">02</span><span class="change-title">p3_dot4 · dot16</span></div>
+          <p>Wishbone MMIO <code>0xF0001000</code>：16 路并行 8×8 有符号 MAC + 4 级加法树，单周期给出 32-bit 累加和。</p>
+          <div class="change-metric"><span><b>13,892 门</b> / 79,516 µm²</span><span>仅占裸片 0.332%</span></div>
+        </div>
+        <div class="card gold change-card t3" data-reveal style="--d:200ms">
+          <div class="change-head"><span class="change-num">03</span><span class="change-title">固件 S1–S7</span></div>
+          <p>外提常量与 scale；Q5.11 除 2 的幂换 round-even 移位；预计算 Q22、内联 SiLU LUT；dot16 四通道批调度；轻量入口消掉 memset 88 B。</p>
+          <div class="change-metric"><span><b>S1–S7</b> 软件路线</span><span>单独启用 P3_ok 3.215×</span></div>
+        </div>
+      </div>
+      <div class="card arch-card" data-reveal style="--d:260ms">
+        <div class="arch-title"><span><b>架构边界</b> · 所有改动发生在既有 SoC 内部</span><span>Wishbone MMIO 0xF0001000 · 引脚兼容 321 + 2 · 裸片不变</span></div>
+        <div class="arch-svg-wrap">
+          <svg viewBox="0 0 1400 214" role="img" aria-label="CPU 架构改动示意：VexRiscv 经 Wishbone MMIO 连接 p3_dot4 与片上存储">
+            <defs>
+              <marker id="ah-cpu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#5d564a"/></marker>
+              <filter id="sh-cpu" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3d2f18" flood-opacity=".10"/></filter>
+            </defs>
+            <!-- connectors -->
+            <g fill="none" stroke="#5d564a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M318 108 L364 108" marker-end="url(#ah-cpu)"/>
+              <path d="M570 108 L626 108" marker-end="url(#ah-cpu)"/>
+              <path d="M468 160 L468 202 L938 202 L938 112 L954 112" marker-end="url(#ah-cpu)"/>
+            </g>
+            <circle class="hero-pulse" r="4.2" fill="#b74b33"><animateMotion dur="2.4s" repeatCount="indefinite" path="M318 108 L360 108"/></circle>
+            <circle class="hero-pulse" r="4.2" fill="#b74b33"><animateMotion dur="1.8s" repeatCount="indefinite" path="M570 108 L622 108"/></circle>
+            <circle class="hero-pulse" r="3.6" fill="#0f6662"><animateMotion dur="4.2s" repeatCount="indefinite" path="M468 160 L468 202 L938 202 L938 112 L950 112"/></circle>
+            <!-- core -->
+            <g filter="url(#sh-cpu)">
+              <rect x="12" y="26" width="306" height="162" rx="5" fill="#fbf1ec" stroke="#b74b33" stroke-width="2"/>
+              <text x="30" y="56" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="800" fill="#20242a">VexRiscv CPU <tspan font-size="11.5" font-weight="600" fill="#8d8577">RV32IM</tspan></text>
+              <rect x="28" y="72" width="132" height="33" rx="3" fill="#fffaf7" stroke="#d9a898"/>
+              <text x="94" y="93" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#20242a">m2sPipe 旁路</text>
+              <rect x="170" y="72" width="130" height="33" rx="3" fill="#fffaf7" stroke="#d9a898"/>
+              <text x="235" y="93" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" fill="#394047">4 KiB I/D Cache</text>
+              <rect x="28" y="116" width="272" height="30" rx="3" fill="#fffaf7" stroke="#d9a898"/>
+              <text x="164" y="136" text-anchor="middle" font-family="'Cascadia Mono','Consolas',monospace" font-size="11" fill="#6d675d">iBus / dBus · 1 hart · 无 FPU</text>
+              <text x="30" y="171" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8d8577">缓存结构 / 外设地址不变 · 321 + 2 引脚兼容</text>
+            </g>
+            <!-- wishbone -->
+            <g filter="url(#sh-cpu)">
+              <rect x="368" y="58" width="202" height="102" rx="5" fill="#fbf5e9" stroke="#bd8b45" stroke-width="2"/>
+              <text x="469" y="88" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="800" fill="#20242a">Wishbone MMIO</text>
+              <text x="469" y="113" text-anchor="middle" font-family="'Cascadia Mono','Consolas',monospace" font-size="12.5" font-weight="600" fill="#87602a">0xF0001000</text>
+              <text x="469" y="138" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8d8577">32-bit 数据 · 单周期累加</text>
+            </g>
+            <!-- dot16 -->
+            <g filter="url(#sh-cpu)">
+              <rect x="630" y="28" width="270" height="160" rx="5" fill="#fdf3ef" stroke="#b74b33" stroke-width="2"/>
+              <text x="648" y="58" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="800" fill="#20242a">p3_dot4 <tspan font-size="13" font-weight="700" fill="#b74b33">· dot16</tspan></text>
+              <rect x="646" y="70" width="238" height="30" rx="3" fill="#fffaf7" stroke="#e2b4a4"/>
+              <text x="765" y="90" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#20242a">16 路 8×8 有符号 MAC · 单周期</text>
+              <rect x="646" y="106" width="238" height="30" rx="3" fill="#fffaf7" stroke="#e2b4a4"/>
+              <text x="765" y="126" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#394047">4 级加法树 → 32-bit 累加和</text>
+              <text x="648" y="160" font-family="'Cascadia Mono','Consolas',monospace" font-size="11" fill="#8d8577">13,892 gates · 79,516 µm² · 裸片 0.332%</text>
+              <text x="648" y="177" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#b74b33">Yosys 单独统计 · 未走慢速 fa_ 链</text>
+            </g>
+            <!-- memory -->
+            <g filter="url(#sh-cpu)">
+              <rect x="960" y="26" width="426" height="162" rx="5" fill="#edf6f3" stroke="#0f6662" stroke-width="2"/>
+              <text x="978" y="54" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="800" fill="#20242a">片上存储与 DMA <tspan font-size="11" font-weight="600" fill="#8d8577">37 颗硬宏</tspan></text>
+              <rect x="978" y="64" width="390" height="30" rx="3" fill="#ffffff" stroke="#a9cdc6"/>
+              <text x="990" y="84" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#20242a">12 × 1R1W SRAM</text>
+              <text x="1358" y="84" text-anchor="end" font-family="'Cascadia Mono','Consolas',monospace" font-size="10.5" fill="#6d675d">vortex_sp_32x1024_w4</text>
+              <rect x="978" y="100" width="390" height="30" rx="3" fill="#ffffff" stroke="#a9cdc6"/>
+              <text x="990" y="120" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#20242a">25 × ROM bank</text>
+              <text x="1358" y="120" text-anchor="end" font-family="'Cascadia Mono','Consolas',monospace" font-size="10.5" fill="#6d675d">P3 固件 / 权重 / 常量</text>
+              <rect x="978" y="136" width="390" height="30" rx="3" fill="#ffffff" stroke="#a9cdc6"/>
+              <text x="990" y="156" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#20242a">DMA bridge</text>
+              <text x="1358" y="156" text-anchor="end" font-family="'Cascadia Mono','Consolas',monospace" font-size="10.5" fill="#0f6662">BUS_ERROR status=5 · dma_bytes CSR</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="change-foot" data-reveal style="--d:340ms">
+        <span class="pill blue">signoff_v5_1r1w 重新签核</span>
+        <span class="pill gold">实例面积 8.915M → 9.019M µm²（+1.17%）</span>
+        <span class="pill rust">裸片 23.92 mm² 不变</span>
+        <span class="tiny">面积占裸片 0.332%，不是面积增量；硬件单改 A2 的 P3 正常用例仍仅 1.07×。</span>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：deliverables/p3-optimize/README.md · p3_dot4.v · soc_macro_v5.v · 图 4 / p.18 · 面积口径见 FACTCHECK.md</span><span class="src-r">100 MHz · 0 false_path</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【1:28–1:41 · CPU 改动】</strong>CPU 的改动全部发生在既有 SoC 边界之内，一共三处。</p>
+    <p>第一，m2sPipe 气泡旁路：旁路存储响应寄存器级，取指和访存不再各等一拍；单看只有约 0.2%，但它为 dot16 清出了无气泡的发射条件。</p>
+    <p>第二，p3_dot4，也就是 dot16：挂在 Wishbone MMIO 0xF0001000，16 路并行 8×8 有符号 MAC 加 4 级加法树，单周期给出 32 位累加和。13,892 门、79,516 平方微米，只占裸片 0.332%。注意这是占裸片份额，不是面积增量；CPU 实例面积增加 1.17%，裸片不变。</p>
+    <p>第三，固件 S1–S7：常量外提、Q5.11 移位特化、预计算 Q22、SiLU LUT、dot16 四通道调度、轻量入口消掉 memset 88 字节。硬件负责加速乘加，软件负责减少格式转换与调用开销。</p>
+  </template>
+</section>
+
+<section class="slide" id="s8" data-chapter="04 · 优化取舍" data-kicker="06 / ABLATION & AMDAHL" data-title="只加硬件为什么不够？先解锁，后放大" data-sub="A2 仅硬件 1.070×（10 题慢 >5%）→ A3 仅软件 3.215× → A4 软硬协同 5.536× · 朴素乘积 3.44× → 实测 +60.9%" data-time="1:41–1:54" data-jump-group="03 验证与优化" data-short="消融：先解锁，后放大 3.44×→5.54×">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">06 / ABLATION &amp; AMDAHL <span class="k-sep">/</span> <span class="k-extra">只加硬件为什么不够？</span></div>
+      <h1 class="title">只加硬件为什么不够？<span class="accent">先解锁，后放大</span></h1>
+      <p class="deck">把三项改动逐项打开，看 P3 正常用例加速比：只加 m2sPipe + dot16 只有 <strong>1.070×</strong>；软件清掉软浮点后，软硬协同才到 <strong>5.536×</strong>。</p>
+      <div class="abl2-grid">
+        <div class="card rust abl2-left" data-reveal style="--d:40ms">
+          <div class="row between" style="margin-bottom:4px"><span class="large-label">P3 正常用例（250 题）· 加速比</span><span class="pill rust">A0 → A4</span></div>
+          <div class="abl-row r1"><div class="abl-name">A0<small>基线</small></div><div class="bar-track"><div class="bar-fill" style="--w:18.06%;--d:100ms"></div></div><div class="abl-val">1.000×</div><div class="abl-note">全集 1.0000× · P3 周期 25.18M</div></div>
+          <div class="abl-row r2"><div class="abl-name">A1<small>+ m2sPipe</small></div><div class="bar-track"><div class="bar-fill" style="--w:18.08%;--d:170ms"></div></div><div class="abl-val">1.001×</div><div class="abl-note">几乎没有变化</div></div>
+          <div class="abl-row r3"><div class="abl-name">A2<small>+ m2sPipe + dot16</small></div><div class="bar-track"><div class="bar-fill" style="--w:19.32%;--d:240ms"></div></div><div class="abl-val">1.070×</div><div class="abl-note"><em>10 题慢 &gt;5%</em> · 仅硬件方案被淘汰 · 全集 1.0459×</div></div>
+          <div class="abl-row r4"><div class="abl-name">A3<small>+ S1–S7（仅软件）</small></div><div class="bar-track"><div class="bar-fill" style="--w:58.07%;--d:310ms"></div></div><div class="abl-val">3.215×</div><div class="abl-note"><em>1 题慢 &gt;5%</em> · 暂缓 · 全集 1.3661×</div></div>
+          <div class="abl-row r5"><div class="abl-name">A4<small>三项全部启用</small></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--d:380ms"></div></div><div class="abl-val">5.536×</div><div class="abl-note"><span class="okn">0 题回退</span> · 最终门级 1,000 题 1.8515×</div></div>
+          <div class="abl-legend"><span>2³ 全因子 8/8 角实跑、0/1000 失配</span><span>完整表见 A2</span></div>
+        </div>
+        <div class="abl2-right">
+          <div class="equation-card" data-reveal="right" style="--d:100ms">
+            <div class="eq-k">NAIVE PRODUCT ≠ MEASURED · 软硬不独立</div>
+            <div class="equation-line"><span class="eq-rust">1.070<span style="color:#8f8576;margin:0 4px">×</span>3.215</span><span style="color:#8f8576">=</span><span>3.44×</span><span style="color:#8f8576">→</span><span>实测</span><b class="eq-gold">5.536×</b></div>
+            <p>超出朴素乘积 <strong>+60.9%</strong>。软件先删掉约 55% 的格式转换与除法开销，MAC 在 P3 中的占比升到约 <strong>42%</strong>；dot16 的边际收益从 1.070× 放大到 <strong>1.722×</strong>。</p>
+          </div>
+          <div class="abl-steps">
+            <div class="abl-step" data-reveal="right" style="--d:170ms"><span class="step-n">01</span><b>先解锁</b><span>软件 S1–S7 清掉软浮点、除法与重复拆解</span></div>
+            <div class="abl-step-arrow">→</div>
+            <div class="abl-step" data-reveal="right" style="--d:220ms"><span class="step-n">02</span><b>后放大</b><span>剩下约 42% 的 MAC 热点暴露，dot16 接手</span></div>
+            <div class="abl-step-arrow">→</div>
+            <div class="abl-step" data-reveal="right" style="--d:270ms"><span class="step-n">03</span><b>结果</b><span>软硬协同 5.536×；单加硬件只有 1.070×</span></div>
+          </div>
+          <div class="abl-corners" data-reveal="right" style="--d:300ms">
+            <div class="ac-head"><b>2³ 全因子 · 8 个正交角实跑（1,000 题总周期）</b><span>0/1000 失配</span></div>
+            <div class="ac-grid">
+              <div class="ac-cell"><code>000 · A0</code><b>33.12M</b><span>基线</span></div>
+              <div class="ac-cell"><code>100 · A1</code><b>33.08M</b><span>+m2sPipe</span></div>
+              <div class="ac-cell"><code>010</code><b>31.42M</b><span>+dot16</span></div>
+              <div class="ac-cell"><code>110 · A2</code><b>31.38M</b><span>F1+F2</span></div>
+              <div class="ac-cell"><code>001 · A3</code><b>15.69M</b><span>+S1–S7</span></div>
+              <div class="ac-cell"><code>101</code><b>15.64M</b><span>F1+F3</span></div>
+              <div class="ac-cell"><code>011</code><b>12.44M</b><span>F2+F3</span></div>
+              <div class="ac-cell hl"><code>111 · A4</code><b>12.37M</b><span>全部启用</span></div>
+            </div>
+          </div>
+          <div class="note gold-line abl2-note" data-reveal="right" style="--d:380ms">
+            <span class="label">Yates 分解（占 A0 总周期）</span>
+            F3 软件 <b>−54.99%</b> · F2 dot16 <b>−7.49%</b> · F2×F3 交互 <b>−2.35%</b> · 其余交互 ≤ 0.02%。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：cpu_ablation.json · exp6_factorial_2x3.json · 报告 §1.2 / p.19 · 核心消融与最终签核为不同构建，绝对周期不混用；8 角完整周期见 A2</span><span class="src-r">P3_ok 250 题口径 · 最终 Gate 1000 题几何平均 1.8515×</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【1:41–1:54 · 消融：先解锁，后放大】</strong>为什么不能只加硬件？我们一项项打开看。A0 基线 1.000×；A1 只加 m2sPipe 是 1.001×，几乎没变；A2 加上 m2sPipe 和 dot16，P3 正常用例只有 <em>1.070×</em>，而且 10 个短用例慢超过 5%，所以仅硬件方案被淘汰。A3 只改软件 S1–S7，到 3.215×，但还有 1 题越线，暂缓。A4 三项全开，<em>5.536×</em>，0 题回退，最终门级 1,000 题 1.8515×。</p>
+    <p>直觉是：软件先把软浮点和除法清掉，MAC 的占比从很小升到约 42%，dot16 才有用武之地，边际收益从 1.070× 放大到 1.722×。朴素地把 A2 和 A3 相乘是 3.44×，实测 5.536×，高出 60.9%。这就是<em>先解锁，后放大</em>。2³ 八个角全部实跑、0 失配，详细数字在附录 A2。</p>
+  </template>
+</section>
+
+<section class="slide" id="s9" data-chapter="04 · GPU 纯软件" data-kicker="07 / GPU · PURE SOFTWARE" data-title="GPU：不碰 RTL，同一张网表再快 1.24×" data-sub="0 处 RTL 改动 · 复用 signoff_v3 + inc4 · 1.2358× / P3_ok 2.3900× · 9 组消融" data-time="1:54–2:06" data-jump-group="03 验证与优化" data-short="GPU：不碰 RTL，纯软件 1.24×">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">07 / GPU: PURE SOFTWARE <span class="k-sep">/</span> <span class="k-extra">零重签核</span></div>
+      <h1 class="title">GPU：不碰 RTL，同一张网表再快 <span class="accent-t">1.24×</span></h1>
+      <p class="deck">路由与布局全部复用已签核的 <code>signoff_v3 + inc4</code>；只改运行其上的 C++ 软件：修量化缺陷、外提重复拆解、内联 LUT。</p>
+      <div class="gpu-grid">
+        <div class="card gpu-zero" data-reveal="left" style="--d:40ms">
+          <div class="gz-k">ZERO HARDWARE CHANGE / 零重签核</div>
+          <div class="gz-num"><span class="count" data-val="0">0</span><small>处 RTL 改动</small></div>
+          <div class="gz-lab"><b>2,062 / 2,062</b> 寄存器阵列与 source/ 一致；复用 <b>signoff_v3 + inc4</b> 的 100 MHz 网表与 SPEF。</div>
+          <ul>
+            <li><b>物理对象没变：</b>不是跳过签核，而是没有新硬件需要签发。</li>
+            <li><b>避开重签风险：</b>原设计 OpenSTA Setup 余量仅 +45.9 ps；PrimeTime TT 已报 −102 ps。</li>
+            <li><b>边界清楚：</b>曾考虑的 dot16 MMIO 需改 VX_cache 并重签整颗 54.76 mm²，因此落选。</li>
+          </ul>
+          <div class="gz-extra">
+            <div class="gze-row"><span class="gze-k">CPU 路线</span><span class="gze-v"><b>改硬件</b> → 重做 signoff_v5 全流程</span><span class="gze-n">+1.17% 实例面积</span></div>
+            <div class="gze-row"><span class="gze-k">GPU 路线</span><span class="gze-v"><b>不改 RTL</b> → 复用已签核网表与 SPEF</span><span class="gze-n">+0.00% 面积</span></div>
+          </div>
+          <div class="gz-note"><b>不重签核 ≠ 不设防：</b>同一张已签核网表上回放 1,000 题 RTL / Gate 全部 0 失配；软件只改变指令流，不改变时序与物理对象。</div>
+          <div class="gz-foot">0 新增加速器面积 · 0 改引脚 · 1000 题 RTL / Gate <b>0 失配</b></div>
+        </div>
+        <div class="gpu-right">
+          <div class="gpu-change-grid">
+            <div class="gpu-change" data-reveal style="--d:100ms">
+              <div class="gc-tag"><span>S1</span><span>Q22</span></div>
+              <h4>修正量化溢出</h4>
+              <p>早期 <code>mag &lt;&lt; shift</code> 在 shift≥32 时静默截断；终版先判越界再移位/饱和。缺保护：306 个边界 56 个误量化，最大差 128 个 INT8 台阶。</p>
+            </div>
+            <div class="gpu-change" data-reveal style="--d:170ms">
+              <div class="gc-tag"><span>S2</span><span>Q5.11</span></div>
+              <h4>scale 外提</h4>
+              <p>每 expert 的 gate/up FP32 scale 拆解从 32 次外提到循环外 2 次，并内联 p3_q5_apply。留一影响：关闭它 P3 慢 69.06%。</p>
+            </div>
+            <div class="gpu-change" data-reveal style="--d:240ms">
+              <div class="gc-tag"><span>S3 + S4</span><span>LUT / dot16</span></div>
+              <h4>内联与展开</h4>
+              <p>SiLU LUT、p3_q5_apply 内联，dot16 展开；但 16 次手动展开（S4）反让 P3 慢约 0.48%，因代码体积与 I-cache 压力。</p>
+            </div>
+          </div>
+          <div class="gpu-result-row">
+            <div class="gz-res" data-reveal style="--d:280ms"><div class="gr-k">1000 题几何平均</div><div class="gr-v"><span class="count" data-val="1.2358" data-dec="4">1.2358</span><small>×</small></div><div class="gr-s">RTL 121.05M / Gate 124.46M 周期 · P3 正常 2.3900×</div></div>
+            <div class="gz-res rust-r" data-reveal style="--d:330ms"><div class="gr-k">关闭 Q22 / Q5 的留一影响</div><div class="gr-v">+57.09% / +69.06%</div><div class="gr-s">从 A4 拿掉后变慢 · 不可相加</div></div>
+            <div class="gz-res gold-r" data-reveal style="--d:380ms"><div class="gr-k">微慢题 / &gt;5% 回退</div><div class="gr-v">≤ +2.00%</div><div class="gr-s">750 题微慢（P1-MINI-12 最大）· 0 题 &gt;5%</div></div>
+          </div>
+          <div class="gpu-ablation simple" data-reveal style="--d:430ms">
+            <div class="ga-head"><b>9 组消融 · P3 330 题：周期越低越快</b><span>全部 330/330 位精确 · 0 失配</span></div>
+            <div class="ga-bars">
+              <div class="ga-item ok"><div class="ga-t"><span>A4 全开</span><b>41.27M</b></div><div class="bar-track"><div class="bar-fill" style="--w:59.2%;--d:500ms;--bar:var(--teal)"></div></div></div>
+              <div class="ga-item"><div class="ga-t"><span>L1 关 Q22</span><b>64.83M · +57.1%</b></div><div class="bar-track"><div class="bar-fill" style="--w:92.9%;--d:560ms;--bar:var(--rust)"></div></div></div>
+              <div class="ga-item"><div class="ga-t"><span>L2 关 Q5</span><b>69.77M · +69.1%</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--d:620ms;--bar:var(--rust)"></div></div></div>
+            </div>
+            <div class="ga-foot"><b>留一影响不是贡献份额：</b>Q22 与 Q5 必须同时作用才把 P3 推到 2.3900×；L4 关闭 dot16 反而快 0.48%，这个负结果也保留并报告。</div>
+            <div class="ga-extra">
+              <div class="ga-note"><div class="gan-k">累计 A0 → A1</div><div class="gan-v">95.66M → 69.56M<br><b>−27.3%</b>（Q22 修复）</div></div>
+              <div class="ga-note"><div class="gan-k">A2 / A3 / A4</div><div class="gan-v">41.07M / 41.07M / 41.27M<br>SiLU 内联不变，S4 略慢</div></div>
+              <div class="ga-note"><div class="gan-k">9 组 = 5 累计 + 4 留一</div><div class="gan-v">L3 关 SiLU 41.27M（0%）<br>L4 关 dot16 41.07M（−0.48%）</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：gpu-p3-optimize/OPTIMIZATION_REPORT.md · results/summary.json · gpu_ablation.json · 报告 §1.3 / p.20 · 9 组完整表见 A2</span><span class="src-r">100% 合法复用已签核物理网表</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【1:54–2:06 · GPU 纯软件】</strong>GPU 走的是相反的路线：0 处 RTL 改动。2,062 个寄存器阵列与 source 一致，直接复用 signoff_v3 + inc4 的网表与 SPEF。这不是跳过签核，而是物理对象没变；也避开了原设计只有 45.9 ps 余量、PrimeTime 已经报 −102 ps 的重签风险。</p>
+    <p>三项软件改动：Q22 先判越界再移位或饱和，修复 32 位溢出；Q5.11 的 scale 拆解从每 expert 32 次外提到 2 次；内联 LUT 和 apply。结果 1,000 题门级 <em>1.2358×</em>，P3 正常用例 2.3900×。9 组消融里，拿掉 Q22 或 Q5 会让 P3 相对 A4 慢 57.09% 和 69.06%，这是留一影响、不能相加；16 次手动展开反而慢 0.48%，负结果也保留。750 题微慢最大 +2.00%，没有一题超过 5%。</p>
+  </template>
+</section>
+
+<section class="slide" id="m1" data-chapter="05 · 模型与实测" data-kicker="08 / MODEL VS. EDA" data-title="三把尺子：手算和 EDA，差在哪？" data-sub="逻辑努力 9.408 vs 8.206 ns（+14.64%，MAPE 43.74%）· Elmore 5 网 +9.46%，0.5RC −39~+53% · αCV²f 63.77 mW 只覆盖总功耗 32.5%" data-time="2:06–2:23" data-jump-group="04 模型、取舍与代价" data-short="三把尺子：手算 vs EDA，差在哪">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">08 / MODEL VS. EDA <span class="k-sep">/</span> <span class="k-extra">三把尺子</span></div>
+      <h1 class="title">三把尺子：手算和 EDA，<span class="accent">差在哪？</span></h1>
+      <p class="deck">模型不是装饰：逻辑努力看门延迟，Elmore 看长连线，αCV²f 看开关功耗。每一项都与 EDA 对照，也要说清偏差从哪来。</p>
+      <div class="rulers-grid">
+        <div class="card rust ruler-card" data-reveal style="--d:40ms">
+          <div class="ruler-head"><span class="ruler-tag">① 关键路径</span><span class="pill rust">逻辑努力 · 35 级</span></div>
+          <h3 class="ruler-title">逻辑努力 <small>Logical Effort</small></h3>
+          <div class="ruler-score"><b class="hot">+14.64%</b><span>手算 9.408 ns vs STA 门 8.206 ns<br>STA 另有 0.800 ns 线延迟 → 数据路径 9.006 ns</span></div>
+          <div class="le-chart" data-mini="1" aria-label="35 级逻辑努力与 OpenSTA 逐级延迟对比"></div>
+          <p class="ruler-note"><b>逐级 MAPE 43.74%：</b>第 10 级 mux4_2 高估 <b>+170%</b>（h=49.75，1.925 vs 0.713 ns），第 8 级低估 <b>−55%</b>。高估和低估在总和里抵消，所以总和接近不代表模型准确；固定 τ、p 没考虑输入压摆率与 MUX 内部结构。</p>
+          <div class="ruler-take">总和接近 ≠ 模型准确 · 用于方案初筛，不用于签核</div>
+        </div>
+        <div class="card teal ruler-card" data-reveal style="--d:120ms">
+          <div class="ruler-head"><span class="ruler-tag">② 长连线</span><span class="pill teal">Elmore 一阶矩</span></div>
+          <h3 class="ruler-title">Elmore 互连 <small>τ<sub>D</sub> = Σ R<sub>dk</sub> C<sub>k</sub></small></h3>
+          <div class="ruler-score"><b style="color:var(--teal)">+9.46%</b><span>5 条关键网平均 τ 误差（最大 +15.14%）<br>CPU SPEF：65,880 网 · 5 条关键网原始数据在 A11</span></div>
+          <div class="err-band" data-reveal style="--d:240ms">
+            <div class="err-head"><b>单网误差区间（相对 STA）</b><span>中心线 0% · −40% ~ +60%</span></div>
+            <div class="err-row"><span class="er-k">Elmore τ</span><div class="er-track"><i class="er-zero"></i><span class="er-range" style="--ec:#0f6662;--el:46.64%;--ew:8.50%;--d:300ms"></span><i class="er-mk" style="--ec:#0f6662;left:49.46%"></i></div><span class="er-val">+6.6% ~ +15.1%</span></div>
+            <div class="err-row"><span class="er-k">0.693τ</span><div class="er-track"><i class="er-zero"></i><span class="er-range" style="--ec:#bd8b45;--el:13.92%;--ew:5.89%;--d:380ms"></span><i class="er-mk" style="--ec:#bd8b45;left:15.87%"></i></div><span class="er-val">−26.1% ~ −20.2%</span></div>
+            <div class="err-row"><span class="er-k">0.5RC 集总</span><div class="er-track"><i class="er-zero"></i><span class="er-range" style="--ec:#b74b33;--el:.83%;--ew:92.64%;--d:460ms"></span><i class="er-mk" style="--ec:#b74b33;left:41.99%"></i></div><span class="er-val">−39.2% ~ +53.5%</span></div>
+          </div>
+          <p class="ruler-note"><b>均值会掩盖分布：</b>0.5RC 平均误差只有 +1.99%，单网却从 −39% 到 +53%；0.693τ 没有计入 driver 电阻与负载输入电容，平均偏低 −24.13%。分支网需要高阶 ECM / Slew 修正。</p>
+          <div class="ruler-take">选同一条网对照 · 分支网不能只看均值</div>
+        </div>
+        <div class="card gold ruler-card" data-reveal style="--d:200ms">
+          <div class="ruler-head"><span class="ruler-tag">③ 开关功耗</span><span class="pill gold">α C V² f</span></div>
+          <h3 class="ruler-title">开关功耗 <small>α C V² f</small></h3>
+          <div class="ruler-score"><b style="color:var(--gold-d)">63.77 mW</b><span>手算 P<sub>clock</sub> + P<sub>data</sub>（54.67 + 9.10）<br>对应 30-SAIF Switching 53.39 mW · 差 +19.4%</span></div>
+          <div class="ruler-stack-wrap">
+            <div class="ruler-stack-top"><span><b>30-SAIF 总功耗 195.93 mW</b></span><span>Switching + Internal + Leakage</span></div>
+            <div class="ruler-stack" aria-label="CPU 30-SAIF 功耗构成：Switching 占 27.3%，Cell Internal 占 72.5%">
+              <div class="rs-seg sw" style="--w:27.3%">Sw 27.3%</div>
+              <div class="rs-seg int" style="--w:72.5%">Internal 72.5%</div>
+              <div class="rs-seg leak" style="--w:.2%"></div>
+            </div>
+            <div class="ruler-stack-legend"><span><i style="background:#3f817d"></i>Switching 53.39 mW</span><span><i style="background:#b74b33"></i>Internal 141.97 mW</span><span><i style="background:#bd8b45"></i>Leak ≈0.29%</span></div>
+          </div>
+          <p class="ruler-note"><b>翻转率有来源：</b>α<sub>data</sub> = 0.02157 来自 30 个真实负载窗口的门级 SAIF（98.34% 覆盖），不是经验值 0.1。αCV²f 只覆盖外部开关功耗；总功耗 195.93 mW 中 Cell Internal 占 72.5%，所以手算只解释总功耗的 <b>32.5%</b>。</p>
+          <div class="ruler-take">量级比较可以 · 整芯片功耗预算不行</div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：sta_signoff.rpt · exp17_hand_model_vs_sim.json · gatesim_v5.json · 报告 §2.0–2.4 / p.28–32 · 完整 35 级逐级表见 A10，Elmore 5 网与 αCV²f 明细见 A11</span><span class="src-r">模型有适用边界：偏差来自它没写出的假设</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【2:06–2:23 · 三把尺子：手算 vs EDA】</strong>下面看三把尺子，回答“手算和工具为什么不一样”。</p>
+    <p>第一把，逻辑努力，算关键路径门延迟。同一条 35 级最差 Setup 路径：手算 9.408 ns，STA 门延迟 8.206 ns，差 +14.64%；STA 另有 0.800 ns 线延迟。但关键在逐级：MAPE 43.74%，第 10 级 mux4_2 的 h=49.75，手算 1.925 vs STA 0.713 ns，高估 170%；第 8 级低估 55%。高估和低估在总和里抵消，所以总和接近不代表模型准确；固定 τ 和 p 没考虑压摆率和 MUX 内部结构。</p>
+    <p>第二把，Elmore，算长连线。5 条关键网平均误差 +9.46%，最大单网 +15.14%。0.693τ 漏掉 driver 电阻与负载输入电容，平均低 24.13%；0.5RC 平均只有 +1.99%，单网却从 −39% 到 +53%——均值掩盖分布，分支网要用高阶模型。</p>
+    <p>第三把，αCV²f，算开关功耗。翻转率不是拍脑袋的 0.1，而是来自 30 个真实窗口的门级 SAIF，数据网 α=0.02157，覆盖 98.34%。手算 63.77 mW，对应 30-SAIF Switching 53.39 mW，差 +19.4%；但总功耗 195.93 mW 里 Cell Internal 占 72.5%，αCV²f 完全没覆盖，所以它只解释总功耗的 32.5%。结论：模型可用于量级比较和找瓶颈，但不能替代签核与总功耗预算。</p>
+  </template>
+</section>
+
+<section data-short="预测 vs 实测：6,300 vs 35,557" data-jump-group="04 模型、取舍与代价" class="slide" id="s12" data-chapter="05 · 预测与验证" data-kicker="09 / PREDICT, THEN MEASURE" data-title="先写下数字：预计省 6,300 cycle，实测省 35,557" data-sub="设计期预测 48,745→≈42,445 vs 实测 48,745→13,188（−73.0%）· 偏差 5.6× · GPU 无事前预测" data-time="2:23–2:36">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">09 / PREDICT, THEN MEASURE <span class="k-sep">/</span> <span class="k-extra">预测 vs 实测</span></div>
+      <h1 class="title">先写下数字：预计省 6,300 cycle，实测省 <span class="accent">35,557</span></h1>
+      <p class="deck">CPU 保留了设计期静态估算；实测差距 5.6× 不是“模型无用”，而是它漏掉了 libgcc 软除法的实现成本。</p>
+      <div class="pred-grid">
+        <div class="card tint pred-left" data-reveal style="--d:40ms">
+          <div class="pred-tagrow"><span class="pill rust">设计期预测</span><span class="pill teal">事后实测</span><span class="pill gold">偏差归因</span><span class="pill ghost">standalone P3 64 向量</span></div>
+          <div class="pred-flow">
+            <div class="pf-k">DESIGN-TIME ESTIMATE · analysis.md 设计期记录</div>
+            <div class="pf-row"><span>contract_scale 外提：48 次 × 3 次浮点比较</span><b>≈ 4,320 cyc</b></div>
+            <div class="pf-row"><span>Q5.11 除 2 的幂 → 移位：32 次 × ~62 cyc</span><b>≈ 1,980 cyc</b></div>
+            <div class="pf-total"><span>预计每次节省（基线 48,745 → 预计 ≈ 42,445）</span><b>≈ 6,300 cyc</b></div>
+          </div>
+          <div class="pred-bars">
+            <div class="bar-row big"><span class="blab">基线 standalone P3</span><div class="bar-track"><div class="bar-fill basef" style="--w:100%;--d:120ms"></div></div><span class="bar-val">48,745</span></div>
+            <div class="bar-row big"><span class="blab">设计期预测</span><div class="bar-track"><div class="bar-fill predf" style="--w:87.1%;--d:200ms"></div></div><span class="bar-val">≈ 42,445</span></div>
+            <div class="bar-row big"><span class="blab">实测优化后</span><div class="bar-track"><div class="bar-fill measf" style="--w:27.1%;--d:280ms"></div></div><span class="bar-val">13,188</span></div>
+          </div>
+          <div class="pred-delta">
+            <div class="pd-box"><div class="pd-k">预测节省</div><div class="pd-v">≈ 6,300<small>cyc</small></div><div class="pd-s">−12.9%（相对基线）</div></div>
+            <div class="pd-box"><div class="pd-k">实测节省</div><div class="pd-v">35,557<small>cyc</small></div><div class="pd-s">−73.0% · 是预测的 5.6×；随后 4-MAC dot4 13,188→12,193（−7.54%）</div></div>
+          </div>
+          <div class="pred-quote" style="margin-top:12px"><b>预测的价值不在“猜中”，而在暴露未知：</b>6,300 与 35,557 的差距直接定位了静态估计漏掉的 libgcc 软除法实现成本；下一步的 4-MAC 与 16-MAC 也因此有据可依。</div>
+        </div>
+        <div class="pred-right">
+          <div class="card rust why-card" data-reveal="right" style="--d:100ms">
+            <h4>为什么差 5.6 倍？</h4>
+            <p>静态估计只计入“每条约 62 拍”，没有计入 GCC <code>__udivdi3</code> 的 64 位 shift-subtract 循环、函数调用 prologue、寄存器溢出与循环展开后的指令体，也未计入 3 次有限性比较与分支现场保存。</p>
+            <div class="why-tags"><span class="pill rust">__udivdi3 循环</span><span class="pill rust">调用 prologue</span><span class="pill rust">寄存器溢出</span><span class="pill rust">有限性检查 3 次浮点比较</span></div>
+          </div>
+          <div class="card flat attr-card" data-reveal="right" style="--d:150ms">
+            <div class="attr-h"><span>偏差拆解 / 预测 → 实测</span><span>standalone P3 64 向量</span></div>
+            <div class="attr-row"><span>设计期静态估计</span><b>≈ 6,300 cyc</b><em>只算“每条约 62 拍”</em></div>
+            <div class="attr-row"><span>实测节省（48,745 → 13,188）</span><b>35,557 cyc</b><em>−73.0%</em></div>
+            <div class="attr-row total"><span>预测未覆盖的差额</span><b>29,257 cyc</b><em>≈ 4.6× 预测节省</em></div>
+          </div>
+          <div class="mini-compare">
+            <div class="mc-card" data-reveal="right" style="--d:170ms">
+              <div class="mc-k">DOT4 · 4-MAC</div>
+              <div class="mc-t">预测“缓解剩余 MAC” → 实测 <b>−7.54%</b></div>
+              <p>13,188 → 12,193 cyc。4-MAC 过窄，MMIO 与调度把边际收益压到约 7.5%；因此后来转向 16-MAC dot16。</p>
+            </div>
+            <div class="mc-card" data-reveal="right" style="--d:230ms">
+              <div class="mc-k">软硬协同 · P3_ok</div>
+              <div class="mc-t">朴素乘积 <b>3.44×</b> → 实测 <b>5.536×</b></div>
+              <p>A3 清除标量浮点后 MAC 占比升至约 42%，硬件边际收益由 1.070× 变为 1.722×；超出朴素预测 +60.9%。</p>
+            </div>
+          </div>
+          <div class="note gold-line honest-card" data-reveal="right" style="--d:290ms">
+            <span class="label">证据边界 · 如实披露</span>
+            CPU 的预测来自 <code>analysis/analysis.md</code> 设计期静态记录（仓库未保留独立改前 Git 时间戳）；<b>GPU 没有事前预测文档</b>，只有事后 9 组消融。本页不把事后分析包装成事前预测。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：deliverables/p3-optimize/analysis/analysis.md · report_tables.md 表 15 · 报告 §2.5–2.6 / p.33–34 · cpu_ablation.json</span><span class="src-r">预测与实测均未改动原始口径</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【2:23–2:36 · 预测 vs 实测】</strong>这页讲先预测、再验证，以及为什么差。</p>
+    <p>设计期静态估算：contract_scale 外提 48 次 × 3 次比较约节省 4,320 周期；Q5.11 除 2 的幂改成移位，32 次 × 约 62 拍约 1,980 周期；合计约 6,300 周期，预计 standalone P3 从 48,745 降到约 42,445。</p>
+    <p>实测从 48,745 降到 13,188，节省 35,557 周期、−73.0%，是预测的 5.6 倍。差在哪？静态估计只算了“每条约 62 拍”，低估了 libgcc 的 __udivdi3 是 shift-subtract 循环，还带调用 prologue、寄存器溢出和有限性检查。</p>
+    <p>后面 4-MAC dot4 只带来 −7.54%，于是转向 16-MAC；而软硬协同的朴素乘积 3.44× 被实测 5.536× 超出 60.9%，原因是软件先清除软浮点后 MAC 占比升到约 42%。最后一句话必须诚实：GPU 没有事前预测文档，只有事后消融，我们不把事后分析包装成事前预测。</p>
+  </template>
+</section>
+
+<section class="slide" id="m2" data-chapter="05 · 取舍与代价" data-kicker="10 / DESIGN TRADEOFFS" data-title="没有免费的速度：两条路线，各有一条底线" data-sub="CPU：只加硬件 1.070× 淘汰 → A3 暂缓 → A4 协同 5.536× / 最终 v5 1.8515×；GPU：硬件 dot16 落选 → 纯软 G_A4 1.2358×" data-time="2:36–2:48" data-jump-group="04 模型、取舍与代价" data-short="取舍：两条路线，各有一条底线">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">10 / DESIGN TRADEOFFS <span class="k-sep">/</span> <span class="k-extra">落选方案也算数</span></div>
+      <h1 class="title">没有免费的速度：两条路线，各有一条<span class="accent">底线</span></h1>
+      <p class="deck">不堆表格，只看三次关键取舍：硬件单独加？软件单独改？还是不改硬件？每条路线都写清收益、代价与落选理由。</p>
+      <div class="choice-grid">
+        <div class="card rust choice-card" data-reveal style="--d:40ms">
+          <div class="choice-top"><span class="choice-tag">CPU · 只加硬件？</span><span class="tag-no">淘汰</span></div>
+          <div class="choice-title">A2：1.070×，10 题反而慢 &gt;5%</div>
+          <ul class="choice-list">
+            <li>只开 m2sPipe + dot16、不改软件：软浮点仍占主导。</li>
+            <li>代价：<b>+79,516 µm²</b>（13,892 门）、standalone +1.301 mW。</li>
+            <li>短用例被 MMIO 启动开销拖慢，最大约 1.30×。</li>
+            <li>这也是 2³ 消融的起点：<b>先解锁，后放大</b>。</li>
+          </ul>
+          <div class="choice-concl">→ 先清软件，再谈硬件</div>
+        </div>
+        <div class="card teal choice-card" data-reveal style="--d:120ms">
+          <div class="choice-top"><span class="choice-tag">CPU · 这条线怎么走</span><span class="tag-ok">最终 v5</span></div>
+          <div class="choice-title">A3 暂缓 → A4 协同 → signoff_v5_1r1w</div>
+          <ul class="choice-list">
+            <li>A3 仅软件 <b>3.215×</b>，但 1 题越线 → 暂缓。</li>
+            <li>A4 软硬协同 <b>5.536×</b> / 门级 1.8515×，0 题回退。</li>
+            <li>dot4 4-MAC 只 −7.54% 被替换；v4 1RW 归档。v5：实例面积 <b>+1.17%</b>、13 段能量 <b>−12.5%</b>。</li>
+            <li>裸片 23.92 mm² 不变，321/321 引脚兼容（最大偏移 0.0020 µm）。</li>
+          </ul>
+          <div class="choice-concl">→ CPU 用面积换时间</div>
+        </div>
+        <div class="card gold choice-card" data-reveal style="--d:200ms">
+          <div class="choice-top"><span class="choice-tag">GPU · 改硬件还是改软件</span><span class="tag-hold">纯软终版</span></div>
+          <div class="choice-title">不改 RTL：同一张 54.76 mm² 网表</div>
+          <ul class="choice-list">
+            <li>硬件 dot16 <b>落选</b>：至少 +79,516 µm² + 改 VX_cache，整颗重签。</li>
+            <li>原因：Setup 余量仅 45.9 ps，PrimeTime TT 已 −102 ps → 风险确定。</li>
+            <li>G_A4 纯软件 <b>1.2358×</b> / P3 2.3900×：+0% 面积、0 重签；代价 DMA +3.47%、750 题微慢 ≤+2.00%，13 段能量 −23.8%。</li>
+            <li>P1/P2 因代码布局略慢 ≤+2.00%，0 题 &gt;5%，已在代价表报全。</li>
+          </ul>
+          <div class="choice-concl">→ GPU 用代码换时间</div>
+        </div>
+      </div>
+      <div class="trade-takeaway choice-bottom" data-reveal style="--d:280ms">
+        <p><b>两条都对，但适合的产品不同。</b>CPU 把“面积和功耗”换成时间和能量，GPU 把“软件与布局副作用”换成零面积增量。<b>落选方案：</b>dot4 4-MAC · A2 仅硬件 · A3 仅软件 · signoff_v4 1RW · GPU 硬件 dot16。完整 CPU 六条路 / GPU 五条路数据见 A9。</p>
+        <div class="tt-quote">两种都对，<br>适合的产品不同。</div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：cpu_ablation.json · candidates.json · gpu_ablation.json · gpu-p3-optimize/OPTIMIZATION_REPORT.md · 报告 §2.7–2.8 / p.35–36</span><span class="src-r">G_HW_dot16 未做全芯片实测：评估阶段即淘汰；面积为 standalone 下界</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【2:36–2:48 · 设计取舍】</strong>取舍只讲三条底线。</p>
+    <p>CPU 第一，只加硬件行不行？不行：A2 只有 1.070×，10 题反而慢超过 5%，还多花 79,516 平方微米，被淘汰。第二，那这条线怎么走？A3 只改软件 3.215×，但 1 题越线，暂缓；A4 软硬协同 5.536×，最终 v5 门级 1.8515×、0 题回退；dot4 4-MAC 只 −7.54% 被替换，v4 1RW 有端口冲突归档。代价是实例面积 +1.17%、功耗 +7.8%，换来 13 段能量 −12.5%。CPU 是用面积换时间。</p>
+    <p>GPU 第三，要不要改硬件？硬件 dot16 至少要加 79,516 平方微米、改 VX_cache、整颗 54.76 平方毫米重签，而原设计只有 45.9 ps 余量、PrimeTime 已报 −102 ps，收益不确定、风险确定，所以落选。纯软件 G_A4 1.2358×、零面积增量、零重签核，代价是 DMA +3.47% 和 750 题微慢 ≤2%。GPU 是用代码换时间。两条都对，但适合的产品不同。</p>
+  </template>
+</section>
+
+<section class="slide" id="m3" data-chapter="05 · 时序与代价" data-kicker="11 / TIMING, CONDITIONS & COST" data-title="0.312 ns 的裕量，和它换来的代价" data-sub="Setup +0.312 ns / Hold +0.322 ns · TT 25°C / 1.80 V / 100 MHz · CPU +1.17% 面积 / 195.93 mW / 能量 −12.5% · GPU 0 面积 / 能量 −23.8%" data-time="2:48–3:04" data-jump-group="04 模型、取舍与代价" data-short="时序、条件与代价：0.312 ns 换来了什么">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">11 / TIMING, CONDITIONS &amp; COST <span class="k-sep">/</span> <span class="k-extra">裕量与代价一起看</span></div>
+      <h1 class="title">0.312 ns 的裕量，和它换来的<span class="accent">代价</span></h1>
+      <p class="deck">时序方程用真实数字代入；加速不是免费的，面积、功耗、能量与变慢题一起报。条件：<strong>SKY130HD · TT 25°C · 1.80 V · 100 MHz · 0 条 false_path</strong>。</p>
+      <div class="tc-layout">
+        <div class="tc-left">
+          <div class="tc-eq-grid">
+            <div class="card rust eq-card tc-eq" data-reveal style="--d:40ms">
+              <div class="row between" style="margin-bottom:4px"><span class="large-label rust">SETUP · CPU v5</span><span class="pill teal">+0.312 ns MET</span></div>
+              <div class="receipt">
+                <div class="rrow"><span>T_clk</span><span>10.000 ns</span></div>
+                <div class="rrow"><span>Launch clock</span><span>3.258 ns</span></div>
+                <div class="rrow"><span>数据路径（门+线）</span><span>9.008 ns</span></div>
+                <div class="rrow"><span>Arrival</span><span>3.258 + 9.008 = 12.266</span></div>
+                <div class="rrow"><span>Capture（T + 2.681）</span><span>12.681 ns</span></div>
+                <div class="rrow"><span>Library setup</span><span>−0.103 ns</span></div>
+                <div class="rrow"><span>Required</span><span>12.681 − 0.103 = 12.578</span></div>
+                <div class="rrow total"><span>Slack = Required − Arrival</span><span>+0.312 ns MET</span></div>
+              </div>
+              <p class="eq-note">arrival 12.266 &gt; 10 ns 不是违例：launch 时钟本身在 3.258 ns 才到达 FF。</p>
+            </div>
+            <div class="card teal eq-card tc-eq hold" data-reveal style="--d:110ms">
+              <div class="row between" style="margin-bottom:4px"><span class="large-label teal">HOLD · CPU v5</span><span class="pill teal">+0.322 ns MET</span></div>
+              <div class="receipt">
+                <div class="rrow"><span>Launch clock</span><span>3.165 ns</span></div>
+                <div class="rrow"><span>数据路径</span><span>0.312 ns</span></div>
+                <div class="rrow"><span>Arrival</span><span>3.165 + 0.312 = 3.477</span></div>
+                <div class="rrow"><span>Capture（3.165 + 0.096）</span><span>3.261 ns</span></div>
+                <div class="rrow"><span>Library hold</span><span>−0.105 ns</span></div>
+                <div class="rrow"><span>Required</span><span>3.261 − 0.105 = 3.155</span></div>
+                <div class="rrow"><span>时钟周期 T_clk</span><span>10.000 ns</span></div>
+                <div class="rrow total"><span>Slack = Arrival − Required</span><span>+0.322 ns MET</span></div>
+              </div>
+              <p class="eq-note">Hold 路径短：launch 与 capture 几乎同时到达，任何偏斜或 short path 都会直接吃裕量。</p>
+            </div>
+          </div>
+          <div class="card flat tc-cond" data-reveal style="--d:180ms">
+            <div class="row between" style="margin-bottom:5px"><span class="large-label">测试条件 / CONDITIONS</span><span class="pill blue">CPU 与 GPU 条件相同，只写一次</span></div>
+            <div class="tc-cond-grid">
+              <span><em>电压</em><b>1.80 V</b>（TT；PVT 1.60–1.95 V）</span>
+              <span><em>温度</em><b>25 °C</b>（TT；PVT −40–100 °C）</span>
+              <span><em>工艺角</em>SKY130HD <b>tt_025C_1v80</b></span>
+              <span><em>时钟</em><b>100 MHz / 10.0 ns</b> · 0 false_path</span>
+              <span><em>翻转率</em>30-SAIF CPU α<sub>data</sub>≈0.02157 · GPU ≈0.00207</span>
+              <span><em>覆盖 / 口径</em>30-SAIF CPU 98.34% · GPU 100% · Post-RCX SPEF</span>
+            </div>
+            <div class="tc-cond-note"><b>多角与跨工具边界：</b>TT/FF 过 100 MHz；SS 100°C/1.60V 下 CPU Fmax≈51.6 MHz（宏库仅 TT，部分角）。GPU OpenSTA Setup/Hold 为 +0.0459/+0.0623 ns，但 PrimeTime TT 是 −0.102/−0.177 ns，我们并列报告，不宣称“100 MHz 一定可用”之外更强结论；PT PX 的 0% 注解 SAIF 已剔除。</div>
+          </div>
+        </div>
+        <div class="tc-right">
+          <div class="card rust tc-cost-card" data-reveal="right" style="--d:100ms">
+            <div class="tc-cost-head"><span class="tc-name">CPU · signoff_v5_1r1w</span><span class="tc-result">1000 题 <b>1.8515×</b> · P3 <b>5.558×</b></span></div>
+            <div class="tc-stats">
+              <div><span>实例面积</span><b class="up">+1.17%</b><small>裸片 23.92 mm² 不变</small></div>
+              <div><span>30-SAIF 功耗</span><b class="up">+7.8%</b><small>181.70 → 195.93 mW</small></div>
+              <div><span>13 段总能量</span><b class="down">−12.5%</b><small>196.27 → 171.80 mJ</small></div>
+              <div><span>√5 单题能量</span><b>19.70 mJ</b><small>EDP −28.9%</small></div>
+            </div>
+            <div class="tc-small">I-bus −81.7% · D-bus −29.9% · Gate 25 题微慢 ≤+0.95% · <b>0 题 &gt;5%</b> · 30-SAIF 口径</div>
+          </div>
+          <div class="card teal tc-cost-card" data-reveal="right" style="--d:170ms">
+            <div class="tc-cost-head"><span class="tc-name">GPU · G_A4_p3_sw_opt</span><span class="tc-result">1000 题 <b>1.2358×</b> · P3 <b>2.3900×</b></span></div>
+            <div class="tc-stats">
+              <div><span>面积</span><b class="down">+0.00%</b><small>54.76 mm² 复用 · 0 重签</small></div>
+              <div><span>30-SAIF 功耗</span><b>+0.04%</b><small>1304.98 → 1305.52 mW</small></div>
+              <div><span>13 段总能量</span><b class="down">−23.8%</b><small>2064.56 → 1572.59 mJ</small></div>
+              <div><span>√5 单题能量</span><b>188.03 mJ</b><small>−22.49%</small></div>
+            </div>
+            <div class="tc-small">DMA 流量 <b class="up">+3.47%</b> · 750 题微慢 ≤+2.00% · <b>0 题 &gt;5%</b> · 13 段 E2E 1.3228×</div>
+          </div>
+          <div class="tc-sign" data-reveal="right" style="--d:240ms">
+            <div class="tc-sign-row"><span class="ts-name">CPU 物理签核<small>OpenSTA Post-RCX</small></span><span class="ts-v"><b>Setup +0.3122 / Hold +0.3219 ns</b> · PT +0.385/+0.279 · DRC 0 / ANT 0 · 结构 LVS 67,302/67,302 · PDN PASS · 16/16 门控 PASS</span></div>
+            <div class="tc-sign-row"><span class="ts-name">GPU 物理复用<small>signoff_v3 + inc4</small></span><span class="ts-v">OpenSTA +0.0459/+0.0623 ns · <b>PT TT −0.102/−0.177 ns</b> · DRC 0 / ANT 0 · 结构 LVS 426,928/426,928 · 0 重签核</span></div>
+            <div class="tc-sign-foot">完整条件/时序表见 A7 · 完整代价与商业 EDA 复核见 A8 · 同口径：Gate vs Gate · 30-SAIF vs 30-SAIF · Post-RCX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：sta_signoff.rpt · PT_STA_REPORT.md · cpu_power.json · exp4_ppa_energy.json · SIGNOFF_REPORT.md · 报告 §2.9–2.10 / §4.5–4.8</span><span class="src-r">所有时间均为 100 MHz 芯片时间；仿真墙钟只在第 18 页单独说明</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【2:48–3:04 · 时序、条件与代价】</strong>先把时序算清。CPU Setup：launch 3.258 ns 加数据路径 9.008 ns，arrival 12.266 ns；capture 12.681 ns 减去 setup 约束 0.103 ns，required 12.578 ns，slack <em>+0.312 ns</em>。arrival 大于 10 ns 不是违例，因为 launch 时钟本身在 3.258 ns 才到 FF。Hold：3.165 + 0.312 = 3.477，capture 3.261 减 0.105 得 3.155，slack <em>+0.322 ns</em>。条件是 TT 25°C、1.80 V、100 MHz、0 条 false_path；翻转率来自 30-SAIF，CPU 数据网 α≈0.02157，GPU≈0.00207。</p>
+    <p>但这两把尺子只覆盖 TT；SS 100°C/1.60V 下 CPU Fmax 约 51.6 MHz（宏库只有 TT，属部分角）。GPU 的 OpenSTA 余量 +45.9 ps，在 PrimeTime TT 下是 −102 ps，所以两边并列报告，不夸大成全 PVT 可用。</p>
+    <p>代价一起看：CPU 实例面积 +1.17%、功耗 +7.8%，但时间缩得更多，13 段总能量 −12.5%、EDP −28.9%；门级 25 题微慢最大 +0.95%，0 题超过 5%。GPU 零面积增量、功耗只 +0.04%、能量 −23.8%，但 DMA 流量 +3.47%、750 题微慢最大 +2.00%，都如实报，不叫零代价。CPU 重新签核：Setup/Hold 为正、PT 复核通过、DRC/ANT 0、结构 LVS 67,302/67,302、PDN PASS；GPU 复用已签核网表。</p>
+  </template>
+</section>
+
+<section class="slide" id="p2" data-chapter="06 · 后端动态 ② 天线消除" data-kicker="BACKEND 02 / ANTENNA CLOSURE" data-title="天线消除：438 → 0 与 1,271 → 0 的折线" data-sub="CPU 5 轮 Diode+Jumper：438→43→8→4→2→0；GPU 7 阶段：1271→309→172→146→31→1→0；全程 DRC=0" data-time="3:04–3:20" data-jump-group="05 后端动态 · 天线与保护" data-short="折线图：天线消除 438→0 / 1,271→0" data-backend="1">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">BACKEND 02 / ANTENNA CLOSURE <span class="k-sep">/</span> <span class="k-extra">动态折线：每轮修完都保持 DRC=0</span></div>
+      <h1 class="title">天线消除：<span class="accent">438 → 0</span> 与 <span class="accent-t">1,271 → 0</span> 的折线</h1>
+      <p class="deck">天线违规不是一次修完的。CPU 用 5 轮 Diode + Jumper，把 438 条天线网清到 0；GPU 用 7 个阶段、最后 3 轮原生金属跳线，把 1,271 条清到 0，全程 DRC 保持为 0。</p>
+      <div class="ant-top">
+        <div class="ant-top-card rust-c" data-reveal style="--d:40ms">
+          <div class="at-k">CPU v5 · 天线网 ant_nets</div>
+          <div class="at-v">438 <span>→</span> 0</div>
+          <div class="at-s">5 轮 <b>Diode + Jumper</b>（R0→R5）· DRC 始终 0 · 另替换 1 颗探针单元</div>
+        </div>
+        <div class="ant-top-card teal-c" data-reveal style="--d:100ms">
+          <div class="at-k">GPU 终版 · 天线网 ant_nets</div>
+          <div class="at-v">1,271 <span>→</span> 0</div>
+          <div class="at-s">7 个阶段：增量绕线 / Met4 批处理 / <b>原生金属跳线 R1–R3</b> · DRC 0</div>
+        </div>
+        <div class="ant-top-card ink-c" data-reveal style="--d:160ms">
+          <div class="at-k">最终签核 / FINAL</div>
+          <div class="at-v">0 <small>/ 0</small></div>
+          <div class="at-s">DRC / Antenna 两颗均为 0；GPU 终版保留 <b>51,983</b> 个 diode_2 且结构 LVS 逐一匹配</div>
+        </div>
+      </div>
+      <div class="ant-chart-grid">
+        <div class="card rust ant-chart-card" data-reveal style="--d:120ms">
+          <div class="ant-card-head"><span class="large-label">CPU · 天线网数量（ant_nets）</span><span class="pill rust">5 轮攀升清零</span></div>
+          <div class="ant-chart" id="antCpuChart" aria-label="CPU 天线网数量 5 轮消零折线图"></div>
+          <div class="ant-steps">
+            <span class="ant-step"><b>R0</b> DRT + Diode init <em>438</em></span>
+            <span class="ant-step"><b>R1</b> Diode + Jumper <em>43</em></span>
+            <span class="ant-step"><b>R2</b> Diode + Jumper <em>8</em></span>
+            <span class="ant-step"><b>R3</b> Diode + Jumper <em>4</em></span>
+            <span class="ant-step"><b>R4</b> Diode + Jumper <em>2</em></span>
+            <span class="ant-step final"><b>R5</b> 清零 <em>0</em></span>
+          </div>
+        </div>
+        <div class="card teal ant-chart-card" data-reveal style="--d:200ms">
+          <div class="ant-card-head"><span class="large-label">GPU 终版 · 天线网数量（ant_nets）</span><span class="pill teal">7 阶段清零</span></div>
+          <div class="ant-chart" id="antGpuChart" aria-label="GPU 天线网数量 7 阶段消零折线图"></div>
+          <div class="ant-steps">
+            <span class="ant-step"><b>S0</b> CTS/GRT/DRT <em>1271</em></span>
+            <span class="ant-step"><b>S1</b> 增量绕线 <em>309</em></span>
+            <span class="ant-step"><b>S2</b> Met4 长线批1 <em>172</em></span>
+            <span class="ant-step"><b>S3</b> Met4 全清 <em>146</em></span>
+            <span class="ant-step"><b>S4</b> 跳线 R1 <em>31</em></span>
+            <span class="ant-step"><b>S5</b> 跳线 R2 <em>1</em></span>
+            <span class="ant-step final"><b>S6</b> 清零 <em>0</em></span>
+          </div>
+        </div>
+      </div>
+      <div class="note teal-line ant-bottom-note" data-reveal style="--d:260ms">
+        <span class="label">从“鬼画符”到清零：每轮修复都同时检查 DRC</span>
+        CPU 从 R0 的 438 条降到 R1 的 43 条，5 轮清零（<b>438 → 43 → 8 → 4 → 2 → 0</b>）；GPU 从 1,271 条经过 7 个阶段清零（<b>1271 → 309 → 172 → 146 → 31 → 1 → 0</b>）。两条路线全程 DRC=0，最终 Antenna=0 才进入签核；数据来源 <code>exp8_physical_extras.json</code>，原始日志在 <code>ant_work_v5/</code> 与 GPU 增量签核记录中。
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：visualizations/experiments/exp8_physical_extras.json（cpu_antenna_drc_convergence / gpu_antenna_drc_convergence）· report §4.0 / p.50 · SIGNOFF_REPORT.md</span><span class="src-r">折线为真实轮次读数 · 纵轴线性、各自量程（CPU 0–500，GPU 0–1,600）</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【3:04–3:20 · 后端动态 ② 天线消除折线图】</strong>天线效应修起来不是一步到位的，这两张折线就是实际消除过程。</p>
+    <p>左边 CPU：R0 详细布线后还有 <em>438</em> 条天线网；每一轮同时用天线二极管和上层金属跳线修复，R1 降到 43，R2 到 8，R3 到 4，R4 到 2，R5 清零——5 轮全部保持 DRC=0，最后只替换了一颗探针单元。</p>
+    <p>右边 GPU：起点是 1,271 条，先做分区增量绕线到 309，Met4 长线批处理到 172、再到 146；剩下 146 条用原生金属跳线，三轮从 31 到 1 到 0。GPU 终版保留 51,983 个天线二极管，结构 LVS 逐一匹配。最终两颗芯片 DRC/Antenna 都是 0/0，才进入签核。这两张图说明“签核不是跑一次工具”，而是多轮收敛的结果。</p>
+  </template>
+</section>
+
+<section class="slide" id="p3" data-chapter="06 · 后端动态 ③ 天线二极管" data-kicker="BACKEND 03 / ANTENNA DIODE IN ACTION" data-title="天线二极管：给电荷一条去衬底的路" data-sub="无保护电荷堆积栅极 · 加天线二极管经 p-sub→GND 泄放 · 再加 met2/met3 上层跳线降低低层天线比 · 可切换模式 / 自动演示" data-time="3:20–3:37" data-jump-group="05 后端动态 · 天线与保护" data-short="动态过程：天线二极管如何放电" data-backend="1">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">BACKEND 03 / ANTENNA DIODE IN ACTION <span class="k-sep">/</span> <span class="k-extra">动态演示：点击模式或播放三步</span></div>
+      <h1 class="title">天线二极管：给电荷一条<span class="accent">去衬底的路</span></h1>
+      <p class="deck">等离子体刻蚀时长金属线会收集电荷。没有泄放通路，电荷只能压向薄栅氧；加上天线二极管（必要时把长线跳到上层金属），电荷经 p 衬底 / GND 流走，栅氧被保护。</p>
+      <div class="ant-demo-layout">
+        <div class="card ant-stage-card" data-reveal>
+          <div class="ant-demo" id="antDemo" data-mode="jumper">
+            <div class="ant-demo-host" id="antDemoHost"></div>
+          </div>
+          <div class="ant-demo-foot"><span class="pill blue" id="antModePill">C · 二极管 + 上层跳线</span><span>机制示意（schematic, not to scale）· 不代表某一版图的具体截面</span></div>
+        </div>
+        <aside class="ant-side">
+          <div class="ant-modes" role="tablist" aria-label="天线保护模式">
+            <button type="button" class="ant-mode-btn" data-ant-mode="none" role="tab" aria-selected="false"><b>A</b><span>无保护</span></button>
+            <button type="button" class="ant-mode-btn" data-ant-mode="diode" role="tab" aria-selected="false"><b>B</b><span>天线二极管</span></button>
+            <button type="button" class="ant-mode-btn active" data-ant-mode="jumper" role="tab" aria-selected="true"><b>C</b><span>二极管 + 上层跳线</span></button>
+            <button type="button" class="ant-auto-btn" id="antAutoBtn" title="自动演示 A → B → C">▶ 播放三步</button>
+          </div>
+          <div class="card flat ant-status" data-reveal="right" style="--d:80ms">
+            <div class="as-k" id="antStatusK">PROTECTED · 双重保护</div>
+            <h3 id="antStatusT">上层跳线 + 天线二极管</h3>
+            <p id="antStatusP">把长走线跳到 met2 / met3 上层金属，低层刻蚀时只留短 met1 引线到栅极，降低低层天线比；上层刻蚀时由二极管继续泄放，栅氧被双重保护。</p>
+            <div class="as-rows">
+              <div><span>电荷去向</span><b id="antStateTo">p 衬底 → GND</b></div>
+              <div><span>栅氧应力</span><b id="antStateStress">低 · 被旁路</b></div>
+              <div><span>低层天线比</span><b id="antStateRatio">低 · 长线移到上层</b></div>
+            </div>
+          </div>
+          <div class="card tint ant-signoff" data-reveal="right" style="--d:150ms">
+            <div class="large-label" style="margin-bottom:5px">从机制到本项目签核</div>
+            <div class="ant-sign-row"><span>CPU v5 · 5 轮清零</span><b>438 → 43 → 8 → 4 → 2 → 0</b></div>
+            <div class="ant-sign-row"><span>GPU 终版 · diode_2 保留</span><b>51,983 个 · LVS 匹配</b></div>
+            <div class="ant-sign-row"><span>最终 DRC / Antenna</span><b>0 / 0（两颗）</b></div>
+            <p class="tiny" style="margin:7px 0 0">天线二极管反偏接在栅极节点与 GND/p-sub 之间：正常工作时截止，等离子体充电时提供就近泄放通路。图为机制示意，不代表某一版图的具体截面。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：报告 §4.0 / 图 21 / p.50（SkyWater SKY130 PDK 天线规则重绘）· exp8_physical_extras.json · SIGNOFF_REPORT.md · CPU_FINAL_REPORT.md §4</span><span class="src-r">机制示意，不按比例；实际签核以 DRC / Antenna / 结构 LVS 原始记录为准</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【3:20–3:37 · 后端动态 ③ 天线二极管动态过程】</strong>最后一个后端演示，用三段动态看天线二极管到底怎么保护栅氧。右侧可以点 A / B / C 切换，也可以点“播放三步”自动演示。</p>
+    <p><strong>A 无保护：</strong>等离子体刻蚀时，长金属线像天线一样收集正电荷。它只通过接触孔和通孔连到薄栅氧上的多晶硅栅极，没有到衬底的通路，电荷只能在栅极堆积，栅氧承受高电压，可能隧穿甚至击穿。</p>
+    <p><strong>B 天线二极管：</strong>在栅极节点旁加一个反偏的天线二极管，阴极接栅极、阳极接 p 衬底 / GND。正常工作时它截止，不影响电路；等离子体充电时它提供就近泄放通路，电荷经 p 衬底流向 GND，栅氧被旁路保护。</p>
+    <p><strong>C 二极管 + 上层跳线：</strong>再把长走线跳到 met2 / met3 上层金属，低层刻蚀时只留一小段 met1 引线接到栅极，降低低层天线比；上层刻蚀时二极管继续泄放，形成双重保护。</p>
+    <p>最后落到项目：CPU v5 通过 5 轮 Diode + Jumper 把天线网从 438 清到 0；GPU 终版保留 51,983 个 diode_2 且结构 LVS 匹配；两颗最终 DRC/Antenna 都是 0/0。上一页的折线就是这些轮次的实际读数。</p>
+  </template>
+</section>
+
+<section class="slide" id="x1" data-chapter="06 · 商业签核 · 交叉验证" data-kicker="BACKEND 04 / COMMERCIAL EDA CROSS-VALIDATION" data-title="商业 EDA 交叉验证：第二把尺子，独立复核" data-sub="PrimeTime 时序 · Formality + Conformal 双 LEC · VCS 仿真 · 独立原始日志与 SHA-256 锁定 · 59 项有效证据" data-time="3:37–3:54" data-jump-group="06 商业签核 · 独立复核" data-short="商业 EDA 交叉验证：PT / Formality / Conformal / VCS" data-commercial="1">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">BACKEND 04 / COMMERCIAL EDA CROSS-VALIDATION <span class="k-sep">/</span> <span class="k-extra">第二把尺子：独立复核</span></div>
+      <h1 class="title">开源流程之外，再用<span class="accent">商业签核工具</span>独立复核</h1>
+      <p class="deck">OpenROAD / OpenSTA 之外，我们用 Synopsys PrimeTime、Formality、VCS 与 Cadence Conformal 做交叉验证：CPU v5 时序与双 LEC 全通过；GPU 跨工具差异与未完成项如实保留。</p>
+      <div class="xval-tools">
+        <div class="card blue xval-card" data-reveal style="--d:40ms">
+          <div class="xv-head"><span class="xv-tool">Synopsys PrimeTime</span><span class="pill blue">STA · S-2021.06-SP3</span></div>
+          <div class="xv-main">+0.385 <small>/ +0.279 ns</small></div>
+          <div class="xv-sub">CPU v5 Setup / Hold · TNS 0 · <b>MET</b></div>
+          <div class="xv-rows">
+            <div><span>CPU v5</span><b>OpenSTA +0.312/+0.322 → PT 独立确认同关键路径</b></div>
+            <div><span>GPU 基线</span><b>OpenSTA +0.0459/+0.0623；PT TT −0.102/−0.177 ns（同关键路径对照）</b></div>
+          </div>
+        </div>
+        <div class="card gold xval-card" data-reveal style="--d:100ms">
+          <div class="xv-head"><span class="xv-tool">Synopsys Formality</span><span class="pill gold">LEC · S-2021.06-SP3</span></div>
+          <div class="xv-main">17,257 <small>功能点</small></div>
+          <div class="xv-sub">CPU mapped vs final · <b>0 功能失败</b></div>
+          <div class="xv-rows">
+            <div><span>构成</span><b>16,107 DFF + 970 BBPin + 180 Port</b></div>
+            <div><span>已核查伪影</span><b>20 + 30 = 50 个 ROM PG 引脚伪影，不当作功能失败</b></div>
+          </div>
+        </div>
+        <div class="card teal xval-card" data-reveal style="--d:160ms">
+          <div class="xv-head"><span class="xv-tool">Cadence Conformal</span><span class="pill teal">LEC 20.20</span></div>
+          <div class="xv-main">16,327 <small>/ 16,327</small></div>
+          <div class="xv-sub">CPU 可达点 <b>Equivalent</b> · <b>0 Non-eq</b></div>
+          <div class="xv-rows">
+            <div><span>构成</span><b>16,110 DFF + 180 PO + 37 BBOX</b></div>
+            <div><span>双商业 LEC</span><b>Formality 与 Conformal 两套独立工具互相背书</b></div>
+          </div>
+        </div>
+        <div class="card blue xval-card" data-reveal style="--d:220ms">
+          <div class="xv-head"><span class="xv-tool">Synopsys VCS</span><span class="pill blue">2020.12</span></div>
+          <div class="xv-main">11 / 11 <small>token</small></div>
+          <div class="xv-sub">CPU baseline RTL √5 · 逐位一致</div>
+          <div class="xv-rows">
+            <div><span>CPU</span><b>11,080,339 cycles 逐位对齐 golden；独立仿真复核底层行为</b></div>
+            <div><span>GPU</span><b>426,928 单元 / 395 MB SDF 连通性反标通过（非完整功能后仿）</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="xval-mid">
+        <div class="card flat xv-chart-card" data-reveal style="--d:120ms">
+          <div class="xv-chart-head"><span class="large-label">跨工具时序并排看（ns）· OpenSTA vs PrimeTime</span><div class="xv-legend"><span><i style="background:#9fb5c6"></i>OpenSTA</span><span><i style="background:#b74b33"></i>PrimeTime</span></div></div>
+          <div class="xv-chart">
+            <div class="xv-axis"><span style="left:0%">−0.20</span><span style="left:30.77%">0</span><span style="left:61.54%">+0.20</span><span style="left:100%;transform:translateX(-100%)">+0.45</span></div>
+            <div class="xv-row"><span class="xv-lab">CPU Setup</span><div class="xv-track"><i class="xv-zero"></i><span class="xv-bar pos" style="--w:48.0%;--d:200ms;--c:#9fb5c6"></span><span class="xv-bar pos" style="--w:59.2%;--d:280ms;--c:#b74b33"></span></div><span class="xv-val"><em>+0.312</em><b>+0.385</b></span></div>
+            <div class="xv-row"><span class="xv-lab">CPU Hold</span><div class="xv-track"><i class="xv-zero"></i><span class="xv-bar pos" style="--w:49.5%;--d:260ms;--c:#9fb5c6"></span><span class="xv-bar pos" style="--w:42.9%;--d:340ms;--c:#b74b33"></span></div><span class="xv-val"><em>+0.322</em><b>+0.279</b></span></div>
+            <div class="xv-row"><span class="xv-lab">GPU Setup</span><div class="xv-track"><i class="xv-zero"></i><span class="xv-bar pos" style="--w:7.1%;--d:320ms;--c:#9fb5c6"></span><span class="xv-bar neg" style="--w:15.7%;--d:400ms;--c:#b74b33"></span></div><span class="xv-val"><em>+0.0459</em><b class="warn">−0.102</b></span></div>
+            <div class="xv-row"><span class="xv-lab">GPU Hold</span><div class="xv-track"><i class="xv-zero"></i><span class="xv-bar pos" style="--w:9.6%;--d:380ms;--c:#9fb5c6"></span><span class="xv-bar neg" style="--w:27.2%;--d:460ms;--c:#b74b33"></span></div><span class="xv-val"><em>+0.0623</em><b class="warn">−0.177</b></span></div>
+          </div>
+          <div class="xv-chart-foot">同一张网表、两套工具：CPU v5 两边都为正（PT 复核确认）；GPU 的 45.9 ps OpenSTA 余量在 PrimeTime TT 下翻负，真实不确定性被暴露出来，而不是被单一工具掩盖。</div>
+        </div>
+        <div class="card tint xv-boundary" data-reveal="right" style="--d:180ms">
+          <div class="xv-b-head"><span class="large-label">审计边界 / 不把“商业工具”当护身符</span><span class="pill rust">诚实披露</span></div>
+          <div class="xv-b-list">
+            <div><b>GPU LEC 未达成有效比对：</b>Conformal / Formality 受 sv2v 跨模块层次引用与缺少 IP 原源码所限（OOM / 超时），不列入通过。</div>
+            <div><b>已剔除项：</b>Innovus / Tempus 缺 genus 阻塞且 DRC 含 PG/LEF 伪影；PT PX 的 3-SAIF 因 0% 注解被剔除。</div>
+            <div><b>仅作对照：</b>PT PX Vectorless 1.645 W 比 OpenROAD 1.381 W 高 19.1%；GPU 只做 426k 单元 SDF 连通性检查，不是完整功能后仿。</div>
+            <div><b>证据可回查：</b>有效原始日志、报表与说明共 <b>59 项</b>，由 <code>COMMERCIAL_MANIFEST.sha256</code> 锁定；剔除项不纳入主通过账本。</div>
+          </div>
+        </div>
+      </div>
+      <div class="xval-bottom" data-reveal style="--d:280ms">
+        <div class="xb-main"><b>结论：</b>CPU v5 的 100 MHz 时序与形式等价，得到 <b>OpenSTA + PrimeTime</b>、<b>Formality + Conformal</b> 双路线独立背书；GPU 的跨工具差异与未完成项保留——<b>商业复核是独立证据，不是装饰。</b></div>
+        <div class="xb-pills"><span class="pill blue">59 项有效原始证据</span><span class="pill teal">SHA-256 锁定</span><span class="pill gold">0 功能失败 · 0 Non-eq</span></div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：deliverables/commercial-crossval/ · pt/PT_STA_REPORT.md · pt_gpu/PT_STA_REPORT.md · COMMERCIAL_MANIFEST.sha256 · 报告 §4.7 / p.57 与 §2.10 / p.38</span><span class="src-r">商业 EDA 独立复核：Synopsys PrimeTime / Formality / VCS + Cadence Conformal LEC</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【3:37–3:54 · 商业 EDA 交叉验证】</strong>我们的一个特色，是不只用开源流程自证，还拿商业签核工具做独立交叉验证。</p>
+    <p>第一，Synopsys PrimeTime 复核 CPU v5 时序：OpenSTA 是 Setup/Hold +0.312 / +0.322 ns，PrimeTime 独立给出 <em>+0.385 / +0.279 ns</em>，TNS 0，MET，而且关键路径是同一条；也就是说 100 MHz 收敛得到第二套商业工具确认。</p>
+    <p>第二，形式等价用了两套商业工具：Synopsys Formality 核对 17,257 个功能点全部等价、0 功能失败（50 个 ROM PG 引脚伪影已核查披露）；Cadence Conformal LEC 核对 16,327 个可达点全部 Equivalent，0 Non-eq、0 Abort。两套独立工具互相背书。</p>
+    <p>第三，Synopsys VCS 复现 CPU baseline RTL 根号五：11/11 个 golden token 一致、11,080,339 周期逐位对齐；GPU 侧完成了 426,928 单元、395 MB SDF 的连通性反标检查，但不是完整功能后仿。</p>
+    <p>同时我们把边界说清楚：GPU 的 OpenSTA 是正余量，但 PrimeTime TT 是 <em>−0.102 / −0.177 ns</em>，我们并列报告，不掩盖；GPU LEC 受 sv2v 和缺 IP 源码没有达成有效比对，不列入通过；Innovus/Tempus、PT PX 的 0% 注解 SAIF 都已按审计原则剔除；PT Vectorless 1.645 W 只作对照。所有有效原始日志 59 项用 SHA-256 锁定。结论：CPU v5 的时序与形式等价获得双路线独立背书，GPU 的真实差异与缺口也保留，商业复核是我们的证据，不是装饰。</p>
+  </template>
+</section>
+
+<section data-short="NanoChat 13 会话与 √5：0 mismatch" data-jump-group="07 NanoChat 与收束" class="slide" id="s16" data-chapter="07 · NanoChat 与 √5" data-kicker="12 / NANOCHAT · 13 SESSIONS · √5" data-title="同一个根号五，同一种“诚实”" data-sub="CPU E2E 1.2398× · GPU 1.3228× · 52/52 + 52/52 零 token 失配 · 词表 / 训练域解释 √5 拒答" data-time="3:54–4:12">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">12 / NANOCHAT · 13 SESSIONS <span class="k-sep">/</span> <span class="k-extra">同一个根号五</span></div>
+      <h1 class="title">同一个根号五，同一种<span class="accent">“诚实”</span></h1>
+      <p class="deck">13 段会话从 Prefill 跑到 EOS，逐 token 校验；权重、分词器与输出长度全部冻结。主指标是整次会话时间，同时报告 TTFT 与 TPOT。</p>
+      <div class="nano-grid">
+        <div class="nano-left">
+          <div class="card flat sess-card" data-reveal style="--d:40ms">
+            <div class="row between" style="margin-bottom:5px"><span class="large-label">13 段会话 · 100 MHz 芯片时间</span><span class="pill teal">92 输出 token（含 EOS）完全一致</span></div>
+            <table class="sess-table">
+              <thead><tr><th>指标</th><th>CPU 基线 → 候选 Gate</th><th>GPU 基线 → 候选</th></tr></thead>
+              <tbody>
+                <tr><td>13 段总 E2E</td><td>1080.18 → <b>876.82 ms</b></td><td>1582.07 → <b>1204.57 ms</b></td></tr>
+                <tr><td>E2E 几何平均</td><td><b>1.0000 → 1.2398×</b></td><td><b>1.0000 → 1.3228×</b></td></tr>
+                <tr><td>总时间比</td><td>1.2319×</td><td>1.3134×</td></tr>
+                <tr><td>平均 TTFT</td><td>34.86 → 26.03 ms</td><td>52.45 → 35.97 ms</td></tr>
+                <tr><td>平均 TPOT</td><td>7.72 → 6.60 ms</td><td>11.10 → 9.03 ms</td></tr>
+                <tr><td>token 失配</td><td><b style="color:var(--green)">0</b>（52/52 轮）</td><td><b style="color:var(--green)">0</b>（52/52 轮）</td></tr>
+              </tbody>
+            </table>
+            <div class="sess-foot">
+              <div class="sess-pill rust-p"><div class="sp-k">CPU 主指标 · 整次会话</div><div class="sp-v">+23.98% <small>1.2398× · 总量 1.2319×</small></div></div>
+              <div class="sess-pill teal-p"><div class="sp-k">GPU 主指标 · 整次会话</div><div class="sp-v">+32.28% <small>1.3228× · 总量 1.3134×</small></div></div>
+            </div>
+          </div>
+          <div class="card tint single-card" data-reveal style="--d:110ms">
+            <h4>单题 √5 · 不混输入，不混周期与墙钟</h4>
+            <div class="single-row"><span>CPU candidate Gate</span><b>10,054,160 cyc = 100.54 ms</b></div>
+            <div class="single-row"><span>GPU optimized RTL</span><b>14,402,376 cyc = 144.02 ms</b></div>
+            <div class="single-row"><span>输入变体（不可相减）</span><b>CPU 9 token “根号五等于几” / GPU 10 token “根号5等于几？”</b></div>
+            <div class="single-row"><span>主指标口径</span><b>整次会话时间 · 同时给出 TTFT / TPOT</b></div>
+            <div class="single-row"><span>会话 / 输出</span><b>12 冻结题 + √5 · 92 token（含 EOS）/ 79（不含）</b></div>
+            <div class="single-row"><span>输出吞吐（候选）</span><b>CPU 104.9 tok/s · GPU 76.4 tok/s</b></div>
+            <p>墙钟只衡量复现成本；所有时延/吞吐口径都写清 <b>100 MHz 芯片时间</b> 或 <b>wall clock</b>。GPU 的 1582.07 ms 是 RTL 基线，不冒充门级。</p>
+          </div>
+        </div>
+        <div class="nano-right">
+          <div class="term" data-reveal="right" style="--d:80ms">
+            <div class="tb"><span>NANOCHAT · REAL EXECUTION</span><span>CPU / GPU × RTL / Gate · 0 mismatch</span></div>
+            <div class="tq"><span class="prompt">问</span> 根号5等于几？</div>
+            <div class="ta">我无法获知实时天气。</div>
+            <div class="dim">tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]</div>
+            <div class="ok">4 种执行方式（CPU/GPU × RTL/Gate）逐位相同</div>
+            <div class="dim">runtime_answer_lookup = false · 11,344 个冻结参数 · 1 layer / hidden 16 / 1 head</div>
+          </div>
+          <div class="nano-explain">
+            <div class="ne-card" data-reveal style="--d:160ms"><div class="ne-n">01 / VOCAB</div><b>词表只有 106 字</b><p>“根”“号”“5”都不在表内，全部编码为 UNK=5；输入实际是“三个未登录符号 + 等于几”。</p></div>
+            <div class="ne-card" data-reveal style="--d:220ms"><div class="ne-n">02 / TRAINING</div><b>四类训练域</b><p>greeting · identity · weather-honest-fallback · fixed-arithmetic；不含数学、开方或实时天气。</p></div>
+            <div class="ne-card" data-reveal style="--d:280ms"><div class="ne-n">03 / BEHAVIOR</div><b>模式补全，不是计算</b><p>不确定输入走训练域内拒答模板；不编造天气，也不是查表。若对所有问题同一句才是退化。</p></div>
+          </div>
+          <div class="note gold-line nano-note" data-reveal style="--d:340ms">
+            <span class="label">A3.4 讲清原因：为什么这样回答</span>
+            由 <b>词表覆盖</b>、<b>训练内容</b>与 <b>11,344 个冻结参数</b>共同决定：它没有执行开方，也没有断言天气；12 道冻结题覆盖 4 个域，给出不同的 token 序列。
+          </div>
+          <div class="note teal-line nano-note" data-reveal style="--d:390ms">
+            <span class="label">主指标为什么选整次会话时间</span>
+            P3 在每个 decode token 都会执行，影响整段生成而非仅首 token；13 段共 92 个输出 token（含 EOS；不含 79 个），所有版本完全一致，所以加速来自执行效率，不是换模型或缩短输出。
+          </div>
+          <div class="wall-strip" data-reveal style="--d:440ms">
+            <div class="wall-box"><div class="wb-k">CPU Gate 芯片时间 · 100 MHz</div><div class="wb-v">100.54<small>ms</small></div></div>
+            <div class="wall-box"><div class="wb-k">同一仿真的宿主墙钟 · Verilator</div><div class="wb-v">390.04<small>s · 3,880×</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：CPU_FINAL_REPORT.md §07 · gpu-p3-optimize/OPTIMIZATION_REPORT.md §六 · exp2_nano_llm.json · sessions.json · 图 12 / p.26 · 图 27 / p.59</span><span class="src-r">Token 失配 = 0 · 权重冻结</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【3:54–4:12 · NanoChat 与 √5】</strong>小模型端到端。13 段会话从 12 道冻结题加“根号5等于几？”组成，从 Prefill 跑到 EOS，逐 token 校验。</p>
+    <p>CPU 门级 13 段总时间 1080.18 降到 876.82 ms，E2E 几何平均 1.2398×；GPU RTL 1582.07 降到 1204.57 ms，几何平均 1.3228×。两边各自 RTL/Gate 都是 52/52、0 token 失配。主指标是整次会话，因为 P3 每个 decode token 都执行；TTFT 和 TPOT 也列出来。92 个输出 token 含 EOS，不含 EOS 79 个；权重和分词器都没变，所以不是换模型或缩短输出。</p>
+    <p>看“根号5等于几？”。CPU 和 GPU 都回答“我无法获知实时天气。”，tokens 完全相同。为什么？不是它算错了，也不是编造：词表只有 106 个字符，“根”“号”“5”全部变成 UNK=5；训练域只有问候、身份、天气诚实拒答、固定算术四类，没有开方；它没有查表，runtime_answer_lookup=false。它的行为是训练域内的模式补全，所以不确定输入落到拒答模板。</p>
+    <p>时间口径也要分清：CPU √5 门级 10,054,160 周期 = 100.54 ms，GPU RTL 14,402,376 周期 = 144.02 ms；两者输入分别是 9 token 和 10 token，不能直接相减。宿主墙钟 CPU Gate 约 390 秒，是芯片时间的 3,880 倍，墙钟只用于衡量复现成本，所有性能口径都是 100 MHz 芯片时间。</p>
+  </template>
+</section>
+
+<section class="slide" id="s17" data-chapter="07 · 团队自评" data-kicker="13 / TEAM SELF-ASSESSMENT" data-title="团队自评：按 100 分评分清单逐项对照" data-sub="报告与交付 19.5/20 · 合规与正确 38/40 · 理解与研究 19/20 · 优化与交互 18.5/20 · 合计自评 95.0/100（教师复核为准）" data-time="4:12–4:29" data-jump-group="07 NanoChat 与收束" data-short="团队自评：评分清单逐项对照">
+  <div class="slide-inner">
+    <div class="slide-body">
+      <div class="kicker">13 / TEAM SELF-ASSESSMENT <span class="k-sep">/</span> <span class="k-extra">按课程 rubric.json 四个维度逐项自评</span></div>
+      <h1 class="title" style="font-size:41px">团队自评：按评分清单逐项对照，<span class="accent-g">自评 95.0 / 100</span></h1>
+      <p class="deck" style="font-size:15.6px;margin-bottom:10px">依据课程 100 分制 rubric.json 的四个维度逐项判断，合计扣 <b>5.0</b> 分；自评只代表团队判断，最终以教师人工复核为准。所有扣分都指向公开边界，不用漂亮数字替代证据。</p>
+      <div class="self-grid">
+        <div class="self-dims">
+          <div class="card flat self-card" data-reveal style="--d:40ms">
+            <div class="self-card-head"><b>A · 合规与正确性</b><span>38.0 / 40</span></div>
+            <div class="self-sub">SPEC · 算子 · Nano · 可复现</div>
+            <div class="self-items">
+              <div class="self-item"><div class="si-top"><b>SPEC 合规</b><span class="pts">8.0 / 8</span></div><div class="si-d">数据类型、数值范围、RNE/饱和、模型与测试版本全部对上 SPEC 与 golden。</div></div>
+              <div class="self-item"><div class="si-top"><b>算子正确性</b><span class="pts">16.0 / 16</span></div><div class="si-d">四类 <b>100%</b>：8,000/8,000 逐位通过 + CPU/GPU 协议 <b>90+90/90</b>。</div></div>
+              <div class="self-item"><div class="si-top"><b>Nano 正确性与真实性</b><span class="pts">9.0 / 10</span></div><div class="si-d">12 冻结题逐 token 一致（CPU 52/52 · GPU 52/52）；开放 √5 落拒答模板，合理性扣 1.0。</div></div>
+              <div class="self-item"><div class="si-top"><b>可复现性</b><span class="pts">5.0 / 6</span></div><div class="si-d">环境/命令、seed 与完整输入、原始证据与 SHA 齐全；GPU LEC 未达成、CPU 单一顶层 GDS 未合并，扣 1.0。</div></div>
+            </div>
+          </div>
+          <div class="card flat self-card b" data-reveal style="--d:90ms">
+            <div class="self-card-head"><b>B · 技术报告与交付表达</b><span>19.5 / 20</span></div>
+            <div class="self-sub">叙述 · 口径 · 图表 · 交付</div>
+            <div class="self-items">
+              <div class="self-item"><div class="si-top"><b>叙述清晰</b><span class="pts">5.0 / 5</span></div><div class="si-d">对象 → 物理版图 → 验证 → 优化 → 模型 → 边界，主线清楚。</div></div>
+              <div class="self-item"><div class="si-top"><b>条件与结果表述</b><span class="pts">5.0 / 5</span></div><div class="si-d">SPEC、100 MHz、TT 25°C/1.80V、单位与逐位口径逐页区分。</div></div>
+              <div class="self-item"><div class="si-top"><b>图表与证据导航</b><span class="pts">5.0 / 5</span></div><div class="si-d">每页来源、原始路径与 A1–A13 备用页可回查。</div></div>
+              <div class="self-item"><div class="si-top"><b>交付说明与引用</b><span class="pts">4.5 / 5</span></div><div class="si-d">运行入口、贡献、引用与边界明确；物理交付仍为条件性，扣 0.5。</div></div>
+            </div>
+          </div>
+          <div class="card flat self-card c" data-reveal style="--d:140ms">
+            <div class="self-card-head"><b>C · 项目理解与研究能力</b><span>19.0 / 20</span></div>
+            <div class="self-sub">原理 · 瓶颈 · 实验 · 迁移</div>
+            <div class="self-items">
+              <div class="self-item"><div class="si-top"><b>原理理解</b><span class="pts">5.0 / 5</span></div><div class="si-d">三算子、数值合同、软硬分工与平台差异解释清楚。</div></div>
+              <div class="self-item"><div class="si-top"><b>瓶颈判断</b><span class="pts">5.0 / 5</span></div><div class="si-d">P3 75.83%、软浮点 71.7%、GPU div 占比均由计数支撑。</div></div>
+              <div class="self-item"><div class="si-top"><b>实验设计</b><span class="pts">4.5 / 5</span></div><div class="si-d">A0–A4 + 2³ 8 角 + GPU 9 组消融；GPU 无事前预测、缺 ELF 布局对照，扣 0.5。</div></div>
+              <div class="self-item"><div class="si-top"><b>反思与迁移</b><span class="pts">4.5 / 5</span></div><div class="si-d">模型失效与 hidden d=16→256 预测已给；跨工艺尚未实测，扣 0.5。</div></div>
+            </div>
+          </div>
+          <div class="card flat self-card d" data-reveal style="--d:190ms">
+            <div class="self-card-head"><b>D · 优化晋升与交互性能</b><span>18.5 / 20</span></div>
+            <div class="self-sub">CPU 10.0 + GPU 8.5 · 两平台各 10</div>
+            <div class="self-items">
+              <div class="self-item"><div class="si-top"><b>CPU 合计</b><span class="pts">10.0 / 10</span></div><div class="si-d">收益 3/3（1.8515×）· 晋升 2/2（signoff_v5_1r1w）· 因果 2/2 · Nano 2/2（1.2398×）· 副作用 1/1。</div></div>
+              <div class="self-item"><div class="si-top"><b>GPU 算子实测收益</b><span class="pts">3.0 / 3</span></div><div class="si-d">全 1000 题几何 <b>1.2358×</b>（&gt;15%），0 面积增量。</div></div>
+              <div class="self-item"><div class="si-top"><b>GPU 有效晋升</b><span class="pts">1.0 / 2</span></div><div class="si-d">复用 signoff_v3+inc4；PrimeTime TT −0.102/−0.177 ns、全芯片 SDF 未跑 → 条件性，扣 1.0。</div></div>
+              <div class="self-item"><div class="si-top"><b>GPU 因果与 Nano/副作用</b><span class="pts">4.5 / 5</span></div><div class="si-d">因果 1.5/2：9 组消融 + 留一，无事前预测扣 0.5；Nano 2/2（1.3228×）；副作用 1/1（DMA +3.47%、750 题微慢 ≤2% 已报且 &lt;5%）。</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="self-side">
+          <div class="card dark self-total" data-reveal style="--d:110ms">
+            <div class="st-k">TEAM SELF-ASSESSMENT · 100 分制</div>
+            <div class="st-v">95.0<small>/ 100</small></div>
+            <div class="st-sub"><b>四维合计自评 95.0</b>（扣 5.0）；rubric.json 的 manual_review_required=true，最终成绩以教师人工复核为准。</div>
+          </div>
+          <div class="card flat self-bars" data-reveal style="--d:180ms">
+            <div class="large-label">四维得分 · SELF SCORE BREAKDOWN</div>
+            <div class="sb-row"><span>A 合规与正确性</span><b>38.0 / 40</b></div><div class="sb-track"><i class="sb-fill" style="--w:95%;--c:#b74b33"></i></div>
+            <div class="sb-row"><span>B 技术报告与交付表达</span><b>19.5 / 20</b></div><div class="sb-track"><i class="sb-fill" style="--w:97.5%;--c:#0f6662"></i></div>
+            <div class="sb-row"><span>C 项目理解与研究能力</span><b>19.0 / 20</b></div><div class="sb-track"><i class="sb-fill" style="--w:95%;--c:#bd8b45"></i></div>
+            <div class="sb-row"><span>D 优化晋升与交互性能</span><b>18.5 / 20</b></div><div class="sb-track"><i class="sb-fill" style="--w:92.5%;--c:#405d75"></i></div>
+          </div>
+          <div class="card flat self-deduct" data-reveal style="--d:240ms">
+            <div class="sd-title">扣分台账 · DEDUCTIONS −5.0</div>
+            <div class="sd-list">
+              <div class="sd-row"><span>A · Nano 开放 √5 合理性</span><b>−1.0</b></div>
+              <div class="sd-row"><span>A · 可复现（跨工具复核与单 GDS 边界）</span><b>−1.0</b></div>
+              <div class="sd-row"><span>B · 物理交付条件性边界</span><b>−0.5</b></div>
+              <div class="sd-row"><span>C · 实验设计（无事前预测 / ELF 对照）</span><b>−0.5</b></div>
+              <div class="sd-row"><span>C · 反思迁移（未跨工艺实测）</span><b>−0.5</b></div>
+              <div class="sd-row"><span>D · GPU 晋升条件性</span><b>−1.0</b></div>
+              <div class="sd-row"><span>D · GPU 因果无事前预测</span><b>−0.5</b></div>
+            </div>
+            <div class="sd-total"><span>合计扣分</span><b>−5.0 / 100 → 95.0</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-band" data-reveal style="--d:300ms">
+        <div class="qb-num">95.0<small>/ 100 · 自评（待教师复核）</small></div>
+        <p><b>自评不是最终成绩，也不替代原始证据。</b> 我们按 rubric.json 四个维度逐项给分，并把 5.0 分扣分逐条写明；评分以教师人工复核为准，演示与报告逐页可回查。</p>
+      </div>
+    </div>
+    <div class="srcnote"><span class="src-l">来源：source/student-mini-v1-cpu-gpu/sources/grading/student-mini/rubric.json · 报告摘要 / §2–5 · 演示 A1–A13 · 自评为团队判断，最终成绩以教师人工复核为准</span><span class="src-r">100 分制 · 自评 95.0 · 扣分 5.0</span></div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【4:12–4:29 · 团队自评】</strong>最后一页不再列未完成清单，而是按课程 100 分制 rubric.json 的四个维度展示团队自评：合规与正确性 38.0/40、技术报告与交付表达 19.5/20、项目理解与研究能力 19.0/20、优化晋升与交互性能 18.5/20，合计 <b>95.0/100</b>。</p>
+    <p>扣分共 5.0：Nano 开放 √5 落拒答模板合理性扣 1.0；可复现性因 GPU LEC 未达成与单 GDS 边界扣 1.0；报告交付物理条件性扣 0.5；实验设计缺事前预测/ELF 对照扣 0.5；反思迁移未跨工艺实测扣 0.5；GPU 晋升因 PrimeTime TT 负余量与全芯片 SDF 未跑扣 1.0；GPU 因果无事前预测扣 0.5。自评只是团队判断，最终以教师人工复核为准。</p>
+  </template>
+</section>
+
+<section data-short="结语：谢谢 & Q&A" data-jump-group="07 NanoChat 与收束" class="slide closing bare" id="s18" data-chapter="结语" data-kicker="CONCLUSION" data-title="两颗芯片，一种答案。" data-sub="谢谢 · 欢迎提问与质询 · Q&A 5 min" data-time="4:29–4:45">
+  <div class="hero-host js-hero" data-variant="closing"></div>
+  <div class="closing-inner">
+    <div class="closing-course">CONCLUSION / 结语 · 团队答辩</div>
+    <h1>两颗芯片，<span>一种答案。</span></h1>
+    <p class="closing-lead">同一份 golden、同一个 100 MHz 时钟、同一套 SKY130HD 流程：CPU 与 GPU 都把输出逐位对齐，并把加速、面积、功率和能量一并报全。</p>
+    <div class="closing-points">
+      <div class="closing-point"><b>8,000 / 8,000</b><span>四个执行点逐位通过<br>另有 90+90 / 90 协议恢复</span></div>
+      <div class="closing-point"><b>1.85× / 1.24×</b><span>CPU / GPU 门级几何平均<br>同一 golden，同一串 token</span></div>
+      <div class="closing-point"><b>0 mismatch</b><span>NanoChat 13 会话<br>CPU 52/52 · GPU 52/52</span></div>
+    </div>
+    <div class="closing-btm">
+      <div class="closing-thanks">谢谢 · 欢迎提问与质询<small>Q &amp; A · 5 MIN · 按 J 快速跳转 · 按 O 查看备用证据页</small></div>
+      <div class="closing-meta">SKY130HD · 100 MHz · TT 25 °C · 1.80 V<br>source/ 只读 · 证据链见附录 A5 · 2026.12</div>
+    </div>
+  </div>
+  <template class="slide-notes">
+    <p><strong>【4:29–4:45 · 结语】</strong>两颗芯片，一种答案。我们的陈述到这里，谢谢各位老师和同学。下面是 5 分钟问答：同学 3 分钟、老师 2 分钟；如果需要追问细节，可以按 O 打开总览，跳到 A1–A5 备用页，或按 N 看讲稿提示。</p>
+    <p><strong>时间检查：</strong>主陈述共 21 页，预计 4 分 45 秒；0:05–0:14 用一页团队工作总览交代六位成员与四个方向。若超时，优先保留第 16 页天线折线、第 17 页二极管动态、第 18 页商业复核、第 20 页团队自评与第 21 页结语，压缩第 06–07 与 13–15 页。</p>
+  </template>
+</section>
