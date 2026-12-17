@@ -95,7 +95,7 @@ ${slides}
     <div class="help-keys">
       <div class="help-row"><span>下一页 / 上一页</span><span><kbd>空格</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> / <kbd>←</kbd> <kbd>PgUp</kbd></span></div>
       <div class="help-row"><span>首页 / 末页</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
-      <div class="help-row"><span>快速跳转栏（可折叠）</span><span><kbd>J</kbd> 或左边缘标签</span></div>
+      <div class="help-row"><span>快速跳转栏（可折叠）</span><span><kbd>J</kbd> 或鼠标贴左边缘滑出标签</span></div>
       <div class="help-row"><span>幻灯片总览</span><span><kbd>O</kbd></span></div>
       <div class="help-row"><span>讲稿与提示</span><span><kbd>N</kbd></span></div>
       <div class="help-row"><span>计时器显示 / 重置</span><span><kbd>T</kbd> / 点击计时条“重置”</span></div>

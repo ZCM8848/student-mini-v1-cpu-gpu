@@ -722,8 +722,11 @@
   }
   buildQuickNav();
   const quickNav = $('#quickNav');
+  const quickHandle = $('#quickToggle');
+  let edgeLeaveTimer = null;
   function closeQuick() {
-    document.body.classList.remove('quick-open');
+    document.body.classList.remove('quick-open', 'edge-hot');
+    if (edgeLeaveTimer) { clearTimeout(edgeLeaveTimer); edgeLeaveTimer = null; }
     if (quickNav) quickNav.setAttribute('aria-hidden', 'true');
   }
   function toggleQuick(force) {
@@ -738,6 +741,34 @@
     } else {
       closeQuick();
     }
+  }
+  // Edge-hover “快速跳转” tab: hidden off-screen by default; slides out when the pointer touches the left edge.
+  function onEdgePointer(e) {
+    if (document.body.classList.contains('quick-open')) return;
+    const x = typeof e.clientX === 'number' ? e.clientX : 9999;
+    const hovering = quickHandle && quickHandle.matches && quickHandle.matches(':hover');
+    if (x <= 28) {
+      if (edgeLeaveTimer) { clearTimeout(edgeLeaveTimer); edgeLeaveTimer = null; }
+      document.body.classList.add('edge-hot');
+    } else if (document.body.classList.contains('edge-hot')) {
+      if (x <= 96 || hovering) {
+        if (edgeLeaveTimer) { clearTimeout(edgeLeaveTimer); edgeLeaveTimer = null; }
+      } else if (!edgeLeaveTimer) {
+        edgeLeaveTimer = setTimeout(() => {
+          edgeLeaveTimer = null;
+          if (document.body.classList.contains('quick-open')) return;
+          if (quickHandle && quickHandle.matches && quickHandle.matches(':hover')) return;
+          document.body.classList.remove('edge-hot');
+        }, 320);
+      }
+    }
+  }
+  document.addEventListener('mousemove', onEdgePointer, { passive: true });
+  document.addEventListener('pointermove', onEdgePointer, { passive: true });
+  document.addEventListener('mouseleave', () => { if (!document.body.classList.contains('quick-open')) document.body.classList.remove('edge-hot'); });
+  if (quickHandle) {
+    quickHandle.addEventListener('mouseenter', () => { if (!document.body.classList.contains('quick-open')) document.body.classList.add('edge-hot'); });
+    quickHandle.addEventListener('focus', () => { if (!document.body.classList.contains('quick-open')) document.body.classList.add('edge-hot'); });
   }
 
   /* -------------------------------------------------------------------------
