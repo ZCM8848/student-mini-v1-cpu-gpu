@@ -11,9 +11,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
+import os
+
 FONT_DIR = "C:/Windows/Fonts"
-for _f in ("msyh.ttc", "msyhbd.ttc"):
-    font_manager.fontManager.addfont(FONT_DIR + "/" + _f)
+FONT_FAMILY = "Microsoft YaHei"
+if os.path.isdir(FONT_DIR) and os.path.exists(FONT_DIR + "/msyh.ttc"):
+    for _f in ("msyh.ttc", "msyhbd.ttc"):
+        if os.path.exists(FONT_DIR + "/" + _f):
+            font_manager.fontManager.addfont(FONT_DIR + "/" + _f)
+else:
+    FONT_FAMILY = "Noto Sans CJK SC"
+    for _f in ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+               "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"):
+        if os.path.exists(_f):
+            try:
+                font_manager.fontManager.addfont(_f)
+            except Exception:
+                pass
 
 # Core palette, consistent with the hand-drawn silicon plates.
 C = {
@@ -44,7 +58,8 @@ LIGHT = C["light"]
 def apply_style(base: float = 9.0):
     """Set a consistent, report-readable sans style. Do not call plt.title() in figures."""
     plt.rcParams.update({
-        "font.family": "Microsoft YaHei",
+        "font.family": FONT_FAMILY,
+        "font.sans-serif": [FONT_FAMILY, "Noto Sans CJK SC", "Noto Sans CJK JP", "Droid Sans Fallback", "DejaVu Sans"],
         "font.size": base,
         "axes.titlesize": base + 1.0,
         "axes.labelsize": base + 0.5,

@@ -149,11 +149,11 @@ def fig23() -> None:
                         fontsize=8.0, color=C["ink"])
             cpu_d = (cpu_c / cpu_b - 1) * 100
             gpu_d = (gpu_o / gpu_b - 1) * 100
-            ax.text(gi, 31.0, f"CPU {fmt_signed(cpu_d)}", ha="center", va="bottom",
+            ax.text(gi, 33.2, f"CPU {fmt_signed(cpu_d)}", ha="center", va="bottom",
                     fontsize=8.0, color=C["cpu_opt"])
-            ax.text(gi, 28.4, f"GPU {fmt_signed(gpu_d)}", ha="center", va="bottom",
+            ax.text(gi, 30.3, f"GPU {fmt_signed(gpu_d)}", ha="center", va="bottom",
                     fontsize=8.0, color=C["gpu_opt"])
-        ax.set_ylim(0, 34.5)
+        ax.set_ylim(0, 37.2)
         ax.set_yticks([0, 5, 10, 15, 20, 25, 30])
         if letter == "b":
             ax.set_ylabel("每输出 token 能量（mJ/tok）")
@@ -357,16 +357,17 @@ def fig25() -> None:
     ax.axhline(0, color=C["ink"], lw=0.7, zorder=1)
     ax.axvline(0, color=C["ink"], lw=0.7, zorder=1)
     ax.set_xlim(0, 0.50)
-    ax.set_ylim(-0.22, 0.50)
+    ax.set_ylim(-0.22, 0.56)
     ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5])
     ax.set_yticks([-0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
     ax.set_xlabel("OpenSTA Slack（ns）")
     ax.set_ylabel("PrimeTime Slack（ns）")
     style_axes(ax, grid="both")
     ax.text(0.345, -0.165, "OpenSTA 正 / PT 负", fontsize=8.0, color=C["sub"], ha="left", va="bottom")
-    ax.text(0.485, 0.475, "y = x", fontsize=8.0, color=C["sub"], ha="right", va="top")
-    ax.legend(loc="upper left", ncol=2, handlelength=1.0, columnspacing=0.9,
-              handletextpad=0.4, labelspacing=0.3, borderaxespad=0.3)
+    ax.text(0.115, 0.145, "y = x", fontsize=8.0, color=C["sub"], ha="left", va="bottom")
+    ax.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), ncol=1, handlelength=1.0, columnspacing=0.9,
+              handletextpad=0.4, labelspacing=0.22, borderaxespad=0.25, fontsize=7.5,
+              frameon=True, facecolor="white", edgecolor="#E2D9C9", framealpha=0.94)
     panel(ax, "42 条同路径 Slack 散点", "b")
 
     # (c) formal LEC cards --------------------------------------------------------
@@ -466,10 +467,10 @@ def fig26() -> None:
     cx, cy = e11["dot4_cluster_center_um"]
     ax.scatter([cx], [cy], marker="*", s=95, color=C["cpu_opt"], edgecolor="white",
                linewidth=0.6, zorder=6)
-    ax.annotate("p3_dot4 中心", xy=(cx, cy), xytext=(cx + 480, cy + 520),
-                fontsize=8.0, color=C["cpu_opt"], ha="left", va="bottom",
+    ax.annotate("p3_dot4 中心", xy=(cx, cy), xytext=(cx + 760, cy + 480),
+                fontsize=7.6, color=C["cpu_opt"], ha="center", va="bottom",
                 arrowprops=dict(arrowstyle="-", color=C["cpu_opt"], lw=0.7), zorder=7)
-    ax.text(3500, 2800, "宏以外区域：\n逻辑 / 填充 / 布线", ha="center", va="center",
+    ax.text(3650, 3050, "宏以外区域：\n逻辑 / 填充 / 布线", ha="center", va="center",
             fontsize=8.0, color=C["sub"], linespacing=1.25)
     ax.set_xlim(0, die_w)
     ax.set_ylim(0, die_h)

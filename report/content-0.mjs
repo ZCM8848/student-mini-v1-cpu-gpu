@@ -255,25 +255,28 @@ if (lower > 0x8000u ||
         </div>
         <p class="small" style="margin-top:3mm">这些 token 由模型逐次生成，未使用答案查表。<code>根</code>、<code>号</code>、<code>5</code> 这三个字符均不在 106 个字符的词表中，编码时都变为 <code>UNK = 5</code>；由于训练域不含开方，模型输出了训练中见过的拒答模板。</p>
       </div>
-      <div class="stack">
-        <div class="card accent">
-          <div class="large-label">模型卡 / Model card</div>
-          <table style="margin:1.5mm 0 0">
-            <tbody>
-              <tr><td>参数量</td><td><strong>11,344</strong>（冻结）</td></tr>
-              <tr><td>结构</td><td>1 layer · hidden 16 · 1 head · 2 routed experts + 1 shared</td></tr>
-              <tr><td>词表</td><td>106 个字符 + 6 个特殊标记，容量 256</td></tr>
-              <tr><td>上下文 / 输出</td><td>32 / 最多 12 个 token</td></tr>
-              <tr><td>训练域</td><td>greeting · identity · weather-honest-fallback · fixed-arithmetic</td></tr>
-              <tr><td>特殊点</td><td><code>runtime_answer_lookup = false</code>；逐 step 都真实生成</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note teal-line">
-          <span class="label">12 道冻结题</span>
-          “你好呀” → “你好！”；“你叫什么” → “我是小助手。”；“今天天气怎么样？” → “我无法获知实时天气。”；“一加一等于？” → “等于二。” 12 道题覆盖 4 个域，CPU/GPU 各有自己的金标准 token。<strong>该集合是项目冻结的回归集，并非依据难度筛选。</strong>
-        </div>
-        <p class="takeaway"><strong>模型的全部参数为 11,344 个权重；其输出范围由 106 个字符的词表与四类训练域共同限定。</strong></p>
+      <div class="card accent">
+        <div class="large-label">模型卡 / Model card</div>
+        <table style="margin:1.5mm 0 0">
+          <tbody>
+            <tr><td>参数量</td><td><strong>11,344</strong>（冻结）</td></tr>
+            <tr><td>结构</td><td>1 layer · hidden 16 · 1 head · 2 routed experts + 1 shared</td></tr>
+            <tr><td>词表</td><td>106 个字符 + 6 个特殊标记，容量 256</td></tr>
+            <tr><td>上下文 / 输出</td><td>32 / 最多 12 个 token</td></tr>
+            <tr><td>训练域</td><td>greeting · identity · weather-honest-fallback · fixed-arithmetic</td></tr>
+            <tr><td>特殊点</td><td><code>runtime_answer_lookup = false</code>；逐 step 都真实生成</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid2 sec11-pair" style="margin-top:3.5mm">
+      <div class="note teal-line" style="margin:0">
+        <span class="label">12 道冻结题</span>
+        “你好呀” → “你好！”；“你叫什么” → “我是小助手。”；“今天天气怎么样？” → “我无法获知实时天气。”；“一加一等于？” → “等于二。” 12 道题覆盖 4 个域，CPU/GPU 各有自己的金标准 token。<strong>该集合是项目冻结的回归集，并非依据难度筛选。</strong>
+      </div>
+      <div class="card accent sec11-summary" style="display:flex;flex-direction:column;justify-content:center;margin:0">
+        <div class="eyebrow">能力边界概括</div>
+        <p class="takeaway" style="margin:1mm 0 0;border-left-width:2.5pt"><strong>模型的全部参数为 11,344 个权重；其输出范围由 106 个字符的词表与四类训练域共同限定。</strong></p>
       </div>
     </div>
     <div class="sidenote">模型权重 SHA-256：<code>809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74</code>；冻结会话 SHA-256：<code>0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45</code>。模型卡：<code>source/student-mini-v1-cpu-gpu/data/nano/model-card.json</code>。</div>

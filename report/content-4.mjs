@@ -316,29 +316,27 @@ const pages = [
       <div class="cap"><span class="n">图 26</span><strong>CPU 的 37 颗硬宏占 7.806 mm²（32.6% 裸片），有效标准单元只有 0.991 mm²；dot16 占 79,516 µm²（裸片 0.332% / 有效逻辑 8.02%）；硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，完整 A4 才达到 P3 5.56×。</strong></div>
       <div class="src">来源：visualizations/figures/fig28_cpu_gds_and_area_breakdown.png；数据：visualizations/experiments/exp11_cpu_gds_and_area.json</div>
     </figure>
-    <div class="split" style="margin-top:3.5mm">
-      <div>
-        <table class="tbl-compact">
-          <thead><tr><th>PPA</th><th class="r">CPU 基线 Gate</th><th class="r">CPU 候选 v5</th><th class="r">GPU 签核</th></tr></thead>
-          <tbody>
-            <tr><td>Die</td><td class="r">23.92 mm²</td><td class="r">23.92 mm²</td><td class="r">54.76 mm²</td></tr>
-            <tr><td>实例面积</td><td class="r">8.915M µm²</td><td class="r">9.019M µm²</td><td class="r">16.287M µm²</td></tr>
-            <tr><td>30-SAIF 功耗</td><td class="r">181.70 mW</td><td class="r">195.93 mW</td><td class="r">1304.98 mW</td></tr>
-            <tr><td>13 段能量</td><td class="r">196.27 mJ</td><td class="r">171.80 mJ</td><td class="r">2064.56 mJ</td></tr>
-            <tr><td>EDP</td><td class="r">212,009 mJ·ms</td><td class="r">150,637 mJ·ms</td><td class="r">3,266,272 mJ·ms</td></tr>
-            <tr><td>tok/s/W</td><td class="r">468.7</td><td class="r">535.5</td><td class="r">44.6</td></tr>
-          </tbody>
-        </table>
-        <div class="table-note">EDP 与 tok/s/W 来自同口径 13 段 Nano；GPU 的 13 段值按 2,064.56 mJ 与 1582.07 ms 算。CPU 候选 EDP 降 28.9%。</div>
-      </div>
-      <div class="note">
+    <table class="tbl-compact" style="margin-top:2.5mm">
+      <thead><tr><th>PPA</th><th class="r">CPU 基线 Gate</th><th class="r">CPU 候选 v5</th><th class="r">GPU 签核</th></tr></thead>
+      <tbody>
+        <tr><td>Die</td><td class="r">23.92 mm²</td><td class="r">23.92 mm²</td><td class="r">54.76 mm²</td></tr>
+        <tr><td>实例面积</td><td class="r">8.915M µm²</td><td class="r">9.019M µm²</td><td class="r">16.287M µm²</td></tr>
+        <tr><td>30-SAIF 功耗</td><td class="r">181.70 mW</td><td class="r">195.93 mW</td><td class="r">1304.98 mW</td></tr>
+        <tr><td>13 段能量</td><td class="r">196.27 mJ</td><td class="r">171.80 mJ</td><td class="r">2064.56 mJ</td></tr>
+        <tr><td>EDP</td><td class="r">212,009 mJ·ms</td><td class="r">150,637 mJ·ms</td><td class="r">3,266,272 mJ·ms</td></tr>
+        <tr><td>tok/s/W</td><td class="r">468.7</td><td class="r">535.5</td><td class="r">44.6</td></tr>
+      </tbody>
+    </table>
+    <div class="table-note">EDP 与 tok/s/W 来自同口径 13 段 Nano；GPU 的 13 段值按 2,064.56 mJ 与 1582.07 ms 算。CPU 候选 EDP 降 28.9%。</div>
+    <div class="grid2" style="margin-top:2mm">
+      <div class="note" style="margin:0">
         <span class="label">我们得到与付出了什么</span>
         CPU 用 +1.17% 的实例面积、+7.8% 的功耗，换来门级 P3（330 题）5.56×、整机 1.85×、13 段能量 −12.5%、EDP −28.9%；GPU 用 +0% 的面积、+0.04% 的功耗，换来 1.24×、13 段能量 −23.8%。<strong>CPU 是把“面积”换成“时间”；GPU 是把“时间”换成“零面积”。</strong>两种都对，但它们适合的产品不同。
       </div>
-    </div>
-    <div class="note teal-line" style="margin-top:3mm">
-      <span class="label">为何 0.332% 的面积不是全部答案</span>
-      p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×；A4 的门级 P3（330 题）5.56×（正常 250 题 6.97×）还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
+      <div class="note teal-line" style="margin:0">
+        <span class="label">为何 0.332% 的面积不是全部答案</span>
+        p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×；A4 的门级 P3（330 题）5.56×（正常 250 题 6.97×）还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
+      </div>
     </div>
     <div class="sidenote">静态 IR-Drop：C4 供电 0.462 mV、8-Pad 打线 23.36 mV（低于 5% 的 90mV 门限）；QFN-48 稳态下 T_max 32.35°C（假设 θ_JA=35°C/W）。这些是附加的物理健康检查，不是签核主指标。来源：<code>exp10</code>、<code>exp12</code>、<code>exp13</code>。</div>
     `

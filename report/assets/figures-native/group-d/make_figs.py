@@ -56,7 +56,7 @@ def make_fig14() -> None:
     tim = e17["b3_1_timing_equations"]
 
     fig, axs = plt.subplots(2, 2, figsize=(6.5, 6.7), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.05, wspace=0.06, hspace=0.06)
+    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.05, wspace=0.11, hspace=0.06)
 
     # -- (a) Logical Effort: per-stage hand vs OpenSTA parity -----------------
     ax = axs[0, 0]
@@ -518,16 +518,17 @@ def make_fig19() -> None:
             markeredgecolor="white", markeredgewidth=0.4, label="SW+dot16", zorder=3)
     ax.plot(dims, mac_sw, color=C["cpu_base"], lw=1.6, marker="^", markersize=3.8,
             markeredgecolor="white", markeredgewidth=0.4, label="纯 SW", zorder=3)
-    ax.text(16 * 1.06, mac[0] + 0.012, f"{mac[0]:.3f}", fontsize=8.0, color=C["cpu_opt"], ha="left")
+    ax.text(16 * 1.04, mac[0] - 0.022, f"{mac[0]:.3f}", fontsize=7.8, color=C["cpu_opt"], ha="left", va="top")
     mk = {r["dim"]: r for r in sc}
-    ax.text(64 * 1.08, mk[64]["sw_dot16"]["macs_per_cycle"] + 0.014, f"{mk[64]['sw_dot16']['macs_per_cycle']:.3f}",
-            fontsize=8.0, color=C["cpu_opt"], ha="left")
-    ax.text(256 * 0.94, mac[-1] + 0.014, f"{mac[-1]:.3f}", fontsize=8.0, color=C["cpu_opt"], ha="right")
-    ax.text(256 * 0.94, mac_sw[-1] + 0.014, f"{mac_sw[-1]:.3f}", fontsize=8.0, color=C["cpu_base"], ha="right")
+    ax.text(64 * 0.90, mk[64]["sw_dot16"]["macs_per_cycle"] + 0.018, f"{mk[64]['sw_dot16']['macs_per_cycle']:.3f}",
+            fontsize=7.8, color=C["cpu_opt"], ha="right", va="bottom")
+    ax.text(256 * 0.94, mac[-1] + 0.016, f"{mac[-1]:.3f}", fontsize=7.8, color=C["cpu_opt"], ha="right", va="bottom")
+    ax.text(256 * 0.94, mac_sw[-1] + 0.016, f"{mac_sw[-1]:.3f}", fontsize=7.8, color=C["cpu_base"], ha="right", va="bottom")
     c32, c64, c256 = (mk[d]["sw_dot16"]["cpi"] for d in (32, 64, 256))
-    ax.text(0.02, 0.04, f"CPI（SW+dot16）：d=32 {c32:.2f} → d=64 {c64:.2f} → d=256 {c256:.2f}",
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=8.0, color=C["sub"],
-            bbox=dict(facecolor="white", alpha=0.72, edgecolor="none", pad=1.2))
+    ax.text(0.03, 0.035, f"CPI (SW+dot16):\nd=32 {c32:.2f} → d=64 {c64:.2f} → d=256 {c256:.2f}",
+            transform=ax.transAxes, ha="left", va="bottom", fontsize=7.0, color=C["sub"],
+            linespacing=1.25,
+            bbox=dict(facecolor="white", alpha=0.88, edgecolor="#E2D9C9", linewidth=0.5, pad=2.0))
     ax.set_xlim(14, 300)
     ax.set_ylim(0, 0.42)
     ax.set_xticks([16, 32, 64, 128, 256], ["16", "32", "64", "128", "256"])

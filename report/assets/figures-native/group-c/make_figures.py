@@ -445,9 +445,8 @@ def fig12():
     handles = [Patch(facecolor=lighten(C["cpu_base"], 0.55), label="Prefill（TTFT）"),
                Patch(facecolor=C["cpu_base"], label="Decode（10 步）"),
                Line2D([0], [0], color=C["ink"], lw=1.0, label="token 输出时刻")]
-    ax.legend(handles=handles, loc="upper right", ncol=1, fontsize=8.2, handlelength=1.3,
-              borderaxespad=0.3, labelspacing=0.25, framealpha=0.95, facecolor="white",
-              edgecolor="none")
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=3,
+              fontsize=7.6, handlelength=1.1, columnspacing=0.9, borderaxespad=0.0, frameon=False)
     n_out_tokens = len(sq["cpu_cand_gate"]["step_cumulative_ms"])
     head(fig, ax, "(a)", f"√5 输出时间轴（{n_out_tokens} 个 token）")
 
@@ -532,9 +531,9 @@ def fig13():
     ax.text(hand + 8, y[1] + hb / 2 + 0.09, f"较 Switching +{pw['cpu_sw_err_pct']:.1f}%", ha="left",
             va="bottom", fontsize=8, color=C["amber"], fontweight="bold")
     ax.set_yticks(y, [f"30-SAIF 实测\n（含漏电 {leakage:.2f} mW）", "αCV²f 手算\n（仅外部开关）"])
-    ax.set_xlim(0, 265)
+    ax.set_xlim(0, 305)
     ax.set_ylim(-0.7, 1.85)
-    ax.set_xticks([0, 50, 100, 150, 200, 250])
+    ax.set_xticks([0, 50, 100, 150, 200, 250, 300])
     ax.set_xlabel("功耗（mW @ 100 MHz）")
     open_axes(ax, "x")
     head(fig, ax, "(a)", "CPU 候选 30-SAIF：功耗构成与手算对照", dy=1.045)

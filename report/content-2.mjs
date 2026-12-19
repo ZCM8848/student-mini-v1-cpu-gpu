@@ -153,37 +153,30 @@ const pages = [
     <div class="kicker">3.3 / POWER: α C V² f</div>
     <h1>开关功耗与内部功耗</h1>
     <p class="lead" style="margin-top:3.4mm">P = α C V² f 是常用的功耗公式，但它只涵盖外部节点充放电部分。SKY130HD 的 130 nm 标准单元还存在 internal power（短路电流与内部节点电容），这部分不在 αCV²f 中。因此，手算会系统性地低估总功耗。</p>
-    <div class="split" style="margin-top:4mm">
-      <div>
-        <div class="card accent">
-          <div class="eyebrow">THE INPUTS</div>
-          <p class="small" style="margin:0">V<sub>dd</sub> = 1.8 V，f = 100 MHz。C 除导线电容外，还包括负载引脚电容与时钟树。α 来自 30 个窗口的 SAIF：CPU 数据网 α<sub>data</sub> ≈ 0.02157（全数据网），时钟 α = 1.0；GPU 数据网 α<sub>data</sub> ≈ 0.00207，原因是大部分引脚活动率极低。</p>
-          <table style="margin-top:2mm">
-            <tbody>
-              <tr><td>CPU C<sub>clock,total</sub></td><td class="r">168.73 pF</td></tr>
-              <tr><td>CPU C<sub>data,total</sub></td><td class="r">1302.29 pF</td></tr>
-              <tr><td>CPU α<sub>data</sub></td><td class="r">0.02157</td></tr>
-              <tr><td>CPU 手算 P<sub>clock</sub> + P<sub>data</sub></td><td class="r">54.67 + 9.10 = <strong>63.77 mW</strong></td></tr>
-              <tr><td>CPU 30-SAIF 实测 Switching / Total</td><td class="r">53.39 / <strong>195.93 mW</strong></td></tr>
-              <tr><td>GPU 手算 P<sub>sw</sub> / OR Switching</td><td class="r">430.23 / 356.65 mW</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note rust-line" style="margin-top:3mm">
-          <span class="label">翻转率必须写出来源</span>
-          若 α 仅凭经验取 0.1，相关结论便缺乏依据。本文的 α 来自 <strong>30 个真实负载窗口的门级 SAIF</strong>：CPU 覆盖 98.34%，102,793 根网、364,109 个周期、3,979,258,993 次翻转；GPU 覆盖 100%，1,552,112 根引脚中 195,546 根时钟类（2.0/cycle）、1,356,566 根数据类（均值 0.00415/cycle）。<code>30-SAIF</code> 的结果未使用“0.1 默认”。
-        </div>
+    <div class="card accent" style="margin-top:3.5mm">
+      <div class="eyebrow">THE INPUTS</div>
+      <p class="small" style="margin:0">V<sub>dd</sub> = 1.8 V，f = 100 MHz。C 除导线电容外，还包括负载引脚电容与时钟树。α 来自 30 个窗口的 SAIF：CPU 数据网 α<sub>data</sub> ≈ 0.02157（全数据网），时钟 α = 1.0；GPU 数据网 α<sub>data</sub> ≈ 0.00207，原因是大部分引脚活动率极低。</p>
+      <table style="margin-top:2mm">
+        <tbody>
+          <tr><td>CPU C<sub>clock,total</sub></td><td class="r">168.73 pF</td><td>CPU C<sub>data,total</sub></td><td class="r">1302.29 pF</td></tr>
+          <tr><td>CPU α<sub>data</sub></td><td class="r">0.02157</td><td>CPU 手算 P<sub>clock</sub> + P<sub>data</sub></td><td class="r">54.67 + 9.10 = <strong>63.77 mW</strong></td></tr>
+          <tr><td>CPU 30-SAIF Switching / Total</td><td class="r">53.39 / <strong>195.93 mW</strong></td><td>GPU 手算 P<sub>sw</sub> / OR Switching</td><td class="r">430.23 / 356.65 mW</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="fig" style="margin-top:3.5mm">
+      <img src="assets/figures-report/fig10_power_30saif_breakdown.png" alt="CPU 与 GPU 同口径功耗拆解">
+      <div class="cap"><span class="n">图 13</span><strong>在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching，141.97 mW 为 Cell Internal。αCV²f 只对应这 53.4 mW 的一部分（手算 63.8 mW，偏差 +19.4%），完全未覆盖占 72.5% 的单元内部功耗。</strong></div>
+      <div class="src">来源：visualizations/figures/fig10_power_30saif_breakdown.png；数据：<code>gatesim_v5.json</code>；<code>gpu_workload.json</code>；exp17_hand_model_vs_sim.json</div>
+    </figure>
+    <div class="grid2" style="margin-top:3.5mm">
+      <div class="note rust-line" style="margin:0">
+        <span class="label">翻转率必须写出来源</span>
+        若 α 仅凭经验取 0.1，相关结论便缺乏依据。本文的 α 来自 <strong>30 个真实负载窗口的门级 SAIF</strong>：CPU 覆盖 98.34%，102,793 根网、364,109 个周期、3,979,258,993 次翻转；GPU 覆盖 100%，1,552,112 根引脚中 195,546 根时钟类（2.0/cycle）、1,356,566 根数据类（均值 0.00415/cycle）。<code>30-SAIF</code> 的结果未使用“0.1 默认”。
       </div>
-      <div>
-        <figure class="fig">
-          <img src="assets/figures-report/fig10_power_30saif_breakdown.png" alt="CPU 与 GPU 同口径功耗拆解">
-          <div class="cap"><span class="n">图 13</span><strong>在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching，141.97 mW 为 Cell Internal。αCV²f 只对应这 53.4 mW 的一部分（手算 63.8 mW，偏差 +19.4%），完全未覆盖占 72.5% 的单元内部功耗。</strong></div>
-          <div class="src">来源：visualizations/figures/fig10_power_30saif_breakdown.png；数据：<code>gatesim_v5.json</code>；<code>gpu_workload.json</code>；exp17_hand_model_vs_sim.json</div>
-        </figure>
-        <div class="note" style="margin-top:3mm">
-          <span class="label">同一芯片的四种“功耗”口径</span>
-          CPU：Vectorless 163.0（baseline）与 188.92（candidate）；30-SAIF 181.70 vs 195.93。GPU：Vectorless 1381.48；30-SAIF 1304.98 vs 1305.52。跨口径比较会得到相反的结论：Vectorless 口径下“GPU 比 CPU 耗电 7 倍”，30-SAIF 口径下“GPU 是 CPU 的 6.7 倍”；两组数字接近，但结论只能在<strong>同口径内</strong>成立。PT PX 的 Vectorless 为 1.645 W，比 OpenROAD Vectorless 高 19.1%，差异源于工具默认的翻转与传播设置。
-        </div>
+      <div class="note" style="margin:0">
+        <span class="label">同一芯片的四种“功耗”口径</span>
+        CPU：Vectorless 163.0（baseline）与 188.92（candidate）；30-SAIF 181.70 vs 195.93。GPU：Vectorless 1381.48；30-SAIF 1304.98 vs 1305.52。跨口径比较会得到相反的结论：Vectorless 口径下“GPU 比 CPU 耗电 7 倍”，30-SAIF 口径下“GPU 是 CPU 的 6.7 倍”；两组数字接近，但结论只能在<strong>同口径内</strong>成立。PT PX 的 Vectorless 为 1.645 W，比 OpenROAD Vectorless 高 19.1%，差异源于工具默认的翻转与传播设置。
       </div>
     </div>
     <div class="sidenote">OpenROAD 的默认输入活动度是 0.1 tog/cyc（α_pair=0.05, duty=0.5）；30-SAIF 的 CPU 全网实测为 0.10632 tog/cyc，数据网 α≈0.02157。因此，Vectorless 得到的数值并不等同于该 workload 下的数值。来源：<code>gatesim_v5.json</code>、<code>exp17</code>。</div>

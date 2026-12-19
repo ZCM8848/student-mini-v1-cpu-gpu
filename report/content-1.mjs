@@ -242,23 +242,33 @@ const pages = [
       <div class="cap"><span class="n">图 9</span><strong>四类用例在两平台全部达到 100%；协议用例在 CPU 上为 RTL 90/90 + Gate 90/90，在 GPU 上为 90/90。图中每根柱子都来自逐题结果。</strong></div>
       <div class="src">来源：visualizations/figures/fig03_category_matrix_protocol.png；数据：visualizations/experiments/exp1_ops_stats.json</div>
     </figure>
-    <div class="grid2" style="margin-top:3.5mm">
-      <div>
-        <h3 style="margin-top:0">四类用例的内容</h3>
-        <div class="rowline"><div class="k">01–12 · 基本</div><div class="v">三个算子、十种 split/page/topk 组合；含 5 个用例 ID × 10 seed = 50 条预期错误（BAD_LENGTH/BAD_DESCRIPTOR），每个 seed 都要逐位一致。CPU 与 GPU 都是 360/360。</div></div>
-        <div class="rowline"><div class="k">13–24 · 数值</div><div class="v">最大、最小、正好一半、0 附近、饱和边界；BF16 RNE 与 Q22 RNE 都在这。CPU/GPU 360/360。</div></div>
-        <div class="rowline"><div class="k">25–30 · 非法</div><div class="v">错误 scale、坏描述符、长度错误、错误对齐、30 条 BUS_ERROR。CPU/GPU 180/180。</div></div>
-        <div class="rowline"><div class="k">31–34 · 协议</div><div class="v">反向压力、延迟响应、复位重来；CPU 100/100，GPU 100/100。</div></div>
+    <h3 style="margin-top:3.5mm">四类用例的内容</h3>
+    <div class="grid4" style="margin-top:1.5mm">
+      <div class="card accent">
+        <div class="eyebrow">01–12 · 基本</div>
+        <p class="small" style="margin:0">三个算子、十种 split/page/topk 组合；含 5 个用例 ID × 10 seed = 50 条预期错误（BAD_LENGTH / BAD_DESCRIPTOR），逐位一致。CPU/GPU 均 <strong>360/360</strong>。</p>
       </div>
-      <div class="stack">
-        <div class="note">
-          <span class="label">BUS_ERROR 来自真实总线事务</span>
-          CPU 上 30 条 BUS_ERROR 来自真实 DMA 事务，而非测试台直接写入 status=5：固件发起真实 DMA，读 0x30000000，桥接器回传 <code>status = 5</code>、<code>dma_bytes = 16</code>。GPU 上通过 <code>mem_rsp_error</code> sticky fault 位推导出 <code>BUS_ERROR</code>。错误状态由总线端口返回。
-        </div>
-        <div class="note teal-line">
-          <span class="label">GPU：30 条故障注入用例</span>
-          标准 RTLSIM 原本只能覆盖 970 条；本工作在 fault-capable RTLSIM 上逐条执行真实 0xE0000000 读，让 sticky fault_o 给出 fault=1，再把 kernel 的 status=6 提升为 BUS_ERROR。合并后 1000/1000，0 数值失败、0 不支持。该结果的口径为“970 条标准用例 + 30 条故障注入用例”。
-        </div>
+      <div class="card tealbar">
+        <div class="eyebrow" style="color:var(--teal)">13–24 · 数值</div>
+        <p class="small" style="margin:0">最大、最小、正好一半、0 附近、饱和边界；BF16 RNE 与 Q22 RNE 均在此组验证。CPU/GPU 均 <strong>360/360</strong>。</p>
+      </div>
+      <div class="card" style="border-top:2pt solid var(--gold)">
+        <div class="eyebrow" style="color:var(--gold)">25–30 · 非法</div>
+        <p class="small" style="margin:0">错误 scale、坏描述符、长度错误、错误对齐，以及 30 条真实 BUS_ERROR。CPU/GPU 均 <strong>180/180</strong>。</p>
+      </div>
+      <div class="card" style="border-top:2pt solid var(--blue)">
+        <div class="eyebrow" style="color:var(--blue)">31–34 · 协议</div>
+        <p class="small" style="margin:0">反向压力、延迟响应、复位重来；握手不丢数据且恢复可重跑。CPU/GPU 均 <strong>100/100</strong>。</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:3mm">
+      <div class="note" style="margin:0">
+        <span class="label">BUS_ERROR 来自真实总线事务</span>
+        CPU 上 30 条 BUS_ERROR 来自真实 DMA 事务，而非测试台直接写入 status=5：固件发起真实 DMA，读 <code>0x30000000</code>，桥接器回传 <code>status = 5</code>、<code>dma_bytes = 16</code>。GPU 上通过 <code>mem_rsp_error</code> sticky fault 位推导出 <code>BUS_ERROR</code>。错误状态由总线端口返回。
+      </div>
+      <div class="note teal-line" style="margin:0">
+        <span class="label">GPU：30 条故障注入用例</span>
+        标准 RTLSIM 原本只能覆盖 970 条；本工作在 fault-capable RTLSIM 上逐条执行真实 <code>0xE0000000</code> 读，让 sticky <code>fault_o</code> 给出 fault=1，再把 kernel 的 status=6 提升为 BUS_ERROR。合并后 1000/1000，0 数值失败、0 不支持。口径为“970 条标准用例 + 30 条故障注入用例”。
       </div>
     </div>
     <div class="sidenote">34 类题之外还有 90 道协议题：P1/P2/P3 × MINI-31/32/33 × seed 1..10。CPU 在 RTL 与 Gate 上各跑一遍（90+90），GPU 在 optimized RTL 上跑 90。稳定性违例均为 0。</div>
