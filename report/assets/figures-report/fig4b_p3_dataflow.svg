@@ -1,56 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410">
   <defs>
-    <style>text { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; fill: #1E1D1A; }</style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A4740"/></marker>
+    <style>
+      .t { font-family: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #1e2228; }
+      .mono { font-family: "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", monospace; fill: #2f3b40; }
+      .sub { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; fill: #5f584d; }
+      .kicker { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; fill: #a8402c; font-weight: 700; letter-spacing: 1px; }
+    </style>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#7d7465"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#0f6662"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="800" height="620" fill="#FFFFFF"/>
 
-  <text x="10" y="228" font-size="28" font-weight="700">基线</text>
-  <text x="10" y="478" font-size="28" font-weight="700">优化</text>
+  <!-- Outer subtle frame -->
+  <rect x="1" y="1" width="958" height="408" rx="6" fill="#fcfaf6" stroke="#ddd3c2" stroke-width="1"/>
 
-  <!-- baseline row -->
+  <!-- Header -->
+  <text x="24" y="29" class="kicker" font-size="11">P3 DATAFLOW COMPARISON · MoE FFN（768× INT8 MAC）</text>
+  <text x="24" y="49" class="t" font-size="16" font-weight="700">基线路径与优化路径逐阶段对照（单次调用周期与指令替代）</text>
+  <rect x="706" y="18" width="230" height="32" rx="16" fill="#edf6f3" stroke="#0f6662" stroke-width="1.2"/>
+  <text x="821" y="39" class="t" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#0f6662;">48,745 → 12,193 cyc（−75.0% · 4.0×）</text>
+  <line x1="24" y1="60" x2="936" y2="60" stroke="#e2d9c8" stroke-width="1"/>
+
+  <!-- Row 1: Baseline -->
+  <rect x="24" y="76" width="84" height="96" rx="6" fill="#ece6da" stroke="#a69a87" stroke-width="1.2"/>
+  <text x="66" y="111" class="t" font-size="13.5" font-weight="700" text-anchor="middle">基线</text>
+  <text x="66" y="131" class="sub" font-size="10.2" text-anchor="middle">A0 · 无 FPU</text>
+  <text x="66" y="149" class="mono" font-size="10.5" font-weight="700" text-anchor="middle">48,745 cyc</text>
+
+  <!-- Baseline 5 stages -->
   <g>
-    <rect x="70" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
-    <text x="134" y="213" font-size="28" text-anchor="middle">读</text>
-    <text x="134" y="248" font-size="28" text-anchor="middle">INT8</text>
-    <rect x="214" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
-    <text x="278" y="213" font-size="28" text-anchor="middle">转</text>
-    <text x="278" y="248" font-size="28" text-anchor="middle">FP32</text>
-    <rect x="358" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
-    <text x="422" y="213" font-size="28" text-anchor="middle">软浮点</text>
-    <text x="422" y="248" font-size="28" text-anchor="middle">除法</text>
-    <rect x="502" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
-    <text x="566" y="213" font-size="28" text-anchor="middle">Q5.11</text>
-    <text x="566" y="248" font-size="28" text-anchor="middle">缩放</text>
-    <rect x="646" y="170" width="128" height="100" rx="8" fill="#F7F4EE" stroke="#9E9484" stroke-width="2"/>
-    <text x="710" y="213" font-size="28" text-anchor="middle">SiLU</text>
-    <text x="710" y="248" font-size="28" text-anchor="middle">回写</text>
-  </g>
-  <line x1="202" y1="220" x2="210" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="346" y1="220" x2="354" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="490" y1="220" x2="498" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="634" y1="220" x2="642" y2="220" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="122" y="76" width="148" height="96" rx="6" fill="#f7f4ee" stroke="#9e9484" stroke-width="1.3"/>
+    <text x="196" y="101" class="t" font-size="12.5" font-weight="700" text-anchor="middle">① 读 INT8 / MAC</text>
+    <text x="196" y="121" class="sub" font-size="10.2" text-anchor="middle">stride-16 访存</text>
+    <text x="196" y="138" class="sub" font-size="10.2" text-anchor="middle">768× 标量乘加</text>
+    <text x="196" y="157" class="mono" font-size="9.5" text-anchor="middle" style="fill:#7d6f5c;">RV32M 逐次累加</text>
 
-  <!-- optimized row -->
-  <g>
-    <rect x="70" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
-    <text x="134" y="463" font-size="28" text-anchor="middle">预装</text>
-    <text x="134" y="498" font-size="28" text-anchor="middle">A/B</text>
-    <rect x="214" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
-    <text x="278" y="463" font-size="28" text-anchor="middle">VEX</text>
-    <text x="278" y="498" font-size="28" text-anchor="middle">dot16</text>
-    <rect x="358" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
-    <text x="422" y="463" font-size="28" text-anchor="middle">整数</text>
-    <text x="422" y="498" font-size="28" text-anchor="middle">移位</text>
-    <rect x="502" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
-    <text x="566" y="463" font-size="28" text-anchor="middle">LUT</text>
-    <text x="566" y="498" font-size="28" text-anchor="middle">SiLU</text>
-    <rect x="646" y="420" width="128" height="100" rx="8" fill="#EDF6F3" stroke="#0F6662" stroke-width="2"/>
-    <text x="710" y="463" font-size="28" text-anchor="middle">写回</text>
-    <text x="710" y="498" font-size="28" text-anchor="middle">INT8</text>
+    <rect x="288" y="76" width="148" height="96" rx="6" fill="#fdf3ef" stroke="#c88270" stroke-width="1.3"/>
+    <text x="362" y="101" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f3524;">② 重复缩放校验</text>
+    <text x="362" y="121" class="sub" font-size="10.2" text-anchor="middle">contract_scale ×48</text>
+    <text x="362" y="138" class="sub" font-size="10.2" text-anchor="middle">~144 次软浮点比较</text>
+    <text x="362" y="157" class="mono" font-size="9.5" text-anchor="middle" style="fill:#a8402c;">libgcc __gesf2</text>
+
+    <rect x="454" y="76" width="148" height="96" rx="6" fill="#fdf3ef" stroke="#c88270" stroke-width="1.3"/>
+    <text x="528" y="101" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f3524;">③ 64 位软除法</text>
+    <text x="528" y="121" class="sub" font-size="10.2" text-anchor="middle">32× Q5.11 缩放</text>
+    <text x="528" y="138" class="sub" font-size="10.2" text-anchor="middle">除 2 的幂仍走软除</text>
+    <text x="528" y="157" class="mono" font-size="9.5" text-anchor="middle" style="fill:#a8402c;">__udivdi3 ×32</text>
+
+    <rect x="620" y="76" width="148" height="96" rx="6" fill="#f7f4ee" stroke="#9e9484" stroke-width="1.3"/>
+    <text x="694" y="101" class="t" font-size="12.5" font-weight="700" text-anchor="middle">④ Q22 + SiLU</text>
+    <text x="694" y="121" class="sub" font-size="10.2" text-anchor="middle">16× Q22 精确除</text>
+    <text x="694" y="138" class="sub" font-size="10.2" text-anchor="middle">Q11→Q6 LUT (2049)</text>
+    <text x="694" y="157" class="mono" font-size="9.5" text-anchor="middle" style="fill:#7d6f5c;">每次重算除数参数</text>
+
+    <rect x="786" y="76" width="150" height="96" rx="6" fill="#f7f4ee" stroke="#9e9484" stroke-width="1.3"/>
+    <text x="861" y="101" class="t" font-size="12.5" font-weight="700" text-anchor="middle">⑤ down → BF16</text>
+    <text x="861" y="121" class="sub" font-size="10.2" text-anchor="middle">16× down 点积</text>
+    <text x="861" y="138" class="sub" font-size="10.2" text-anchor="middle">FP32 scale × route</text>
+    <text x="861" y="157" class="mono" font-size="9.5" text-anchor="middle" style="fill:#7d6f5c;">BF16-RNE 回写</text>
   </g>
-  <line x1="202" y1="470" x2="210" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="346" y1="470" x2="354" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="490" y1="470" x2="498" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="634" y1="470" x2="642" y2="470" stroke="#4A4740" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="270" y1="124" x2="284" y2="124" stroke="#7d7465" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+  <line x1="436" y1="124" x2="450" y2="124" stroke="#7d7465" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+  <line x1="602" y1="124" x2="616" y2="124" stroke="#7d7465" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+  <line x1="768" y1="124" x2="782" y2="124" stroke="#7d7465" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+  <!-- Transition arrows / annotations between rows -->
+  <text x="196" y="196" class="sub" font-size="9.8" text-anchor="middle" style="fill:#0f6662;">↓ 转置打包 · MMIO</text>
+  <text x="362" y="196" class="sub" font-size="9.8" text-anchor="middle" style="fill:#0f6662;">↓ 外提至循环外 (×1)</text>
+  <text x="528" y="196" class="sub" font-size="9.8" text-anchor="middle" style="fill:#0f6662;">↓ 移位替代软除</text>
+  <text x="694" y="196" class="sub" font-size="9.8" text-anchor="middle" style="fill:#0f6662;">↓ 参数预计算 + 内联</text>
+  <text x="861" y="196" class="sub" font-size="9.8" text-anchor="middle" style="fill:#0f6662;">↓ 语义 100% 保持</text>
+
+  <!-- Row 2: Optimized -->
+  <rect x="24" y="212" width="84" height="96" rx="6" fill="#0f6662"/>
+  <text x="66" y="247" class="t" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#fff;">优化</text>
+  <text x="66" y="267" class="sub" font-size="10.2" text-anchor="middle" style="fill:#d7ece8;">S1–S7 + 硬件</text>
+  <text x="66" y="285" class="mono" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#fff;">12,193 cyc</text>
+
+  <!-- Optimized 5 stages -->
+  <g>
+    <rect x="122" y="212" width="148" height="96" rx="6" fill="#edf6f3" stroke="#0f6662" stroke-width="1.4"/>
+    <text x="196" y="237" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0b4f4c;">① 预装 A/B</text>
+    <text x="196" y="257" class="sub" font-size="10.2" text-anchor="middle">写 0x00–0x1C</text>
+    <text x="196" y="274" class="sub" font-size="10.2" text-anchor="middle">轻量入口消 memset</text>
+    <text x="196" y="293" class="mono" font-size="9.5" text-anchor="middle" style="fill:#0f6662;">省 88 B 清零开销</text>
+
+    <rect x="288" y="212" width="148" height="96" rx="6" fill="#edf6f3" stroke="#0f6662" stroke-width="1.4"/>
+    <text x="362" y="237" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0b4f4c;">② 并行 MAC / 外提</text>
+    <text x="362" y="257" class="sub" font-size="10.2" text-anchor="middle">dot16 单周期累加</text>
+    <text x="362" y="274" class="sub" font-size="10.2" text-anchor="middle">缩放校验只跑 1 次</text>
+    <text x="362" y="293" class="mono" font-size="9.5" text-anchor="middle" style="fill:#0f6662;">读 0x20 取 INT32 和</text>
+
+    <rect x="454" y="212" width="148" height="96" rx="6" fill="#edf6f3" stroke="#0f6662" stroke-width="1.4"/>
+    <text x="528" y="237" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0b4f4c;">③ 整数移位</text>
+    <text x="528" y="257" class="sub" font-size="10.2" text-anchor="middle">消除 32× __udivdi3</text>
+    <text x="528" y="274" class="sub" font-size="10.2" text-anchor="middle">RNE 掩码 + 右移</text>
+    <text x="528" y="293" class="mono" font-size="9.5" text-anchor="middle" style="fill:#0f6662;">round_even_shr()</text>
+
+    <rect x="620" y="212" width="148" height="96" rx="6" fill="#edf6f3" stroke="#0f6662" stroke-width="1.4"/>
+    <text x="694" y="237" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0b4f4c;">④ 内联 SiLU/Q22</text>
+    <text x="694" y="257" class="sub" font-size="10.2" text-anchor="middle">预计算除数/移位</text>
+    <text x="694" y="274" class="sub" font-size="10.2" text-anchor="middle">饱和检查先行防回绕</text>
+    <text x="694" y="293" class="mono" font-size="9.5" text-anchor="middle" style="fill:#0f6662;">保留精确 24 位除</text>
+
+    <rect x="786" y="212" width="150" height="96" rx="6" fill="#edf6f3" stroke="#0f6662" stroke-width="1.4"/>
+    <text x="861" y="237" class="t" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0b4f4c;">⑤ 写回 BF16</text>
+    <text x="861" y="257" class="sub" font-size="10.2" text-anchor="middle">保持原归约顺序</text>
+    <text x="861" y="274" class="sub" font-size="10.2" text-anchor="middle">不重结合 FP32</text>
+    <text x="861" y="293" class="mono" font-size="9.5" text-anchor="middle" style="fill:#0f6662;">0 mismatch / golden</text>
+  </g>
+  <line x1="270" y1="260" x2="284" y2="260" stroke="#0f6662" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="436" y1="260" x2="450" y2="260" stroke="#0f6662" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="602" y1="260" x2="616" y2="260" stroke="#0f6662" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="768" y1="260" x2="782" y2="260" stroke="#0f6662" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Bottom cycle breakdown bars -->
+  <rect x="24" y="324" width="912" height="72" rx="6" fill="#f3eee3" stroke="#d4c9b6" stroke-width="1"/>
+  <text x="40" y="344" class="t" font-size="10.8" font-weight="700">standalone P3 单次周期对比（analysis.md 实测口径）：</text>
+
+  <!-- Bar 1: Baseline -->
+  <text x="40" y="363" class="sub" font-size="10">基线（A0）</text>
+  <rect x="130" y="353" width="420" height="12" rx="2" fill="#b74b33"/>
+  <text x="558" y="363" class="mono" font-size="10" font-weight="700">48,745 cyc（100.0%）</text>
+
+  <!-- Bar 2: Algo only -->
+  <text x="40" y="381" class="sub" font-size="10">纯算法（S1–S7）</text>
+  <rect x="130" y="371" width="114" height="12" rx="2" fill="#a67a34"/>
+  <text x="252" y="381" class="mono" font-size="10">13,188 cyc（−73.0%）</text>
+
+  <!-- Bar 3: Algo + dot4 -->
+  <text x="430" y="381" class="sub" font-size="10">算法 + 4-MAC dot4</text>
+  <rect x="545" y="371" width="105" height="12" rx="2" fill="#0f6662"/>
+  <text x="658" y="381" class="mono" font-size="10" font-weight="700" style="fill:#0f6662;">12,193 cyc（−75.0%，vs 算法 −7.54%）</text>
+
+  <text x="922" y="344" class="sub" font-size="9.5" text-anchor="end">约束：✓ 浮点不重结合  ·  ✓ Q22 精确除保留  ·  ✓ BF16-RNE 逐位一致</text>
 </svg>

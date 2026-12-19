@@ -50,7 +50,7 @@ const pages = [
     <h1>35 级路径的逻辑努力计算</h1>
     <p class="small" style="margin:1.5mm 0 3mm">下表给出该路径 35 级的完整逐级计算。每一行均取自 SPEF/Liberty 的电容、扇出与 STA 延迟，并非示意数据。合计行的总和与逐级均值可在 <code>exp17_hand_model_vs_sim.json</code> 中复算。</p>
     <table class="tbl-verycompact le-table" style="table-layout:fixed">
-      <colgroup><col style="width:5%"><col style="width:19%"><col style="width:12%"><col style="width:17%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup>
+      <colgroup><col style="width:4%"><col style="width:17%"><col style="width:12%"><col style="width:16%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:10%"></colgroup>
       <thead><tr><th>级</th><th>实例</th><th>单元</th><th class="r">C_in / C_L (pF)</th><th class="r">g</th><th class="r">h</th><th class="r">p</th><th class="r">LE (ns)</th><th class="r">STA 门 (ns)</th><th class="r">STA 线 (ns)</th><th class="r">误差</th></tr></thead>
       <tbody>
 <tr><td>1</td><td>_73544_</td><td>dfxtp_4</td><td class="r">0.00155 / 0.014</td><td class="r">1.50</td><td class="r">9.01</td><td class="r">7.35</td><td class="r">0.227</td><td class="r">0.353</td><td class="r">0.000</td><td class="r">-35.65%</td></tr>
@@ -267,7 +267,7 @@ const pages = [
         <p class="takeaway"><strong>叠加预测的 3.44× 与实测的 5.536× 之间，差额来自硬件与软件之间的交互项。</strong></p>
       </div>
     </div>
-    <div class="sidenote">表中的“设计期”沿用原始记录：<code>analysis/analysis.md</code> 以“可优化点（已实现）”列出该内容；<code>report_tables.md</code> 表 15 标注其“无独立改前 Git 时间戳”。本报告未改动这一时间标记。</div>
+    <div class="sidenote">版本时间核实：原始工作包快照于 <code>daac7e2</code>（2026-11-19 23:33 +0800）导入；<code>deliverables/p3-optimize/analysis/analysis.md</code> 在 <code>af87a9e</code>（2026-11-20 14:23 +0800）中与优化实现同批提交，全文标为“可优化点（已实现）”，确无独立改前 Git 提交时间戳。<code>report_tables.md</code> 表 15 亦作相同披露；GPU 侧无设计期预测提交。本报告如实保留该时间边界，不补写事后预测。</div>
     `
   },
   {

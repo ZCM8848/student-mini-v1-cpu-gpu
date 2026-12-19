@@ -310,7 +310,7 @@ const pages = [
     html: `
     <div class="kicker">5.8 / SILICON AREA &amp; POWER</div>
     <h1>面积、功耗与能耗</h1>
-    <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，5.56× 需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
+    <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×，门级 P3（330 题）5.56×（正常 250 题 6.97×）需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-report/fig28_cpu_gds_and_area_breakdown.png" alt="CPU GDS 与面积拆解">
       <div class="cap"><span class="n">图 26</span><strong>CPU 的 37 颗硬宏占 7.806 mm²（32.6% 裸片），有效标准单元只有 0.991 mm²；dot16 占 79,516 µm²（裸片 0.332% / 有效逻辑 8.02%）；硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，完整 A4 才达到 P3 5.56×。</strong></div>
@@ -333,12 +333,12 @@ const pages = [
       </div>
       <div class="note">
         <span class="label">我们得到与付出了什么</span>
-        CPU 用 +1.17% 的实例面积、+7.8% 的功耗，换来 P3 5.56×、整机 1.85×、13 段能量 −12.5%、EDP −28.9%；GPU 用 +0% 的面积、+0.04% 的功耗，换来 1.24×、13 段能量 −23.8%。<strong>CPU 是把“面积”换成“时间”；GPU 是把“时间”换成“零面积”。</strong>两种都对，但它们适合的产品不同。
+        CPU 用 +1.17% 的实例面积、+7.8% 的功耗，换来门级 P3（330 题）5.56×、整机 1.85×、13 段能量 −12.5%、EDP −28.9%；GPU 用 +0% 的面积、+0.04% 的功耗，换来 1.24×、13 段能量 −23.8%。<strong>CPU 是把“面积”换成“时间”；GPU 是把“时间”换成“零面积”。</strong>两种都对，但它们适合的产品不同。
       </div>
     </div>
     <div class="note teal-line" style="margin-top:3mm">
       <span class="label">为何 0.332% 的面积不是全部答案</span>
-      p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×；A4 的 5.56× 还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
+      p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×；A4 的门级 P3（330 题）5.56×（正常 250 题 6.97×）还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
     </div>
     <div class="sidenote">静态 IR-Drop：C4 供电 0.462 mV、8-Pad 打线 23.36 mV（低于 5% 的 90mV 门限）；QFN-48 稳态下 T_max 32.35°C（假设 θ_JA=35°C/W）。这些是附加的物理健康检查，不是签核主指标。来源：<code>exp10</code>、<code>exp12</code>、<code>exp13</code>。</div>
     `

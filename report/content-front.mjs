@@ -10,7 +10,7 @@ const pages = [
       <h1>两颗芯片，<br><span class="second">一种答案</span></h1>
       <div class="sub">VexRiscv RV32IM 与 Vortex GPU 在 SKY130HD、100 MHz、1.80 V 下的设计、验证、优化与代价</div>
       <div class="ruleline"></div>
-      <div class="meta">项目：student-mini-v1-cpu-gpu<br>工艺 / 目标：SKY130HD · 100 MHz · 1.80 V · TT 25 °C<br>报告日期：2026 年 12 月 16 日</div>
+      <div class="meta"><b>张宸铭</b> &nbsp;·&nbsp; 20242051 &nbsp;·&nbsp; 人工智能学部<br>项目：student-mini-v1-cpu-gpu<br>工艺 / 目标：SKY130HD · 100 MHz · 1.80 V · TT 25 °C<br>报告日期：2026 年 12 月 16 日</div>
       <div class="footerline">
         <div class="tiny-label">设计 · 验证 · 建模 · 优化</div>
       </div>
@@ -192,7 +192,7 @@ const pages = [
         </tr>
       </table>
       <div class="bottom">
-        <p><strong>两颗芯片，一种答案。</strong>CPU 在 +1.17% 的实例面积与 +7.8% 同口径功耗下取得 1.85×；其中 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，P3 的 5.56× 还需 S1–S7 软件。GPU 在 0 处 RTL 修改下取得 1.24×。两者实现路径不同，但在同一份 golden 上回到同一串 token。</p>
+        <p><strong>两颗芯片，一种答案。</strong>CPU 在 +1.17% 的实例面积与 +7.8% 同口径功耗下取得 1.85×；其中 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×，门级 P3 全 330 题的 5.56×（正常 250 题 6.97×）还需 S1–S7 软件。GPU 在 0 处 RTL 修改下取得 1.24×。两者实现路径不同，但在同一份 golden 上回到同一串 token。</p>
         <p><strong>证据链。</strong>固定输入、四个执行点、逐题保留的结果、同口径的模型对照，以及对代价和限制的明确记录。每个数字后面都有文件路径或校验值可查。</p>
       </div>
     </div>

@@ -87,7 +87,15 @@ const pages = [
     html: `
     <div class="kicker">4.2 / FORMAT SENSITIVITY</div>
     <h1>格式变更的敏感性分析</h1>
-    <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要推论替换格式后的结果并加以验证。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。这一做法比讨论“精度是否足够”更直接。</p>
+    <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要<strong>从位宽与舍入定义先推出替换格式会产生什么偏差、在哪些输入上触发</strong>，再通过受控实验加以验证并界定适用范围。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。</p>
+    <table class="tbl-verycompact" style="margin:2.5mm 0 3mm">
+      <thead><tr><th>格式 / 规则变更</th><th>理论预期（由位宽与舍入定义推导）</th><th>验证范围与适用边界</th></tr></thead>
+      <tbody>
+        <tr><td><strong>BF16：RNE → RTZ</strong></td><td>截断丢弃低 16 位并放弃“恰好一半向偶数”进位：对正/负均向零偏差，任意非零低位即改变 LSB；预计在大量输出上触发 ≥1 ULP 偏移，且无法由后续量化抹平</td><td>可验证于任意 P3_OK（250 题 / 7,840 输出）；属 ABI 级硬约束，任何场景均不可改为 RTZ</td></tr>
+        <tr><td><strong>Q5.11 → Q5.7</strong></td><td>丢失 4 位小数（分辨率从 2⁻¹¹ 粗化至 2⁻⁷，单步量化误差上界 15 个 Q11 LSB）；<strong>但</strong>若下游权重尺度极小，偏差可能被 BF16 舍入吸收，造成“输出看似不变、中间值已失真”的假象</td><td>中间 Q 值失真必然发生（15,680 项）；下游是否显现取决于权重尺度分布，不可据此宣称 Q5.7 对新权重安全</td></tr>
+        <tr><td><strong>Q22：移位溢出保护</strong></td><td>无保护时，32 位有符号左移会在 |val| 过大时发生回绕（符号翻转或清零），最大偏差可达 INT8 全量程（≈128）；因此必须在移位前先判界饱和，顺序不可颠倒</td><td>覆盖 306 个构造边界组合；即使当前模型典型激活未触发，只要属于 SPEC 合法域就属必选逻辑</td></tr>
+      </tbody>
+    </table>
     <div class="grid3" style="margin-top:4mm">
       <div class="card accent">
         <div class="large-label">BF16：RNE → RTZ</div>
@@ -319,9 +327,23 @@ const pages = [
       </div>
     </div>
     <div class="note rust-line" style="margin-top:3mm">
-      <span class="label">尺寸（hidden dimension）迁移的验证</span>
-      4 KiB D-cache 在 d=64 后成为主瓶颈：CPI 从 2.48 升至 2.71，但 dot16 的边际加速反而从 3.06× 升至 4.32×，原因在于整数 MAC 的优势在更大维度上更能抵消浮点开销。预测“d 越大，dot16 的相对收益越高，但总加速会被缓存墙压住”已被 16 到 256 的扫描验证，<strong>这是本工作唯一一个真正的“跨设计参数”预测。</strong>
+      <span class="label">尺寸（hidden dimension）迁移的验证与可证伪预测</span>
+      4 KiB D-cache 对应工作集 <code>d² + d</code> B 的理论拐点在 <code>d = 63.5</code>，与实测 <code>d=48</code>（2,352 B，命中）→ <code>d=64</code>（4,160 B，溢出）吻合；溢出后 CPI 由 2.32 升至 2.48–2.71，但 dot16 对纯 SW 的边际收益仍由 3.06× 升至 4.32×。<strong>可证伪的新设计预测：</strong>在保持同一算法与 <code>VexRiscv</code> 架构下，若将 D-Cache 扩容至 <strong>8 KiB</strong> 或 <strong>16 KiB</strong>，工作集拐点将分别后移至 <code>d ≈ 90</code>（8,190 B）与 <code>d ≈ 127</code>（16,256 B），<code>d=64</code> 处的 CPI 应回落至 ~2.30–2.40，有效吞吐上限相应突破 0.37 MAC/拍；若未回落，则瓶颈已转移至 Wishbone 总线而非缓存容量。
     </div>
+    <table class="tbl-verycompact" style="margin-top:2.5mm">
+      <thead><tr><th class="r">d</th><th class="r">工作集 (B)</th><th class="c">4 KiB</th><th class="r">FP32 (cyc)</th><th class="r">纯 SW (cyc)</th><th class="r">SW+dot16 (cyc)</th><th class="r">dot16 vs FP32</th><th class="r">dot16 vs SW</th><th class="r">CPI</th><th class="r">MAC/拍</th></tr></thead>
+      <tbody>
+        <tr><td class="r">16</td><td class="r">272</td><td class="c">命中</td><td class="r">10,526</td><td class="r">3,389</td><td class="r">1,107</td><td class="r">9.51×</td><td class="r">3.06×</td><td class="r">1.90</td><td class="r">0.231</td></tr>
+        <tr><td class="r">32</td><td class="r">1,056</td><td class="c">命中</td><td class="r">25,210</td><td class="r">13,139</td><td class="r">3,711</td><td class="r">6.79×</td><td class="r">3.54×</td><td class="r">2.32</td><td class="r">0.276</td></tr>
+        <tr><td class="r">48</td><td class="r">2,352</td><td class="c">命中</td><td class="r">47,663</td><td class="r">28,914</td><td class="r">7,753</td><td class="r">6.15×</td><td class="r">3.73×</td><td class="r">2.51</td><td class="r">0.297</td></tr>
+        <tr><td class="r">64</td><td class="r">4,160</td><td class="c"><strong>溢出</strong></td><td class="r">75,385</td><td class="r">50,190</td><td class="r">12,582</td><td class="r">5.99×</td><td class="r">3.99×</td><td class="r">2.48</td><td class="r">0.326</td></tr>
+        <tr><td class="r">96</td><td class="r">9,312</td><td class="c">溢出</td><td class="r">148,376</td><td class="r">111,120</td><td class="r">26,963</td><td class="r">5.50×</td><td class="r">4.12×</td><td class="r">2.58</td><td class="r">0.342</td></tr>
+        <tr><td class="r">128</td><td class="r">16,512</td><td class="c">溢出</td><td class="r">248,771</td><td class="r">196,073</td><td class="r">46,585</td><td class="r">5.34×</td><td class="r">4.21×</td><td class="r">2.62</td><td class="r">0.352</td></tr>
+        <tr><td class="r">192</td><td class="r">37,056</td><td class="c">溢出</td><td class="r">520,397</td><td class="r">437,770</td><td class="r">102,095</td><td class="r">5.10×</td><td class="r">4.29×</td><td class="r">2.68</td><td class="r">0.361</td></tr>
+        <tr><td class="r">256</td><td class="r">65,792</td><td class="c">溢出</td><td class="r">883,922</td><td class="r">772,895</td><td class="r">179,074</td><td class="r">4.94×</td><td class="r">4.32×</td><td class="r">2.71</td><td class="r">0.366</td></tr>
+      </tbody>
+    </table>
+    <div class="table-note">数据来源：<code>visualizations/experiments/exp14_inst_dna_and_scaling.json</code>（8 个维度全部与纯 SW 逐位校验一致）。8 KiB / 16 KiB 拐点为基于 <code>d²+d B</code> 模型的待验预测，非本次实测。</div>
         `
   },
   {

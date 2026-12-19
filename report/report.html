@@ -522,238 +522,1139 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cover .meta { color: #6a6254; }
 .cover .course { margin-bottom: 22mm; }
 
-/* ---- Continuous academic flow (new edition) ---- */
+/* ============================================================================
+   A4 Print Editorial Layout — 两颗芯片，一种答案
+   Optimized for multi-page A4 sheet printing & comfortable human reading.
+   ============================================================================ */
+
+:root {
+  --font-body: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-display: "Noto Serif CJK SC", "STSong", "SimSun", serif;
+  --font-mono: "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  --ink: #202429;
+  --ink-strong: #14181d;
+  --muted: #645d51;
+  --soft: #817869;
+  --rust: #a8402c;
+  --rust-soft: #fbf3f0;
+  --teal: #0f6662;
+  --teal-soft: #f0f6f5;
+  --gold: #a67a34;
+  --gold-soft: #faf5ea;
+  --line: #d9d0bf;
+  --line-soft: #e6dfd2;
+  --line-strong: #b6aa95;
+  --tint: #faf7f1;
+  --tint-alt: #f4efe4;
+}
+
+/* ---- A4 Page Geometry & Running Chrome ---- */
 @page {
-  size: A4; margin: 18mm 15mm 13mm;
-  @bottom-left { content: "两颗芯片，一种答案 · student-mini-v1 CPU + GPU"; font-family: "Microsoft YaHei", sans-serif; font-size: 8pt; color: #716b5e; vertical-align: top; padding-top: 2.5mm; }
-  @bottom-right { content: counter(page); font-family: "STSong", serif; font-size: 9pt; color: #716b5e; vertical-align: top; padding-top: 2mm; }
+  size: A4 portrait;
+  margin: 20mm 16mm 17mm 16mm;
+
+  @top-left {
+    content: string(chapter-label);
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    font-size: 7.2pt;
+    letter-spacing: .06em;
+    color: #776f62;
+    vertical-align: bottom;
+    padding-bottom: 2.2mm;
+    margin-bottom: 3.5mm;
+    border-bottom: .35pt solid #d8cfbf;
+    white-space: nowrap;
+  }
+  @top-center {
+    content: "";
+    vertical-align: bottom;
+    padding-bottom: 2.2mm;
+    margin-bottom: 3.5mm;
+    border-bottom: .35pt solid #d8cfbf;
+  }
+  @top-right {
+    content: "SKY130HD · 100 MHz · 1.80 V";
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    font-size: 7pt;
+    letter-spacing: .05em;
+    color: #8f8678;
+    vertical-align: bottom;
+    padding-bottom: 2.2mm;
+    margin-bottom: 3.5mm;
+    border-bottom: .35pt solid #d8cfbf;
+    white-space: nowrap;
+  }
+
+  @bottom-left {
+    content: "两颗芯片，一种答案 · student-mini-v1 CPU + GPU";
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    font-size: 7.2pt;
+    letter-spacing: .02em;
+    color: #7d7567;
+    vertical-align: top;
+    padding-top: 2.4mm;
+    margin-top: 3mm;
+    border-top: .35pt solid #d8cfbf;
+    white-space: nowrap;
+  }
+  @bottom-center {
+    content: "";
+    vertical-align: top;
+    padding-top: 2.4mm;
+    margin-top: 3mm;
+    border-top: .35pt solid #d8cfbf;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: "Noto Serif CJK SC", "STSong", serif;
+    font-size: 9.2pt;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #3a342c;
+    vertical-align: top;
+    padding-top: 2mm;
+    margin-top: 3mm;
+    border-top: .35pt solid #d8cfbf;
+  }
 }
-html, body { margin:0; padding:0; background:#fff !important; }
-body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif; font-size:10.5pt; line-height:1.5; -webkit-font-smoothing:auto; }
-.flow-doc { font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif; font-size:10.5pt; line-height:1.5; color:#1f2328; }
-.flow-doc .flow-section { margin:0 0 4mm; }
-.flow-doc .flow-section:last-child { margin-bottom:0; }
-.flow-doc .kicker { font-family:"Microsoft YaHei", sans-serif; font-size:8.6pt; letter-spacing:.16em; color:#a8402c; margin:0 0 2.2mm; break-after:avoid; }
-.flow-doc h1 { font-family:"STSong", "SimSun", serif; font-weight:700; font-size:18pt; line-height:1.35; margin:0 0 3.2mm; letter-spacing:.01em; break-after:avoid; }
-.flow-doc h2 { font-family:"STSong", "SimSun", serif; font-size:15pt; line-height:1.4; margin:5mm 0 2mm; }
-.flow-doc h3 { font-size:11.5pt; line-height:1.5; margin:4mm 0 1.4mm; color:#0f6662; }
-.flow-doc .lead, .flow-doc .deck { font-size:10.5pt; line-height:1.5; margin:0 0 3mm; max-width:none; }
-.flow-doc p { margin:0 0 2mm; line-height:1.5; text-align:justify; }
-.flow-doc p.small, .flow-doc p.tiny { font-size:10.5pt; line-height:1.5; color:#3f3a33; }
-.flow-doc strong { font-weight:700; }
-.flow-doc em { font-style:normal; color:#a8402c; font-weight:600; }
 
-/* Chapter openings */
-.flow-doc .chapter-head { display:flex; align-items:baseline; gap:4mm; margin:0 0 4mm; padding-top:3mm; border-top:1pt solid #a99e8b; break-after:avoid; }
-.flow-doc .chapter-num { font-family:"STSong", serif; font-size:30pt; line-height:1; color:#b54a32; }
-.flow-doc .chapter-title { font-family:"STSong", serif; font-size:20pt; color:#2a2620; line-height:1.3; }
-.flow-doc .chapter-head:first-child { margin-top:0; }
-
-/* Tables: body-size type in the new edition */
-.flow-doc table { font-size:9.5pt !important; line-height:1.45 !important; margin:2.2mm 0 1.8mm; }
-.flow-doc th, .flow-doc td { font-size:9.5pt !important; line-height:1.45 !important; padding:.9mm 1.1mm; overflow-wrap:anywhere; }
-.flow-doc th { font-weight:700; color:#3e372d; background:#f4efe4; border-bottom:.8pt solid #9c907c; }
-.flow-doc tr { break-inside:avoid; }
-.flow-doc thead { display:table-header-group; }
-.flow-doc .tbl-compact th, .flow-doc .tbl-compact td,
-.flow-doc .tbl-verycompact th, .flow-doc .tbl-verycompact td,
-.flow-doc .le-table th, .flow-doc .le-table td,
-.flow-doc .idx th, .flow-doc .idx td { font-size:9.5pt !important; line-height:1.45 !important; padding:.75mm .95mm; }
-.flow-doc .table-note { font-size:8.8pt; line-height:1.55; color:#6f6759; margin-top:1.5mm; }
-.flow-doc .receipt { font-size:9.5pt; line-height:1.55; padding:3.4mm; }
-.flow-doc .receipt .rrow { padding:1.4mm 0; }
-.flow-doc .term { font-size:9.2pt; line-height:1.55; padding:3.4mm 4mm; }
-
-/* Blocks and notes */
-.flow-doc .card { padding:3mm 3.4mm; }
-.flow-doc .note { font-size:10.5pt; line-height:1.5; padding:3mm 3.6mm; }
-.flow-doc .note .label { font-size:8.6pt; }
-.flow-doc .sidenote { font-size:8.8pt; line-height:1.6; color:#6f6759; }
-.flow-doc .large-label { font-size:9.5pt; }
-.flow-doc .stat .tag { font-size:8.2pt; }
-.flow-doc .stat .lab { font-size:8.8pt; line-height:1.5; }
-.flow-doc .label { font-size:8.6pt; }
-.flow-doc .smallcaps { font-size:8.2pt; }
-.flow-doc .pill { font-size:8.5pt; }
-.flow-doc .footnote { font-size:8.6pt; line-height:1.55; }
-.flow-doc .matrix { font-size:9.8pt; }
-.flow-doc .timeline .tl-key { font-size:8.5pt; }
-.flow-doc .timeline .tl-val { font-size:10.5pt; line-height:1.55; }
-.flow-doc .rowline .k { font-size:8.6pt; }
-.flow-doc .rowline .v { font-size:10.5pt; line-height:1.65; }
-.flow-doc .flow .step { font-size:9.2pt; line-height:1.55; }
-.flow-doc .flow .step b { font-size:9.6pt; }
-.flow-doc .flow .step small { font-size:8.6pt; }
-.flow-doc .kpi-strip .l { font-size:8.8pt; }
-.flow-doc .legend { font-size:8.4pt; }
-.flow-doc .bib { font-size:10pt; line-height:1.6; }
-.flow-doc .refgroup { font-size:8.8pt; }
-.flow-doc .poster .claim .t { font-size:10.5pt; line-height:1.6; }
-.flow-doc .poster .claim .n { font-size:16pt; }
-.flow-doc .poster-main td { padding:0; }
-.flow-doc .poster-chain span { font-size:9pt; line-height:1.5; }
-.flow-doc .poster-chain b { font-size:9.2pt; }
-.flow-doc .speedbars td { font-size:9.5pt; }
-.flow-doc .closing-wrap .closing-meta { font-size:8.8pt; }
-.flow-doc .closing-wrap .closing-meta span { font-size:8.2pt; }
-
-/* Figures */
-.flow-doc figure { margin:4mm 0 5mm; }
-.flow-doc .fig { border:0; background:transparent; padding:0; break-inside:avoid; }
-.flow-doc .fig img { width:100%; height:auto; }
-.flow-doc .fig.tall img { width:auto; max-width:100%; }
-.flow-doc .cap { font-size:9.6pt; line-height:1.55; margin-top:2mm; color:#3f3a33; }
-.flow-doc .src { font-size:8.2pt; line-height:1.55; color:#7b7365; margin-top:1.2mm; }
-.flow-doc .fullfig { height:auto; }
-.flow-doc .image-grid { gap:5mm; }
-.flow-doc .image-grid .cap { font-size:9pt; }
-.flow-doc .closing-wrap .cap { font-size:9.4pt; }
-.flow-doc .closing-wrap .src { font-size:8.2pt; }
-
-/* TOC section */
-.flow-doc .toc-section { }
-.flow-doc .toc-section h1 { font-size:24pt; }
-.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:3.5mm; }
-.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:.35mm 0 .3mm; font-size:9.5pt; line-height:1.25; break-inside:avoid; }
-.flow-doc .toc-title { font-size:9.5pt; line-height:1.25; color:#24282e; }
-.flow-doc .toc-title a { color:inherit; text-decoration:none; }
-.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:9.5pt; line-height:1.25; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
-.flow-doc .toc-part { margin:1.8mm 0 .5mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:8.4pt; line-height:1.3; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
-.flow-doc .toc-part:first-child { margin-top:0; }
-
-/* Simplified poster/overview flow */
-.flow-doc .poster { height:auto; display:block; }
-.flow-doc .poster .grid { display:block; }
-.flow-doc .poster-main { margin-top:4mm; }
-.flow-doc .poster-main td { vertical-align:top; }
-.flow-doc .poster .top { margin-bottom:2mm; }
-
-/* Closing page: keep its visual language but remove the full-page hard height */
-.flow-doc .closing-section { }
-.flow-doc .closing-wrap { height:auto; min-height:0; padding:0; overflow:visible; display:block; }
-.flow-doc .closing-top h1 { font-size:28pt; }
-.flow-doc .closing-lead { font-size:10.5pt; line-height:1.7; max-width:none; margin-top:3mm; }
-.flow-doc .closing-figure { margin:5mm 0 2mm; }
-.flow-doc .closing-meta { margin-top:4mm; }
-
-/* P4: setup/hold cards must align (done in content too) */
-.flow-doc .setup-hold > .card { height:100%; }
-
-
-/* Orphans/widows and breaks */
-.flow-doc p { orphans:2; widows:2; }
-.flow-doc h1, .flow-doc h2, .flow-doc h3 { break-after:avoid; }
-.flow-doc table, .flow-doc figure { break-inside:avoid !important; }
-
-/* In-table inline elements inherit the body table size */
-.flow-doc table :is(span, b, em, small, strong, i, code, a, sup, sub) { font-size:inherit !important; line-height:inherit !important; }
-/* Keep P4 setup/hold grid together */
-.flow-doc .setup-hold { break-inside:avoid; }
-/* Let the overview flow instead of pushing one giant layout row */
-.flow-doc .poster .top { break-after:avoid; }
-.flow-doc .poster-main tr, .flow-doc .poster-main td { break-inside:auto; }
-.flow-doc .poster-main .stat, .flow-doc .poster-main .claim { break-inside:avoid; }
-
-/* Inline figures: each figure stays with its caption; no element may overlap another element. */
-.flow-doc figure.fig { float: bottom; float-reference: page; width:100%; margin:3mm auto; }
-.flow-doc figure.fig img { width:150mm; max-width:100%; display:block; margin:0 auto; }
-
-
-
-
-
-
-
-
-
-/* The 2.2 table has six narrow columns and cannot sit in a half-width split at 10.5pt; stack its split. */
-.flow-doc #sec30 .split { display:block; }
-.flow-doc #sec30 .split > * { width:auto; }
-
-.flow-doc .grid2, .flow-doc .grid3, .flow-doc .grid4, .flow-doc .split, .flow-doc .split-rev { align-items: start; }
-.flow-doc .card, .flow-doc .note, .flow-doc .receipt, .flow-doc .term { break-inside: avoid; }
-
-/* Vertical flex stacks do not fragment in Chromium; use block flow with the same visual gap. */
-.flow-doc .stack { display:block; }
-.flow-doc .stack > * + * { margin-top:3.6mm; }
-
-/* Flattened academic flow: card boxes removed so text can break; figures are page floats. */
-.flow-doc .card, .flow-doc .note, .flow-doc .receipt, .flow-doc .term {
-  background: transparent !important; border: 0 !important; box-shadow: none !important;
-  padding: 0 !important; break-inside: auto !important;
+/* Suppress running headers on front-matter opener pages for clean breathing room */
+@page front-clean {
+  @top-left { content: none; border-bottom: 0; }
+  @top-center { content: none; border-bottom: 0; }
+  @top-right { content: none; border-bottom: 0; }
 }
-.flow-doc .grid2, .flow-doc .grid3, .flow-doc .grid4,
-.flow-doc .split, .flow-doc .split-rev { display: block; }
-.flow-doc .grid2 > * + *, .flow-doc .grid3 > * + *, .flow-doc .grid4 > * + *,
-.flow-doc .split > * + *, .flow-doc .split-rev > * + * { margin-top: 3mm; }
+@page toc-page {
+  @top-left { content: none; border-bottom: 0; }
+  @top-center { content: none; border-bottom: 0; }
+  @top-right { content: none; border-bottom: 0; }
+}
+@page poster-page {
+  @top-left { content: none; border-bottom: 0; }
+  @top-center { content: none; border-bottom: 0; }
+  @top-right { content: none; border-bottom: 0; }
+}
+@page :first {
+  @top-left { content: none; border-bottom: 0; }
+  @top-center { content: none; border-bottom: 0; }
+  @top-right { content: none; border-bottom: 0; }
+}
 
+/* ---- Base Document Typography ---- */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body,
+.flow-doc {
+  font-family: var(--font-body);
+  font-size: 9.4pt;
+  line-height: 1.62;
+  color: var(--ink);
+  -webkit-font-smoothing: auto;
+}
 
-/* Let multi-panel custom figures participate in page floats. */
-.flow-doc .image-grid { display:block; }
-.flow-doc .image-grid > * + * { margin-top:3mm; }
-/* Keep the closing figure at the top of its page so it cannot strand an almost-empty last page. */
-.flow-doc .closing-section figure.fig { float: top; float-reference: page; }
+.flow-doc .flow-section {
+  margin: 0 0 5.4mm;
+}
+.flow-doc .flow-section:last-child {
+  margin-bottom: 0;
+}
 
-/* Tighten the closing page so its quote and metadata stay on one page. */
-.flow-doc .closing-top h1 { font-size:24pt; }
-.flow-doc .closing-lead { line-height:1.55; margin-top:2mm; }
-.flow-doc .closing-quote { font-size:18pt; line-height:1.35; margin:2mm 0 3mm; padding-left:4mm; }
-.flow-doc .closing-meta { margin-top:2mm; gap:2mm 6mm; padding-top:3mm; }
+/* ---- Section Headings & Prose ---- */
+.flow-doc .kicker {
+  font-family: var(--font-body);
+  font-size: 7.4pt;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 1.6mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17.5pt;
+  line-height: 1.28;
+  color: var(--ink-strong);
+  margin: 0 0 2.8mm;
+  padding-bottom: 1.6mm;
+  border-bottom: .45pt solid var(--line-soft);
+  letter-spacing: .01em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13pt;
+  line-height: 1.35;
+  color: var(--ink-strong);
+  margin: 5mm 0 2mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10pt;
+  line-height: 1.45;
+  margin: 4mm 0 1.4mm;
+  color: var(--teal);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc .lead,
+.flow-doc .deck {
+  font-size: 9.6pt;
+  line-height: 1.6;
+  color: #3f3a33;
+  margin: 0 0 3.2mm !important;
+  max-width: none;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.flow-doc p {
+  margin: 0 0 2.4mm;
+  line-height: 1.62;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  orphans: 3;
+  widows: 3;
+}
+.flow-doc p.small {
+  font-size: 9pt;
+  line-height: 1.56;
+  color: #3d3831;
+}
+.flow-doc p.tiny {
+  font-size: 7.8pt;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.flow-doc p.takeaway {
+  font-family: var(--font-display);
+  font-size: 10.2pt;
+  line-height: 1.5;
+  color: var(--ink-strong);
+  border-left: 2.2pt solid var(--rust);
+  padding: 1.5mm 0 1.5mm 3mm;
+  margin: 0 0 3mm;
+  text-align: left;
+}
+.flow-doc strong { font-weight: 700; color: var(--ink-strong); }
+.flow-doc em { font-style: normal; color: var(--rust); font-weight: 600; }
+.flow-doc code,
+.flow-doc .mono {
+  font-family: var(--font-mono);
+  font-size: .86em;
+  color: #2b383e;
+  background: #f3efe6;
+  padding: .15mm .9mm;
+  border-radius: 1.2pt;
+}
+.flow-doc .hr {
+  border: 0;
+  border-top: .45pt solid var(--line);
+  margin: 4mm 0;
+}
 
-/* Avoid leaving the signoff-tool table heading orphaned at the bottom of page 67. */
-.flow-doc #sec56 h3 { break-after:auto !important; }
+/* ---- Chapter Openers (each starts cleanly on a new A4 sheet) ---- */
+.flow-doc .chapter-head {
+  string-set: chapter-label attr(data-chapter);
+  display: flex;
+  align-items: flex-end;
+  gap: 5mm;
+  margin: 0 0 4.5mm;
+  padding: 4mm 0 3.5mm;
+  border-top: 2.2pt solid var(--ink-strong);
+  border-bottom: .7pt solid var(--line-strong);
+  break-before: page;
+  page-break-before: always;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc .chapter-num {
+  font-family: var(--font-display);
+  font-size: 42pt;
+  font-weight: 400;
+  line-height: .88;
+  color: var(--rust);
+  font-variant-numeric: tabular-nums;
+  min-width: 15mm;
+}
+.flow-doc .chapter-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+.flow-doc .chapter-eyebrow {
+  font-family: var(--font-body);
+  font-size: 7.4pt;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+.flow-doc .chapter-title {
+  font-family: var(--font-display);
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.18;
+}
 
-/* The 35-row logic-effort table is intentionally compact; the rest of the tables stay at body size. */
-.flow-doc .le-table th, .flow-doc .le-table td { font-size:7.6pt !important; line-height:1.25 !important; padding:.55mm .65mm !important; }
-.flow-doc .le-table { font-size:7.6pt !important; line-height:1.25 !important; }
-/* The two overview diagrams in 1.1 were called out as oversized; keep them page-floated but reduce them. */
-.flow-doc #sec18 .grid2 figure.fig img { width:112mm; max-width:100%; height:auto; }
+/* ---- Dedicated Opening Pages ---- */
+.flow-doc .abstract-section {
+  page: front-clean;
+  break-after: page;
+  page-break-after: always;
+}
+.flow-doc .toc-section {
+  page: toc-page;
+  break-before: page;
+  page-break-before: always;
+  break-after: page;
+  page-break-after: always;
+}
+.flow-doc .units-section {
+  page: front-clean;
+  string-set: chapter-label "读前约定 · 单位、口径与术语";
+  break-before: page;
+  page-break-before: always;
+  break-after: page;
+  page-break-after: always;
+}
+.flow-doc .poster-section {
+  page: poster-page;
+  string-set: chapter-label "主要结果 · 一页看懂";
+  break-before: page;
+  page-break-before: always;
+  break-after: page;
+  page-break-after: always;
+}
+.flow-doc .le-section {
+  break-before: page;
+  page-break-before: always;
+}
+.flow-doc .closing-section {
+  string-set: chapter-label "结语";
+  break-before: page;
+  page-break-before: always;
+  break-after: page;
+  page-break-after: always;
+}
+.flow-doc #sec62 {
+  string-set: chapter-label "附录 A · 应用场景";
+  break-before: page;
+  page-break-before: always;
+}
+.flow-doc #sec63 {
+  string-set: chapter-label "附录 B · 参考文献与数据索引";
+  break-before: page;
+  page-break-before: always;
+}
 
-/* The setup/hold pair was designed for side-by-side cards; in the continuous
-   layout that whole block must be splittable, otherwise page 43 opens with
-   a 150 mm hole before the timing tables. */
-.flow-doc .setup-hold { break-inside:auto !important; }
-.flow-doc .setup-hold > .card { height:auto; }
+/* ---- Abstract Page Polish ---- */
+.flow-doc #sec2 .kicker { margin-top: 2mm; }
+.flow-doc #sec2 h1 { font-size: 24pt; border-bottom: 1.2pt solid var(--ink-strong); padding-bottom: 2.5mm; margin-bottom: 4mm; }
+.flow-doc #sec2 .statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 4.5mm !important; }
+.flow-doc #sec2 .stat { padding: 3mm 2.8mm 2.6mm; }
+.flow-doc #sec2 .stat .num { font-size: 20pt; }
+.flow-doc #sec2 .stat .num small { font-size: 10pt; }
+.flow-doc #sec2 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.flow-doc #sec2 .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: 6mm; align-items: start; }
+.flow-doc #sec2 .grid3 > * + *,
+.flow-doc #sec2 .split > * + * { margin-top: 0; }
+.flow-doc #sec2 .partmap {
+  margin: 5mm 0 3mm;
+  border-top: 1pt solid var(--ink-strong);
+  border-bottom: .6pt solid var(--line-strong);
+  background: var(--tint);
+  table-layout: fixed;
+}
+.flow-doc #sec2 .partmap td {
+  width: 16.66%;
+  padding: 2.6mm 2mm 2.4mm !important;
+  border-right: .35pt solid var(--line);
+  border-bottom: 0 !important;
+  font-size: 7.4pt !important;
+  line-height: 1.38 !important;
+  vertical-align: top;
+}
+.flow-doc #sec2 .partmap td:last-child { border-right: 0; }
+.flow-doc #sec2 .partmap span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15pt !important;
+  color: var(--rust);
+  line-height: 1;
+}
+.flow-doc #sec2 .partmap b {
+  display: block;
+  font-size: 7.8pt !important;
+  margin-top: 1.5mm;
+  color: var(--ink-strong);
+  line-height: 1.3;
+}
+.flow-doc #sec2 .partmap em {
+  display: block;
+  font-size: 6.8pt !important;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 1.2mm;
+  line-height: 1.35;
+}
+.flow-doc #sec2 .partmap .pm-range {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 6.8pt !important;
+  color: var(--rust);
+  font-weight: 700;
+  margin-top: .5mm;
+  font-variant-numeric: tabular-nums;
+}
 
-/* Three-column reference list: the two-column 10 pt version spilled six entries
-   onto an almost empty final page. */
-.flow-doc .bib.threecol { column-count:3; column-gap:5mm; font-size:7.7pt; line-height:1.5; }
-.flow-doc .bib.threecol p { margin-bottom:1.5mm; }
+/* ---- TOC Page Polish ---- */
+.flow-doc .toc-section h1 {
+  font-size: 24pt;
+  border-bottom: 1.2pt solid var(--ink-strong);
+  padding-bottom: 2.2mm;
+  margin-bottom: 2.5mm;
+}
+.flow-doc .toc-section .deck {
+  font-size: 9pt;
+  color: var(--muted);
+  margin-bottom: 4mm !important;
+}
+.flow-doc .toc.two-col {
+  column-count: 2;
+  column-gap: 9mm;
+  column-rule: .35pt solid var(--line-soft);
+  margin-top: 2mm;
+}
+.flow-doc .toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #cbbfa9;
+  padding: 1mm 0 .9mm;
+  font-size: 8.6pt;
+  line-height: 1.35;
+  break-inside: avoid;
+}
+.flow-doc .toc-title {
+  font-size: 8.6pt;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.flow-doc .toc-title a { color: inherit; text-decoration: none; }
+.flow-doc .toc-page {
+  margin-left: auto;
+  min-width: 7mm;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 8.8pt;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--rust);
+  font-variant-numeric: tabular-nums;
+}
+.flow-doc .toc-part {
+  margin: 2.8mm 0 .9mm;
+  padding: .6mm 0 .6mm 2.2mm;
+  border-left: 2.2pt solid var(--teal);
+  background: var(--teal-soft);
+  font-size: 7.5pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--teal);
+  break-after: avoid;
+}
+.flow-doc .toc-part:first-child { margin-top: 0; }
 
-/* The dark terminal palette was retained after the boxes were flattened, leaving
-   warm light text on white. Use dark ink with the same semantic colors. */
-.flow-doc .term { color:#2b2a27 !important; }
-.flow-doc .term .prompt { color:#9f3a25 !important; }
-.flow-doc .term .dim { color:#4c5658 !important; }
-.flow-doc .term .ok { color:#2f6b4b !important; }
-.flow-doc .term .warn { color:#98361f !important; }
+/* ---- Executive Summary Poster ("一页看懂") — Clean Single A4 Page ---- */
+.flow-doc .poster {
+  display: block;
+  height: auto;
+}
+.flow-doc .poster .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1.5pt solid var(--ink-strong);
+  padding-bottom: 2.2mm;
+  margin-bottom: 3.4mm;
+}
+.flow-doc .poster .top .big {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-strong);
+}
+.flow-doc .poster .poster-grid {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 6mm;
+  align-items: start;
+  margin-bottom: 2.4mm;
+}
+.flow-doc .poster .pstack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+.flow-doc .poster .pstack .stat {
+  margin: 0;
+  padding: 1.8mm 2.5mm 1.6mm;
+  background: var(--tint);
+  border: .4pt solid var(--line-soft);
+  border-top: 2pt solid var(--teal);
+}
+.flow-doc .poster .pstack .stat.goldstat { border-top-color: var(--gold); }
+.flow-doc .poster .pstack .stat .tag { font-size: 6.1pt; margin-bottom: .6mm; }
+.flow-doc .poster .pstack .stat .num {
+  font-family: var(--font-display);
+  font-size: 17.5pt;
+  line-height: 1.05;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+.flow-doc .poster .pstack .stat .num small { font-size: 9pt; color: var(--muted); }
+.flow-doc .poster .pstack .stat .lab { font-size: 7pt; line-height: 1.35; color: var(--muted); margin-top: .8mm; }
+.flow-doc .poster .pclaims {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.flow-doc .poster .claim {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+  border-bottom: .45pt solid var(--line);
+  padding: 2.1mm 0;
+  break-inside: avoid;
+}
+.flow-doc .poster .claim:first-child { padding-top: .6mm; }
+.flow-doc .poster .claim:last-child { border-bottom: 0; }
+.flow-doc .poster .claim .n {
+  flex: 0 0 6.5mm;
+  font-family: var(--font-display);
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rust);
+  margin: 0;
+  text-align: center;
+}
+.flow-doc .poster .claim .t {
+  flex: 1;
+  font-size: 8.6pt;
+  line-height: 1.56;
+  color: #36322b;
+}
+.flow-doc .poster .claim b { color: var(--ink-strong); }
+.flow-doc .speedbars {
+  margin: 2.5mm 0 3mm;
+  border-top: .7pt solid var(--line-strong);
+  border-bottom: .7pt solid var(--line-strong);
+  padding: 1mm 0;
+}
+.flow-doc .speedbars td {
+  padding: 1.5mm 1.8mm !important;
+  border-bottom: .3pt solid var(--line-soft) !important;
+  background: transparent !important;
+  font-size: 8.2pt !important;
+  vertical-align: middle;
+}
+.flow-doc .speedbars tr:last-child td { border-bottom: 0 !important; }
+.flow-doc .speedbars td.lab { width: 24%; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.flow-doc .speedbars td.barcell { width: 62%; }
+.flow-doc .speedbars td.val {
+  width: 14%;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 8.8pt !important;
+  font-weight: 700;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.flow-doc .speedbars .bar { height: 3.4mm; background: #ede6d8; width: 100%; border-radius: 1pt; overflow: hidden; }
+.flow-doc .speedbars .bar i { display: block; height: 100%; background: var(--teal); }
+.flow-doc .speedbars .bar.cpu i { background: var(--rust); }
+.flow-doc .poster-chain {
+  margin: 2.5mm 0 3mm;
+  border-top: 1.1pt solid var(--ink-strong);
+  border-bottom: .6pt solid var(--line-strong);
+  background: var(--tint);
+  table-layout: fixed;
+}
+.flow-doc .poster-chain td {
+  width: 20%;
+  padding: 2mm 2.2mm !important;
+  border-right: .35pt solid var(--line);
+  border-bottom: 0 !important;
+  background: transparent !important;
+  vertical-align: top;
+  text-align: left;
+}
+.flow-doc .poster-chain td:last-child { border-right: 0; }
+.flow-doc .poster-chain b { display: block; font-size: 7.6pt !important; color: var(--teal); margin-bottom: .8mm; }
+.flow-doc .poster-chain span { display: block; font-size: 6.9pt !important; line-height: 1.42 !important; color: #4b453c; }
+.flow-doc .poster .bottom {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 5mm;
+  border-top: .7pt solid var(--line-strong);
+  padding-top: 2.6mm;
+  margin-top: 1mm;
+}
+.flow-doc .poster .bottom p {
+  font-size: 8.1pt;
+  line-height: 1.5;
+  color: #3f3a33;
+  margin: 0;
+}
 
+/* ---- Restored Multi-Column Grids (with Wide-Table Safety Guard) ---- */
+.flow-doc .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; align-items: stretch; margin-top: 3mm; }
+.flow-doc .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; align-items: stretch; margin-top: 3mm; }
+.flow-doc .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; align-items: stretch; margin-top: 3mm; }
+.flow-doc .split { display: grid; grid-template-columns: 1.12fr .88fr; gap: 5.5mm; align-items: start; margin-top: 3mm; }
+.flow-doc .split-rev { display: grid; grid-template-columns: .88fr 1.12fr; gap: 5.5mm; align-items: start; margin-top: 3mm; }
+.flow-doc .grid2 > * + *,
+.flow-doc .grid3 > * + *,
+.flow-doc .grid4 > * + *,
+.flow-doc .split > * + *,
+.flow-doc .split-rev > * + * { margin-top: 0; }
 
-/* Keep whole tables on one page (shrink table body type only where necessary). */
-.flow-doc table { break-inside:avoid !important; page-break-inside:avoid !important; }
-.flow-doc tr, .flow-doc thead, .flow-doc tbody { break-inside:avoid; }
+/* Stack wrappers that contain wide (3+ column) tables so columns never squish */
+.flow-doc .has-wide-table,
+.flow-doc #sec30 .split {
+  display: block !important;
+}
+.flow-doc .has-wide-table > * + *,
+.flow-doc #sec30 .split > * + * {
+  margin-top: 3.5mm !important;
+}
 
-/* Keep P1/P2/P3 operator diagrams with their labels and captions. */
-.flow-doc .card:has(.flow) { break-inside:avoid !important; page-break-inside:avoid !important; }
+/* Stack 2.1 figure pair cleanly so SVG diagrams stay crisp, full-width & dead-center */
+.flow-doc #sec18 .grid2 { display: block; }
+.flow-doc #sec18 .grid2 figure.fig img { width: 172mm !important; max-width: 100% !important; height: auto !important; max-height: 92mm !important; margin: 0 auto !important; }
 
-/* All figures and figure images are horizontally centered. */
-.flow-doc figure, .flow-doc figure.fig { margin-left:auto !important; margin-right:auto !important; }
-.flow-doc figure img, .flow-doc .fig img { display:block !important; margin-left:auto !important; margin-right:auto !important; }
+/* Vertical stack spacing */
+.flow-doc .stack { display: block; }
+.flow-doc .stack > * + * { margin-top: 3.4mm; }
 
+/* ---- Editorial Cards, Notes, Stats, Terminals, Receipts ---- */
+.flow-doc .card {
+  background: #fcfaf6;
+  border: .45pt solid #dfd5c4;
+  padding: 3mm 3.6mm 2.8mm;
+  font-size: 9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.flow-doc .card.tint { background: var(--tint-alt); border-color: #d6cbb8; }
+.flow-doc .card.accent { border-top: 2pt solid var(--rust); }
+.flow-doc .card.tealbar { border-top: 2pt solid var(--teal); }
+.flow-doc .card p,
+.flow-doc .card p.small {
+  font-size: 8.8pt;
+  line-height: 1.56;
+  text-align: left;
+  margin: 0 0 1.6mm;
+}
+.flow-doc .card p:last-child { margin-bottom: 0; }
+.flow-doc .card.dark { background: #262c33; color: #f4ecdd; border-color: #262c33; }
+.flow-doc .card.dark p,
+.flow-doc .card.dark .muted { color: #d5cdbe; }
 
-/* Contents must occupy its own page, with no other section sharing it. */
-.flow-doc .toc-section { break-before: page; break-after: page; page-break-after: always; }
+.flow-doc .note {
+  background: var(--gold-soft);
+  border: .35pt solid #e5d8bc;
+  border-left: 2.5pt solid var(--gold);
+  padding: 2.8mm 3.8mm;
+  margin: 3mm 0;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  color: #34302a;
+  text-align: left;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.flow-doc .note.rust-line {
+  background: var(--rust-soft);
+  border-color: #e9d0c8;
+  border-left-color: var(--rust);
+}
+.flow-doc .note.teal-line {
+  background: var(--teal-soft);
+  border-color: #c8dcd7;
+  border-left-color: var(--teal);
+}
+.flow-doc .note .label {
+  display: block;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1mm;
+}
+.flow-doc .note.rust-line .label { color: var(--rust); }
+.flow-doc .note.teal-line .label { color: var(--teal); }
 
-/* Compact the abstract slightly so it fits on its own page before the TOC. */
-.flow-doc #sec2 .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
-.flow-doc #sec2 .split { display:grid; grid-template-columns:1.05fr .95fr; gap:7mm; }
-.flow-doc #sec2 .grid3 > * + *, .flow-doc #sec2 .split > * + * { margin-top:0; }
+.flow-doc .stat {
+  background: #fcfaf6;
+  border: .4pt solid #dfd5c4;
+  border-top: 2.2pt solid var(--rust);
+  padding: 2.8mm 2.8mm 2.4mm;
+  break-inside: avoid;
+}
+.flow-doc .stat.tealstat { border-top-color: var(--teal); }
+.flow-doc .stat.goldstat { border-top-color: var(--gold); }
+.flow-doc .stat .tag { font-size: 6.4pt; font-weight: 700; letter-spacing: .12em; color: var(--rust); margin-bottom: 1mm; }
+.flow-doc .stat.tealstat .tag { color: var(--teal); }
+.flow-doc .stat.goldstat .tag { color: var(--gold); }
+.flow-doc .stat .num {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  line-height: 1.08;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+.flow-doc .stat .num small { font-size: 10pt; color: var(--muted); }
+.flow-doc .stat .lab { font-size: 7.4pt; line-height: 1.42; color: var(--muted); margin-top: 1.3mm; }
+
+/* Toner-friendly print terminal & code blocks */
+.flow-doc .term {
+  background: #f4f6f7 !important;
+  color: #24292e !important;
+  border: .5pt solid #cdd5d8 !important;
+  border-left: 2.2pt solid #53686f !important;
+  padding: 2.8mm 3.6mm !important;
+  font-family: var(--font-mono);
+  font-size: 7.9pt !important;
+  line-height: 1.56 !important;
+  border-radius: 1.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.flow-doc .term .prompt { color: #9f3a25 !important; font-weight: 700; }
+.flow-doc .term .dim { color: #546064 !important; }
+.flow-doc .term .ok { color: #246141 !important; font-weight: 700; }
+.flow-doc .term .warn { color: #98361f !important; font-weight: 700; }
+.flow-doc pre {
+  background: #f4f6f7;
+  border: .45pt solid #d2d9dc;
+  border-left: 2pt solid var(--teal);
+  padding: 2.4mm 3mm;
+  font-family: var(--font-mono) !important;
+  font-size: 7.6pt !important;
+  line-height: 1.55 !important;
+  color: #24292e;
+  white-space: pre-wrap;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.flow-doc .receipt {
+  background: #fdfbf7;
+  border: .7pt dashed #b4a690;
+  padding: 3mm 3.6mm;
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  line-height: 1.55;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.flow-doc .receipt .rrow {
+  padding: 1mm 0;
+  border-bottom: .3pt dotted #d4c8b5;
+}
+.flow-doc .receipt .rrow:last-child { border-bottom: 0; }
+
+/* Small metadata & labels */
+.flow-doc .sidenote {
+  font-size: 7.6pt;
+  line-height: 1.52;
+  color: #6b6355;
+  border-top: .4pt solid var(--line-soft);
+  padding-top: 1.8mm;
+  margin-top: 3.2mm;
+  text-align: left;
+}
+.flow-doc .large-label { font-size: 8.8pt; font-weight: 700; color: #2f3e44; letter-spacing: .02em; break-after: avoid; page-break-after: avoid; }
+.flow-doc .eyebrow { font-size: 6.8pt; font-weight: 700; letter-spacing: .15em; color: var(--rust); text-transform: uppercase; margin-bottom: 1.2mm; }
+.flow-doc .label { font-size: 7pt; }
+.flow-doc .smallcaps { font-size: 7pt; letter-spacing: .12em; }
+.flow-doc .pill { font-size: 7.2pt; padding: .6mm 2mm; }
+.flow-doc .footnote { font-size: 7.6pt; line-height: 1.5; color: var(--soft); }
+.flow-doc .rowline { grid-template-columns: 19mm 1fr; gap: 3.5mm; padding: 1.9mm 0; }
+.flow-doc .rowline .k { font-size: 7.6pt; font-weight: 700; color: var(--rust); }
+.flow-doc .rowline .v { font-size: 8.8pt; line-height: 1.55; color: #36322b; }
+.flow-doc .timeline .tl-key { font-size: 7.4pt; }
+.flow-doc .timeline .tl-val { font-size: 8.9pt; line-height: 1.52; }
+.flow-doc .kpi-strip .l { font-size: 7.4pt; }
+.flow-doc .legend { font-size: 7.4pt; }
+.flow-doc .matrix { font-size: 8.2pt; }
+
+/* Operator flow diagrams (keep whole with caption/description) */
+.flow-doc .card:has(.flow) {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.flow-doc .flow {
+  margin: 2.6mm 0 2mm;
+}
+.flow-doc .flow .step {
+  background: #fff;
+  border: .45pt solid #d6ccba;
+  padding: 2.4mm 2mm;
+  font-size: 7.7pt;
+  line-height: 1.45;
+  margin-right: 3.6mm;
+}
+.flow-doc .flow .step b { font-size: 8.2pt; color: var(--teal); margin-bottom: .8mm; }
+.flow-doc .flow .step small { font-size: 6.9pt; color: var(--muted); }
+
+/* ---- Data Tables (Crisp Print Styling, Zero Awkward Wraps) ---- */
+.flow-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 1.8mm;
+  font-size: 8.3pt !important;
+  line-height: 1.42 !important;
+  table-layout: auto;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.flow-doc thead { display: table-header-group; }
+.flow-doc tr,
+.flow-doc thead,
+.flow-doc tbody { break-inside: avoid; }
+.flow-doc th,
+.flow-doc td {
+  font-size: 8.3pt !important;
+  line-height: 1.42 !important;
+  padding: 1.1mm 1.5mm;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: .35pt solid #e2d9c9;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.flow-doc th {
+  font-weight: 700;
+  color: #2f2922;
+  background: #f1ece0;
+  border-top: .7pt solid #b6aa95;
+  border-bottom: .9pt solid #8b7f6b;
+  vertical-align: bottom;
+}
+.flow-doc tbody tr:nth-child(even) td {
+  background: #faf7f0;
+}
+.flow-doc tr:last-child td {
+  border-bottom: .75pt solid #b6aa95;
+}
+.flow-doc td.r,
+.flow-doc th.r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.flow-doc td.c,
+.flow-doc th.c {
+  text-align: center;
+}
+.flow-doc .tbl-compact th,
+.flow-doc .tbl-compact td {
+  font-size: 8.1pt !important;
+  line-height: 1.38 !important;
+  padding: .95mm 1.3mm;
+}
+.flow-doc .tbl-verycompact th,
+.flow-doc .tbl-verycompact td {
+  font-size: 7.7pt !important;
+  line-height: 1.32 !important;
+  padding: .75mm 1.05mm;
+}
+.flow-doc table :is(span, b, em, small, strong, i, code, a, sup, sub) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.flow-doc table code {
+  background: transparent;
+  padding: 0;
+  font-size: .92em !important;
+}
+.flow-doc .table-note {
+  font-size: 7.5pt;
+  line-height: 1.48;
+  color: #6b6355;
+  margin-top: 1.2mm;
+  margin-bottom: 2.5mm;
+  text-align: left;
+}
+
+/* 35-row Logical Effort table: fits cleanly on ONE page with section header & note */
+.flow-doc .le-table {
+  table-layout: fixed !important;
+  font-size: 7.2pt !important;
+  line-height: 1.24 !important;
+  margin: 2mm 0 1.4mm;
+}
+.flow-doc .le-table th,
+.flow-doc .le-table td {
+  font-size: 7.2pt !important;
+  line-height: 1.24 !important;
+  padding: .58mm .75mm !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+}
+.flow-doc .le-table tbody tr:last-child td {
+  background: #f1ece0 !important;
+  border-top: .7pt solid #8b7f6b;
+  font-weight: 700;
+}
+
+/* Appendix A scenario table: prevent ugly narrow wrapping in col 1 */
+.flow-doc #sec62 table td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+/* ---- Figures (Universally Centered, Natural Aspect, Caption Attached) ---- */
+.flow-doc figure,
+.flow-doc figure.fig {
+  float: bottom;
+  float-reference: page;
+  width: 100% !important;
+  text-align: center !important;
+  margin: 3mm auto 2mm !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.flow-doc figure img,
+.flow-doc .fig img,
+.flow-doc figure.fig > img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 122mm;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.flow-doc .cap {
+  margin-top: 2.2mm;
+  padding-left: 3mm;
+  border-left: 2pt solid var(--rust);
+  font-size: 8.3pt;
+  line-height: 1.5;
+  color: #3a352e;
+  text-align: left;
+}
+.flow-doc .cap .n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--rust);
+  margin-right: 1.6mm;
+}
+.flow-doc .src {
+  margin-top: 1.1mm;
+  padding-left: 3mm;
+  font-size: 7.1pt;
+  line-height: 1.44;
+  color: #7c7364;
+  text-align: left;
+}
+.flow-doc .image-grid { display: block; }
+.flow-doc .image-grid > * + * { margin-top: 3mm; }
+
+/* ---- Setup/Hold pair (P4) ---- */
+.flow-doc .setup-hold {
+  break-inside: auto !important;
+}
+.flow-doc .setup-hold > .card {
+  height: auto;
+}
+
+/* Keep signoff-tool table heading flowing smoothly */
+.flow-doc #sec56 h3 { break-after: avoid; }
+
+/* ---- Closing Section (Conclusion) ---- */
+.flow-doc .closing-wrap {
+  height: auto;
+  min-height: 0;
+  padding: 28mm 8mm 0;
+  overflow: visible;
+  display: block;
+}
+.flow-doc .closing-wrap::before { display: none; }
+.flow-doc .closing-top {
+  border-top: 2.2pt solid var(--rust);
+  padding-top: 6mm;
+}
+.flow-doc .closing-top h1 {
+  font-size: 28pt;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 1.5mm 0 5mm;
+}
+.flow-doc .closing-lead {
+  font-size: 10pt;
+  line-height: 1.78;
+  color: #33302b;
+  max-width: none;
+  margin: 0 0 3.8mm;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.flow-doc .closing-quote {
+  font-family: var(--font-display);
+  font-size: 22pt;
+  line-height: 1.4;
+  color: var(--ink-strong);
+  border-left: 3pt solid var(--rust);
+  padding: 2.5mm 0 2.5mm 5.5mm;
+  margin: 12mm 0 12mm;
+}
+.flow-doc .closing-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.8mm 8mm;
+  border-top: .7pt solid var(--line-strong);
+  border-bottom: .7pt solid var(--line-strong);
+  background: var(--tint);
+  padding: 4mm 4.5mm;
+  margin-top: 6mm;
+  font-size: 8.4pt;
+  color: var(--muted);
+  line-height: 1.5;
+  break-inside: avoid;
+}
+.flow-doc .closing-meta span {
+  display: inline-block;
+  width: 14mm;
+  color: var(--rust);
+  font-weight: 700;
+  font-size: 7.4pt;
+  letter-spacing: .06em;
+}
+
+/* ---- Appendix B: Data Table + 3-Col Left-Aligned Bibliography (Single Page) ---- */
+.flow-doc #sec63 h1 { font-size: 16pt; margin-bottom: 2mm; padding-bottom: 1.2mm; }
+.flow-doc #sec63 .lead { font-size: 8.6pt; line-height: 1.48; margin-bottom: 2mm !important; }
+.flow-doc #sec63 h3 { margin: 2.5mm 0 1mm; font-size: 9pt; }
+.flow-doc #sec63 table { margin: 1.2mm 0 2.4mm; }
+.flow-doc #sec63 table td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+.flow-doc #sec63 table th,
+.flow-doc #sec63 table td {
+  font-size: 7.1pt !important;
+  line-height: 1.25 !important;
+  padding: .6mm 1mm;
+}
+.flow-doc #sec63 .bib.threecol {
+  column-count: 3;
+  column-gap: 4.2mm;
+  column-rule: .3pt solid var(--line-soft);
+  font-size: 6.7pt;
+  line-height: 1.36;
+  margin-top: 2mm;
+  text-align: left !important;
+}
+.flow-doc #sec63 .bib.threecol p {
+  text-align: left !important;
+  text-justify: auto !important;
+  margin: 0 0 1.35mm;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.flow-doc #sec63 .bib.threecol .url {
+  display: inline;
+  font-size: 6pt;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+  margin-left: .4mm;
+}
+.flow-doc #sec63 .refgroup {
+  font-size: 6.7pt;
+  letter-spacing: .07em;
+  color: var(--rust);
+  font-weight: 700;
+  margin: 1.8mm 0 .9mm;
+  padding-bottom: .35mm;
+  border-bottom: .4pt solid var(--line);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.flow-doc #sec63 .refgroup:first-child { margin-top: 0; }
+
+/* ---- Micro-tuning to eliminate two tiny trailing spills ---- */
+/* Pull 3-line overflow of 3.0 back onto Chapter 3 opener page before 3.1 break */
+.flow-doc #sec28 .card.accent { padding: 2.6mm 3.6mm !important; margin-top: 2.4mm !important; }
+.flow-doc #sec28 .grid2 { margin-top: 2.2mm !important; }
+.flow-doc #sec28 .grid2 .card { padding: 2.2mm 2.8mm !important; }
+.flow-doc #sec28 table th,
+.flow-doc #sec28 table td { padding: .68mm 1mm !important; font-size: 7.7pt !important; line-height: 1.28 !important; }
+.flow-doc #sec28 table td:first-child { white-space: nowrap; font-weight: 700; }
+.flow-doc #sec28 .note { padding: 2mm 3mm !important; margin: 2mm 0 !important; font-size: 8.4pt !important; line-height: 1.46 !important; }
+.flow-doc #sec28 .sidenote { margin-top: 1.8mm !important; padding-top: 1.2mm !important; font-size: 7.1pt !important; line-height: 1.38 !important; }
+
+/* Pull trailing lines of 5.9 back onto same page as Figure 27 */
+.flow-doc #sec59 figure.fig > img { max-height: 72mm !important; width: auto !important; max-width: 100% !important; }
+.flow-doc #sec59 { break-before: page; page-break-before: always; }
+.flow-doc #sec59 .card { padding: 2mm 2.8mm !important; }
+.flow-doc #sec59 .note { padding: 2mm 3mm !important; margin: 2mm 0 !important; font-size: 8.4pt !important; line-height: 1.44 !important; }
+.flow-doc #sec59 .sidenote { margin-top: 1.6mm !important; padding-top: 1.2mm !important; font-size: 7.1pt !important; line-height: 1.38 !important; }
+.flow-doc #sec59 p { font-size: 8.6pt !important; line-height: 1.46 !important; margin-bottom: 1.3mm !important; }
+
+/* Tighten 4.9 cards and 6.0 tables so newly enriched tables close cleanly with zero orphan tails */
+.flow-doc #sec49 h1 { margin-bottom: 1.6mm !important; padding-bottom: 1mm !important; font-size: 16pt !important; }
+.flow-doc #sec49 .lead { margin-bottom: 1.8mm !important; font-size: 8.6pt !important; line-height: 1.42 !important; }
+.flow-doc #sec49 .stack { margin-top: 1.8mm !important; }
+.flow-doc #sec49 .stack > * + * { margin-top: 1.5mm !important; }
+.flow-doc #sec49 .card { padding: 1.8mm 2.8mm !important; }
+.flow-doc #sec49 .card p.small { font-size: 8pt !important; line-height: 1.36 !important; margin-top: .6mm !important; }
+.flow-doc #sec49 .note { margin-top: 1.8mm !important; padding: 1.8mm 2.8mm !important; font-size: 8.1pt !important; line-height: 1.38 !important; }
+.flow-doc #sec49 .sidenote { margin-top: 1.4mm !important; padding-top: 1mm !important; font-size: 6.9pt !important; line-height: 1.3 !important; }
+.flow-doc #sec49 .bignumber { font-size: 21pt !important; min-width: 11mm !important; }
+.flow-doc #sec49 table { margin: 1.6mm 0 1mm !important; }
+.flow-doc #sec49 table th,
+.flow-doc #sec49 table td { font-size: 7.2pt !important; line-height: 1.24 !important; padding: .52mm .85mm !important; }
+
+.flow-doc #sec58 figure.fig > img { max-height: 88mm; width: auto; max-width: 100%; }
+.flow-doc #sec60 table th,
+.flow-doc #sec60 table td { font-size: 7.2pt !important; line-height: 1.26 !important; padding: .6mm .95mm !important; }
+.flow-doc #sec60 h3 { margin: 2.8mm 0 1mm !important; font-size: 9.2pt !important; }
+.flow-doc #sec60 .note { padding: 2mm 3mm !important; margin: 2mm 0 !important; font-size: 8.2pt !important; line-height: 1.44 !important; }
 
 </style>
 </head>
 <body>
 <main class="flow-doc">
-<section class="flow-section" id="sec2" data-oldpage="2">
+<section class="flow-section abstract-section" id="sec2" data-oldpage="2">
     <div class="kicker">ABSTRACT / 摘要</div>
     <h1>摘要</h1>
     <p class="lead" style="margin-top:4mm">本文报告 student-mini-v1 在 SKY130HD 130 nm 工艺、100 MHz 时钟条件下的 CPU 与 GPU 实现、验证和优化结果。两套实现采用不同的指令集、流水线与存储结构，但在同一冻结测试集上分别与 golden 逐位一致，并在 13 段 NanoChat 会话上给出相同的 token 序列。报告同时给出优化前后的周期、面积、功耗、能量和物理签核数据，并说明模型、实验条件与尚未完成的验证。</p>
@@ -770,7 +1671,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
       </div>
       <div class="card tealbar">
         <div class="eyebrow" style="color:var(--teal)">02 / 模型与实测</div>
-        <p style="margin:0">逻辑努力、Elmore、αCV²f 与周期回归模型和 STA、SPEF、SAIF、门级计数逐项对照；差异及物理来源见第 31–45 页。</p>
+        <p style="margin:0">逻辑努力、Elmore、αCV²f 与周期回归模型和 STA、SPEF、SAIF、门级计数逐项对照；差异及物理来源见第 30–41 页。</p>
       </div>
       <div class="card accent" style="border-top-color:var(--gold)">
         <div class="eyebrow" style="color:var(--gold)">03 / 代价</div>
@@ -780,7 +1681,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     <hr class="hr">
     <div class="split" style="align-items:start">
       <div>
-        <p class="small"><strong>阅读路径。</strong>希望先看结论的读者可从第 4 页概览与第 30 页汇总开始；模型与预测见第 31–45 页，优化、代价与物理实现见第 57–69 页，复现步骤见第 16 页。</p>
+        <p class="small"><strong>阅读路径。</strong>希望先看结论的读者可从第 4 页概览与第 29 页汇总开始；模型与预测见第 30–41 页，优化、代价与物理实现见第 54–66 页，复现步骤见第 16 页。</p>
         <p class="small">本报告的数据来自 <code>source/</code>、<code>deliverables/</code> 与 <code>visualizations/</code> 中已有的记录和工具链输出，不新增实验；图表与数值均可回写到原始文件。</p>
       </div>
       <div class="note">
@@ -790,15 +1691,15 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     </div>
     <table class="partmap">
       <tr>
-        <td><span>1</span><b>设计与验证</b><em>结构、数值与复现 · 5–16</em></td>
-        <td><span>2</span><b>性能分析与优化</b><em>瓶颈、优化与结果 · 18–30</em></td>
-        <td><span>3</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 · 31–45</em></td>
-        <td><span>4</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 · 46–56</em></td>
-        <td><span>5</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 · 57–69</em></td>
-        <td><span>6</span><b>限制、结论与附录</b><em>边界、文献与图版 · 70–74</em></td>
+        <td><span>1</span><b>设计与验证</b><em>结构、数值与复现 <span class="pm-range">5–16</span></em></td>
+        <td><span>2</span><b>性能分析与优化</b><em>瓶颈、优化与结果 <span class="pm-range">17–29</span></em></td>
+        <td><span>3</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 <span class="pm-range">30–41</span></em></td>
+        <td><span>4</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 <span class="pm-range">43–53</span></em></td>
+        <td><span>5</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 <span class="pm-range">54–66</span></em></td>
+        <td><span>6</span><b>限制、结论与附录</b><em>边界、文献与图版 <span class="pm-range">67–72</span></em></td>
       </tr>
     </table>
-    <div class="sidenote">文献与数据索引见第 73 页；图版出处见第 57 页与封底图版。除另有说明，时间均为 100 MHz 下的芯片周期换算，功率与能量均注明计算口径。</div>
+    <div class="sidenote">文献与数据索引见第 71 页；图版出处见第 54 页与封底图版。除另有说明，时间均为 100 MHz 下的芯片周期换算，功率与能量均注明计算口径。</div>
     
 
     <p class="small" style="margin-top:4mm">报告中的性能与功耗数据来自 RTL/门级仿真、Post-RCX SPEF 与 30-SAIF，没有硅片测量、全芯片 SDF 后仿或晶体管级 LVS。100 MHz 的时序结论限定在 TT 25°C/1.80V 工作角；在 SS 100°C/1.60V 下，CPU 与 GPU 的 Fmax 约为 51.6 与 50.99 MHz，且 SRAM/ROM 宏库仅含 TT。GPU 的 PrimeTime TT Setup 为 −0.102 ns，与 OpenSTA 的 +0.0459 ns 并列保留，本报告不据此给出跨工艺角的时序保证。</p>
@@ -812,65 +1713,65 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 <div class="toc-row"><span class="toc-title"><a href="#sec4">单位、口径与术语</a></span><span class="toc-page" data-oldpage="4">3</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec5">一页看懂</a></span><span class="toc-page" data-oldpage="5">4</span></div>
 <div class="toc-part">1 · 设计与验证</div><div class="toc-row"><span class="toc-title"><a href="#sec6">1.1 两种微架构：CPU 与 GPU</a></span><span class="toc-page" data-oldpage="6">5</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec7">1.2 三类算子与数据通路</a></span><span class="toc-page" data-oldpage="7">5</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec7">1.2 三类算子与数据通路</a></span><span class="toc-page" data-oldpage="7">6</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec8">1.3 格式、舍入与边界</a></span><span class="toc-page" data-oldpage="8">7</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec9">1.4 四象限验证矩阵</a></span><span class="toc-page" data-oldpage="9">8</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec10">1.5 测试集结构与覆盖率</a></span><span class="toc-page" data-oldpage="10">10</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec11">1.6 NanoChat 模型结构</a></span><span class="toc-page" data-oldpage="11">11</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec12">1.7 NanoChat 的边界行为</a></span><span class="toc-page" data-oldpage="12">12</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec13">1.8 RTL 与门级复现</a></span><span class="toc-page" data-oldpage="13">13</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec10">1.5 测试集结构与覆盖率</a></span><span class="toc-page" data-oldpage="10">9</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec11">1.6 NanoChat 模型结构</a></span><span class="toc-page" data-oldpage="11">10</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec12">1.7 NanoChat 的边界行为</a></span><span class="toc-page" data-oldpage="12">11</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec13">1.8 RTL 与门级复现</a></span><span class="toc-page" data-oldpage="13">12</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec14">1.9 数值约束检查</a></span><span class="toc-page" data-oldpage="14">14</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec15">1.10 协议恢复与边界行为</a></span><span class="toc-page" data-oldpage="15">15</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec15">1.10 协议恢复与边界行为</a></span><span class="toc-page" data-oldpage="15">14</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec16">1.11 交付与复现</a></span><span class="toc-page" data-oldpage="16">16</span></div>
-<div class="toc-part">2 · 性能分析与优化</div><div class="toc-row"><span class="toc-title"><a href="#sec17">2.0 瓶颈定位</a></span><span class="toc-page" data-oldpage="17">18</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec18">2.1 CPU 优化的三项改动</a></span><span class="toc-page" data-oldpage="18">19</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec19">2.2 硬件与软件的边际收益</a></span><span class="toc-page" data-oldpage="19">20</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec20">2.3 GPU 优化：纯软件路径</a></span><span class="toc-page" data-oldpage="20">21</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec21">2.4 算子级性能</a></span><span class="toc-page" data-oldpage="21">22</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec22">2.5 分布、尾部与回归</a></span><span class="toc-page" data-oldpage="22">24</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec23">2.6 分类结果与协议覆盖</a></span><span class="toc-page" data-oldpage="23">25</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec24">2.7 13 段会话的端到端性能</a></span><span class="toc-page" data-oldpage="24">26</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec25">2.8 服务级指标</a></span><span class="toc-page" data-oldpage="25">27</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec26">2.9 单题案例：√5 的执行路径</a></span><span class="toc-page" data-oldpage="26">29</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec27">2.10 性能与代价汇总</a></span><span class="toc-page" data-oldpage="27">30</span></div>
-<div class="toc-part">3 · 模型、预测与证据</div><div class="toc-row"><span class="toc-title"><a href="#sec28">3.0 手工模型：作用与边界</a></span><span class="toc-page" data-oldpage="28">31</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec29">3.1 35 级路径的逻辑努力计算</a></span><span class="toc-page" data-oldpage="29">32</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec30">3.2 互连延迟的 Elmore 模型</a></span><span class="toc-page" data-oldpage="30">34</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec31">3.3 开关功耗与内部功耗</a></span><span class="toc-page" data-oldpage="31">35</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec32">3.4 模型偏差与误差来源</a></span><span class="toc-page" data-oldpage="32">36</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec33">3.5 设计期预测</a></span><span class="toc-page" data-oldpage="33">37</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec34">3.6 预测与实测的偏差</a></span><span class="toc-page" data-oldpage="34">38</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec35">3.7 CPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="35">40</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec36">3.8 GPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="36">41</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec37">3.9 时序预算方程</a></span><span class="toc-page" data-oldpage="37">42</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec38">3.10 测量条件与正确性</a></span><span class="toc-page" data-oldpage="38">44</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec39">3.11 产业参照：性能主张如何被验证</a></span><span class="toc-page" data-oldpage="39">45</span></div>
-<div class="toc-part">4 · 架构理解与迁移</div><div class="toc-row"><span class="toc-title"><a href="#sec40">4.0 三类算子的数值语义</a></span><span class="toc-page" data-oldpage="40">46</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec41">4.1 CPU 与 GPU 的数值流水线对比</a></span><span class="toc-page" data-oldpage="41">47</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec42">4.2 格式变更的敏感性分析</a></span><span class="toc-page" data-oldpage="42">48</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec43">4.3 指令构成与周期分解</a></span><span class="toc-page" data-oldpage="43">49</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec44">4.4 从瓶颈到可验证预测</a></span><span class="toc-page" data-oldpage="44">50</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec45">4.5 控制变量与实验设计</a></span><span class="toc-page" data-oldpage="45">51</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec46">4.6 测量边界</a></span><span class="toc-page" data-oldpage="46">53</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec47">4.7 手工模型的适用条件</a></span><span class="toc-page" data-oldpage="47">54</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec48">4.8 跨工艺与跨尺寸的迁移</a></span><span class="toc-page" data-oldpage="48">55</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec49">4.9 可迁移的结论</a></span><span class="toc-page" data-oldpage="49">56</span></div>
-<div class="toc-part">5 · 代价、物理实现与应用</div><div class="toc-row"><span class="toc-title"><a href="#sec50">5.0 芯片内部：金属堆叠与天线效应</a></span><span class="toc-page" data-oldpage="50">57</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec51">5.1 算子级结果</a></span><span class="toc-page" data-oldpage="51">58</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec52">5.2 晋升条件与签核</a></span><span class="toc-page" data-oldpage="52">59</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec53">5.3 速度来源与贡献分解</a></span><span class="toc-page" data-oldpage="53">61</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec54">5.4 会话与小模型结果</a></span><span class="toc-page" data-oldpage="54">62</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec55">5.5 代价与边界条件</a></span><span class="toc-page" data-oldpage="55">63</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec56">5.6 CPU 物理实现与签核</a></span><span class="toc-page" data-oldpage="56">64</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec57">5.7 GPU 物理复用与商业工具复核</a></span><span class="toc-page" data-oldpage="57">66</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec58">5.8 面积、功耗与能耗</a></span><span class="toc-page" data-oldpage="58">67</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec59">5.9 应用场景（一）：可穿戴与边缘终端</a></span><span class="toc-page" data-oldpage="59">69</span></div>
-<div class="toc-part">6 · 限制、结论与附录</div><div class="toc-row"><span class="toc-title"><a href="#sec60">6.0 未完成工作与结果边界</a></span><span class="toc-page" data-oldpage="60">70</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec64">结语</a></span><span class="toc-page" data-oldpage="64">71</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec62">附录 A 应用场景：智能家居、工业与汽车电子</a></span><span class="toc-page" data-oldpage="62">72</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec63">附录 B 参考文献与数据索引</a></span><span class="toc-page" data-oldpage="63">73</span></div>
+<div class="toc-part">2 · 性能分析与优化</div><div class="toc-row"><span class="toc-title"><a href="#sec17">2.0 瓶颈定位</a></span><span class="toc-page" data-oldpage="17">17</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec18">2.1 CPU 优化的三项改动</a></span><span class="toc-page" data-oldpage="18">18</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec19">2.2 硬件与软件的边际收益</a></span><span class="toc-page" data-oldpage="19">19</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec20">2.3 GPU 优化：纯软件路径</a></span><span class="toc-page" data-oldpage="20">20</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec21">2.4 算子级性能</a></span><span class="toc-page" data-oldpage="21">21</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec22">2.5 分布、尾部与回归</a></span><span class="toc-page" data-oldpage="22">23</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec23">2.6 分类结果与协议覆盖</a></span><span class="toc-page" data-oldpage="23">24</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec24">2.7 13 段会话的端到端性能</a></span><span class="toc-page" data-oldpage="24">25</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec25">2.8 服务级指标</a></span><span class="toc-page" data-oldpage="25">26</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec26">2.9 单题案例：√5 的执行路径</a></span><span class="toc-page" data-oldpage="26">27</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec27">2.10 性能与代价汇总</a></span><span class="toc-page" data-oldpage="27">29</span></div>
+<div class="toc-part">3 · 模型、预测与证据</div><div class="toc-row"><span class="toc-title"><a href="#sec28">3.0 手工模型：作用与边界</a></span><span class="toc-page" data-oldpage="28">30</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec29">3.1 35 级路径的逻辑努力计算</a></span><span class="toc-page" data-oldpage="29">31</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec30">3.2 互连延迟的 Elmore 模型</a></span><span class="toc-page" data-oldpage="30">32</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec31">3.3 开关功耗与内部功耗</a></span><span class="toc-page" data-oldpage="31">33</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec32">3.4 模型偏差与误差来源</a></span><span class="toc-page" data-oldpage="32">34</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec33">3.5 设计期预测</a></span><span class="toc-page" data-oldpage="33">35</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec34">3.6 预测与实测的偏差</a></span><span class="toc-page" data-oldpage="34">36</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec35">3.7 CPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="35">37</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec36">3.8 GPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="36">38</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec37">3.9 时序预算方程</a></span><span class="toc-page" data-oldpage="37">40</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec38">3.10 测量条件与正确性</a></span><span class="toc-page" data-oldpage="38">41</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec39">3.11 产业参照：性能主张如何被验证</a></span><span class="toc-page" data-oldpage="39">41</span></div>
+<div class="toc-part">4 · 架构理解与迁移</div><div class="toc-row"><span class="toc-title"><a href="#sec40">4.0 三类算子的数值语义</a></span><span class="toc-page" data-oldpage="40">43</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec41">4.1 CPU 与 GPU 的数值流水线对比</a></span><span class="toc-page" data-oldpage="41">44</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec42">4.2 格式变更的敏感性分析</a></span><span class="toc-page" data-oldpage="42">45</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec43">4.3 指令构成与周期分解</a></span><span class="toc-page" data-oldpage="43">46</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec44">4.4 从瓶颈到可验证预测</a></span><span class="toc-page" data-oldpage="44">47</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec45">4.5 控制变量与实验设计</a></span><span class="toc-page" data-oldpage="45">48</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec46">4.6 测量边界</a></span><span class="toc-page" data-oldpage="46">49</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec47">4.7 手工模型的适用条件</a></span><span class="toc-page" data-oldpage="47">50</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec48">4.8 跨工艺与跨尺寸的迁移</a></span><span class="toc-page" data-oldpage="48">52</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec49">4.9 可迁移的结论</a></span><span class="toc-page" data-oldpage="49">53</span></div>
+<div class="toc-part">5 · 代价、物理实现与应用</div><div class="toc-row"><span class="toc-title"><a href="#sec50">5.0 芯片内部：金属堆叠与天线效应</a></span><span class="toc-page" data-oldpage="50">54</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec51">5.1 算子级结果</a></span><span class="toc-page" data-oldpage="51">54</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec52">5.2 晋升条件与签核</a></span><span class="toc-page" data-oldpage="52">56</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec53">5.3 速度来源与贡献分解</a></span><span class="toc-page" data-oldpage="53">58</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec54">5.4 会话与小模型结果</a></span><span class="toc-page" data-oldpage="54">59</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec55">5.5 代价与边界条件</a></span><span class="toc-page" data-oldpage="55">60</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec56">5.6 CPU 物理实现与签核</a></span><span class="toc-page" data-oldpage="56">61</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec57">5.7 GPU 物理复用与商业工具复核</a></span><span class="toc-page" data-oldpage="57">63</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec58">5.8 面积、功耗与能耗</a></span><span class="toc-page" data-oldpage="58">64</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec59">5.9 应用场景（一）：可穿戴与边缘终端</a></span><span class="toc-page" data-oldpage="59">66</span></div>
+<div class="toc-part">6 · 限制、结论与附录</div><div class="toc-row"><span class="toc-title"><a href="#sec60">6.0 未完成工作与结果边界</a></span><span class="toc-page" data-oldpage="60">67</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec64">结语</a></span><span class="toc-page" data-oldpage="64">69</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec62">附录 A 应用场景：智能家居、工业与汽车电子</a></span><span class="toc-page" data-oldpage="62">70</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec63">附录 B 参考文献与数据索引</a></span><span class="toc-page" data-oldpage="63">71</span></div>
 </div>
-  </section><section class="flow-section" id="sec4" data-oldpage="4">
+  </section><section class="flow-section units-section" id="sec4" data-oldpage="4">
     <div class="kicker">HOW TO READ / UNITS &amp; CONVENTIONS</div>
     <h1>单位、口径与术语</h1>
     <p class="lead" style="margin-top:4mm">本报告区分芯片时间与宿主仿真时间、RTL 与门级、Vectorless 与 30-SAIF 等口径。为避免混用不同来源的数字，先给出全文使用的单位、符号和配置编号。</p>
@@ -920,7 +1821,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     </div>
     
 </section>
-<section class="flow-section" id="sec5" data-oldpage="5">
+<section class="flow-section poster-section" id="sec5" data-oldpage="5">
     <div class="poster">
       <div class="top">
         <div>
@@ -932,9 +1833,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
           <div style="font-size:6.5pt;color:#8c8170;margin-top:1.2mm">SKY130HD · 100 MHz · TT 25 °C · 1.80 V</div>
         </div>
       </div>
-      <table class="poster-main">
-        <tr>
-          <td class="pstats">
+      <div class="poster-grid"><div class="pstats">
             <div class="pstack">
               <div class="stat tealstat"><div class="tag">CPU · 1000 题</div><div class="num">1.8515<small>×</small></div><div class="lab">门级几何平均 · 总周期 3.2024×</div></div>
               <div class="stat tealstat"><div class="tag">CPU · NANO 13</div><div class="num">1.2398<small>×</small></div><div class="lab">端到端几何平均 · 1080.2 → 876.8 ms</div></div>
@@ -942,15 +1841,12 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
               <div class="stat goldstat"><div class="tag">GPU · NANO 13</div><div class="num">1.3228<small>×</small></div><div class="lab">端到端几何平均 · 1582.1 → 1204.6 ms</div></div>
               <div class="stat" style="border-top-color:var(--ink)"><div class="tag">BIT-EXACT</div><div class="num">0<small> mismatches</small></div><div class="lab">8,000 道算子题 + 104 次 Nano 会话执行；各版本在 RTL 与门级上逐位一致</div></div>
             </div>
-          </td>
-          <td class="pclaims">
+          </div><div class="pclaims">
             <div class="claim"><span class="n">1</span><span class="t"><b>验证。</b>两个平台各 1000 题、四个执行点全部 1000/1000；另有 CPU/GPU 各 90 题协议测试，在 RTL 和门级均通过。</span></div>
-            <div class="claim"><span class="n">2</span><span class="t"><b>性能。</b>提升主要集中在 P3：CPU 正常用例 6.9737×，GPU 2.3900×；全 1000 题几何平均分别为 1.8515× 和 1.2358×。逐题分布与微慢用例见第 22–24 页。</span></div>
+            <div class="claim"><span class="n">2</span><span class="t"><b>性能。</b>提升主要集中在 P3：CPU 正常用例 6.9737×，GPU 2.3900×；全 1000 题几何平均分别为 1.8515× 和 1.2358×。逐题分布与微慢用例见第 21–23 页。</span></div>
             <div class="claim"><span class="n">3</span><span class="t"><b>模型。</b>手算关键路径 9.408 ns，STA 门延迟 8.206 ns，相差 14.64%；Elmore 五网平均 +9.46%；αCV²f 只覆盖开关功耗的 32.5%。</span></div>
             <div class="claim"><span class="n">4</span><span class="t"><b>代价。</b>CPU 以 +1.17% 实例面积、同口径 +7.8% 功耗换取 −12.5% 会话能量；GPU 面积 +0、功耗 +0.04%，√5 能量 −22.49%。</span></div>
-          </td>
-        </tr>
-      </table>
+          </div></div>
       <table class="speedbars">
         <tr><td class="lab">CPU · 1000 题</td><td class="barcell"><div class="bar cpu"><i style="width:100%"></i></div></td><td class="val">1.8515×</td></tr>
         <tr><td class="lab">GPU · 1000 题</td><td class="barcell"><div class="bar"><i style="width:66.75%"></i></div></td><td class="val">1.2358×</td></tr>
@@ -967,20 +1863,20 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
         </tr>
       </table>
       <div class="bottom">
-        <p><strong>两颗芯片，一种答案。</strong>CPU 在 +1.17% 的实例面积与 +7.8% 同口径功耗下取得 1.85×；其中 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，P3 的 5.56× 还需 S1–S7 软件。GPU 在 0 处 RTL 修改下取得 1.24×。两者实现路径不同，但在同一份 golden 上回到同一串 token。</p>
+        <p><strong>两颗芯片，一种答案。</strong>CPU 在 +1.17% 的实例面积与 +7.8% 同口径功耗下取得 1.85×；其中 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×，门级 P3 全 330 题的 5.56×（正常 250 题 6.97×）还需 S1–S7 软件。GPU 在 0 处 RTL 修改下取得 1.24×。两者实现路径不同，但在同一份 golden 上回到同一串 token。</p>
         <p><strong>证据链。</strong>固定输入、四个执行点、逐题保留的结果、同口径的模型对照，以及对代价和限制的明确记录。每个数字后面都有文件路径或校验值可查。</p>
       </div>
     </div>
     
 </section>
-<div class="chapter-head"><span class="chapter-num">1</span><span class="chapter-title">设计与验证</span></div>
+<div class="chapter-head" data-chapter="第 1 章 · 设计与验证"><span class="chapter-num">1</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 1</span><span class="chapter-title">设计与验证</span></span></div>
 <section class="flow-section" id="sec6" data-oldpage="6">
     <div class="kicker">1.1 / TWO PLATFORMS</div>
     <h1>两种微架构：CPU 与 GPU</h1>
     <p class="lead" style="margin-top:3.4mm">同一块 SKY130HD 晶圆上集成了两种微架构，并以同一套测试负载进行评估。CPU 为 VexRiscv RV32IM [18]，单 hart、4 KiB I/D cache，没有硬件浮点；GPU 为 Vortex [17]，1 core / 2 warps / 4 threads，支持 F 扩展、没有 L2。两者均工作在 100 MHz，但周期开销的来源截然不同。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-a/fig01.png" alt="(a) 同比例物理版图（CPU 与 GPU，1 mm 比例尺）；(b) 硅片面积账本（硬核宏 / 其余已放置 / 未放置与填充）；(c) 硬核宏面积构成（CPU 与 GPU 各 37 颗）">
-      <div class="cap"><span class="n">图 1</span>同比例尺下，GPU 裸片 54.76 mm² 是 CPU 23.92 mm² 的 2.29 倍；CPU 的 12 颗 1R1W SRAM 与 25 颗 ROM bank 占其有效放置面积的 86.5%，GPU 的 37 颗 SRAM 宏占 52.0%。两者的有效放置比例分别为 38% 与 30%，面积构成不同，因而无法套用同一套优化方案。</div>
+      <div class="cap"><span class="n">图 1</span><strong>单一论点：两颗芯片的裸片与宏构成截然不同，决定了必须采用各自独立的优化路径。</strong>同比例尺下 GPU 54.76 mm² 为 CPU 23.92 mm² 的 2.29 倍；CPU 37 颗硬宏占有效放置面积 86.5%，GPU 37 颗 SRAM 宏占 52.0%。</div>
       <div class="src">来源：visualizations/experiments/exp5_physical_sta.json（cpu_def_geometry、gpu_def_geometry、physical_summary）；面积口径与 exp11_cpu_gds_and_area.json 交叉核对一致。</div>
     </figure>
     <div class="grid2" style="margin-top:4mm">
@@ -1046,7 +1942,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     <div class="kicker">1.3 / THE NUMERIC CONTRACT</div>
     <h1>格式、舍入与边界</h1>
     <p class="lead" style="margin-top:3.4mm">数值格式容易被当作实现细节，但在 <em>bit-exact</em> 约束下，舍入方向偏差一位就会使整条计算链失效。<strong>位宽决定成本，格式规定语义边界。</strong></p>
-    <div class="split" style="margin-top:4mm">
+    <div class="split has-wide-table" style="margin-top:4mm">
       <div>
         <table class="tbl-compact">
           <thead><tr><th>格式</th><th class="c">位宽</th><th>表示什么</th><th>在这条链里</th></tr></thead>
@@ -1079,7 +1975,7 @@ if (lower > 0x8000u ||
       </div>
     </div>
     <p class="takeaway"><strong>INT8 乘加本身并不复杂；决定结果可用性的，是 768 次乘加中每一次舍入与饱和的精确语义。</strong></p>
-    <p class="small">改动任一格式规则都会产生可观测的结果。第 48 页的受控实验显示：BF16 改 RTZ，7,840 个 P3 输出里有 1,737 个发生变化；Q5.11 改为 Q5.7，15,680 个中间值里有 2,560 个发生变化；GPU 早期 Q22 原型丢掉 32 位移位溢出保护，306 个边界里有 56 个算错。数值格式直接决定硬件行为，而非仅作为文档注解。</p>
+    <p class="small">改动任一格式规则都会产生可观测的结果。第 45 页的受控实验显示：BF16 改 RTZ，7,840 个 P3 输出里有 1,737 个发生变化；Q5.11 改为 Q5.7，15,680 个中间值里有 2,560 个发生变化；GPU 早期 Q22 原型丢掉 32 位移位溢出保护，306 个边界里有 56 个算错。数值格式直接决定硬件行为，而非仅作为文档注解。</p>
     
     <div class="grid2" style="margin-top:4mm">
       <div class="card accent">
@@ -1102,7 +1998,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">验证要求同一批 1000 道题在四个仿真点上各跑一遍：优化前 RTL、优化前布线后网表、优化后 RTL、优化后布线后网表。本工作实际完成了 CPU 4,000 题与 GPU 4,000 题，合计 8,000 次逐位比较。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-a/fig02.png" alt="(a) 四象限总周期（RTL/Gate × 基线/候选，含 P1/P2/P3 分解）；(b) 门级相对 RTL 的周期差（P1/P2/P3/全量 1000）；(c) NanoChat 13 会话四象限总周期">
-      <div class="cap"><span class="n">图 2</span>CPU 1000 题在四个象限的总周期依次为 39.46M（基线 RTL）、44.66M（基线 Gate）、13.95M（候选 RTL）与 13.94M（候选 Gate）；基线门级比 RTL 多 5.19M 拍（+13.2%）。候选两层总周期仅差 1,861 拍（−0.01%），逐题差异正负相抵，并非逐题零差。NanoChat 13 会话呈相同形态：基线 102.00M→108.02M，候选 87.67M→87.68M。</div>
+      <div class="cap"><span class="n">图 2</span><strong>单一论点：四个执行象限的周期演变在算子与会话负载上形态一致，候选 RTL 与门级总周期仅差 −0.01%。</strong>CPU 1000 题四象限依次为 39.46M / 44.66M / 13.95M / 13.94M（差 −1,861 拍）；NanoChat 13 会话由 102.00M→108.02M（基线）变为 87.67M→87.68M（候选）。</div>
       <div class="src">来源：visualizations/experiments/exp1_ops_stats.json 与 exp2_nano_llm.json；四象限总周期与 deliverables/p3-optimize/cpu_evidence/results/summary.json 一致。</div>
     </figure>
     <table class="tbl-compact" style="margin-top:3.5mm">
@@ -1146,7 +2042,7 @@ if (lower > 0x8000u ||
         <tr><td>GPU · candidate Gate</td><td class="r">360/360</td><td class="r">360/360</td><td class="r">180/180</td><td class="r">100/100</td><td class="r"><strong>1000/1000</strong></td></tr>
       </tbody>
     </table>
-    <div class="grid2" style="margin-top:4mm">
+    <div class="grid2 has-wide-table" style="margin-top:4mm">
       <div class="card accent">
         <div class="large-label">每一类都按“两平台 × 三算子”分别统计</div>
         <p class="small" style="margin-top:1.5mm">P1 = 330 题、P2 = 340 题、P3 = 330 题；两个平台分别统计。每个用例有 10 个 seed，<strong>10 个 seed 在测过的每一处都对</strong>，该用例才计为通过；不采用“平均 90% 即通过”的口径。</p>
@@ -1174,7 +2070,7 @@ if (lower > 0x8000u ||
         <p class="small" style="margin-top:2mm">每条运行记录含 seed、输入校验值、输出状态与原始结果；10 个 seed 全部一致，用例才计为通过。</p>
       </div>
     </div>
-    <div class="grid2" style="margin-top:4mm">
+    <div class="grid2 has-wide-table" style="margin-top:4mm">
       <div class="card accent">
         <div class="large-label">语料构成（按期望行为）</div>
         <table style="margin-top:1.5mm">
@@ -1193,7 +2089,7 @@ if (lower > 0x8000u ||
       </div>
     </div>
     
-    <p class="small" style="margin-top:3.5mm">1000 题中的 30 条 BUS_ERROR 属于题集内的总线错误用例；第 15 页的 90 题 MINI-31/32/33 是独立的引脚级协议用例（P1/P2/P3 × 3 类 × 10 seeds），不计入 1000/1000，也不计入 8,000 次算子比较。后者在 CPU 上施加 UART 反压、保持与中途复位，在 GPU 上施加存储请求/响应与主机响应端口的反压、保持与复位。</p>
+    <p class="small" style="margin-top:3.5mm">1000 题中的 30 条 BUS_ERROR 属于题集内的总线错误用例；第 14 页的 90 题 MINI-31/32/33 是独立的引脚级协议用例（P1/P2/P3 × 3 类 × 10 seeds），不计入 1000/1000，也不计入 8,000 次算子比较。后者在 CPU 上施加 UART 反压、保持与中途复位，在 GPU 上施加存储请求/响应与主机响应端口的反压、保持与复位。</p>
   </section>
 <section class="flow-section" id="sec11" data-oldpage="11">
     <div class="kicker">1.6 / NANOCHAT</div>
@@ -1359,8 +2255,8 @@ if (lower > 0x8000u ||
       </div>
       <div class="card" style="border-top:2.2pt solid var(--gold)">
         <div class="large-label"><span class="circle-num" style="background:var(--gold)">3</span>舍入与饱和</div>
-        <p class="small" style="margin-top:1.5mm">BF16 就近舍入、正好一半取偶数；Q22→INT8 先 RNE 再饱和；Q5.11 的除法在除以 2 的幂时使用 round-even 移位。13–24 号题逐位对齐 golden；若去掉这些规则，结果会立即改变（见第 48 页的 RTZ 对照）。</p>
-        <div class="source-line" style="font-size:6.6pt;color:#8c8170;margin-top:1.5mm">course_bf16_rne_bits；course_q22_requantize_int8；第 48 页</div>
+        <p class="small" style="margin-top:1.5mm">BF16 就近舍入、正好一半取偶数；Q22→INT8 先 RNE 再饱和；Q5.11 的除法在除以 2 的幂时使用 round-even 移位。13–24 号题逐位对齐 golden；若去掉这些规则，结果会立即改变（见第 45 页的 RTZ 对照）。</p>
+        <div class="source-line" style="font-size:6.6pt;color:#8c8170;margin-top:1.5mm">course_bf16_rne_bits；course_q22_requantize_int8；第 45 页</div>
       </div>
       <div class="card" style="border-top:2.2pt solid var(--blue)">
         <div class="large-label"><span class="circle-num" style="background:var(--blue)">4</span>版本绑定</div>
@@ -1391,7 +2287,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">除算术正确性外，硬件还需要在握手阻塞、异步复位与错误描述符等条件下保持输出与状态一致。图 3 的波形来自 RTL 仿真的真实周期，并非示意图。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-a/fig03.png" alt="(a) p3_dot4 Wishbone 突发（18 周期）；(b) MINI-32 UART 反压（C1240–C1285）；(c) MINI-33 异步复位（C1995–C2040）">
-      <div class="cap"><span class="n">图 3</span>p3_dot4 预装 A[0..3] 后，两轮各以 4 次写 B 加 1 次单拍读完成，读回 13 与 −2；MINI-32 的 ready 连续 17 个周期为低，valid=1 且数据 0x7b 保持不变，C1257 握手。MINI-33 在 C2004–C2018 将 asic_reset_i 拉高 15 个采样周期，期间数据总线保持 0x3a。</div>
+      <div class="cap"><span class="n">图 3</span><strong>单一论点：三组关键波形逐周期证实加速器接口、反压保持与异步复位均符合协议。</strong>p3_dot4 读回 13 与 −2；MINI-32 ready 低电平 17 拍期间 data=0x7b 稳定不变并在 C1257 握手；MINI-33 复位 15 采样周期期间总线保持 0x3a。</div>
       <div class="src">来源：visualizations/experiments/exp7_waveform_traces.json（Verilator 逐周期 RTL 轨迹）。</div>
     </figure>
     <div class="grid3" style="margin-top:4mm">
@@ -1471,7 +2367,7 @@ if (lower > 0x8000u ||
       <div class="table-note">工具链版本（<code>cpu_evidence/results/toolchain.json</code>）：ORFS <code>aabf2a39</code>（OpenROAD <code>26Q3-2130-g90e29809c3</code>、OpenSTA <code>3.1.0</code>）、PDK <code>c6d73a35</code>、Yosys <code>0.69+117</code>、Verilator <code>5.020</code>（CPU）/ <code>5.050</code>（GPU）、GCC <code>13.2.0</code>、Python <code>3.13.13</code>、Vortex <code>b8c5a243</code>；商业工具为 PrimeTime/Formality <code>S-2021.06-SP3</code>、VCS <code>2020.12</code>、Conformal <code>20.20</code>。</div>
     </div>
   </section>
-<div class="chapter-head"><span class="chapter-num">2</span><span class="chapter-title">性能分析与优化</span></div>
+<div class="chapter-head" data-chapter="第 2 章 · 性能分析与优化"><span class="chapter-num">2</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 2</span><span class="chapter-title">性能分析与优化</span></span></div>
 <section class="flow-section" id="sec17" data-oldpage="17">
     <div class="kicker">2.0 / WHERE THE TIME GOES</div>
     <h1>瓶颈定位</h1>
@@ -1530,12 +2426,12 @@ if (lower > 0x8000u ||
     <div class="grid2" style="margin-top:4mm;gap:5mm">
       <figure class="fig" style="margin:0">
         <img src="assets/figures-report/fig4a_cpu_topology.svg" alt="CPU 优化后的微架构边界">
-        <div class="cap"><span class="n">图 4(a)</span><strong>CPU 的三项改动落在既有边界内：m2sPipe 旁路减少取指空拍，p3_dot4 以 MMIO 0xF0001000 接入，12×1R1W SRAM 与 25×ROM 宏保持原状；外部 321 根信号引脚与 2 根电源引脚不变。</strong></div>
+        <div class="cap"><span class="n">图 4(a)</span><strong>单一论点：CPU 的三项改动全部落在既有芯片边界内，外部 321 根信号引脚保持兼容。</strong>m2sPipe 旁路消除访存空拍，p3_dot4（13,892 门 / 79,516 µm²，占裸片 0.332%）以 MMIO 0xF0001000 接入 Wishbone；37 颗硬宏（12×1R1W SRAM + 25×ROM）保持不变。</div>
         <div class="src">依据 p3_dot4.v、soc_macro_v5.v 与现有报告数据重绘；结构示意。</div>
       </figure>
       <figure class="fig" style="margin:0">
         <img src="assets/figures-report/fig4b_p3_dataflow.svg" alt="P3 基线路径与优化路径">
-        <div class="cap"><span class="n">图 4(b)</span><strong>P3 的基线路径依赖软浮点、缩放与重打包；优化路径把乘加交给 dot16，把 64 位除法换成整数移位，并用 LUT 实现 SiLU。</strong></div>
+        <div class="cap"><span class="n">图 4(b)</span><strong>单一论点：优化路径用整数移位、外提校验与硬件乘加替换软浮点与 64 位软除，将 standalone P3 从 48,745 拍压至 12,193 拍（−75.0%）。</strong>全过程不重结合 FP32、保留 Q22 精确除与 BF16-RNE，与 golden 逐位一致。</div>
         <div class="src">依据 p3_dot4.v 与 P3 固件路径重绘；算法路径示意。</div>
       </figure>
     </div>
@@ -1601,7 +2497,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">GPU 路径保持在软件层：RTL、网表与布局均未改动，复用已签核的 54.76 mm² 物理实现。改动集中在运行其上的 C++ 代码：64 位软除改为 32 位，重复的 scale 拆解外提，LUT 内联。P3 正常用例加速 2.3900×。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-c/fig06.png" alt="(a) 1000 个算子的基线/优化总周期（P1、P2、P3 正常、P3 异常、全部 1000），y 轴标签同时给出样本数与各组几何平均加速比。；(b) P3 330 题的 9 个消融变体总周期（A0–A4 累积启用、L1–L4 去掉单项），标注 L1/L2 相对 A4 的增幅与 A4 相对 A3 的 +0.48%。；(c) GPU NanoChat 的 13 段平均、√5 端到端、TTFT 均值、TPOT 均值的基线/优化对比。；(d) GPU NanoChat 的 √5 与 13 段总能耗（同 30-SAIF 平均功耗下 −22.5%、−23.8%），并注记 30-SAIF 均值与 54.76 mm² 网表未改动。">
-      <div class="cap"><span class="n">图 6</span>同样的 54.76 mm² 网表、0 个硬件改动：1000 题几何平均 1.2358×，P3 正常用例 2.3900×，NanoChat 13 段端到端几何平均 1.3228×。9 个消融变体中，去掉 Q22 使 P3 330 题总周期增加 57.09%，去掉 Q5.11 增加 69.06%，而 S4 的 16 次手动展开反使总周期增加 0.48%。</div>
+      <div class="cap"><span class="n">图 6</span><strong>单一论点：GPU 零硬件改动下依靠消除 Q5/Q22 软除即可获得全链条加速与节能。</strong>在未改动的 54.76 mm² 网表上，1000 题 1.2358×、P3 正常 2.3900×、NanoChat 13 段 1.3228×（能量 −23.8%）；留一消融证实 Q22（+57.09%）与 Q5.11（+69.06%）为主因，而手动展开 S4 反慢 0.48%。</div>
       <div class="src">数据源：visualizations/experiments/exp18_gpu_sw_opt.json（op_and_group_breakdown、ablation_p3_330、nano_comparison、dual_platform_scorecard）；report/data/exp18_gpu_sw_opt.json（与 experiments 版本 SHA-256 相同）；deliverables/gpu-p3-optimize/results/summary.json（nano_13、physical_and_power：13 段/sqrt5 回放、54.76 mm² 网表未改动）；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -1626,10 +2522,10 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三个算子统一取几何平均。几何平均使每道题权重相同，避免单个大 P3 用例掩盖 900 道小题的表现。两个平台均超过 5% 的目标线，但加速分布并不均匀。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-b/fig07.png" alt="(a) CPU 门级（v5）P1/P2/P3/All-1000 几何平均加速比与 95% CI；(b) GPU 优化版 P1/P2/P3 全部/P3 正常 250 题/All-1000 几何平均加速比与 95% CI；(c) CPU 与 GPU 1000 题总硬件周期优化前后对比（M Cycles @100 MHz）">
-      <div class="cap"><span class="n">图 7</span>CPU 门级（v5）1000 题几何平均 1.8515×（P3 5.56×），GPU 优化版 1.2358×（P3 正常 250 题 2.39×）；误差线为 95% Bootstrap CI（N=2000，seed=42）。全集总周期分别由 44.66M 降至 13.94M（3.20×）与由 175.12M 降至 121.05M（1.45×），加速主要集中于 P3。</div>
+      <div class="cap"><span class="n">图 7</span><strong>单一论点：两平台的性能收益均集中在 P3 算子，整体 1000 题提速显著高于噪声。</strong>CPU 门级（v5）1000 题几何平均 1.8515×（P3 330 题 5.56× / 正常 250 题 6.97×），GPU 优化版 1.2358×（P3 正常 250 题 2.39×）；误差线为 95% Bootstrap CI（N=2000，seed=42），总周期分别降至 13.94M（3.20×）与 121.05M（1.45×）。</div>
       <div class="src">数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；report/data/gpu_summary.json；本图由代码从数据原生重绘。</div>
     </figure>
-    <div class="grid2" style="margin-top:3.5mm">
+    <div class="grid2 has-wide-table" style="margin-top:3.5mm">
       <div class="card">
         <div class="large-label">CPU 分算子结果</div>
         <table style="margin:1.5mm 0 0">
@@ -1670,7 +2566,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">仅报告平均加速比会掩盖逐题差异。本工作逐题计算“候选 / 基线”比值：CPU 门级仅 25 题略慢（最大 +0.95%），GPU 有 750 题略慢（最大 +2.00%）；没有一题超过 5%。这些回退与收益一并呈现。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-b/fig08.png" alt="(a) CPU 门级 1000 题逐题加速比条带（按算子分组，全部点展示）；(b) GPU 优化版 1000 题逐题加速比条带（全部点展示）；(c) 经验累积分布：CPU/GPU 全部 1000 题（实线）与 P3 330 题（虚线）">
-      <div class="cap"><span class="n">图 8</span>CPU 门级与 GPU 优化版各 1000 题逐题加速比全部展示（未抽样）：CPU 门级 25 题略低于 1.0×（最大 +0.95%），GPU 750 题略慢（最大 +2.00%），两平台均无题低于 0.95×。P1/P2 集中在 1.0× 附近，P3 显著右移；GPU 的 750 个微慢点来自代码布局与 I-cache 偏移，未削减 P3 的输入规模。</div>
+      <div class="cap"><span class="n">图 8</span><strong>单一论点：逐题无抽样分布证实没有任何一题出现 >5% 的回退。</strong>CPU 门级 25 题微慢（最大 +0.95%），GPU 750 题微慢（最大 +2.00%，源于代码布局/I-cache 偏移），P3 显著右移。</div>
       <div class="src">数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -1697,7 +2593,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">1000/1000 的通过结果可按用例类别拆解：360 道基本功能、360 道数值边界、180 道布局/非法输入、100 道协议/恢复。四类对应不同的正确性要求：数值结果需位精确，非法输入需返回正确状态，协议需保证握手不丢数据，反压与复位后需能重新执行。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-b/fig09.png" alt="(a) 四类用例 CPU 门级与 GPU 几何平均加速比及 95% CI；x 轴下方给出各类通过数；(b) 协议与复位资格矩阵：MINI-31/32/33 × CPU RTL / CPU Gate / GPU 的通过数">
-      <div class="cap"><span class="n">图 9</span>四类用例（基础 360、数值边界 360、布局/非法 180、协议/恢复 100）在 CPU 门级与 GPU 上全部通过；按类几何平均 CPU 为 1.91× / 2.00× / 1.48× / 1.87×，GPU 为 1.27× / 1.34× / 0.98× / 1.29×（误差线 95% CI）。协议资格 MINI-31/32/33 在 CPU RTL、CPU Gate 与 GPU 上均为 30/30，合计 90/90，稳定性违例 0。</div>
+      <div class="cap"><span class="n">图 9</span><strong>单一论点：四类算子题与三类协议恢复测试在两平台全部通过，无稳定性违例。</strong>基础 360 / 边界 360 / 非法 180 / 协议 100 均满分；MINI-31/32/33 在 CPU RTL、CPU Gate 与 GPU 均为 30/30（合计 90/90）。</div>
       <div class="src">数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；report/data/cpu_summary.json；report/data/gpu_summary.json；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -1727,7 +2623,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">除算子级测试外，本工作将 12 道冻结对话与“根号5等于几？”组成 13 段端到端会话，每段从 Prefill 执行到 EOS，并逐 token 校验。CPU 门级的 13 段总时间从 1080.18 ms 降至 876.82 ms；GPU 从 1582.07 ms 降至 1204.57 ms。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-c/fig10.png" alt="(a) 13 段会话 CPU 门级端到端时延（TTFT Prefill + Decode 堆叠）的基线/候选对比，标注候选端到端时延与降幅。；(b) 逐会话端到端加速比：CPU 候选/CPU 基线（GM 1.2398×）与 CPU 候选/GPU 基线 RTL（GM 1.81×）。">
-      <div class="cap"><span class="n">图 10</span>13 段会话、92 个输出 token，CPU 门级每段端到端时延缩短约 17–21%，整体端到端几何平均 1.2398×（合计 1080.18 → 876.82 ms）；逐题差异来自 P3 在每段中的占比与输出 token 数。</div>
+      <div class="cap"><span class="n">图 10</span><strong>单一论点：CPU 端到端会话在 13 段负载上取得一致的 17%–21% 时延下降（几何平均 1.2398×）。</strong>92 个输出 token 合计由 1080.18 ms 降至 876.82 ms，单段差异取决于 P3 占比。</div>
       <div class="src">数据源：visualizations/experiments/exp2_nano_llm.json（per_session_comparison、modes.cpu_base_gate.sessions、modes.cpu_cand_gate.sessions、headline）；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid3" style="margin-top:3.5mm">
@@ -1757,7 +2653,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">在真实产品中，用户关心的是按下回车后多久看到第一个字，以及后续每个字的输出间隔；这些分别对应 TTFT、TPOT 与 ITL。它们与周期数描述的是同一执行过程的不同切面，分开统计才能定位收益来自哪一阶段。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-c/fig11.png" alt="(a) TTFT 的 p50（柱）与 p95（须），CPU 基线门级、CPU 候选门级、GPU RTL 三模式。；(b) TPOT 的 p50 与 p95。；(c) ITL 的 p50 与 p95。；(d) Prefill p50、Decode p50、E2E 含 EOS、E2E 去 EOS 的吞吐率（tok/s）。">
-      <div class="cap"><span class="n">图 11</span>CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms；输出吞吐从 85.2 tok/s 升到 104.9 tok/s。GPU 的绝对延迟更高（图中为 RTL 基线）；GPU 优化 RTL 相对自身基线的 1.32× 端到端提升见正文。</div>
+      <div class="cap"><span class="n">图 11</span><strong>单一论点：CPU 优化同步改善了首字、每字与吞吐三项服务级指标。</strong>CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms，输出吞吐 85.2 → 104.9 tok/s（GPU RTL 优化 1.32× 见正文）。</div>
       <div class="src">数据源：visualizations/experiments/exp2_nano_llm.json（modes.cpu_base_gate、modes.cpu_cand_gate、gpu_rtl：ttft_ms_dist、tpot_ms_dist、itl_ms_dist、prefill_tok_s_dist、decode_tok_s_dist、overall_output_tok_per_s_with_eos、overall_output_tok_per_s_without_eos）；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -1784,10 +2680,10 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">以 13 段会话中的“根号5等于几？”为例：CPU 候选门级完成该题用时 100.54 ms，GPU 候选 RTL 用时 144.02 ms。两端输出的均为“我无法获知实时天气。”，而非数学答案。该输出的每个毫秒都对应可追溯的硬件周期。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-c/fig12.png" alt="(a) √5 会话 11 个 token 的芯片时间轴（Prefill + Decode + token 输出时刻），含 CPU 候选/基线的 RTL 与 Gate、GPU 基线 RTL 及 GPU 优化 RTL（后者仅按 TTFT/Decode 分段）。；(b) 各模式的芯片时间（ms）与 5 次中位仿真墙钟（s）在对数秒轴上的点—线对比，标注 CPU 候选门级的 ≈3,880× 差距。">
-      <div class="cap"><span class="n">图 12</span>横轴为 100 MHz 下的芯片时间，而非主机耗时：CPU candidate Gate 的 11 个 token 在 100.5 ms 内完成，同一仿真在宿主机上取 5 次中位为 390.04 s，两者相差约 3,880 倍。图中另列 GPU 优化 RTL 的 144.0 ms 与 231.9 s 墙钟；该行没有逐 token 时间戳，仅按 TTFT/Decode 分段绘制。</div>
+      <div class="cap"><span class="n">图 12</span><strong>单一论点：100 MHz 芯片执行时间与宿主机仿真墙钟相差约 3,880 倍，两类时间不可混淆。</strong>CPU candidate Gate 的 11 个 token 芯片时间仅 100.5 ms，宿主机 5 次中位仿真耗时 390.04 s（GPU 优化 RTL 为 144.0 ms vs 231.9 s）。</div>
       <div class="src">数据源：visualizations/experiments/exp2_nano_llm.json（sqrt5_aligned：cpu_base_rtl、cpu_cand_rtl、cpu_base_gate、cpu_cand_gate、gpu_rtl 的 e2e/ttft/step_cumulative_ms/wall_clock_5runs_s）；deliverables/gpu-p3-optimize/results/summary.json（nano_13.sqrt5：optimized_cycles、ttft_ms、tpot_ms、e2e_ms、wall_clock_runs_s）；本图由代码从数据原生重绘。</div>
     </figure>
-    <div class="grid2" style="margin-top:3.5mm">
+    <div class="grid2 has-wide-table" style="margin-top:3.5mm">
       <div class="card accent">
         <div class="large-label">硬件时间 vs 仿真墙钟</div>
         <table style="margin:1.5mm 0 0">
@@ -1819,7 +2715,7 @@ if (lower > 0x8000u ||
 <section class="flow-section" id="sec27" data-oldpage="27">
     <div class="kicker">2.10 / PERFORMANCE &amp; COST</div>
     <h1>性能与代价汇总</h1>
-    <p class="lead" style="margin-top:3.4mm">本节汇总性能收益与相应代价，逐项给出 CPU 与 GPU 的加速比、面积、同口径功耗与总能量；具体依据在第 57–67 页展开。</p>
+    <p class="lead" style="margin-top:3.4mm">本节汇总性能收益与相应代价，逐项给出 CPU 与 GPU 的加速比、面积、同口径功耗与总能量；具体依据在第 54–64 页展开。</p>
     <div class="receipt" style="margin-top:5mm">
       <div style="display:flex;justify-content:space-between;font-size:7pt;letter-spacing:.1em;color:#8d8270;margin-bottom:2mm"><span>STUDENT-MINI-V1 · 100 MHz · SKY130HD</span><span>SUMMARY · 64</span></div>
       <div class="rrow" style="font-weight:700;border-bottom:1pt solid #b9ad99;padding-bottom:1.8mm"><span>项目</span><span>CPU</span><span>GPU</span></div>
@@ -1841,13 +2737,13 @@ if (lower > 0x8000u ||
       </div>
       <div class="note teal-line">
         <span class="label">未计入“零代价”的项目</span>
-        本工作没有将“0 面积增加”表述为“免费”。GPU 方案不改硬件，但其 CPU 侧代码体积、I-cache 与 DMA 指令流量的变化在第 63 页单独披露。CPU 的功率上升也如实列出：195.93 mW 高于基线的 181.70 mW。
+        本工作没有将“0 面积增加”表述为“免费”。GPU 方案不改硬件，但其 CPU 侧代码体积、I-cache 与 DMA 指令流量的变化在第 60 页单独披露。CPU 的功率上升也如实列出：195.93 mW 高于基线的 181.70 mW。
       </div>
     </div>
     
     <div class="note rust-line" style="margin-top:5mm">
       <span class="label">两个百分比不可直接比较</span>
-      不要把 +7.8% 与 +0.04% 当作 CPU 与 GPU 的功耗对比：它们分别是两个平台从 baseline 到 candidate 的变化，计量对象、功耗基线和工作负载都不同。也不要把 GPU 的 +0.04% 读成零代价：750 道微慢题、DMA +3.47% 都在第 63 页。两个平台的基线、结构与负载不同，这两项变化不能互相替代。
+      不要把 +7.8% 与 +0.04% 当作 CPU 与 GPU 的功耗对比：它们分别是两个平台从 baseline 到 candidate 的变化，计量对象、功耗基线和工作负载都不同。也不要把 GPU 的 +0.04% 读成零代价：750 道微慢题、DMA +3.47% 都在第 60 页。两个平台的基线、结构与负载不同，这两项变化不能互相替代。
     </div>
   
     <div class="note" style="margin-top:4mm">
@@ -1855,7 +2751,7 @@ if (lower > 0x8000u ||
       13 段能量 = 平均功率 × 总 E2E，EDP = 能量 × E2E。CPU：195.93/181.70 × 876.82/1080.18 = 0.875（能量 −12.5%），再乘 0.812 得 EDP 比 0.710（−28.9%）；GPU：1.0004 × 0.761 = 0.762，EDP 比约 0.580。三个指标来自同一组功率与时间读数，不能当作三项独立验证。
     </div>
   </section>
-<div class="chapter-head"><span class="chapter-num">3</span><span class="chapter-title">模型、预测与证据</span></div>
+<div class="chapter-head" data-chapter="第 3 章 · 模型、预测与证据"><span class="chapter-num">3</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 3</span><span class="chapter-title">模型、预测与证据</span></span></div>
 <section class="flow-section" id="sec28" data-oldpage="28">
     <div class="kicker">3.0 / HAND MODELS</div>
     <h1>手工模型：作用与边界</h1>
@@ -1900,17 +2796,17 @@ if (lower > 0x8000u ||
           <tr><td><strong>αCV²f</strong></td><td>外部开关功耗；V<sub>dd</sub>、f、C、30-SAIF 的 α</td><td>手算 63.77 vs 30-SAIF Switching 53.39 mW（+19.44%）；Cell Internal 141.97 mW 未计</td><td>不含 internal、短路与漏电；手算仅相当于总功耗 195.93 mW 的 32.5%</td></tr>
         </tbody>
       </table>
-      <div class="table-note">三者分别回答门延迟、互连延迟与外部开关功耗的量级问题，输入来自同一套 Liberty/SPEF/SAIF，物理量不同，读数不能相加或相互替代。逐级数值见第 32 页，互连见第 34 页，功耗见第 35 页。来源：<code>visualizations/experiments/exp17_hand_model_vs_sim.json</code>。</div>
+      <div class="table-note">三者分别回答门延迟、互连延迟与外部开关功耗的量级问题，输入来自同一套 Liberty/SPEF/SAIF，物理量不同，读数不能相加或相互替代。逐级数值见第 31 页，互连见第 32 页，功耗见第 33 页。来源：<code>visualizations/experiments/exp17_hand_model_vs_sim.json</code>。</div>
     </div>
   
     <p class="small" style="margin-top:3.5mm">对照范围并不相同：逻辑努力只覆盖 OpenSTA 最差 Setup 路径的 35 级；Elmore 覆盖从 65,880 条 SPEF 网中选出的 5 条；αCV²f 的翻转率来自 30 个窗口、364,109 个周期、102,793 根网。因此这些误差统计不能相加，也不能据此推断模型在全芯片所有路径上成立。</p>
   </section>
-<section class="flow-section" id="sec29" data-oldpage="29">
+<section class="flow-section le-section" id="sec29" data-oldpage="29">
     <div class="kicker">3.1 / 35 STAGES, ONE PATH</div>
     <h1>35 级路径的逻辑努力计算</h1>
     <p class="small" style="margin:1.5mm 0 3mm">下表给出该路径 35 级的完整逐级计算。每一行均取自 SPEF/Liberty 的电容、扇出与 STA 延迟，并非示意数据。合计行的总和与逐级均值可在 <code>exp17_hand_model_vs_sim.json</code> 中复算。</p>
     <table class="tbl-verycompact le-table" style="table-layout:fixed">
-      <colgroup><col style="width:5%"><col style="width:19%"><col style="width:12%"><col style="width:17%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup>
+      <colgroup><col style="width:4%"><col style="width:17%"><col style="width:12%"><col style="width:16%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:10%"></colgroup>
       <thead><tr><th>级</th><th>实例</th><th>单元</th><th class="r">C_in / C_L (pF)</th><th class="r">g</th><th class="r">h</th><th class="r">p</th><th class="r">LE (ns)</th><th class="r">STA 门 (ns)</th><th class="r">STA 线 (ns)</th><th class="r">误差</th></tr></thead>
       <tbody>
 <tr><td>1</td><td>_73544_</td><td>dfxtp_4</td><td class="r">0.00155 / 0.014</td><td class="r">1.50</td><td class="r">9.01</td><td class="r">7.35</td><td class="r">0.227</td><td class="r">0.353</td><td class="r">0.000</td><td class="r">-35.65%</td></tr>
@@ -1962,7 +2858,7 @@ if (lower > 0x8000u ||
     <div class="kicker">3.2 / ELMORE</div>
     <h1>互连延迟的 Elmore 模型</h1>
     <p class="lead" style="margin-top:3.4mm">逻辑努力将导线近似为电容，但实际导线是带有电阻的分布式网络。Elmore 模型按“每个节点的电容需要经过多少路径电阻才能被驱动”逐段累加，未将整条线等效为 0.5·RC。其公式只比 RC 多一个下标，却能把 5 条关键网的平均误差压到 10% 以内；最大单网误差为 +15.14%，模型也有明确的适用边界。</p>
-    <div class="split" style="margin-top:4mm">
+    <div class="split has-wide-table" style="margin-top:4mm">
       <div>
         <div class="card accent">
           <div class="eyebrow">THE EQUATION</div>
@@ -2030,7 +2926,7 @@ if (lower > 0x8000u ||
       <div>
         <figure class="fig">
           <img src="assets/figures-native/group-c/fig13.png" alt="(a) CPU 候选 30-SAIF 平均功耗 Cell Internal / Switching / 漏电构成，以及 αCV²f 手算 63.77 mW 相对实测 Switching 的 +19.4% 对照。；(b) 同口径 30-SAIF 平均功耗：CPU 基线/候选 181.70/195.93 mW（+7.8%），GPU 基线/优化 1304.98/1305.52 mW（+0.04%），并标注 30 窗口范围。">
-          <div class="cap"><span class="n">图 13</span>在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching、141.97 mW 为 Cell Internal（占 72.5%）；手算 αCV²f 63.77 mW 相对 Switching 偏高 19.4%。同口径下 CPU 候选较基线 181.70 mW 高 7.8%，GPU 基线与优化版本分别为 1304.98 与 1305.52 mW（+0.04%）。</div>
+          <div class="cap"><span class="n">图 13</span><strong>单一论点：Cell Internal 占 CPU 总功耗 72.5%，说明仅计算开关功耗的 αCV²f 无法覆盖全芯片功耗。</strong>30-SAIF 下 CPU 195.93 mW 中 Switching 仅 53.39 mW（手算 63.77 mW，+19.4%）；同口径 CPU +7.8%、GPU +0.04%。</div>
           <div class="src">数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（b1_3_power_acv2f：cpu_openroad_30saif_mw、cpu_hand_total_sw_mw、cpu_sw_err_pct）；visualizations/experiments/exp4_ppa_energy.json（saif_comparison：cpu_base_saif_mean_mw、cpu_cand_30_saif_mean_mw、cpu_cand_30_saif_range_mw、gpu_30_saif_range_mw）；visualizations/experiments/exp18_gpu_sw_opt.json（nano_comparison.gpu_base.saif30_mw、gpu_opt.saif30_mw）；本图由代码从数据原生重绘。</div>
         </figure>
         <div class="note" style="margin-top:3mm">
@@ -2062,7 +2958,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">仅给出一个误差百分比不足以说明模型的适用范围；还需要交代偏差的大小、来源与数据依据。本文归纳的四类偏差均可对应到具体物理原因；若无法对应，则说明模型尚未被充分理解。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-d/fig14.png" alt="(a) 逻辑努力：35 级关键路径手算 vs OpenSTA 门延迟（parity 散点）；(b) Elmore：5 条实测线网的 4 种 RC 时延估计（dot plot）；(c) 功耗：αCV²f 手算 vs EDA 的 Switching/Internal/Leakage 拆分；(d) 时序裕量：CPU/GPU Setup/Hold 在 OpenSTA 与 PrimeTime 下的对比">
-      <div class="cap"><span class="n">图 14</span>四组手算模型与 EDA 对照。(a) 35 级关键路径的逻辑努力总和为 9.408 ns，OpenSTA 门延迟 8.206 ns（偏高 14.6%），逐级 MAPE 43.7%；(b) 5 条实测线网的 Elmore τ 平均偏高 9.5%，0.693τ 平均偏低 24.1%；(c) αCV²f 只覆盖外部开关功耗，CPU（30-SAIF）与 GPU（OpenROAD 无向量）的 Cell Internal 分别占 72.5% 与 74.2%；(d) GPU 的 Setup/Hold 裕量在 OpenSTA 下为 +0.046/+0.062 ns，在 PrimeTime TT 下转为 −0.10/−0.18 ns，而 CPU 在 OpenSTA 下为 +0.312/+0.322 ns。</div>
+      <div class="cap"><span class="n">图 14</span><strong>单一论点：经典手算模型只能定性定位量级，不可替代签核。</strong>(a) 逻辑努力总和 9.408 ns vs OpenSTA 门延迟 8.206 ns（+14.6%，逐级 MAPE 43.7%）；(b) Elmore τ 平均 +9.5%、0.693τ −24.1%；(c) αCV²f 漏掉占总功耗 72.5%（CPU）/ 74.2%（GPU）的 Cell Internal；(d) GPU 在 OpenSTA 下为 +0.046/+0.062 ns，PrimeTime TT 下反转为 −0.10/−0.18 ns。</div>
       <div class="src">数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（SKY130HD Liberty、OpenSTA、OpenRCX SPEF、30-SAIF、PrimeTime PX）；本图由 group-d/make_figs.py 从 JSON 重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -2089,7 +2985,7 @@ if (lower > 0x8000u ||
     <div class="kicker">3.5 / DESIGN-TIME PREDICTION</div>
     <h1>设计期预测</h1>
     <p class="lead" style="margin-top:3.4mm">设计期预测关注的是动手之前是否写下了算式与预计数值，而非事后能否解释。本文材料中，CPU 侧保留了这样的记录，GPU 侧没有；两部分据实分开陈述，不将事后分析表述为事前预测。</p>
-    <div class="split" style="margin-top:4mm">
+    <div class="split has-wide-table" style="margin-top:4mm">
       <div>
         <div class="card accent">
           <div class="large-label">CPU · 设计期的静态估算</div>
@@ -2123,7 +3019,7 @@ if (lower > 0x8000u ||
         <p class="takeaway"><strong>叠加预测的 3.44× 与实测的 5.536× 之间，差额来自硬件与软件之间的交互项。</strong></p>
       </div>
     </div>
-    <div class="sidenote">表中的“设计期”沿用原始记录：<code>analysis/analysis.md</code> 以“可优化点（已实现）”列出该内容；<code>report_tables.md</code> 表 15 标注其“无独立改前 Git 时间戳”。本报告未改动这一时间标记。</div>
+    <div class="sidenote">版本时间核实：原始工作包快照于 <code>daac7e2</code>（2026-11-19 23:33 +0800）导入；<code>deliverables/p3-optimize/analysis/analysis.md</code> 在 <code>af87a9e</code>（2026-11-20 14:23 +0800）中与优化实现同批提交，全文标为“可优化点（已实现）”，确无独立改前 Git 提交时间戳。<code>report_tables.md</code> 表 15 亦作相同披露；GPU 侧无设计期预测提交。本报告如实保留该时间边界，不补写事后预测。</div>
     
     <div class="note" style="margin-top:3.5mm">
       <span class="label">叠加预测的分解与可证伪性</span>
@@ -2163,7 +3059,7 @@ if (lower > 0x8000u ||
       </div>
       <div class="card tealbar">
         <div class="large-label">GPU 侧预测的缺口</div>
-        <p class="small" style="margin-top:1.5mm">Q22/Q5 的两项贡献来自事后 9 变体消融（L1/L2），不是动手前写下的预测。它们可以被因果解释，但不能被当作事前预测。这一缺口保留在第 37 页；报告不将事后消融作为事前预测。</p>
+        <p class="small" style="margin-top:1.5mm">Q22/Q5 的两项贡献来自事后 9 变体消融（L1/L2），不是动手前写下的预测。它们可以被因果解释，但不能被当作事前预测。这一缺口保留在第 35 页；报告不将事后消融作为事前预测。</p>
       </div>
     </div>
     <div class="note" style="margin-top:3.5mm">
@@ -2387,19 +3283,19 @@ if (lower > 0x8000u ||
       </div>
       <div class="card tealbar">
         <div class="large-label">本报告采用的规则</div>
-        <p class="small" style="margin-top:1.5mm">1. 性能数字须带基线、频率、工艺、电压、温度与执行点；2. RTL/门级结果与后布线分析分开描述，不称为硅片实测；3. 应用场景属于 validation 讨论，与功能 verification 分开；4. 未完成的晶体管级 LVS、全芯片 SDF 与商业工具差异列在第 70 页。</p>
+        <p class="small" style="margin-top:1.5mm">1. 性能数字须带基线、频率、工艺、电压、温度与执行点；2. RTL/门级结果与后布线分析分开描述，不称为硅片实测；3. 应用场景属于 validation 讨论，与功能 verification 分开；4. 未完成的晶体管级 LVS、全芯片 SDF 与商业工具差异列在第 67 页。</p>
       </div>
     </div>
     <div class="note teal-line" style="margin-top:4mm">
       <span class="label">本报告的证据层级</span>
       已达：模型与手工预测、RTL/门级仿真、后布线 STA/SPEF/SAIF、DRC/ANT 与结构 LVS。未达：晶体管级 LVS、全芯片 SDF 后仿、GPU 形式等价、跨商业工具的一致性与硅片测量。因此，本报告的比较限定在同一仿真条件下，不能据此声称全 PVT、车规或其他任务级资格。
     </div>
-    <div class="sidenote">文献条目见第 73 页。表中外部数字只用于说明“主张如何被限定”，不构成与 100 MHz SoC 的同类比较；NASA/ECSS 是方法参照，不是本工作的认证依据。</div>
+    <div class="sidenote">文献条目见第 71 页。表中外部数字只用于说明“主张如何被限定”，不构成与 100 MHz SoC 的同类比较；NASA/ECSS 是方法参照，不是本工作的认证依据。</div>
     
 
     <p class="small" style="margin-top:2.5mm">CPU P3 候选的 0.1294 ops/cycle 在 100 MHz 下为 0.0129 Gops/s（<code>exp3</code>）；写成 TOPS 也不能与外部规格的 TFLOPS/TOPS 对齐，精度、稀疏性与负载条件仍不同。</p>
   </section>
-<div class="chapter-head"><span class="chapter-num">4</span><span class="chapter-title">架构理解与迁移</span></div>
+<div class="chapter-head" data-chapter="第 4 章 · 架构理解与迁移"><span class="chapter-num">4</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 4</span><span class="chapter-title">架构理解与迁移</span></span></div>
 <section class="flow-section" id="sec40" data-oldpage="40">
     <div class="kicker">4.0 / NUMERIC SEMANTICS</div>
     <h1>三类算子的数值语义</h1>
@@ -2482,7 +3378,15 @@ if (lower > 0x8000u ||
 <section class="flow-section" id="sec42" data-oldpage="42">
     <div class="kicker">4.2 / FORMAT SENSITIVITY</div>
     <h1>格式变更的敏感性分析</h1>
-    <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要推论替换格式后的结果并加以验证。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。这一做法比讨论“精度是否足够”更直接。</p>
+    <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要<strong>从位宽与舍入定义先推出替换格式会产生什么偏差、在哪些输入上触发</strong>，再通过受控实验加以验证并界定适用范围。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。</p>
+    <table class="tbl-verycompact" style="margin:2.5mm 0 3mm">
+      <thead><tr><th>格式 / 规则变更</th><th>理论预期（由位宽与舍入定义推导）</th><th>验证范围与适用边界</th></tr></thead>
+      <tbody>
+        <tr><td><strong>BF16：RNE → RTZ</strong></td><td>截断丢弃低 16 位并放弃“恰好一半向偶数”进位：对正/负均向零偏差，任意非零低位即改变 LSB；预计在大量输出上触发 ≥1 ULP 偏移，且无法由后续量化抹平</td><td>可验证于任意 P3_OK（250 题 / 7,840 输出）；属 ABI 级硬约束，任何场景均不可改为 RTZ</td></tr>
+        <tr><td><strong>Q5.11 → Q5.7</strong></td><td>丢失 4 位小数（分辨率从 2⁻¹¹ 粗化至 2⁻⁷，单步量化误差上界 15 个 Q11 LSB）；<strong>但</strong>若下游权重尺度极小，偏差可能被 BF16 舍入吸收，造成“输出看似不变、中间值已失真”的假象</td><td>中间 Q 值失真必然发生（15,680 项）；下游是否显现取决于权重尺度分布，不可据此宣称 Q5.7 对新权重安全</td></tr>
+        <tr><td><strong>Q22：移位溢出保护</strong></td><td>无保护时，32 位有符号左移会在 |val| 过大时发生回绕（符号翻转或清零），最大偏差可达 INT8 全量程（≈128）；因此必须在移位前先判界饱和，顺序不可颠倒</td><td>覆盖 306 个构造边界组合；即使当前模型典型激活未触发，只要属于 SPEC 合法域就属必选逻辑</td></tr>
+      </tbody>
+    </table>
     <div class="grid3" style="margin-top:4mm">
       <div class="card accent">
         <div class="large-label">BF16：RNE → RTZ</div>
@@ -2529,7 +3433,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">分析时间的去向，需要结合周期数与关键路径。本文按 PC 对每条退休指令分类，得到 P3 330 题的“指令 DNA”：软浮点 LUT 占比从 71.7% 降至 10.2%，剩余时间主要落在定点移位、dot16 访存与不可避免的 Wishbone 边界上。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-d/fig15.png" alt="(a) P3 330 题周期构成（A0 vs A4，100% 水平堆叠）；(b) Case #670 的 64 个等周期切片执行 DNA（A0 在上、A4 在下）">
-      <div class="cap"><span class="n">图 15</span>P3 330 题的周期构成：软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%，整型 ALU、访存与流水线停顿占比相应上升。Case #670 的 64 个等周期切片显示，A0 的 104,242 拍几乎被软浮点占满，A4 降至 19,261 拍（18.5%），剩余时间转为定点移位、访存与停顿。</div>
+      <div class="cap"><span class="n">图 15</span><strong>单一论点：优化将 P3 的软浮点主导地位压低 61.5 个百分点，转为定点移位与访存主导。</strong>P3 330 题的软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%；Case #670 由 104,242 拍降至 19,261 拍（18.5%）。</div>
       <div class="src">数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（Verilator VexRiscv 逐周期退休指令解码与 64 段执行剖面）；本图由 group-d/make_figs.py 从 JSON 重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -2555,7 +3459,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">识别瓶颈本身并不足够；还需要据此预测改动带来的收益，并以实测核对。本文将总周期拆成“指令数 × CPI”，用门级 OLS 模型预测不同改动的收益，再通过 2³ 因子实验验证。模型的作用在于提出可反驳的预测，而非给出无法检验的判断。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-d/fig16.png" alt="(a) A0→A4：周期降幅归因与总线字节降幅；(b) 门级 OLS 80/20 留出 MAPE；(c) Roofline：实测总线算术强度 vs 有效吞吐（全宽）">
-      <div class="cap"><span class="n">图 16</span>A0→A4 的周期降幅中，指令数减少贡献 90.0%、CPI 改善贡献 10.0%，I+D 总线字节下降 75.8%。门级 OLS 模型的 80/20 留出 MAPE 为 P1 1.96%、P2 3.11%、P3 1.88%（R²≥0.9992）。Roofline 上 CPU P3 从 (0.0326, 0.0187) 移到 (0.2869, 0.1294)，有效吞吐提高 6.9 倍、总线算术强度提高 8.8 倍。</div>
+      <div class="cap"><span class="n">图 16</span><strong>单一论点：CPU 优化把总周期缩减的 90.0% 归功于减少指令数，将总线算术强度推升 8.8 倍。</strong>(a) A0→A4 指令数贡献 90.0%、CPI 贡献 10.0%，I+D 字节 −75.8%；(b) 门级 OLS 留出 MAPE 仅 1.88%–3.11%（R²≥0.9992）；(c) Roofline 上 P3 吞吐升 6.9 倍至 0.1294。</div>
       <div class="src">数据源：visualizations/experiments/exp3_arch_ablation.json（门级 CPI/总线拆解、80/20 OLS 模型与 Roofline 点）；本图由 group-d/make_figs.py 从 JSON 重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -2582,7 +3486,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">控制变量要求每次只改变一个因素，并保持输入、时钟与种子相同；设置对照有助于排除其他解释。本文将 CPU 的三项改动组织为 2³ 完整因子实验：除 A0→A4 的路径外，还补齐了其间缺少的三个角。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-b/fig17.png" alt="(a) 2³ 全 8 个正交配置角：All-1000 几何平均（浅柱）与总周期加速比（深柱）；(b) Yates 主效应与交互效应（占 A0 总周期，负值 = 节省周期；F3/F2/F2×F3 附 P3 口径）">
-      <div class="cap"><span class="n">图 17</span>8 个正交配置角（F1 m2sPipe 旁路 × F2 dot16 × F3 软件 S1–S7）全部实跑，0/1000 失配；总周期加速比由 1.00× 到 2.68×，全 1000 题几何平均为 1.00–1.56×。Yates 分解（占 A0 总周期）显示 F3 主导 −54.99%、F2 为 −7.49%，唯一显著交互 F2×F3 为 −2.35%（P3 口径 −3.17%），其余交互幅度均 ≤0.02%。</div>
+      <div class="cap"><span class="n">图 17</span><strong>单一论点：正交 2³ 因子实验证实软件 S1–S7 是主效应（−54.99%），且与 dot16 存在显著正协同（−2.35%）。</strong>8 个配置角全部 0/1000 失配，总周期加速 1.00×–2.68×；其余交互幅度均 ≤0.02%。</div>
       <div class="src">数据源：visualizations/experiments/exp6_factorial_2x3.json；report/data/exp6_factorial_2x3.json；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -2617,7 +3521,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">“1% 的加速”与“1% 的噪声”之间的区分取决于测量边界。本工作使用周期精确的 RTL/门级仿真、Post-RCX SPEF 与 30-SAIF；未使用全芯片 SDF 后仿、晶体管级 LVS 与实际硅片。这些未覆盖项构成了数据解读的约束，并非免责声明。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-d/fig18.png" alt="(a) 全芯片 Post-RCX SDF 延迟分布（IOPATH 与 RC 线网，0.60 ns 截断）；(b) p3_dot4 的 200 向量 SDF 反标门仿：输出稳定时间">
-      <div class="cap"><span class="n">图 18</span>全芯片 67,301 个单元生成的 Post-RCX SDF 含 159,978 条单元 IOPATH 与 167,260 条 RC 线延迟；RC 线延迟的 78.3% 落在 0–0.025 ns。实际完成 $sdf_annotate 的只有 p3_dot4（13,892 单元、200 个向量），200/200 逐位一致，最慢稳定时间 5.713 ns，相对 100 MHz 的 10 ns 周期仍有 4.287 ns 裕量。全芯片 100 MHz 时序结论来自 STA，未采用全芯片时序后仿。</div>
+      <div class="cap"><span class="n">图 18</span><strong>单一论点：全芯片 100 MHz 时序由 STA 而非全芯片 SDF 后仿保障；当前 SDF 反标仅覆盖 p3_dot4 子块。</strong>Post-RCX SDF 含 159,978 条 IOPATH 与 167,260 条 RC 线延迟（78.3% ≤0.025 ns）；p3_dot4 200 向量反标 200/200 一致、最慢稳定 5.713 ns（裕量 4.287 ns）。</div>
       <div class="src">数据源：visualizations/experiments/exp9_sdf_timing_sim.json（OpenROAD 全芯片 SDF 统计；Yosys+OpenSTA SKY130HD p3_dot4 SDF 与 Icarus -gspecify 门仿）；本图由 group-d/make_figs.py 从 JSON 重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -2687,7 +3591,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">本设计的实测全部在 SKY130HD 130 nm。源数据中的 28/7 nm 外推以 180 nm 为锚点，其基准与本设计不同；本报告不把这些数字当作本设计的定量预测。这里只保留可以由下一代数据检验的判断：随着节点推进，线延迟与漏电占比上升，逻辑努力和 αCV²f 的适用范围会收窄。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-d/fig19.png" alt="(a) 隐藏维度 d 扫描：端到端加速比与 dot16 边际收益；(b) 有效吞吐（MAC/拍）与 4 KiB D-Cache 溢出区">
-      <div class="cap"><span class="n">图 19</span>隐藏维度 d 从 16 增至 256 时，dot16 方案相对 FP32 的加速比从 9.51× 降到 4.94×，但相对纯 SW 的边际收益从 3.06× 升到 4.32×。d≥64 起工作集（d²+d B）超过 4 KiB D-Cache，进入缓存溢出区；SW+dot16 的 CPI 由 d=32 的 2.32 升到 d=64 的 2.48、d=256 的 2.71，有效吞吐在约 0.37 MAC/拍处趋平。</div>
+      <div class="cap"><span class="n">图 19</span><strong>单一论点：隐藏维度越过 4 KiB D-Cache 容量墙（d≥64）后，dot16 相对纯 SW 的边际收益继续上升至 4.32×，但总加速被访存墙压缩。</strong>d 从 16 增至 256 时，dot16 vs FP32 由 9.51× 降至 4.94×，CPI 由 2.32 升至 2.71，有效吞吐趋平于 ~0.37 MAC/拍。</div>
       <div class="src">数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（VexRiscv_Full_4k + p3_dot4 裸机 RV32IM 微基准，d=16–256，逐位校验）；本图由 group-d/make_figs.py 从 JSON 重绘。</div>
     </figure>
     <div class="split" style="margin-top:3.5mm">
@@ -2712,9 +3616,23 @@ if (lower > 0x8000u ||
       </div>
     </div>
     <div class="note rust-line" style="margin-top:3mm">
-      <span class="label">尺寸（hidden dimension）迁移的验证</span>
-      4 KiB D-cache 在 d=64 后成为主瓶颈：CPI 从 2.48 升至 2.71，但 dot16 的边际加速反而从 3.06× 升至 4.32×，原因在于整数 MAC 的优势在更大维度上更能抵消浮点开销。预测“d 越大，dot16 的相对收益越高，但总加速会被缓存墙压住”已被 16 到 256 的扫描验证，<strong>这是本工作唯一一个真正的“跨设计参数”预测。</strong>
+      <span class="label">尺寸（hidden dimension）迁移的验证与可证伪预测</span>
+      4 KiB D-cache 对应工作集 <code>d² + d</code> B 的理论拐点在 <code>d = 63.5</code>，与实测 <code>d=48</code>（2,352 B，命中）→ <code>d=64</code>（4,160 B，溢出）吻合；溢出后 CPI 由 2.32 升至 2.48–2.71，但 dot16 对纯 SW 的边际收益仍由 3.06× 升至 4.32×。<strong>可证伪的新设计预测：</strong>在保持同一算法与 <code>VexRiscv</code> 架构下，若将 D-Cache 扩容至 <strong>8 KiB</strong> 或 <strong>16 KiB</strong>，工作集拐点将分别后移至 <code>d ≈ 90</code>（8,190 B）与 <code>d ≈ 127</code>（16,256 B），<code>d=64</code> 处的 CPI 应回落至 ~2.30–2.40，有效吞吐上限相应突破 0.37 MAC/拍；若未回落，则瓶颈已转移至 Wishbone 总线而非缓存容量。
     </div>
+    <table class="tbl-verycompact" style="margin-top:2.5mm">
+      <thead><tr><th class="r">d</th><th class="r">工作集 (B)</th><th class="c">4 KiB</th><th class="r">FP32 (cyc)</th><th class="r">纯 SW (cyc)</th><th class="r">SW+dot16 (cyc)</th><th class="r">dot16 vs FP32</th><th class="r">dot16 vs SW</th><th class="r">CPI</th><th class="r">MAC/拍</th></tr></thead>
+      <tbody>
+        <tr><td class="r">16</td><td class="r">272</td><td class="c">命中</td><td class="r">10,526</td><td class="r">3,389</td><td class="r">1,107</td><td class="r">9.51×</td><td class="r">3.06×</td><td class="r">1.90</td><td class="r">0.231</td></tr>
+        <tr><td class="r">32</td><td class="r">1,056</td><td class="c">命中</td><td class="r">25,210</td><td class="r">13,139</td><td class="r">3,711</td><td class="r">6.79×</td><td class="r">3.54×</td><td class="r">2.32</td><td class="r">0.276</td></tr>
+        <tr><td class="r">48</td><td class="r">2,352</td><td class="c">命中</td><td class="r">47,663</td><td class="r">28,914</td><td class="r">7,753</td><td class="r">6.15×</td><td class="r">3.73×</td><td class="r">2.51</td><td class="r">0.297</td></tr>
+        <tr><td class="r">64</td><td class="r">4,160</td><td class="c"><strong>溢出</strong></td><td class="r">75,385</td><td class="r">50,190</td><td class="r">12,582</td><td class="r">5.99×</td><td class="r">3.99×</td><td class="r">2.48</td><td class="r">0.326</td></tr>
+        <tr><td class="r">96</td><td class="r">9,312</td><td class="c">溢出</td><td class="r">148,376</td><td class="r">111,120</td><td class="r">26,963</td><td class="r">5.50×</td><td class="r">4.12×</td><td class="r">2.58</td><td class="r">0.342</td></tr>
+        <tr><td class="r">128</td><td class="r">16,512</td><td class="c">溢出</td><td class="r">248,771</td><td class="r">196,073</td><td class="r">46,585</td><td class="r">5.34×</td><td class="r">4.21×</td><td class="r">2.62</td><td class="r">0.352</td></tr>
+        <tr><td class="r">192</td><td class="r">37,056</td><td class="c">溢出</td><td class="r">520,397</td><td class="r">437,770</td><td class="r">102,095</td><td class="r">5.10×</td><td class="r">4.29×</td><td class="r">2.68</td><td class="r">0.361</td></tr>
+        <tr><td class="r">256</td><td class="r">65,792</td><td class="c">溢出</td><td class="r">883,922</td><td class="r">772,895</td><td class="r">179,074</td><td class="r">4.94×</td><td class="r">4.32×</td><td class="r">2.71</td><td class="r">0.366</td></tr>
+      </tbody>
+    </table>
+    <div class="table-note">数据来源：<code>visualizations/experiments/exp14_inst_dna_and_scaling.json</code>（8 个维度全部与纯 SW 逐位校验一致）。8 KiB / 16 KiB 拐点为基于 <code>d²+d B</code> 模型的待验预测，非本次实测。</div>
         </section>
 <section class="flow-section" id="sec49" data-oldpage="49">
     <div class="kicker">4.9 / WHAT SURVIVES</div>
@@ -2750,7 +3668,7 @@ if (lower > 0x8000u ||
       </tbody>
     </table>
   </section>
-<div class="chapter-head"><span class="chapter-num">5</span><span class="chapter-title">代价、物理实现与应用</span></div>
+<div class="chapter-head" data-chapter="第 5 章 · 代价、物理实现与应用"><span class="chapter-num">5</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 5</span><span class="chapter-title">代价、物理实现与应用</span></span></div>
 <section class="flow-section" id="sec50" data-oldpage="50">
     <div class="kicker">5.0 / SILICON INTERIOR</div>
     <h1>芯片内部：金属堆叠与天线效应</h1>
@@ -2775,7 +3693,7 @@ if (lower > 0x8000u ||
     <div class="kicker">5.1 / OPERATOR SPEEDUP</div>
     <h1>算子级结果</h1>
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三类算子取几何平均。报告同时给出总周期比与 95% 置信区间，分别用于反映典型单题与整体工作负载。</p>
-    <div class="grid2" style="margin-top:5mm">
+    <div class="grid2 has-wide-table" style="margin-top:5mm">
       <div class="card accent">
         <div class="tag" style="font-size:6.3pt;color:var(--rust);font-weight:700;letter-spacing:.13em">CPU · GATE vs GATE</div>
         <div class="bignumber" style="margin-top:2mm">1.8515<small style="font-size:16pt">×</small></div>
@@ -2835,7 +3753,7 @@ if (lower > 0x8000u ||
       <div class="cap"><span class="n">图 22</span>CPU 核心候选从 A0 出发：A1（仅 m2sPipe 旁路）与 A3（仅纯软件 S1–S7）平行探索，A2（m2sPipe+dot16，未改软件）因 10 例 >5% 退化未晋级，A3 因 1 例（1.0541×）未过门限暂缓。在 A3 基础上加入 m2sPipe 与 dot16 的 A4 达到 1.5591×、0 例 >5% 退化；全芯片 signoff_v4 因 1RW 映射与缺 DMA_BYTES 归档，由通过 16/16 项晋升检查的 signoff_v5_1r1w 取代。</div>
       <div class="src">来源：deliverables/p3-optimize/cpu_evidence/results/candidates.json。</div>
     </figure>
-    <div class="split" style="margin-top:3.5mm">
+    <div class="split has-wide-table" style="margin-top:3.5mm">
       <div>
         <table class="tbl-compact">
           <thead><tr><th>检查项</th><th>CPU v5</th><th>GPU P3 SW</th></tr></thead>
@@ -2868,7 +3786,7 @@ if (lower > 0x8000u ||
     <div class="kicker">5.3 / ATTRIBUTION</div>
     <h1>速度来源与贡献分解</h1>
     <p class="lead" style="margin-top:3.4mm">性能来源需要用逐一关闭改动、计数器和对照实验来支持。CPU 侧有 5 档消融、8 个正交实验组合以及一个 Amdahl 分析；GPU 侧有 9 个变体，其中包含 4 个只关闭单一改动的对照。</p>
-    <div class="grid2" style="margin-top:4mm">
+    <div class="grid2 has-wide-table" style="margin-top:4mm">
       <div class="card accent">
         <div class="large-label">CPU · 开/关的最小对照</div>
         <table style="margin-top:1.5mm">
@@ -2977,7 +3895,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">面积、功耗、能量、访存流量以及变慢的题，均属于优化的实际代价。未测项应明确标注为未测；本表汇总当前能够提供的全部代价数据。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-e/fig23.png" alt="(a) P1/P2/P3 单次算子平均能耗（CPU 基线、CPU 候选 v5、GPU 签核，µJ，对数轴）；(b) NanoChat 13 段会话每输出 token 能量（含/去 EOS；CPU 基线/候选、GPU 基线/优化，mJ/tok）；(c) NanoChat √5 问答每输出 token 能量（含/去 EOS；同上）">
-      <div class="cap"><span class="n">图 23</span>CPU 的 30-SAIF 平均功率由 181.70 mW 升至 195.93 mW（+7.8%），但 P3 全 330 题平均单次算子能量由 195.9 µJ 降至 30.9 µJ（−84.2%），13 段会话总能量由 196.27 mJ 降至 171.80 mJ（−12.5%）；GPU 的功率几乎不变，13 段总能量下降 23.8%，sqrt5 单次能量下降 22.49%。每输出 token 能量与总能量同比例变化（输出 token 数不变）。</div>
+      <div class="cap"><span class="n">图 23</span><strong>单一论点：两平台瞬时功耗虽未下降，但运行时间大幅缩短使总能量与每 token 能耗显著降低。</strong>CPU 功率 +7.8%（181.70→195.93 mW），但 P3 330 题均能耗 −84.2%、13 段总能量 −12.5%；GPU 功率不变，13 段总能量 −23.8%、sqrt5 −22.49%。</div>
       <div class="src">数据源：visualizations/experiments/exp4_ppa_energy.json；visualizations/experiments/exp18_gpu_sw_opt.json；本图由代码从数据原生重绘。</div>
     </figure>
     <table class="tbl-compact" style="margin-top:3.5mm">
@@ -3008,8 +3926,8 @@ if (lower > 0x8000u ||
     <h1>CPU 物理实现与签核</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 是唯一修改了硬件的平台，因此需要重新签核。本节给出最差路径的裕量分布、修正后的 Setup/Hold 数值和物理检查结果；它们共同支持对加速结果物理可信性的判断。</p>
     <figure class="fig" style="margin-top:4mm">
-      <img src="assets/figures-native/group-e/fig24.png" alt="(a) Top-1000 Setup/Hold 端点裕量直方图（Post-RCX SPEF）；(b) 100 MHz 签核 WNS：CPU 与 GPU（OpenSTA，均 MET）；(c) 最差 Setup 路径延迟构成：到达 12.27 ns、要求 12.58 ns、裕量 +0.312 ns">
-      <div class="cap"><span class="n">图 24</span>Top-1000 Setup/Hold 路径的裕量分布全为正（Setup 最小 +0.312 ns、Hold 最小 +0.322 ns）；最差 Setup 路径到达时间 12.27 ns、要求 12.58 ns、裕量 +0.312 ns，其中发射时钟树 3.26 ns、缓冲/驱动 3.57 ns、RCX 金属线 0.80 ns。100 MHz 在 TT 下闭合。</div>
+      <img src="assets/figures-native/group-e/fig24.png" alt="(a) Top-1000 Setup/Hold 端点裕量直方图（Post-RCX SPEF）；(b) 100 MHz 签核 WNS：CPU 与 GPU（OpenSTA，均 MET）；(c) 最差 Setup 路径延迟构成：到达 12.266 ns、要求 12.578 ns、裕量 +0.312 ns">
+      <div class="cap"><span class="n">图 24</span><strong>单一论点：CPU 签核在 TT 100 MHz 下以 +0.312/+0.322 ns 裕量闭合。</strong>Top-1000 Setup/Hold 端点裕量全为正；最差 Setup 路径到达时间 12.266 ns、要求 12.578 ns、裕量 +0.312 ns（发射时钟树 3.258 ns、门延迟 8.206 ns、RCX 金属线 0.800 ns）。</div>
       <div class="src">数据源：visualizations/experiments/exp5_physical_sta.json；deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt；deliverables/gpu-signoff/build/sta_signoff.rpt；本图由代码从数据原生重绘。</div>
     </figure>
     <table class="tbl-compact" style="margin-top:3.5mm">
@@ -3026,7 +3944,7 @@ if (lower > 0x8000u ||
     </table>
     <div class="note" style="margin-top:3mm">
       <span class="label">签核的边界</span>
-      这次签核是 <strong>OpenSTA + OpenRCX SPEF 在 TT 25°C / 1.8V / 100MHz</strong> 下的结果，不是全芯片 SDF 后仿。p3_dot4 另外做了 200 个向量的 SDF 反标（200/200 PASS，最慢 5.713ns）；但全芯片 67,301 单元只生成了 SDF，没有跑全芯片 SDF 后仿。这个边界写在第 53 页与第 70 页。
+      这次签核是 <strong>OpenSTA + OpenRCX SPEF 在 TT 25°C / 1.8V / 100MHz</strong> 下的结果，不是全芯片 SDF 后仿。p3_dot4 另外做了 200 个向量的 SDF 反标（200/200 PASS，最慢 5.713ns）；但全芯片 67,301 单元只生成了 SDF，没有跑全芯片 SDF 后仿。这个边界写在第 49 页与第 67 页。
     </div>
     <div class="sidenote">CPU 的 16 项检查包括：RTL 1000/1000、Gate 1000/1000、RTL/Gate 等价、Nano 逐位、RTL/Gate 0 题 &gt;5% 回退、Setup/Hold ≥0、DRC/ANT=0、PDN、false_path=0、SAIF 0 失配、覆盖率 98.34% &gt;90%、RTL 90/90 与 Gate 90/90 协议。流程：OpenROAD [16]。来源：<code>candidates.json</code>。</div>
     
@@ -3047,7 +3965,7 @@ if (lower > 0x8000u ||
     <p class="lead" style="margin-top:3.4mm">GPU 没有 RTL 改动，因此沿用 <code>signoff_v3 + inc4</code> 的 100 MHz 物理实现。该实现在 OpenSTA 中具有正裕量，在 PrimeTime 中则为负；两组结果必须同时报告。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-e/fig25.png" alt="(a) 4 组 WNS 哑铃图：OpenSTA vs PrimeTime（CPU/GPU × Setup/Hold）；(b) 42 条匹配关键路径的 OpenSTA–PrimeTime Slack 散点；(c) CPU 门级形式等价：Formality 17,257 点、Conformal 16,327 点；(d) 其他商业复核与排除项：VCS、GPU 商业 LEC、Innovus/Tempus、SPEF 注解">
-      <div class="cap"><span class="n">图 25</span>CPU v5 的 WNS 经 PrimeTime 复核为 +0.385/+0.279 ns（OpenSTA 为 +0.312/+0.322 ns），Formality 17,257 个功能点与 Conformal 16,327 个可达点均确认等价；GPU 基线在 OpenSTA 为 +0.0459/+0.0623 ns，而 PrimeTime 为 −0.102/−0.177 ns。42 条同路径 Slack 中，GPU 的临界裕量是两套工具分歧的主要来源。</div>
+      <div class="cap"><span class="n">图 25</span><strong>单一论点：商业交叉验证确认 CPU 签核可靠，同时暴露 GPU 45.9 ps 裕量存在跨工具符号分歧。</strong>CPU v5 在 PrimeTime 为 +0.385/+0.279 ns（OpenSTA +0.312/+0.322 ns），Formality 17,257 点与 Conformal 16,327 点全部等价；GPU 在 OpenSTA 为 +0.0459/+0.0623 ns，而 PrimeTime 转为 −0.102/−0.177 ns。</div>
       <div class="src">数据源：visualizations/experiments/exp16_commercial_crossval.json；deliverables/commercial-crossval/pt/PT_STA_REPORT.md；deliverables/commercial-crossval/pt_gpu/PT_STA_REPORT.md；deliverables/commercial-crossval/README.md；deliverables/commercial-crossval/COMMERCIAL_DELTA_REPORT.md；本图由代码从数据原生重绘。</div>
     </figure>
     <div class="grid2" style="margin-top:3.5mm">
@@ -3078,13 +3996,13 @@ if (lower > 0x8000u ||
 <section class="flow-section" id="sec58" data-oldpage="58">
     <div class="kicker">5.8 / SILICON AREA &amp; POWER</div>
     <h1>面积、功耗与能耗</h1>
-    <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，5.56× 需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
+    <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×，门级 P3（330 题）5.56×（正常 250 题 6.97×）需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
     <figure class="fig" style="margin-top:4mm">
       <img src="assets/figures-native/group-e/fig26.png" alt="(a) CPU Die 宏布局原生示意图（5.20 × 4.60 mm，按 DEF 宏坐标绘制）；(b) Die 面积构成：SRAM/ROM 宏、有效标准单元、Filler、Tap、留白/布线；(c) 有效标准单元 0.991 mm² 的 ODB 分项，以及独立 Yosys 口径的 p3_dot4 面积">
-      <div class="cap"><span class="n">图 26</span>CPU 的 37 颗硬宏占 7.806 mm²（32.6% 裸片），有效标准单元只有 0.991 mm²（4.1%），Filler/Tap 占 12.282 mm²（51.3%），其余 2.841 mm² 为留白与布线通道。dot16 占 79,516 µm²（裸片 0.332% / 有效逻辑 8.02%）；硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，完整 A4 才达到 P3 5.56×。</div>
+      <div class="cap"><span class="n">图 26</span><strong>单一论点：dot16 仅占 CPU 裸片 0.332%，是软硬协同中的窄热点硬件模块。</strong>37 颗硬宏占 7.806 mm²（32.6%），有效标准单元 0.991 mm²（4.1%），Filler/Tap 12.282 mm²（51.3%）；dot16 占 79,516 µm²（有效逻辑 8.02%），硬件单改（A2，RTL P3 正常）仅 1.07×，完整 A4 才达门级 P3（330 题）5.56×。</div>
       <div class="src">数据源：visualizations/experiments/exp11_cpu_gds_and_area.json；visualizations/experiments/exp5_physical_sta.json；本图由代码从数据原生重绘。</div>
     </figure>
-    <div class="split" style="margin-top:3.5mm">
+    <div class="split has-wide-table" style="margin-top:3.5mm">
       <div>
         <table class="tbl-compact">
           <thead><tr><th>PPA</th><th class="r">CPU 基线 Gate</th><th class="r">CPU 候选 v5</th><th class="r">GPU 签核</th></tr></thead>
@@ -3101,12 +4019,12 @@ if (lower > 0x8000u ||
       </div>
       <div class="note">
         <span class="label">我们得到与付出了什么</span>
-        CPU 用 +1.17% 的实例面积、+7.8% 的功耗，换来 P3 5.56×、整机 1.85×、13 段能量 −12.5%、EDP −28.9%；GPU 用 +0% 的面积、+0.04% 的功耗，换来 1.24×、13 段能量 −23.8%。<strong>CPU 是把“面积”换成“时间”；GPU 是把“时间”换成“零面积”。</strong>两种都对，但它们适合的产品不同。
+        CPU 用 +1.17% 的实例面积、+7.8% 的功耗，换来门级 P3（330 题）5.56×、整机 1.85×、13 段能量 −12.5%、EDP −28.9%；GPU 用 +0% 的面积、+0.04% 的功耗，换来 1.24×、13 段能量 −23.8%。<strong>CPU 是把“面积”换成“时间”；GPU 是把“时间”换成“零面积”。</strong>两种都对，但它们适合的产品不同。
       </div>
     </div>
     <div class="note teal-line" style="margin-top:3mm">
       <span class="label">为何 0.332% 的面积不是全部答案</span>
-      p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×；A4 的 5.56× 还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
+      p3_dot4 只处理 P3 中 768 次 INT8 MAC 的窄热点，占裸片 0.332%。硬件单改（A2，m2sPipe+dot16）的 RTL P3 正常用例为 1.07×；A4 的门级 P3（330 题）5.56×（正常 250 题 6.97×）还需要 S1–S7 软件清除软浮点与除法。0.332% 是加速器的面积份额，5.56× 是软硬协同的结果，不能单独归因到 dot16。
     </div>
     <div class="sidenote">静态 IR-Drop：C4 供电 0.462 mV、8-Pad 打线 23.36 mV（低于 5% 的 90mV 门限）；QFN-48 稳态下 T_max 32.35°C（假设 θ_JA=35°C/W）。这些是附加的物理健康检查，不是签核主指标。来源：<code>exp10</code>、<code>exp12</code>、<code>exp13</code>。</div>
     
@@ -3139,7 +4057,7 @@ if (lower > 0x8000u ||
     
     <p class="small" style="margin-top:2.5mm">CPU 候选的 TTFT p50 为 23.30 ms，13 段 TTFT 均在 100 ms 内；但整段 E2E 只有 9/13 段低于 100 ms，最长 110.16 ms。整段 E2E 主要由输出 token 数决定，不能用 TTFT 的余量替代 E2E 判断。</p>
   </section>
-<div class="chapter-head"><span class="chapter-num">6</span><span class="chapter-title">限制、结论与附录</span></div>
+<div class="chapter-head" data-chapter="第 6 章 · 限制、结论与附录"><span class="chapter-num">6</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER 6</span><span class="chapter-title">限制、结论与附录</span></span></div>
 <section class="flow-section" id="sec60" data-oldpage="60">
     <div class="kicker">6.0 / LIMITS &amp; DISCLOSURES</div>
     <h1>未完成工作与结果边界</h1>
@@ -3156,7 +4074,7 @@ if (lower > 0x8000u ||
         <tr><td><strong>基线口径</strong></td><td>CPU 自建 baseline Gate 44.66M 周期；<code>source/</code> 冻结 baseline 约 47.5M（预构建 BIOS）</td><td>所有加速比用同一自建编译流；与 source/ 冻结记录的绝对周期不可直接相减</td><td><code>CPU_FINAL_REPORT §17</code></td></tr>
         <tr><td><strong>代码布局对照</strong></td><td>GPU 750 题微慢、CPU RTL 574 题微慢；未做“等长空操作 ELF”对照</td><td>最多 +2.00% / +3.46%；不能把布局影响完全剥离；0 题 &gt;5%</td><td><code>gpu.json</code> / <code>cpu.json</code></td></tr>
         <tr><td><strong>CPU 顶层 GDS</strong></td><td>有 DEF、SPEF、网表、37 个宏与 KLayout 渲染；未合并单一顶层 GDS</td><td>“全芯片 GDS 已合并”只对 GPU 成立；CPU 是 DEF+宏/GDS 级渲染</td><td><code>CPU_FINAL_REPORT §17</code></td></tr>
-        <tr><td><strong>输入变体</strong></td><td>“根号五等于几”（9 token）与“根号5等于几？”（10 token）都跑过，周期不同</td><td>不能把两者的周期直接当同一输入比较；报告中每次注明</td><td>第 13、29 页</td></tr>
+        <tr><td><strong>输入变体</strong></td><td>“根号五等于几”（9 token）与“根号5等于几？”（10 token）都跑过，周期不同</td><td>不能把两者的周期直接当同一输入比较；报告中每次注明</td><td>第 12、27 页</td></tr>
         <tr><td><strong>硅片</strong></td><td>全部为 RTL/门级/物理数据库；没有流片、封装、板级</td><td>所有“时间/功耗”均来自模型与仿真，不是实测硅片</td><td>README</td></tr>
       </tbody>
     </table>
@@ -3164,6 +4082,18 @@ if (lower > 0x8000u ||
       <span class="label">这些缺口里，哪一条最可能改变结论？</span>
       对 CPU，最可能改变“100 MHz 可用”判断的是 <strong>全芯片 SDF 后仿</strong>与 <strong>SS 角降频</strong>；对 GPU，最可能改变“100 MHz 稳健”判断的是 <strong>PrimeTime 给出的负裕量</strong>。对速度结论而言，这些缺口主要影响绝对可移植性，而不影响同一仿真条件下的相对比较。
     </div>
+    <h3 style="margin-top:4mm">来源边界：工作包自带（冻结基线）与本次新改 / 新增清单</h3>
+    <table class="tbl-compact" style="margin-top:1.5mm">
+      <thead><tr><th>类别</th><th>代表路径</th><th>变更状态与说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>工作包自带<br>（只读冻结）</strong></td><td><code>source/student-mini-v1-cpu-gpu/</code>（含 <code>SPEC.json</code>、<code>data/golden/vectors.jsonl</code>、<code>data/nano/sessions.json</code>、算子参考源码、基线 RTL、NanoChat 11,344 参数冻结权重与 <code>verify_release.py</code>）</td><td><strong>未修改</strong>（提交 <code>daac7e2</code> 导入，2026-11-19）；全程作为 golden 与合规基准，目录保持只读权限</td></tr>
+        <tr><td><strong>CPU 新改 / 新增<br>（软硬协同）</strong></td><td><code>deliverables/p3-optimize/</code>：<code>synth/p3_dot4.v</code>（16-MAC dot16）、<code>m2sPipe</code> 旁路 RTL、<code>firmware/expert_{algo,circuit,optimized}.c</code>（S1–S7）、<code>signoff_v5_1r1w</code> 签核与 <code>cpu_evidence/</code>、<code>reproduce.sh</code></td><td><strong>本次新增/修改</strong>；保留基线 <code>source/</code> 不变，所有加速比均由同一自建编译流对比得出</td></tr>
+        <tr><td><strong>GPU 新改 / 新增<br>（纯软件 + 签核）</strong></td><td><code>deliverables/gpu-p3-optimize/</code>（<code>G_A4_p3_sw_opt</code> 内核、9 组消融、30-SAIF 与 1,000 题回放）；<code>deliverables/gpu-signoff/</code>（OpenRAM 硬宏、<code>signoff_v3+inc4</code>）</td><td><strong>GPU RTL 0 处修改</strong>（2,062/2,062 寄存器阵列全同，复用原签核网表）；仅软件与物理签核流程新增</td></tr>
+        <tr><td><strong>商业复核与实验<br>（新跑验证）</strong></td><td><code>deliverables/commercial-crossval/</code>（PT STA、PT PX、Formality、Conformal）；<code>visualizations/experiments/exp1–exp19*.json</code>；<code>reproduce_all.sh</code></td><td><strong>本次新增</strong>；仅用已有脚本与仿真数据汇总，<code>report/</code> 内 24 张原生图由代码从 JSON 重绘</td></tr>
+        <tr><td><strong>外部引用 / 未完成</strong></td><td>外部规格书、标准、论文与 PDK 文档共 23 条（见附录 B <code>[1]–[23]</code>）；未完成项见本页上表（晶体管级 LVS、全芯片 SDF 后仿、GPU 商业 LEC、CPU 顶层 GDS 合并、流片实测等）</td><td>外部资料仅作方法与产业边界对照，不替代本设计实测；未完成项逐条标注对结论的影响</td></tr>
+      </tbody>
+    </table>
+    <div class="sidenote">版本锚点：仓库原始快照提交 <code>daac7e2</code>（2026-11-19 23:33 +0800）；<code>source/</code> 全程只读未改动。各交付包内含独立 <code>MANIFEST.sha256</code>，可用根目录 <code>reproduce_all.sh --verify-only</code> 复核。</div>
         
 
     <div style="margin-top:5mm">
@@ -3178,7 +4108,7 @@ if (lower > 0x8000u ||
           <tr><td>⑤ CPU 顶层 GDS 合并</td><td>“全芯片 GDS 已合并”是否成立</td><td>DEF、宏、网表、SPEF 进入单一顶层；DRC/ANT 与结构 LVS 可复核</td></tr>
         </tbody>
       </table>
-      <div class="table-note">本表按对 100 MHz 结论的影响排序，把本页的缺口转成可验收的工作。尚未完成的项目仍列在第 70 页。</div>
+      <div class="table-note">本表按对 100 MHz 结论的影响排序，把本页的缺口转成可验收的工作。尚未完成的项目仍列在第 67 页。</div>
     </div>
   
     <h3 style="margin-top:5mm">主要结论的可证伪条件</h3>
@@ -3208,16 +4138,16 @@ if (lower > 0x8000u ||
         <div><span>报告</span>2026-12-16</div>
         <div><span>数据</span>source/ · deliverables/ · visualizations/</div>
         <div><span>口径</span>SKY130HD · 100 MHz · TT 25 °C · 1.80 V</div>
-        <div><span>文献</span>第 73 页</div>
+        <div><span>文献</span>第 71 页</div>
       </div>
       
     </div>
     
 </section>
-<section class="flow-section" id="sec62" data-oldpage="62">
+<section class="flow-section appendix-section" id="sec62" data-oldpage="62">
     <div class="kicker">APPENDIX A / APPLICATION SCENARIOS</div>
     <h1>附录 A 应用场景：智能家居、工业与汽车电子</h1>
-    <p class="lead" style="margin-top:3.4mm">第 69 页以可穿戴与边缘终端为例，把周期和能量换算为响应时间与电池续航。本附录沿用同一套证据，讨论智能家居、工业控制与汽车电子：先说明当前证据能支持什么，再列出尚未完成的认证与环境试验，最后给出适用性判断。</p>
+    <p class="lead" style="margin-top:3.4mm">第 66 页以可穿戴与边缘终端为例，把周期和能量换算为响应时间与电池续航。本附录沿用同一套证据，讨论智能家居、工业控制与汽车电子：先说明当前证据能支持什么，再列出尚未完成的认证与环境试验，最后给出适用性判断。</p>
     <table class="tbl-compact" style="margin-top:4mm">
       <thead><tr><th>场景</th><th>当前证据能够支持</th><th>尚缺的验证</th><th>判断</th></tr></thead>
       <tbody>
@@ -3254,10 +4184,10 @@ if (lower > 0x8000u ||
       <span class="label">共同结论</span>
       三个场景的现有证据都停留在功能正确性与确定性执行；它们的差异在于还需要哪类系统、环境与资格证据。智能家居和工业控制可以通过补充系统集成与工业级验证进入下一阶段；汽车电子在缺少功能安全、系统集成与环境试验数据的情况下，不能以本报告的加速比例作为应用承诺。
     </div>
-    <div class="sidenote">消费终端的公开页面通常以 AI 功能、电池与充电为主要叙述 [5]–[7]；其峰值规格与本设计的 100 MHz 结果不属于同一比较层级（见第 45 页）。本页所有“不适用”均指没有相应验证证据，不是对硅片潜在能力的断言。</div>
+    <div class="sidenote">消费终端的公开页面通常以 AI 功能、电池与充电为主要叙述 [5]–[7]；其峰值规格与本设计的 100 MHz 结果不属于同一比较层级（见第 41 页）。本页所有“不适用”均指没有相应验证证据，不是对硅片潜在能力的断言。</div>
     
 </section>
-<section class="flow-section" id="sec63" data-oldpage="63">
+<section class="flow-section appendix-section bib-section" id="sec63" data-oldpage="63">
     <div class="kicker">APPENDIX B / REFERENCES &amp; DATA</div>
     <h1>附录 B 参考文献与数据索引</h1>
     <p class="lead" style="margin-top:3.4mm">本附录列出正文引用的外部资料，以及支撑图表与数值的主要数据文件。文献按产业与标准、模型与工具、工艺与天线三组排列；数据表给出工作目录相对路径。</p>

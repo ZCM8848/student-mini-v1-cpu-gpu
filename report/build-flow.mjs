@@ -62,6 +62,13 @@ for (const p of pages) {
     p.html = p.html.replace('class="split" style="margin-top:4mm"', 'class="grid2 setup-hold" style="margin-top:4mm"');
     p.html = p.html.replaceAll('style="border-style:solid;font-size:7pt"', 'style="border-style:solid"');
   }
+  if (p.old === 5) {
+    // Replace nested poster-main table with a clean CSS grid to prevent border bleed in Vivliostyle.
+    p.html = p.html.replace(
+      /<table class="poster-main">\s*<tr>\s*<td class="pstats">([\s\S]*?)<\/td>\s*<td class="pclaims">([\s\S]*?)<\/td>\s*<\/tr>\s*<\/table>/,
+      '<div class="poster-grid"><div class="pstats">$1</div><div class="pclaims">$2</div></div>'
+    );
+  }
   if (p.old === 64) {
       p.html = p.html.replace(/<div class="closing-foot">[\s\S]*?<\/div>/, '');
   }
@@ -91,7 +98,7 @@ function remapPartmap(html) {
     const end = a === '60' && b === '64'
       ? Math.max(...[60, 62, 63, 64].map((old) => Number(pageMap[old] ?? old))) + 1
       : (pageMap[b] ?? b);
-    return '<em>' + label + '· ' + (pageMap[a] ?? a) + '–' + end + '</em>';
+    return '<em>' + label + '<span class="pm-range">' + (pageMap[a] ?? a) + '–' + end + '</span></em>';
   });
 }
 for (const p of pages) {
@@ -152,12 +159,61 @@ const tocSection = `
 function chapterHead(group) {
   const m = group.match(/^(\d+)\s*·\s*(.+)$/);
   if (!m) return '';
-  return `<div class="chapter-head"><span class="chapter-num">${m[1]}</span><span class="chapter-title">${m[2]}</span></div>\n`;
+  return `<div class="chapter-head" data-chapter="第 ${m[1]} 章 · ${m[2]}"><span class="chapter-num">${m[1]}</span><span class="chapter-meta"><span class="chapter-eyebrow">CHAPTER ${m[1]}</span><span class="chapter-title">${m[2]}</span></span></div>\n`;
+}
+
+// Mark multi-column wrappers that contain wide tables (3+ header cols) so they stack safely.
+function markWideTableGrids(html) {
+  // Simple single-pass scanner matching div tags for grid/split containers.
+  const openRe = /<div\b([^>]*?)class="([^"]*\b(?:grid2|grid3|grid4|split|split-rev)\b[^"]*)"([^>]*)>/g;
+  const edits = [];
+  let m;
+  while ((m = openRe.exec(html)) !== null) {
+    const start = m.index;
+    let depth = 1;
+    let pos = openRe.lastIndex;
+    const tagRe = /<\/?div\b[^>]*>/g;
+    tagRe.lastIndex = pos;
+    let t;
+    while ((t = tagRe.exec(html)) !== null) {
+      if (t[0].startsWith('</')) depth--;
+      else if (!t[0].endsWith('/>')) depth++;
+      if (depth === 0) {
+        const inner = html.slice(openRe.lastIndex, t.index);
+        const tables = inner.match(/<table\b[\s\S]*?<\/table>/g) || [];
+        const hasWide = tables.some((tbl) => {
+          const ths = tbl.match(/<th\b/g) || [];
+          const firstRow = tbl.match(/<tr\b[\s\S]*?<\/tr>/);
+          const tds = firstRow ? (firstRow[0].match(/<td\b/g) || []) : [];
+          return Math.max(ths.length, tds.length) >= 3;
+        });
+        if (hasWide) {
+          edits.push({ pos: start, len: m[0].length, rep: `<div${m[1]}class="${m[2]} has-wide-table"${m[3]}>` });
+        }
+        break;
+      }
+    }
+  }
+  let out = html;
+  for (let i = edits.length - 1; i >= 0; i--) {
+    const e = edits[i];
+    out = out.slice(0, e.pos) + e.rep + out.slice(e.pos + e.len);
+  }
+  return out;
 }
 
 function renderSection(p) {
-  const extra = p.old === 64 ? ' closing-section' : '';
-  return `<section class="flow-section${extra}" id="sec${p.old}" data-oldpage="${p.old}">${p.html}</section>\n`;
+  const extraClasses = [];
+  if (p.old === 2) extraClasses.push('abstract-section');
+  if (p.old === 4) extraClasses.push('units-section');
+  if (p.old === 5) extraClasses.push('poster-section');
+  if (p.old === 29) extraClasses.push('le-section');
+  if (p.old === 64) extraClasses.push('closing-section');
+  if (p.old === 62) extraClasses.push('appendix-section');
+  if (p.old === 63) extraClasses.push('appendix-section', 'bib-section');
+  const cls = extraClasses.length ? ' ' + extraClasses.join(' ') : '';
+  const body = (p.old === 2) ? p.html : markWideTableGrids(p.html);
+  return `<section class="flow-section${cls}" id="sec${p.old}" data-oldpage="${p.old}">${body}</section>\n`;
 }
 
 // Body order: abstract, TOC, front-matter sections, then chapters.

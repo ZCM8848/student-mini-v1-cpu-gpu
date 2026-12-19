@@ -2,56 +2,56 @@
   "assets/figures-report/fig36_hand_models_vs_eda.png": {
     "file": "assets/figures-native/group-d/fig14.png",
     "fig": "14",
-    "caption": "四组手算模型与 EDA 对照。(a) 35 级关键路径的逻辑努力总和为 9.408 ns，OpenSTA 门延迟 8.206 ns（偏高 14.6%），逐级 MAPE 43.7%；(b) 5 条实测线网的 Elmore τ 平均偏高 9.5%，0.693τ 平均偏低 24.1%；(c) αCV²f 只覆盖外部开关功耗，CPU（30-SAIF）与 GPU（OpenROAD 无向量）的 Cell Internal 分别占 72.5% 与 74.2%；(d) GPU 的 Setup/Hold 裕量在 OpenSTA 下为 +0.046/+0.062 ns，在 PrimeTime TT 下转为 −0.10/−0.18 ns，而 CPU 在 OpenSTA 下为 +0.312/+0.322 ns。",
+    "caption": "<strong>单一论点：经典手算模型只能定性定位量级，不可替代签核。</strong>(a) 逻辑努力总和 9.408 ns vs OpenSTA 门延迟 8.206 ns（+14.6%，逐级 MAPE 43.7%）；(b) Elmore τ 平均 +9.5%、0.693τ −24.1%；(c) αCV²f 漏掉占总功耗 72.5%（CPU）/ 74.2%（GPU）的 Cell Internal；(d) GPU 在 OpenSTA 下为 +0.046/+0.062 ns，PrimeTime TT 下反转为 −0.10/−0.18 ns。",
     "source": "数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（SKY130HD Liberty、OpenSTA、OpenRCX SPEF、30-SAIF、PrimeTime PX）；本图由 group-d/make_figs.py 从 JSON 重绘。",
     "alt": "(a) 逻辑努力：35 级关键路径手算 vs OpenSTA 门延迟（parity 散点）；(b) Elmore：5 条实测线网的 4 种 RC 时延估计（dot plot）；(c) 功耗：αCV²f 手算 vs EDA 的 Switching/Internal/Leakage 拆分；(d) 时序裕量：CPU/GPU Setup/Hold 在 OpenSTA 与 PrimeTime 下的对比"
   },
   "assets/figures-report/fig32_rv32im_instruction_dna.png": {
     "file": "assets/figures-native/group-d/fig15.png",
     "fig": "15",
-    "caption": "P3 330 题的周期构成：软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%，整型 ALU、访存与流水线停顿占比相应上升。Case #670 的 64 个等周期切片显示，A0 的 104,242 拍几乎被软浮点占满，A4 降至 19,261 拍（18.5%），剩余时间转为定点移位、访存与停顿。",
+    "caption": "<strong>单一论点：优化将 P3 的软浮点主导地位压低 61.5 个百分点，转为定点移位与访存主导。</strong>P3 330 题的软浮点 LUT 从 A0 的 71.7% 降到 A4 的 10.2%；Case #670 由 104,242 拍降至 19,261 拍（18.5%）。",
     "source": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（Verilator VexRiscv 逐周期退休指令解码与 64 段执行剖面）；本图由 group-d/make_figs.py 从 JSON 重绘。",
     "alt": "(a) P3 330 题周期构成（A0 vs A4，100% 水平堆叠）；(b) Case #670 的 64 个等周期切片执行 DNA（A0 在上、A4 在下）"
   },
   "assets/figures-report/fig09_cpi_traffic_roofline.png": {
     "file": "assets/figures-native/group-d/fig16.png",
     "fig": "16",
-    "caption": "A0→A4 的周期降幅中，指令数减少贡献 90.0%、CPI 改善贡献 10.0%，I+D 总线字节下降 75.8%。门级 OLS 模型的 80/20 留出 MAPE 为 P1 1.96%、P2 3.11%、P3 1.88%（R²≥0.9992）。Roofline 上 CPU P3 从 (0.0326, 0.0187) 移到 (0.2869, 0.1294)，有效吞吐提高 6.9 倍、总线算术强度提高 8.8 倍。",
+    "caption": "<strong>单一论点：CPU 优化把总周期缩减的 90.0% 归功于减少指令数，将总线算术强度推升 8.8 倍。</strong>(a) A0→A4 指令数贡献 90.0%、CPI 贡献 10.0%，I+D 字节 −75.8%；(b) 门级 OLS 留出 MAPE 仅 1.88%–3.11%（R²≥0.9992）；(c) Roofline 上 P3 吞吐升 6.9 倍至 0.1294。",
     "source": "数据源：visualizations/experiments/exp3_arch_ablation.json（门级 CPI/总线拆解、80/20 OLS 模型与 Roofline 点）；本图由 group-d/make_figs.py 从 JSON 重绘。",
     "alt": "(a) A0→A4：周期降幅归因与总线字节降幅；(b) 门级 OLS 80/20 留出 MAPE；(c) Roofline：实测总线算术强度 vs 有效吞吐（全宽）"
   },
   "assets/figures-report/fig26_sdf_timing_verification.png": {
     "file": "assets/figures-native/group-d/fig18.png",
     "fig": "18",
-    "caption": "全芯片 67,301 个单元生成的 Post-RCX SDF 含 159,978 条单元 IOPATH 与 167,260 条 RC 线延迟；RC 线延迟的 78.3% 落在 0–0.025 ns。实际完成 $sdf_annotate 的只有 p3_dot4（13,892 单元、200 个向量），200/200 逐位一致，最慢稳定时间 5.713 ns，相对 100 MHz 的 10 ns 周期仍有 4.287 ns 裕量。全芯片 100 MHz 时序结论来自 STA，未采用全芯片时序后仿。",
+    "caption": "<strong>单一论点：全芯片 100 MHz 时序由 STA 而非全芯片 SDF 后仿保障；当前 SDF 反标仅覆盖 p3_dot4 子块。</strong>Post-RCX SDF 含 159,978 条 IOPATH 与 167,260 条 RC 线延迟（78.3% ≤0.025 ns）；p3_dot4 200 向量反标 200/200 一致、最慢稳定 5.713 ns（裕量 4.287 ns）。",
     "source": "数据源：visualizations/experiments/exp9_sdf_timing_sim.json（OpenROAD 全芯片 SDF 统计；Yosys+OpenSTA SKY130HD p3_dot4 SDF 与 Icarus -gspecify 门仿）；本图由 group-d/make_figs.py 从 JSON 重绘。",
     "alt": "(a) 全芯片 Post-RCX SDF 延迟分布（IOPATH 与 RC 线网，0.60 ns 截断）；(b) p3_dot4 的 200 向量 SDF 反标门仿：输出稳定时间"
   },
   "assets/figures-report/fig33_hidden_dim_scaling_dcache.png": {
     "file": "assets/figures-native/group-d/fig19.png",
     "fig": "19",
-    "caption": "隐藏维度 d 从 16 增至 256 时，dot16 方案相对 FP32 的加速比从 9.51× 降到 4.94×，但相对纯 SW 的边际收益从 3.06× 升到 4.32×。d≥64 起工作集（d²+d B）超过 4 KiB D-Cache，进入缓存溢出区；SW+dot16 的 CPI 由 d=32 的 2.32 升到 d=64 的 2.48、d=256 的 2.71，有效吞吐在约 0.37 MAC/拍处趋平。",
+    "caption": "<strong>单一论点：隐藏维度越过 4 KiB D-Cache 容量墙（d≥64）后，dot16 相对纯 SW 的边际收益继续上升至 4.32×，但总加速被访存墙压缩。</strong>d 从 16 增至 256 时，dot16 vs FP32 由 9.51× 降至 4.94×，CPI 由 2.32 升至 2.71，有效吞吐趋平于 ~0.37 MAC/拍。",
     "source": "数据源：visualizations/experiments/exp14_inst_dna_and_scaling.json（VexRiscv_Full_4k + p3_dot4 裸机 RV32IM 微基准，d=16–256，逐位校验）；本图由 group-d/make_figs.py 从 JSON 重绘。",
     "alt": "(a) 隐藏维度 d 扫描：端到端加速比与 dot16 边际收益；(b) 有效吞吐（MAC/拍）与 4 KiB D-Cache 溢出区"
   },
   "assets/figures-report/fig13_dual_die_floorplan_scale.png": {
     "file": "assets/figures-native/group-a/fig01.png",
     "fig": "1",
-    "caption": "同比例尺下，GPU 裸片 54.76 mm² 是 CPU 23.92 mm² 的 2.29 倍；CPU 的 12 颗 1R1W SRAM 与 25 颗 ROM bank 占其有效放置面积的 86.5%，GPU 的 37 颗 SRAM 宏占 52.0%。两者的有效放置比例分别为 38% 与 30%，面积构成不同，因而无法套用同一套优化方案。",
+    "caption": "<strong>单一论点：两颗芯片的裸片与宏构成截然不同，决定了必须采用各自独立的优化路径。</strong>同比例尺下 GPU 54.76 mm² 为 CPU 23.92 mm² 的 2.29 倍；CPU 37 颗硬宏占有效放置面积 86.5%，GPU 37 颗 SRAM 宏占 52.0%。",
     "source": "来源：visualizations/experiments/exp5_physical_sta.json（cpu_def_geometry、gpu_def_geometry、physical_summary）；面积口径与 exp11_cpu_gds_and_area.json 交叉核对一致。",
     "alt": "(a) 同比例物理版图（CPU 与 GPU，1 mm 比例尺）；(b) 硅片面积账本（硬核宏 / 其余已放置 / 未放置与填充）；(c) 硬核宏面积构成（CPU 与 GPU 各 37 颗）"
   },
   "assets/figures-report/fig22_four_quadrant_cross_layer.png": {
     "file": "assets/figures-native/group-a/fig02.png",
     "fig": "2",
-    "caption": "CPU 1000 题在四个象限的总周期依次为 39.46M（基线 RTL）、44.66M（基线 Gate）、13.95M（候选 RTL）与 13.94M（候选 Gate）；基线门级比 RTL 多 5.19M 拍（+13.2%）。候选两层总周期仅差 1,861 拍（−0.01%），逐题差异正负相抵，并非逐题零差。NanoChat 13 会话呈相同形态：基线 102.00M→108.02M，候选 87.67M→87.68M。",
+    "caption": "<strong>单一论点：四个执行象限的周期演变在算子与会话负载上形态一致，候选 RTL 与门级总周期仅差 −0.01%。</strong>CPU 1000 题四象限依次为 39.46M / 44.66M / 13.95M / 13.94M（差 −1,861 拍）；NanoChat 13 会话由 102.00M→108.02M（基线）变为 87.67M→87.68M（候选）。",
     "source": "来源：visualizations/experiments/exp1_ops_stats.json 与 exp2_nano_llm.json；四象限总周期与 deliverables/p3-optimize/cpu_evidence/results/summary.json 一致。",
     "alt": "(a) 四象限总周期（RTL/Gate × 基线/候选，含 P1/P2/P3 分解）；(b) 门级相对 RTL 的周期差（P1/P2/P3/全量 1000）；(c) NanoChat 13 会话四象限总周期"
   },
   "assets/figures-report/fig24_hw_waveform_traces.png": {
     "file": "assets/figures-native/group-a/fig03.png",
     "fig": "3",
-    "caption": "p3_dot4 预装 A[0..3] 后，两轮各以 4 次写 B 加 1 次单拍读完成，读回 13 与 −2；MINI-32 的 ready 连续 17 个周期为低，valid=1 且数据 0x7b 保持不变，C1257 握手。MINI-33 在 C2004–C2018 将 asic_reset_i 拉高 15 个采样周期，期间数据总线保持 0x3a。",
+    "caption": "<strong>单一论点：三组关键波形逐周期证实加速器接口、反压保持与异步复位均符合协议。</strong>p3_dot4 读回 13 与 −2；MINI-32 ready 低电平 17 拍期间 data=0x7b 稳定不变并在 C1257 握手；MINI-33 复位 15 采样周期期间总线保持 0x3a。",
     "source": "来源：visualizations/experiments/exp7_waveform_traces.json（Verilator 逐周期 RTL 轨迹）。",
     "alt": "(a) p3_dot4 Wishbone 突发（18 周期）；(b) MINI-32 UART 反压（C1240–C1285）；(c) MINI-33 异步复位（C1995–C2040）"
   },
@@ -65,28 +65,28 @@
   "assets/figures-report/fig11_energy_per_op_and_token.png": {
     "file": "assets/figures-native/group-e/fig23.png",
     "fig": "23",
-    "caption": "CPU 的 30-SAIF 平均功率由 181.70 mW 升至 195.93 mW（+7.8%），但 P3 全 330 题平均单次算子能量由 195.9 µJ 降至 30.9 µJ（−84.2%），13 段会话总能量由 196.27 mJ 降至 171.80 mJ（−12.5%）；GPU 的功率几乎不变，13 段总能量下降 23.8%，sqrt5 单次能量下降 22.49%。每输出 token 能量与总能量同比例变化（输出 token 数不变）。",
+    "caption": "<strong>单一论点：两平台瞬时功耗虽未下降，但运行时间大幅缩短使总能量与每 token 能耗显著降低。</strong>CPU 功率 +7.8%（181.70→195.93 mW），但 P3 330 题均能耗 −84.2%、13 段总能量 −12.5%；GPU 功率不变，13 段总能量 −23.8%、sqrt5 −22.49%。",
     "source": "数据源：visualizations/experiments/exp4_ppa_energy.json；visualizations/experiments/exp18_gpu_sw_opt.json；本图由代码从数据原生重绘。",
     "alt": "(a) P1/P2/P3 单次算子平均能耗（CPU 基线、CPU 候选 v5、GPU 签核，µJ，对数轴）；(b) NanoChat 13 段会话每输出 token 能量（含/去 EOS；CPU 基线/候选、GPU 基线/优化，mJ/tok）；(c) NanoChat √5 问答每输出 token 能量（含/去 EOS；同上）"
   },
   "assets/figures-report/fig15_sta_slack_critical_path.png": {
     "file": "assets/figures-native/group-e/fig24.png",
     "fig": "24",
-    "caption": "Top-1000 Setup/Hold 路径的裕量分布全为正（Setup 最小 +0.312 ns、Hold 最小 +0.322 ns）；最差 Setup 路径到达时间 12.27 ns、要求 12.58 ns、裕量 +0.312 ns，其中发射时钟树 3.26 ns、缓冲/驱动 3.57 ns、RCX 金属线 0.80 ns。100 MHz 在 TT 下闭合。",
+    "caption": "<strong>单一论点：CPU 签核在 TT 100 MHz 下以 +0.312/+0.322 ns 裕量闭合。</strong>Top-1000 Setup/Hold 端点裕量全为正；最差 Setup 路径到达时间 12.266 ns、要求 12.578 ns、裕量 +0.312 ns（发射时钟树 3.258 ns、门延迟 8.206 ns、RCX 金属线 0.800 ns）。",
     "source": "数据源：visualizations/experiments/exp5_physical_sta.json；deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt；deliverables/gpu-signoff/build/sta_signoff.rpt；本图由代码从数据原生重绘。",
-    "alt": "(a) Top-1000 Setup/Hold 端点裕量直方图（Post-RCX SPEF）；(b) 100 MHz 签核 WNS：CPU 与 GPU（OpenSTA，均 MET）；(c) 最差 Setup 路径延迟构成：到达 12.27 ns、要求 12.58 ns、裕量 +0.312 ns"
+    "alt": "(a) Top-1000 Setup/Hold 端点裕量直方图（Post-RCX SPEF）；(b) 100 MHz 签核 WNS：CPU 与 GPU（OpenSTA，均 MET）；(c) 最差 Setup 路径延迟构成：到达 12.266 ns、要求 12.578 ns、裕量 +0.312 ns"
   },
   "assets/figures-report/fig35_commercial_crossval.png": {
     "file": "assets/figures-native/group-e/fig25.png",
     "fig": "25",
-    "caption": "CPU v5 的 WNS 经 PrimeTime 复核为 +0.385/+0.279 ns（OpenSTA 为 +0.312/+0.322 ns），Formality 17,257 个功能点与 Conformal 16,327 个可达点均确认等价；GPU 基线在 OpenSTA 为 +0.0459/+0.0623 ns，而 PrimeTime 为 −0.102/−0.177 ns。42 条同路径 Slack 中，GPU 的临界裕量是两套工具分歧的主要来源。",
+    "caption": "<strong>单一论点：商业交叉验证确认 CPU 签核可靠，同时暴露 GPU 45.9 ps 裕量存在跨工具符号分歧。</strong>CPU v5 在 PrimeTime 为 +0.385/+0.279 ns（OpenSTA +0.312/+0.322 ns），Formality 17,257 点与 Conformal 16,327 点全部等价；GPU 在 OpenSTA 为 +0.0459/+0.0623 ns，而 PrimeTime 转为 −0.102/−0.177 ns。",
     "source": "数据源：visualizations/experiments/exp16_commercial_crossval.json；deliverables/commercial-crossval/pt/PT_STA_REPORT.md；deliverables/commercial-crossval/pt_gpu/PT_STA_REPORT.md；deliverables/commercial-crossval/README.md；deliverables/commercial-crossval/COMMERCIAL_DELTA_REPORT.md；本图由代码从数据原生重绘。",
     "alt": "(a) 4 组 WNS 哑铃图：OpenSTA vs PrimeTime（CPU/GPU × Setup/Hold）；(b) 42 条匹配关键路径的 OpenSTA–PrimeTime Slack 散点；(c) CPU 门级形式等价：Formality 17,257 点、Conformal 16,327 点；(d) 其他商业复核与排除项：VCS、GPU 商业 LEC、Innovus/Tempus、SPEF 注解"
   },
   "assets/figures-report/fig28_cpu_gds_and_area_breakdown.png": {
     "file": "assets/figures-native/group-e/fig26.png",
     "fig": "26",
-    "caption": "CPU 的 37 颗硬宏占 7.806 mm²（32.6% 裸片），有效标准单元只有 0.991 mm²（4.1%），Filler/Tap 占 12.282 mm²（51.3%），其余 2.841 mm² 为留白与布线通道。dot16 占 79,516 µm²（裸片 0.332% / 有效逻辑 8.02%）；硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，完整 A4 才达到 P3 5.56×。",
+    "caption": "<strong>单一论点：dot16 仅占 CPU 裸片 0.332%，是软硬协同中的窄热点硬件模块。</strong>37 颗硬宏占 7.806 mm²（32.6%），有效标准单元 0.991 mm²（4.1%），Filler/Tap 12.282 mm²（51.3%）；dot16 占 79,516 µm²（有效逻辑 8.02%），硬件单改（A2，RTL P3 正常）仅 1.07×，完整 A4 才达门级 P3（330 题）5.56×。",
     "source": "数据源：visualizations/experiments/exp11_cpu_gds_and_area.json；visualizations/experiments/exp5_physical_sta.json；本图由代码从数据原生重绘。",
     "alt": "(a) CPU Die 宏布局原生示意图（5.20 × 4.60 mm，按 DEF 宏坐标绘制）；(b) Die 面积构成：SRAM/ROM 宏、有效标准单元、Filler、Tap、留白/布线；(c) 有效标准单元 0.991 mm² 的 ODB 分项，以及独立 Yosys 口径的 p3_dot4 面积"
   },
@@ -107,63 +107,63 @@
   "assets/figures-report/fig01_ops_geomean_ci.png": {
     "file": "assets/figures-native/group-b/fig07.png",
     "fig": "7",
-    "caption": "CPU 门级（v5）1000 题几何平均 1.8515×（P3 5.56×），GPU 优化版 1.2358×（P3 正常 250 题 2.39×）；误差线为 95% Bootstrap CI（N=2000，seed=42）。全集总周期分别由 44.66M 降至 13.94M（3.20×）与由 175.12M 降至 121.05M（1.45×），加速主要集中于 P3。",
+    "caption": "<strong>单一论点：两平台的性能收益均集中在 P3 算子，整体 1000 题提速显著高于噪声。</strong>CPU 门级（v5）1000 题几何平均 1.8515×（P3 330 题 5.56× / 正常 250 题 6.97×），GPU 优化版 1.2358×（P3 正常 250 题 2.39×）；误差线为 95% Bootstrap CI（N=2000，seed=42），总周期分别降至 13.94M（3.20×）与 121.05M（1.45×）。",
     "source": "数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；report/data/gpu_summary.json；本图由代码从数据原生重绘。",
     "alt": "(a) CPU 门级（v5）P1/P2/P3/All-1000 几何平均加速比与 95% CI；(b) GPU 优化版 P1/P2/P3 全部/P3 正常 250 题/All-1000 几何平均加速比与 95% CI；(c) CPU 与 GPU 1000 题总硬件周期优化前后对比（M Cycles @100 MHz）"
   },
   "assets/figures-report/fig02_ops_1000_strip_cdf.png": {
     "file": "assets/figures-native/group-b/fig08.png",
     "fig": "8",
-    "caption": "CPU 门级与 GPU 优化版各 1000 题逐题加速比全部展示（未抽样）：CPU 门级 25 题略低于 1.0×（最大 +0.95%），GPU 750 题略慢（最大 +2.00%），两平台均无题低于 0.95×。P1/P2 集中在 1.0× 附近，P3 显著右移；GPU 的 750 个微慢点来自代码布局与 I-cache 偏移，未削减 P3 的输入规模。",
+    "caption": "<strong>单一论点：逐题无抽样分布证实没有任何一题出现 >5% 的回退。</strong>CPU 门级 25 题微慢（最大 +0.95%），GPU 750 题微慢（最大 +2.00%，源于代码布局/I-cache 偏移），P3 显著右移。",
     "source": "数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；本图由代码从数据原生重绘。",
     "alt": "(a) CPU 门级 1000 题逐题加速比条带（按算子分组，全部点展示）；(b) GPU 优化版 1000 题逐题加速比条带（全部点展示）；(c) 经验累积分布：CPU/GPU 全部 1000 题（实线）与 P3 330 题（虚线）"
   },
   "assets/figures-report/fig03_category_matrix_protocol.png": {
     "file": "assets/figures-native/group-b/fig09.png",
     "fig": "9",
-    "caption": "四类用例（基础 360、数值边界 360、布局/非法 180、协议/恢复 100）在 CPU 门级与 GPU 上全部通过；按类几何平均 CPU 为 1.91× / 2.00× / 1.48× / 1.87×，GPU 为 1.27× / 1.34× / 0.98× / 1.29×（误差线 95% CI）。协议资格 MINI-31/32/33 在 CPU RTL、CPU Gate 与 GPU 上均为 30/30，合计 90/90，稳定性违例 0。",
+    "caption": "<strong>单一论点：四类算子题与三类协议恢复测试在两平台全部通过，无稳定性违例。</strong>基础 360 / 边界 360 / 非法 180 / 协议 100 均满分；MINI-31/32/33 在 CPU RTL、CPU Gate 与 GPU 均为 30/30（合计 90/90）。",
     "source": "数据源：visualizations/experiments/exp1_ops_stats.json；deliverables/gpu-p3-optimize/results/optimized/rtl/gpu.json；report/data/cpu_summary.json；report/data/gpu_summary.json；本图由代码从数据原生重绘。",
     "alt": "(a) 四类用例 CPU 门级与 GPU 几何平均加速比及 95% CI；x 轴下方给出各类通过数；(b) 协议与复位资格矩阵：MINI-31/32/33 × CPU RTL / CPU Gate / GPU 的通过数"
   },
   "assets/figures-report/fig23_factorial_2x3_orthogonal.png": {
     "file": "assets/figures-native/group-b/fig17.png",
     "fig": "17",
-    "caption": "8 个正交配置角（F1 m2sPipe 旁路 × F2 dot16 × F3 软件 S1–S7）全部实跑，0/1000 失配；总周期加速比由 1.00× 到 2.68×，全 1000 题几何平均为 1.00–1.56×。Yates 分解（占 A0 总周期）显示 F3 主导 −54.99%、F2 为 −7.49%，唯一显著交互 F2×F3 为 −2.35%（P3 口径 −3.17%），其余交互幅度均 ≤0.02%。",
+    "caption": "<strong>单一论点：正交 2³ 因子实验证实软件 S1–S7 是主效应（−54.99%），且与 dot16 存在显著正协同（−2.35%）。</strong>8 个配置角全部 0/1000 失配，总周期加速 1.00×–2.68×；其余交互幅度均 ≤0.02%。",
     "source": "数据源：visualizations/experiments/exp6_factorial_2x3.json；report/data/exp6_factorial_2x3.json；本图由代码从数据原生重绘。",
     "alt": "(a) 2³ 全 8 个正交配置角：All-1000 几何平均（浅柱）与总周期加速比（深柱）；(b) Yates 主效应与交互效应（占 A0 总周期，负值 = 节省周期；F3/F2/F2×F3 附 P3 口径）"
   },
   "assets/figures-report/fig37_gpu_p3_sw_opt_and_ablation.png": {
     "file": "assets/figures-native/group-c/fig06.png",
     "fig": "6",
-    "caption": "同样的 54.76 mm² 网表、0 个硬件改动：1000 题几何平均 1.2358×，P3 正常用例 2.3900×，NanoChat 13 段端到端几何平均 1.3228×。9 个消融变体中，去掉 Q22 使 P3 330 题总周期增加 57.09%，去掉 Q5.11 增加 69.06%，而 S4 的 16 次手动展开反使总周期增加 0.48%。",
+    "caption": "<strong>单一论点：GPU 零硬件改动下依靠消除 Q5/Q22 软除即可获得全链条加速与节能。</strong>在未改动的 54.76 mm² 网表上，1000 题 1.2358×、P3 正常 2.3900×、NanoChat 13 段 1.3228×（能量 −23.8%）；留一消融证实 Q22（+57.09%）与 Q5.11（+69.06%）为主因，而手动展开 S4 反慢 0.48%。",
     "source": "数据源：visualizations/experiments/exp18_gpu_sw_opt.json（op_and_group_breakdown、ablation_p3_330、nano_comparison、dual_platform_scorecard）；report/data/exp18_gpu_sw_opt.json（与 experiments 版本 SHA-256 相同）；deliverables/gpu-p3-optimize/results/summary.json（nano_13、physical_and_power：13 段/sqrt5 回放、54.76 mm² 网表未改动）；本图由代码从数据原生重绘。",
     "alt": "(a) 1000 个算子的基线/优化总周期（P1、P2、P3 正常、P3 异常、全部 1000），y 轴标签同时给出样本数与各组几何平均加速比。；(b) P3 330 题的 9 个消融变体总周期（A0–A4 累积启用、L1–L4 去掉单项），标注 L1/L2 相对 A4 的增幅与 A4 相对 A3 的 +0.48%。；(c) GPU NanoChat 的 13 段平均、√5 端到端、TTFT 均值、TPOT 均值的基线/优化对比。；(d) GPU NanoChat 的 √5 与 13 段总能耗（同 30-SAIF 平均功耗下 −22.5%、−23.8%），并注记 30-SAIF 均值与 54.76 mm² 网表未改动。"
   },
   "assets/figures-report/fig05_nano_13sessions_speedup.png": {
     "file": "assets/figures-native/group-c/fig10.png",
     "fig": "10",
-    "caption": "13 段会话、92 个输出 token，CPU 门级每段端到端时延缩短约 17–21%，整体端到端几何平均 1.2398×（合计 1080.18 → 876.82 ms）；逐题差异来自 P3 在每段中的占比与输出 token 数。",
+    "caption": "<strong>单一论点：CPU 端到端会话在 13 段负载上取得一致的 17%–21% 时延下降（几何平均 1.2398×）。</strong>92 个输出 token 合计由 1080.18 ms 降至 876.82 ms，单段差异取决于 P3 占比。",
     "source": "数据源：visualizations/experiments/exp2_nano_llm.json（per_session_comparison、modes.cpu_base_gate.sessions、modes.cpu_cand_gate.sessions、headline）；本图由代码从数据原生重绘。",
     "alt": "(a) 13 段会话 CPU 门级端到端时延（TTFT Prefill + Decode 堆叠）的基线/候选对比，标注候选端到端时延与降幅。；(b) 逐会话端到端加速比：CPU 候选/CPU 基线（GM 1.2398×）与 CPU 候选/GPU 基线 RTL（GM 1.81×）。"
   },
   "assets/figures-report/fig06_llm_serving_distributions.png": {
     "file": "assets/figures-native/group-c/fig11.png",
     "fig": "11",
-    "caption": "CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms；输出吞吐从 85.2 tok/s 升到 104.9 tok/s。GPU 的绝对延迟更高（图中为 RTL 基线）；GPU 优化 RTL 相对自身基线的 1.32× 端到端提升见正文。",
+    "caption": "<strong>单一论点：CPU 优化同步改善了首字、每字与吞吐三项服务级指标。</strong>CPU candidate Gate 的 TTFT p50 为 23.30 ms、TPOT p50 为 6.43 ms、ITL p95 为 7.94 ms，输出吞吐 85.2 → 104.9 tok/s（GPU RTL 优化 1.32× 见正文）。",
     "source": "数据源：visualizations/experiments/exp2_nano_llm.json（modes.cpu_base_gate、modes.cpu_cand_gate、gpu_rtl：ttft_ms_dist、tpot_ms_dist、itl_ms_dist、prefill_tok_s_dist、decode_tok_s_dist、overall_output_tok_per_s_with_eos、overall_output_tok_per_s_without_eos）；本图由代码从数据原生重绘。",
     "alt": "(a) TTFT 的 p50（柱）与 p95（须），CPU 基线门级、CPU 候选门级、GPU RTL 三模式。；(b) TPOT 的 p50 与 p95。；(c) ITL 的 p50 与 p95。；(d) Prefill p50、Decode p50、E2E 含 EOS、E2E 去 EOS 的吞吐率（tok/s）。"
   },
   "assets/figures-report/fig04_nano_sqrt5_timeline.png": {
     "file": "assets/figures-native/group-c/fig12.png",
     "fig": "12",
-    "caption": "横轴为 100 MHz 下的芯片时间，而非主机耗时：CPU candidate Gate 的 11 个 token 在 100.5 ms 内完成，同一仿真在宿主机上取 5 次中位为 390.04 s，两者相差约 3,880 倍。图中另列 GPU 优化 RTL 的 144.0 ms 与 231.9 s 墙钟；该行没有逐 token 时间戳，仅按 TTFT/Decode 分段绘制。",
+    "caption": "<strong>单一论点：100 MHz 芯片执行时间与宿主机仿真墙钟相差约 3,880 倍，两类时间不可混淆。</strong>CPU candidate Gate 的 11 个 token 芯片时间仅 100.5 ms，宿主机 5 次中位仿真耗时 390.04 s（GPU 优化 RTL 为 144.0 ms vs 231.9 s）。",
     "source": "数据源：visualizations/experiments/exp2_nano_llm.json（sqrt5_aligned：cpu_base_rtl、cpu_cand_rtl、cpu_base_gate、cpu_cand_gate、gpu_rtl 的 e2e/ttft/step_cumulative_ms/wall_clock_5runs_s）；deliverables/gpu-p3-optimize/results/summary.json（nano_13.sqrt5：optimized_cycles、ttft_ms、tpot_ms、e2e_ms、wall_clock_runs_s）；本图由代码从数据原生重绘。",
     "alt": "(a) √5 会话 11 个 token 的芯片时间轴（Prefill + Decode + token 输出时刻），含 CPU 候选/基线的 RTL 与 Gate、GPU 基线 RTL 及 GPU 优化 RTL（后者仅按 TTFT/Decode 分段）。；(b) 各模式的芯片时间（ms）与 5 次中位仿真墙钟（s）在对数秒轴上的点—线对比，标注 CPU 候选门级的 ≈3,880× 差距。"
   },
   "assets/figures-report/fig10_power_30saif_breakdown.png": {
     "file": "assets/figures-native/group-c/fig13.png",
     "fig": "13",
-    "caption": "在 30-SAIF 口径下，CPU 候选的 195.93 mW 中仅 53.39 mW 为 Switching、141.97 mW 为 Cell Internal（占 72.5%）；手算 αCV²f 63.77 mW 相对 Switching 偏高 19.4%。同口径下 CPU 候选较基线 181.70 mW 高 7.8%，GPU 基线与优化版本分别为 1304.98 与 1305.52 mW（+0.04%）。",
+    "caption": "<strong>单一论点：Cell Internal 占 CPU 总功耗 72.5%，说明仅计算开关功耗的 αCV²f 无法覆盖全芯片功耗。</strong>30-SAIF 下 CPU 195.93 mW 中 Switching 仅 53.39 mW（手算 63.77 mW，+19.4%）；同口径 CPU +7.8%、GPU +0.04%。",
     "source": "数据源：visualizations/experiments/exp17_hand_model_vs_sim.json（b1_3_power_acv2f：cpu_openroad_30saif_mw、cpu_hand_total_sw_mw、cpu_sw_err_pct）；visualizations/experiments/exp4_ppa_energy.json（saif_comparison：cpu_base_saif_mean_mw、cpu_cand_30_saif_mean_mw、cpu_cand_30_saif_range_mw、gpu_30_saif_range_mw）；visualizations/experiments/exp18_gpu_sw_opt.json（nano_comparison.gpu_base.saif30_mw、gpu_opt.saif30_mw）；本图由代码从数据原生重绘。",
     "alt": "(a) CPU 候选 30-SAIF 平均功耗 Cell Internal / Switching / 漏电构成，以及 αCV²f 手算 63.77 mW 相对实测 Switching 的 +19.4% 对照。；(b) 同口径 30-SAIF 平均功耗：CPU 基线/候选 181.70/195.93 mW（+7.8%），GPU 基线/优化 1304.98/1305.52 mW（+0.04%），并标注 30 窗口范围。"
   }

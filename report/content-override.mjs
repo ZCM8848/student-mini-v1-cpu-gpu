@@ -6,12 +6,12 @@ const overrides = {
     <div class="grid2" style="margin-top:4mm;gap:5mm">
       <figure class="fig" style="margin:0">
         <img src="assets/figures-report/fig4a_cpu_topology.svg" alt="CPU 优化后的微架构边界">
-        <div class="cap"><span class="n">图 4(a)</span><strong>CPU 的三项改动落在既有边界内：m2sPipe 旁路减少取指空拍，p3_dot4 以 MMIO 0xF0001000 接入，12×1R1W SRAM 与 25×ROM 宏保持原状；外部 321 根信号引脚与 2 根电源引脚不变。</strong></div>
+        <div class="cap"><span class="n">图 4(a)</span><strong>单一论点：CPU 的三项改动全部落在既有芯片边界内，外部 321 根信号引脚保持兼容。</strong>m2sPipe 旁路消除访存空拍，p3_dot4（13,892 门 / 79,516 µm²，占裸片 0.332%）以 MMIO 0xF0001000 接入 Wishbone；37 颗硬宏（12×1R1W SRAM + 25×ROM）保持不变。</div>
         <div class="src">依据 p3_dot4.v、soc_macro_v5.v 与现有报告数据重绘；结构示意。</div>
       </figure>
       <figure class="fig" style="margin:0">
         <img src="assets/figures-report/fig4b_p3_dataflow.svg" alt="P3 基线路径与优化路径">
-        <div class="cap"><span class="n">图 4(b)</span><strong>P3 的基线路径依赖软浮点、缩放与重打包；优化路径把乘加交给 dot16，把 64 位除法换成整数移位，并用 LUT 实现 SiLU。</strong></div>
+        <div class="cap"><span class="n">图 4(b)</span><strong>单一论点：优化路径用整数移位、外提校验与硬件乘加替换软浮点与 64 位软除，将 standalone P3 从 48,745 拍压至 12,193 拍（−75.0%）。</strong>全过程不重结合 FP32、保留 Q22 精确除与 BF16-RNE，与 golden 逐位一致。</div>
         <div class="src">依据 p3_dot4.v 与 P3 固件路径重绘；算法路径示意。</div>
       </figure>
     </div>

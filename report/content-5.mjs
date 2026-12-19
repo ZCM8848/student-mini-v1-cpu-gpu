@@ -29,6 +29,18 @@ const pages = [
       <span class="label">这些缺口里，哪一条最可能改变结论？</span>
       对 CPU，最可能改变“100 MHz 可用”判断的是 <strong>全芯片 SDF 后仿</strong>与 <strong>SS 角降频</strong>；对 GPU，最可能改变“100 MHz 稳健”判断的是 <strong>PrimeTime 给出的负裕量</strong>。对速度结论而言，这些缺口主要影响绝对可移植性，而不影响同一仿真条件下的相对比较。
     </div>
+    <h3 style="margin-top:4mm">来源边界：工作包自带（冻结基线）与本次新改 / 新增清单</h3>
+    <table class="tbl-compact" style="margin-top:1.5mm">
+      <thead><tr><th>类别</th><th>代表路径</th><th>变更状态与说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>工作包自带<br>（只读冻结）</strong></td><td><code>source/student-mini-v1-cpu-gpu/</code>（含 <code>SPEC.json</code>、<code>data/golden/vectors.jsonl</code>、<code>data/nano/sessions.json</code>、算子参考源码、基线 RTL、NanoChat 11,344 参数冻结权重与 <code>verify_release.py</code>）</td><td><strong>未修改</strong>（提交 <code>daac7e2</code> 导入，2026-11-19）；全程作为 golden 与合规基准，目录保持只读权限</td></tr>
+        <tr><td><strong>CPU 新改 / 新增<br>（软硬协同）</strong></td><td><code>deliverables/p3-optimize/</code>：<code>synth/p3_dot4.v</code>（16-MAC dot16）、<code>m2sPipe</code> 旁路 RTL、<code>firmware/expert_{algo,circuit,optimized}.c</code>（S1–S7）、<code>signoff_v5_1r1w</code> 签核与 <code>cpu_evidence/</code>、<code>reproduce.sh</code></td><td><strong>本次新增/修改</strong>；保留基线 <code>source/</code> 不变，所有加速比均由同一自建编译流对比得出</td></tr>
+        <tr><td><strong>GPU 新改 / 新增<br>（纯软件 + 签核）</strong></td><td><code>deliverables/gpu-p3-optimize/</code>（<code>G_A4_p3_sw_opt</code> 内核、9 组消融、30-SAIF 与 1,000 题回放）；<code>deliverables/gpu-signoff/</code>（OpenRAM 硬宏、<code>signoff_v3+inc4</code>）</td><td><strong>GPU RTL 0 处修改</strong>（2,062/2,062 寄存器阵列全同，复用原签核网表）；仅软件与物理签核流程新增</td></tr>
+        <tr><td><strong>商业复核与实验<br>（新跑验证）</strong></td><td><code>deliverables/commercial-crossval/</code>（PT STA、PT PX、Formality、Conformal）；<code>visualizations/experiments/exp1–exp19*.json</code>；<code>reproduce_all.sh</code></td><td><strong>本次新增</strong>；仅用已有脚本与仿真数据汇总，<code>report/</code> 内 24 张原生图由代码从 JSON 重绘</td></tr>
+        <tr><td><strong>外部引用 / 未完成</strong></td><td>外部规格书、标准、论文与 PDK 文档共 23 条（见附录 B <code>[1]–[23]</code>）；未完成项见本页上表（晶体管级 LVS、全芯片 SDF 后仿、GPU 商业 LEC、CPU 顶层 GDS 合并、流片实测等）</td><td>外部资料仅作方法与产业边界对照，不替代本设计实测；未完成项逐条标注对结论的影响</td></tr>
+      </tbody>
+    </table>
+    <div class="sidenote">版本锚点：仓库原始快照提交 <code>daac7e2</code>（2026-11-19 23:33 +0800）；<code>source/</code> 全程只读未改动。各交付包内含独立 <code>MANIFEST.sha256</code>，可用根目录 <code>reproduce_all.sh --verify-only</code> 复核。</div>
         
 `
   },
