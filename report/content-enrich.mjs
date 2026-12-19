@@ -54,7 +54,7 @@ export default {
           <tr><td>P3（P3-MINI-01，10 seed 窗）</td><td class="r">10</td><td class="r">201.4 mW</td><td class="r">25.179 µJ</td><td>MoE FFN；10 窗均值</td></tr>
         </tbody>
       </table>
-      <div class="table-note">每算子 10 个 SAIF 窗口；三行均值与汇总 195.93 mW 一致。P3 行的 25.179 µJ 是 P3-MINI-01 的 10 窗均值；§4.5 的 30.9 µJ 是全 330 题均值，两者不是同一统计总体。平均功率高不等于总能量高；还要看窗口长度与窗口次数。来源：<code>cpu_summary.json</code> power.by_operator。</div>
+      <div class="table-note">每算子 10 个 SAIF 窗口；三行均值与汇总 195.93 mW 一致。P3 行的 25.179 µJ 是 P3-MINI-01 的 10 窗均值；§5.5 的 30.9 µJ 是全 330 题均值，两者不是同一统计总体。平均功率高不等于总能量高；还要看窗口长度与窗口次数。来源：<code>cpu_summary.json</code> power.by_operator。</div>
     </div>
   `,
   34: `

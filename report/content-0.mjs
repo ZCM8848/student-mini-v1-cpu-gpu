@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "两种微架构：CPU 与 GPU",
-    toc: "0.1 两种微架构：CPU 与 GPU",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.1 两种微架构：CPU 与 GPU",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.1 / TWO PLATFORMS</div>
+    <div class="kicker">1.1 / TWO PLATFORMS</div>
     <h1>两种微架构：CPU 与 GPU</h1>
     <p class="lead" style="margin-top:3.4mm">同一块 SKY130HD 晶圆上集成了两种微架构，并以同一套测试负载进行评估。CPU 为 VexRiscv RV32IM [18]，单 hart、4 KiB I/D cache，没有硬件浮点；GPU 为 Vortex [17]，1 core / 2 warps / 4 threads，支持 F 扩展、没有 L2。两者均工作在 100 MHz，但周期开销的来源截然不同。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -32,12 +32,12 @@ const pages = [
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "三类算子与数据通路",
-    toc: "0.2 三类算子与数据通路",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.2 三类算子与数据通路",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.2 / THREE OPERATORS</div>
+    <div class="kicker">1.2 / THREE OPERATORS</div>
     <h1>三类算子与数据通路</h1>
     <p class="lead" style="margin-top:3.4mm">LLM 的一轮推理被分解为三个算子。三者对应不同的算术结构与数据复用模式：P1 处理整段序列，P2 在 KV cache 上逐 token 读取，P3 在多个专家之间做路由与选择。</p>
     <div class="stack" style="margin-top:4mm">
@@ -81,12 +81,12 @@ const pages = [
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "格式、舍入与边界",
-    toc: "0.3 格式、舍入与边界",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.3 格式、舍入与边界",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.3 / THE NUMERIC CONTRACT</div>
+    <div class="kicker">1.3 / THE NUMERIC CONTRACT</div>
     <h1>格式、舍入与边界</h1>
     <p class="lead" style="margin-top:3.4mm">数值格式容易被当作实现细节，但在 <em>bit-exact</em> 约束下，舍入方向偏差一位就会使整条计算链失效。<strong>位宽决定成本，格式规定语义边界。</strong></p>
     <div class="split" style="margin-top:4mm">
@@ -126,12 +126,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "四象限验证矩阵",
-    toc: "0.4 四象限验证矩阵",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.4 四象限验证矩阵",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.4 / FOUR QUADRANTS</div>
+    <div class="kicker">1.4 / FOUR QUADRANTS</div>
     <h1>四象限验证矩阵</h1>
     <p class="lead" style="margin-top:3.4mm">验证要求同一批 1000 道题在四个仿真点上各跑一遍：优化前 RTL、优化前布线后网表、优化后 RTL、优化后布线后网表。本工作实际完成了 CPU 4,000 题与 GPU 4,000 题，合计 8,000 次逐位比较。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -160,12 +160,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "测试集结构与覆盖率",
-    toc: "0.5 测试集结构与覆盖率",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.5 测试集结构与覆盖率",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.5 / TEST ACCOUNTING</div>
+    <div class="kicker">1.5 / TEST ACCOUNTING</div>
     <h1>测试集结构与覆盖率</h1>
     <p class="lead" style="margin-top:3.4mm">测试集按四类组织，并分别在两个平台、三个算子上统计通过率。1000 题分为 <strong>360 + 360 + 180 + 100</strong>，每一类均为 100%。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -230,12 +230,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "NanoChat 模型结构",
-    toc: "0.6 NanoChat 模型结构",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.6 NanoChat 模型结构",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.6 / NANOCHAT</div>
+    <div class="kicker">1.6 / NANOCHAT</div>
     <h1>NanoChat 模型结构</h1>
     <p class="lead" style="margin-top:3.4mm">NanoChat 是一个 1 层、hidden=16、1 head、2 个路由专家（激活 1）+ 1 个共享专家的小模型，参数量为 <strong>11,344</strong>。训练数据覆盖四类任务：问候、自我介绍、天气类拒答，以及固定算术。</p>
     <div class="split" style="margin-top:4mm;gap:6mm">
@@ -280,12 +280,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "NanoChat 的边界行为",
-    toc: "0.7 NanoChat 的边界行为",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.7 NanoChat 的边界行为",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.7 / BOUNDARY BEHAVIOR</div>
+    <div class="kicker">1.7 / BOUNDARY BEHAVIOR</div>
     <h1>NanoChat 的边界行为</h1>
     <p class="lead" style="margin-top:3.4mm">对于“根号5等于几？”，NanoChat 的回答是“我无法获知实时天气。”这一结果可由模型的输入编码、词表与训练分布解释。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -315,12 +315,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "RTL 与门级复现",
-    toc: "0.8 RTL 与门级复现",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.8 RTL 与门级复现",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.8 / REAL EXECUTION</div>
+    <div class="kicker">1.8 / REAL EXECUTION</div>
     <h1>RTL 与门级复现</h1>
     <p class="lead" style="margin-top:3.4mm">功能级模型的行为可以通过软件模拟描述，但本工作对回答的证据要求是：来自 RTL 仿真，并在布线后网表上复现，token 逐个相同。12 道冻结题与“根号五”一起，在 CPU 的四个象限和 GPU 的四个版本上分别运行。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -349,12 +349,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "数值约束检查",
-    toc: "0.9 数值约束检查",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.9 数值约束检查",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.9 / NUMERIC CONSTRAINTS</div>
+    <div class="kicker">1.9 / NUMERIC CONSTRAINTS</div>
     <h1>数值约束检查</h1>
     <p class="lead" style="margin-top:3.4mm">数值一致性检查覆盖四项内容：数据类型与位宽是否保持、取值范围是否受约束、舍入规则是否固定、版本是否可追溯。这四项构成后续正确性判断与性能比较的前提。</p>
     <div class="grid2" style="margin-top:4mm;gap:4mm">
@@ -387,12 +387,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "协议恢复与边界行为",
-    toc: "0.10 协议恢复与边界行为",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.10 协议恢复与边界行为",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.10 / PROTOCOL & EDGE</div>
+    <div class="kicker">1.10 / PROTOCOL & EDGE</div>
     <h1>协议恢复与边界行为</h1>
     <p class="lead" style="margin-top:3.4mm">除算术正确性外，硬件还需要在握手阻塞、异步复位与错误描述符等条件下保持输出与状态一致。图 3 的波形来自 RTL 仿真的真实周期，并非示意图。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -422,12 +422,12 @@ if (lower > 0x8000u ||
     `
   },
   {
-    part: "0 · 设计与验证",
+    part: "1 · 设计与验证",
     title: "交付与复现",
-    toc: "0.11 交付与复现",
-    tocGroup: "0 · 设计与验证",
+    toc: "1.11 交付与复现",
+    tocGroup: "1 · 设计与验证",
     html: `
-    <div class="kicker">0.11 / REPRODUCIBILITY</div>
+    <div class="kicker">1.11 / REPRODUCIBILITY</div>
     <h1>交付与复现</h1>
     <p class="lead" style="margin-top:3.4mm">可复现性关注三件事：从安装到结果能否一次跑完、每次运行的种子与输入校验值是否保留、每个结论能否追溯到原始日志。</p>
     <div class="split" style="margin-top:4mm;gap:6mm">

@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "三种算盘",
-    toc: "3.0 三类算子的数值语义",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.0 三类算子的数值语义",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.0 / NUMERIC SEMANTICS</div>
+    <div class="kicker">4.0 / NUMERIC SEMANTICS</div>
     <h1>三类算子的数值语义</h1>
     <p class="lead" style="margin-top:3.4mm">仅列出“INT8、INT32、Q5.11、Q1.15、BF16”这些名称并不足够；更重要的是说明为何选择这五种格式、它们位于链路的哪一段，以及替换其中一种会产生什么影响。本文将该数值链路拆成四个转换关口。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -43,12 +43,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "同题不同手",
-    toc: "3.1 CPU 与 GPU 的数值流水线对比",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.1 CPU 与 GPU 的数值流水线对比",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.1 / PLATFORM PIPELINES</div>
+    <div class="kicker">4.1 / PLATFORM PIPELINES</div>
     <h1>CPU 与 GPU 的数值流水线对比</h1>
     <p class="lead" style="margin-top:3.4mm">同一段 INT8 点积，CPU 由一条 Scalar 流水线执行，GPU 由 8 个线程槽分担。CPU 在 1000 题上的周期数反而更少，原因在于 GPU 的 SIMT 调度、内存协议与线程控制开销高于 CPU 的 4 KiB cache + 1R1W SRAM。两者适合的任务不同，简单比较强弱并不充分。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -80,12 +80,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "换一种格式",
-    toc: "3.2 格式变更的敏感性分析",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.2 格式变更的敏感性分析",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.2 / FORMAT SENSITIVITY</div>
+    <div class="kicker">4.2 / FORMAT SENSITIVITY</div>
     <h1>格式变更的敏感性分析</h1>
     <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要推论替换格式后的结果并加以验证。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。这一做法比讨论“精度是否足够”更直接。</p>
     <div class="grid3" style="margin-top:4mm">
@@ -125,12 +125,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "时间花在哪",
-    toc: "3.3 指令构成与周期分解",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.3 指令构成与周期分解",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.3 / BOTTLENECK</div>
+    <div class="kicker">4.3 / BOTTLENECK</div>
     <h1>指令构成与周期分解</h1>
     <p class="lead" style="margin-top:3.4mm">分析时间的去向，需要结合周期数与关键路径。本文按 PC 对每条退休指令分类，得到 P3 330 题的“指令 DNA”：软浮点 LUT 占比从 71.7% 降至 10.2%，剩余时间主要落在定点移位、dot16 访存与不可避免的 Wishbone 边界上。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -157,12 +157,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "把瓶颈写成预言",
-    toc: "3.4 从瓶颈到可验证预测",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.4 从瓶颈到可验证预测",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.4 / PREDICT &amp; VERIFY</div>
+    <div class="kicker">4.4 / PREDICT &amp; VERIFY</div>
     <h1>从瓶颈到可验证预测</h1>
     <p class="lead" style="margin-top:3.4mm">识别瓶颈本身并不足够；还需要据此预测改动带来的收益，并以实测核对。本文将总周期拆成“指令数 × CPI”，用门级 OLS 模型预测不同改动的收益，再通过 2³ 因子实验验证。模型的作用在于提出可反驳的预测，而非给出无法检验的判断。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -188,12 +188,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "一次只变一个因素",
-    toc: "3.5 控制变量与实验设计",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.5 控制变量与实验设计",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.5 / EXPERIMENT DESIGN</div>
+    <div class="kicker">4.5 / EXPERIMENT DESIGN</div>
     <h1>控制变量与实验设计</h1>
     <p class="lead" style="margin-top:3.4mm">控制变量要求每次只改变一个因素，并保持输入、时钟与种子相同；设置对照有助于排除其他解释。本文将 CPU 的三项改动组织为 2³ 完整因子实验：除 A0→A4 的路径外，还补齐了其间缺少的三个角。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -219,12 +219,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "测量边界",
-    toc: "3.6 测量边界",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.6 测量边界",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.6 / MEASUREMENT BOUNDARY</div>
+    <div class="kicker">4.6 / MEASUREMENT BOUNDARY</div>
     <h1>测量边界</h1>
     <p class="lead" style="margin-top:3.4mm">“1% 的加速”与“1% 的噪声”之间的区分取决于测量边界。本工作使用周期精确的 RTL/门级仿真、Post-RCX SPEF 与 30-SAIF；未使用全芯片 SDF 后仿、晶体管级 LVS 与实际硅片。这些未覆盖项构成了数据解读的约束，并非免责声明。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -252,12 +252,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "手算模型失效的地方",
-    toc: "3.7 手工模型的适用条件",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.7 手工模型的适用条件",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.7 / MODEL LIMITATIONS</div>
+    <div class="kicker">4.7 / MODEL LIMITATIONS</div>
     <h1>手工模型的适用条件</h1>
     <p class="lead" style="margin-top:3.4mm">手工模型的分析需要说明其失效位置与原因，并进一步判断结论在更换设计或工艺后是否成立，给出可验证的预测。本文先将三个手算模型与 OLS 周期模型的失效边界写入一张表，再以一个可验证的外推加以检验。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -284,12 +284,12 @@ const pages = [
     `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "换工艺，换尺寸",
-    toc: "3.8 跨工艺与跨尺寸的迁移",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.8 跨工艺与跨尺寸的迁移",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.8 / TRANSFERABILITY</div>
+    <div class="kicker">4.8 / TRANSFERABILITY</div>
     <h1>跨工艺与跨尺寸的迁移</h1>
     <p class="lead" style="margin-top:3.4mm">本设计的实测全部在 SKY130HD 130 nm。源数据中的 28/7 nm 外推以 180 nm 为锚点，其基准与本设计不同；本报告不把这些数字当作本设计的定量预测。这里只保留可以由下一代数据检验的判断：随着节点推进，线延迟与漏电占比上升，逻辑努力和 αCV²f 的适用范围会收窄。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -325,12 +325,12 @@ const pages = [
         `
   },
   {
-    part: "3 · 架构理解与迁移",
+    part: "4 · 架构理解与迁移",
     title: "四句话",
-    toc: "3.9 可迁移的结论",
-    tocGroup: "3 · 架构理解与迁移",
+    toc: "4.9 可迁移的结论",
+    tocGroup: "4 · 架构理解与迁移",
     html: `
-    <div class="kicker">3.9 / WHAT SURVIVES</div>
+    <div class="kicker">4.9 / WHAT SURVIVES</div>
     <h1>可迁移的结论</h1>
     <p class="lead" style="margin-top:4mm">综合上述分析，以下四点结论值得保留。它们不限于当前设计中的“知识点”，也可作为面对新的芯片设计时优先检查的问题。</p>
     <div class="stack" style="margin-top:6mm">

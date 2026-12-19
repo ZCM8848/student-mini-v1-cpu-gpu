@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "瓶颈定位",
-    toc: "1.0 瓶颈定位",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.0 瓶颈定位",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.0 / WHERE THE TIME GOES</div>
+    <div class="kicker">2.0 / WHERE THE TIME GOES</div>
     <h1>瓶颈定位</h1>
     <p class="lead" style="margin-top:3.4mm">优化通常从瓶颈出发，而非从最想改动的模块出发。周期级 PC 采样显示，CPU 的 P3 中超过一半的周期用于软浮点、缩放与 64 位除法；GPU 的 P1/P2 中，__udivdi3 一项占近六成指令。</p>
     <table class="hotgrid">
@@ -47,16 +47,16 @@ const pages = [
       <div class="card tealbar"><div class="large-label">软浮点占比</div><div class="bignumber" style="font-size:25pt;margin-top:1mm;color:var(--teal)">71.7% → 10.2%</div><p class="small" style="margin:1mm 0 0">P3 330 题的指令占比；A4 的 exec_p3_body 占 77.8% 的剩余周期。</p></div>
       <div class="card" style="border-top:2.2pt solid var(--gold)"><div class="large-label">I-bus 字节</div><div class="bignumber" style="font-size:25pt;margin-top:1mm;color:var(--gold)">17.6M → 1.08M</div><p class="small" style="margin:1mm 0 0">P3 取指字节，−93.85%；软浮点调用消失后，代码也小了很多。</p></div>
     </div>
-    <div class="sidenote">重绘自 <code>deliverables/p3-optimize/cpu_evidence/results/cpu_profiling.json</code> 与 <code>deliverables/gpu-signoff/gpu_evidence/results/baseline/profiling/gpu_profiling.json</code>；原图见 <code>visualizations/figures/fig07_profiling_hotspots.png</code>。CPU 的分母是 A0 的 1000 题总周期；GPU 的 P1/P2/P3 函数占比各自以该算子为分母，P3 占总周期的 54.6% 是另一条独立读数，不能与前三根柱共分母。GPU 的 8 个线程槽利用率有限，原因是这些代码以标量控制流为主。P3 总周期与函数占比来自 cpu_profiling（A0 P3 25,277,336 → A4 5,003,195）；§1.2 主消融（cpu_ablation）的 A4 P3 为 4,617,439，两套构建不同，绝对周期不逐拍混用。</div>
+    <div class="sidenote">重绘自 <code>deliverables/p3-optimize/cpu_evidence/results/cpu_profiling.json</code> 与 <code>deliverables/gpu-signoff/gpu_evidence/results/baseline/profiling/gpu_profiling.json</code>；原图见 <code>visualizations/figures/fig07_profiling_hotspots.png</code>。CPU 的分母是 A0 的 1000 题总周期；GPU 的 P1/P2/P3 函数占比各自以该算子为分母，P3 占总周期的 54.6% 是另一条独立读数，不能与前三根柱共分母。GPU 的 8 个线程槽利用率有限，原因是这些代码以标量控制流为主。P3 总周期与函数占比来自 cpu_profiling（A0 P3 25,277,336 → A4 5,003,195）；§2.2 主消融（cpu_ablation）的 A4 P3 为 4,617,439，两套构建不同，绝对周期不逐拍混用。</div>
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "CPU 优化的三项改动",
-    toc: "1.1 CPU 优化的三项改动",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.1 CPU 优化的三项改动",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.1 / CPU: THREE CHANGES</div>
+    <div class="kicker">2.1 / CPU: THREE CHANGES</div>
     <h1>CPU 优化的三项改动</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 侧的优化集中在三处：一条 m2sPipe 气泡旁路、一个挂在 Wishbone 上的 16-MAC 加速器，以及 P3 固件中的 S1–S7。缓存结构、外设地址与 321 根信号引脚均未改动。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -86,12 +86,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "硬件与软件的边际收益",
-    toc: "1.2 硬件与软件的边际收益",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.2 硬件与软件的边际收益",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.2 / HARDWARE VS. SOFTWARE</div>
+    <div class="kicker">2.2 / HARDWARE VS. SOFTWARE</div>
     <h1>硬件与软件的边际收益</h1>
     <p class="lead" style="margin-top:3.4mm">为量化各部分的独立贡献，本工作将 P3 的改动拆成三项：m2sPipe 旁路（F1）、16-MAC dot16（F2）、固件 S1–S7（F3），并在相同的 1000 题上分别启用其中一项、两项与三项。整体加速并不满足简单相加，而呈现“先解锁、后放大”的乘性关系。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -122,12 +122,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "GPU 优化：纯软件路径",
-    toc: "1.3 GPU 优化：纯软件路径",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.3 GPU 优化：纯软件路径",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.3 / GPU: PURE SOFTWARE</div>
+    <div class="kicker">2.3 / GPU: PURE SOFTWARE</div>
     <h1>GPU 优化：纯软件路径</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 路径保持在软件层：RTL、网表与布局均未改动，复用已签核的 54.76 mm² 物理实现。改动集中在运行其上的 C++ 代码：64 位软除改为 32 位，重复的 scale 拆解外提，LUT 内联。P3 正常用例加速 2.3900×。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -153,12 +153,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "算子级性能",
-    toc: "1.4 算子级性能",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.4 算子级性能",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.4 / 1000 CASES</div>
+    <div class="kicker">2.4 / 1000 CASES</div>
     <h1>算子级性能</h1>
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三个算子统一取几何平均。几何平均使每道题权重相同，避免单个大 P3 用例掩盖 900 道小题的表现。两个平台均超过 5% 的目标线，但加速分布并不均匀。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -198,12 +198,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "分布、尾部与回归",
-    toc: "1.5 分布、尾部与回归",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.5 分布、尾部与回归",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.5 / DISTRIBUTION &amp; TAIL</div>
+    <div class="kicker">2.5 / DISTRIBUTION &amp; TAIL</div>
     <h1>分布、尾部与回归</h1>
     <p class="lead" style="margin-top:3.4mm">仅报告平均加速比会掩盖逐题差异。本工作逐题计算“候选 / 基线”比值：CPU 门级仅 25 题略慢（最大 +0.95%），GPU 有 750 题略慢（最大 +2.00%）；没有一题超过 5%。这些回退与收益一并呈现。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -229,12 +229,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "分类结果与协议覆盖",
-    toc: "1.6 分类结果与协议覆盖",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.6 分类结果与协议覆盖",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.6 / FOUR CATEGORIES &amp; PROTOCOL</div>
+    <div class="kicker">2.6 / FOUR CATEGORIES &amp; PROTOCOL</div>
     <h1>分类结果与协议覆盖</h1>
     <p class="lead" style="margin-top:3.4mm">1000/1000 的通过结果可按用例类别拆解：360 道基本功能、360 道数值边界、180 道布局/非法输入、100 道协议/恢复。四类对应不同的正确性要求：数值结果需位精确，非法输入需返回正确状态，协议需保证握手不丢数据，反压与复位后需能重新执行。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -265,12 +265,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "13 段会话的端到端性能",
-    toc: "1.7 13 段会话的端到端性能",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.7 13 段会话的端到端性能",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.7 / THIRTEEN SESSIONS</div>
+    <div class="kicker">2.7 / THIRTEEN SESSIONS</div>
     <h1>13 段会话的端到端性能</h1>
     <p class="lead" style="margin-top:3.4mm">除算子级测试外，本工作将 12 道冻结对话与“根号5等于几？”组成 13 段端到端会话，每段从 Prefill 执行到 EOS，并逐 token 校验。CPU 门级的 13 段总时间从 1080.18 ms 降至 876.82 ms；GPU 从 1582.07 ms 降至 1204.57 ms。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -291,12 +291,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "服务级指标",
-    toc: "1.8 服务级指标",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.8 服务级指标",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.8 / SERVING METRICS</div>
+    <div class="kicker">2.8 / SERVING METRICS</div>
     <h1>服务级指标</h1>
     <p class="lead" style="margin-top:3.4mm">在真实产品中，用户关心的是按下回车后多久看到第一个字，以及后续每个字的输出间隔；这些分别对应 TTFT、TPOT 与 ITL。它们与周期数描述的是同一执行过程的不同切面，分开统计才能定位收益来自哪一阶段。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -324,12 +324,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "单题案例：√5 的执行路径",
-    toc: "1.9 单题案例：√5 的执行路径",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.9 单题案例：√5 的执行路径",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.9 / THE 100.5 ms ANSWER</div>
+    <div class="kicker">2.9 / THE 100.5 ms ANSWER</div>
     <h1>单题案例：√5 的执行路径</h1>
     <p class="lead" style="margin-top:3.4mm">以 13 段会话中的“根号5等于几？”为例：CPU 候选门级完成该题用时 100.54 ms，GPU 候选 RTL 用时 144.02 ms。两端输出的均为“我无法获知实时天气。”，而非数学答案。该输出的每个毫秒都对应可追溯的硬件周期。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -366,12 +366,12 @@ const pages = [
     `
   },
   {
-    part: "1 · 性能分析与优化",
+    part: "2 · 性能分析与优化",
     title: "性能与代价汇总",
-    toc: "1.10 性能与代价汇总",
-    tocGroup: "1 · 性能分析与优化",
+    toc: "2.10 性能与代价汇总",
+    tocGroup: "2 · 性能分析与优化",
     html: `
-    <div class="kicker">1.10 / PERFORMANCE &amp; COST</div>
+    <div class="kicker">2.10 / PERFORMANCE &amp; COST</div>
     <h1>性能与代价汇总</h1>
     <p class="lead" style="margin-top:3.4mm">本节汇总性能收益与相应代价，逐项给出 CPU 与 GPU 的加速比、面积、同口径功耗与总能量；具体依据在第 50–58 页展开。</p>
     <div class="receipt" style="margin-top:5mm">

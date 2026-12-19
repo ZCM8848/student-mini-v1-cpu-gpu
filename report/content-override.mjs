@@ -1,6 +1,6 @@
 const overrides = {
   18: `
-    <div class="kicker">1.1 / CPU: THREE CHANGES</div>
+    <div class="kicker">2.1 / CPU: THREE CHANGES</div>
     <h1>CPU 优化的三项改动</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 侧的优化集中在三处：一条 m2sPipe 气泡旁路、一个挂在 Wishbone 上的 16-MAC 加速器，以及 P3 固件中的 S1–S7。缓存结构、外设地址与 321 根信号引脚均未改动。</p>
     <div class="grid2" style="margin-top:4mm;gap:5mm">

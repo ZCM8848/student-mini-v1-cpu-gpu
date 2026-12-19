@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "芯片内部：金属堆叠与天线效应",
-    toc: "4.0 芯片内部：金属堆叠与天线效应",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.0 芯片内部：金属堆叠与天线效应",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.0 / SILICON INTERIOR</div>
+    <div class="kicker">5.0 / SILICON INTERIOR</div>
     <h1>芯片内部：金属堆叠与天线效应</h1>
     <p class="lead" style="margin-top:3.4mm">在讨论面积、功耗与签核之前，先回到连接器件的金属本身。图 20 给出 SKY130HD 的纵向层序，图 21 说明制造过程中长金属线为何会收集电荷，以及天线二极管或上层金属跳线如何提供放电路径。两图均为机制示意，不按比例，也不对应某一张版图的提取结果。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -27,12 +27,12 @@ const pages = [
 `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "算子快了多少",
-    toc: "4.1 算子级结果",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.1 算子级结果",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.1 / OPERATOR SPEEDUP</div>
+    <div class="kicker">5.1 / OPERATOR SPEEDUP</div>
     <h1>算子级结果</h1>
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三类算子取几何平均。报告同时给出总周期比与 95% 置信区间，分别用于反映典型单题与整体工作负载。</p>
     <div class="grid2" style="margin-top:5mm">
@@ -76,12 +76,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "提速算不算数",
-    toc: "4.2 晋升条件与签核",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.2 晋升条件与签核",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.2 / PROMOTION</div>
+    <div class="kicker">5.2 / PROMOTION</div>
     <h1>晋升条件与签核</h1>
     <p class="lead" style="margin-top:3.4mm">优化结果能否被采纳，需要同时满足功能正确、比较条件一致和物理实现可接受等条件。GPU 未改硬件，因而沿用原有物理签核；CPU 改动了 dot16 与 1R1W 映射，重新完成了综合、布局布线、RC 提取与 STA。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -120,12 +120,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "为什么快",
-    toc: "4.3 速度来源与贡献分解",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.3 速度来源与贡献分解",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.3 / ATTRIBUTION</div>
+    <div class="kicker">5.3 / ATTRIBUTION</div>
     <h1>速度来源与贡献分解</h1>
     <p class="lead" style="margin-top:3.4mm">性能来源需要用逐一关闭改动、计数器和对照实验来支持。CPU 侧有 5 档消融、8 个正交实验组合以及一个 Amdahl 分析；GPU 侧有 9 个变体，其中包含 4 个只关闭单一改动的对照。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -168,12 +168,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "小模型快了多少",
-    toc: "4.4 会话与小模型结果",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.4 会话与小模型结果",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.4 / NANOCHAT</div>
+    <div class="kicker">5.4 / NANOCHAT</div>
     <h1>会话与小模型结果</h1>
     <p class="lead" style="margin-top:3.4mm">对 P3 的优化以<strong>整次会话时间</strong>为主指标，同时报告首 token（TTFT）与每 token（TPOT）延迟。两个平台还必须满足逐 token 一致，否则加速结果不成立。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -206,12 +206,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "代价报全",
-    toc: "4.5 代价与边界条件",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.5 代价与边界条件",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.5 / COSTS</div>
+    <div class="kicker">5.5 / COSTS</div>
     <h1>代价与边界条件</h1>
     <p class="lead" style="margin-top:3.4mm">面积、功耗、能量、访存流量以及变慢的题，均属于优化的实际代价。未测项应明确标注为未测；本表汇总当前能够提供的全部代价数据。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -239,12 +239,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "CPU 的物理签核",
-    toc: "4.6 CPU 物理实现与签核",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.6 CPU 物理实现与签核",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.6 / CPU PHYSICAL SIGNOFF</div>
+    <div class="kicker">5.6 / CPU PHYSICAL SIGNOFF</div>
     <h1>CPU 物理实现与签核</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 是唯一修改了硬件的平台，因此需要重新签核。本节给出最差路径的裕量分布、修正后的 Setup/Hold 数值和物理检查结果；它们共同支持对加速结果物理可信性的判断。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -272,12 +272,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "GPU 的物理签核",
-    toc: "4.7 GPU 物理复用与商业工具复核",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.7 GPU 物理复用与商业工具复核",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.7 / GPU SIGNOFF &amp; CROSSVAL</div>
+    <div class="kicker">5.7 / GPU SIGNOFF &amp; CROSSVAL</div>
     <h1>GPU 物理复用与商业工具复核</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 没有 RTL 改动，因此沿用 <code>signoff_v3 + inc4</code> 的 100 MHz 物理实现。该实现在 OpenSTA 中具有正裕量，在 PrimeTime 中则为负；两组结果必须同时报告。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -303,12 +303,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "硅片上的面积与功率",
-    toc: "4.8 面积、功耗与能耗",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.8 面积、功耗与能耗",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.8 / SILICON AREA &amp; POWER</div>
+    <div class="kicker">5.8 / SILICON AREA &amp; POWER</div>
     <h1>面积、功耗与能耗</h1>
     <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，5.56× 需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -344,12 +344,12 @@ const pages = [
     `
   },
   {
-    part: "4 · 代价、物理实现与应用",
+    part: "5 · 代价、物理实现与应用",
     title: "如果把它做成产品",
-    toc: "4.9 应用场景（一）：可穿戴与边缘终端",
-    tocGroup: "4 · 代价、物理实现与应用",
+    toc: "5.9 应用场景（一）：可穿戴与边缘终端",
+    tocGroup: "5 · 代价、物理实现与应用",
     html: `
-    <div class="kicker">4.9 / APPLICATION SCENARIOS</div>
+    <div class="kicker">5.9 / APPLICATION SCENARIOS</div>
     <h1>应用场景（一）：可穿戴与边缘终端</h1>
     <p class="lead" style="margin-top:3.4mm">本节把周期与能量换算成响应时间、可完成会话数与电池续航，以讨论该 SoC 在可穿戴与边缘终端中的适用边界。以下数值均为模型与仿真结果，不是产品实测。</p>
     <figure class="fig" style="margin-top:4mm">

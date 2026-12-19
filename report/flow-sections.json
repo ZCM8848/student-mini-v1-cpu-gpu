@@ -23,407 +23,407 @@
   {
     "old": 6,
     "title": "两种微架构：CPU 与 GPU",
-    "kicker": "0.1 / TWO PLATFORMS",
-    "toc": "0.1 两种微架构：CPU 与 GPU",
-    "group": "0 · 设计与验证"
+    "kicker": "1.1 / TWO PLATFORMS",
+    "toc": "1.1 两种微架构：CPU 与 GPU",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 7,
     "title": "三类算子与数据通路",
-    "kicker": "0.2 / THREE OPERATORS",
-    "toc": "0.2 三类算子与数据通路",
-    "group": "0 · 设计与验证"
+    "kicker": "1.2 / THREE OPERATORS",
+    "toc": "1.2 三类算子与数据通路",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 8,
     "title": "格式、舍入与边界",
-    "kicker": "0.3 / THE NUMERIC CONTRACT",
-    "toc": "0.3 格式、舍入与边界",
-    "group": "0 · 设计与验证"
+    "kicker": "1.3 / THE NUMERIC CONTRACT",
+    "toc": "1.3 格式、舍入与边界",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 9,
     "title": "四象限验证矩阵",
-    "kicker": "0.4 / FOUR QUADRANTS",
-    "toc": "0.4 四象限验证矩阵",
-    "group": "0 · 设计与验证"
+    "kicker": "1.4 / FOUR QUADRANTS",
+    "toc": "1.4 四象限验证矩阵",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 10,
     "title": "测试集结构与覆盖率",
-    "kicker": "0.5 / TEST ACCOUNTING",
-    "toc": "0.5 测试集结构与覆盖率",
-    "group": "0 · 设计与验证"
+    "kicker": "1.5 / TEST ACCOUNTING",
+    "toc": "1.5 测试集结构与覆盖率",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 11,
     "title": "NanoChat 模型结构",
-    "kicker": "0.6 / NANOCHAT",
-    "toc": "0.6 NanoChat 模型结构",
-    "group": "0 · 设计与验证"
+    "kicker": "1.6 / NANOCHAT",
+    "toc": "1.6 NanoChat 模型结构",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 12,
     "title": "NanoChat 的边界行为",
-    "kicker": "0.7 / BOUNDARY BEHAVIOR",
-    "toc": "0.7 NanoChat 的边界行为",
-    "group": "0 · 设计与验证"
+    "kicker": "1.7 / BOUNDARY BEHAVIOR",
+    "toc": "1.7 NanoChat 的边界行为",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 13,
     "title": "RTL 与门级复现",
-    "kicker": "0.8 / REAL EXECUTION",
-    "toc": "0.8 RTL 与门级复现",
-    "group": "0 · 设计与验证"
+    "kicker": "1.8 / REAL EXECUTION",
+    "toc": "1.8 RTL 与门级复现",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 14,
     "title": "数值约束检查",
-    "kicker": "0.9 / NUMERIC CONSTRAINTS",
-    "toc": "0.9 数值约束检查",
-    "group": "0 · 设计与验证"
+    "kicker": "1.9 / NUMERIC CONSTRAINTS",
+    "toc": "1.9 数值约束检查",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 15,
     "title": "协议恢复与边界行为",
-    "kicker": "0.10 / PROTOCOL & EDGE",
-    "toc": "0.10 协议恢复与边界行为",
-    "group": "0 · 设计与验证"
+    "kicker": "1.10 / PROTOCOL & EDGE",
+    "toc": "1.10 协议恢复与边界行为",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 16,
     "title": "交付与复现",
-    "kicker": "0.11 / REPRODUCIBILITY",
-    "toc": "0.11 交付与复现",
-    "group": "0 · 设计与验证"
+    "kicker": "1.11 / REPRODUCIBILITY",
+    "toc": "1.11 交付与复现",
+    "group": "1 · 设计与验证"
   },
   {
     "old": 17,
     "title": "瓶颈定位",
-    "kicker": "1.0 / WHERE THE TIME GOES",
-    "toc": "1.0 瓶颈定位",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.0 / WHERE THE TIME GOES",
+    "toc": "2.0 瓶颈定位",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 18,
     "title": "CPU 优化的三项改动",
-    "kicker": "1.1 / CPU: THREE CHANGES",
-    "toc": "1.1 CPU 优化的三项改动",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.1 / CPU: THREE CHANGES",
+    "toc": "2.1 CPU 优化的三项改动",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 19,
     "title": "硬件与软件的边际收益",
-    "kicker": "1.2 / HARDWARE VS. SOFTWARE",
-    "toc": "1.2 硬件与软件的边际收益",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.2 / HARDWARE VS. SOFTWARE",
+    "toc": "2.2 硬件与软件的边际收益",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 20,
     "title": "GPU 优化：纯软件路径",
-    "kicker": "1.3 / GPU: PURE SOFTWARE",
-    "toc": "1.3 GPU 优化：纯软件路径",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.3 / GPU: PURE SOFTWARE",
+    "toc": "2.3 GPU 优化：纯软件路径",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 21,
     "title": "算子级性能",
-    "kicker": "1.4 / 1000 CASES",
-    "toc": "1.4 算子级性能",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.4 / 1000 CASES",
+    "toc": "2.4 算子级性能",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 22,
     "title": "分布、尾部与回归",
-    "kicker": "1.5 / DISTRIBUTION & TAIL",
-    "toc": "1.5 分布、尾部与回归",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.5 / DISTRIBUTION & TAIL",
+    "toc": "2.5 分布、尾部与回归",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 23,
     "title": "分类结果与协议覆盖",
-    "kicker": "1.6 / FOUR CATEGORIES & PROTOCOL",
-    "toc": "1.6 分类结果与协议覆盖",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.6 / FOUR CATEGORIES & PROTOCOL",
+    "toc": "2.6 分类结果与协议覆盖",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 24,
     "title": "13 段会话的端到端性能",
-    "kicker": "1.7 / THIRTEEN SESSIONS",
-    "toc": "1.7 13 段会话的端到端性能",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.7 / THIRTEEN SESSIONS",
+    "toc": "2.7 13 段会话的端到端性能",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 25,
     "title": "服务级指标",
-    "kicker": "1.8 / SERVING METRICS",
-    "toc": "1.8 服务级指标",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.8 / SERVING METRICS",
+    "toc": "2.8 服务级指标",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 26,
     "title": "单题案例：√5 的执行路径",
-    "kicker": "1.9 / THE 100.5 ms ANSWER",
-    "toc": "1.9 单题案例：√5 的执行路径",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.9 / THE 100.5 ms ANSWER",
+    "toc": "2.9 单题案例：√5 的执行路径",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 27,
     "title": "性能与代价汇总",
-    "kicker": "1.10 / PERFORMANCE & COST",
-    "toc": "1.10 性能与代价汇总",
-    "group": "1 · 性能分析与优化"
+    "kicker": "2.10 / PERFORMANCE & COST",
+    "toc": "2.10 性能与代价汇总",
+    "group": "2 · 性能分析与优化"
   },
   {
     "old": 28,
     "title": "模型不是装饰",
-    "kicker": "2.0 / HAND MODELS",
-    "toc": "2.0 手工模型：作用与边界",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.0 / HAND MODELS",
+    "toc": "3.0 手工模型：作用与边界",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 29,
     "title": "35 级逻辑努力",
-    "kicker": "2.1 / 35 STAGES, ONE PATH",
-    "toc": "2.1 35 级路径的逻辑努力计算",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.1 / 35 STAGES, ONE PATH",
+    "toc": "3.1 35 级路径的逻辑努力计算",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 30,
     "title": "Elmore",
-    "kicker": "2.2 / ELMORE",
-    "toc": "2.2 互连延迟的 Elmore 模型",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.2 / ELMORE",
+    "toc": "3.2 互连延迟的 Elmore 模型",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 31,
     "title": "αCV²f",
-    "kicker": "2.3 / POWER: α C V² f",
-    "toc": "2.3 开关功耗与内部功耗",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.3 / POWER: α C V² f",
+    "toc": "3.3 开关功耗与内部功耗",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 32,
     "title": "偏差",
-    "kicker": "2.4 / MODEL RESIDUALS",
-    "toc": "2.4 模型偏差与误差来源",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.4 / MODEL RESIDUALS",
+    "toc": "3.4 模型偏差与误差来源",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 33,
     "title": "预测",
-    "kicker": "2.5 / DESIGN-TIME PREDICTION",
-    "toc": "2.5 设计期预测",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.5 / DESIGN-TIME PREDICTION",
+    "toc": "3.5 设计期预测",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 34,
     "title": "预测 vs 实测",
-    "kicker": "2.6 / PREDICTION VS. MEASUREMENT",
-    "toc": "2.6 预测与实测的偏差",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.6 / PREDICTION VS. MEASUREMENT",
+    "toc": "3.6 预测与实测的偏差",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 35,
     "title": "CPU 的六条路",
-    "kicker": "2.7 / CPU TRADEOFFS",
-    "toc": "2.7 CPU 设计空间与取舍",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.7 / CPU TRADEOFFS",
+    "toc": "3.7 CPU 设计空间与取舍",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 36,
     "title": "GPU 的五条路",
-    "kicker": "2.8 / GPU TRADEOFFS",
-    "toc": "2.8 GPU 设计空间与取舍",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.8 / GPU TRADEOFFS",
+    "toc": "3.8 GPU 设计空间与取舍",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 37,
     "title": "时序方程",
-    "kicker": "2.9 / TIMING EQUATIONS",
-    "toc": "2.9 时序预算方程",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.9 / TIMING EQUATIONS",
+    "toc": "3.9 时序预算方程",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 38,
     "title": "条件与正确性",
-    "kicker": "2.10 / CONDITIONS & CORRECTNESS",
-    "toc": "2.10 测量条件与正确性",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.10 / CONDITIONS & CORRECTNESS",
+    "toc": "3.10 测量条件与正确性",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 39,
     "title": "产业参照",
-    "kicker": "2.11 / INDUSTRY & STANDARDS",
-    "toc": "2.11 产业参照：性能主张如何被验证",
-    "group": "2 · 模型、预测与证据"
+    "kicker": "3.11 / INDUSTRY & STANDARDS",
+    "toc": "3.11 产业参照：性能主张如何被验证",
+    "group": "3 · 模型、预测与证据"
   },
   {
     "old": 40,
     "title": "三种算盘",
-    "kicker": "3.0 / NUMERIC SEMANTICS",
-    "toc": "3.0 三类算子的数值语义",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.0 / NUMERIC SEMANTICS",
+    "toc": "4.0 三类算子的数值语义",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 41,
     "title": "同题不同手",
-    "kicker": "3.1 / PLATFORM PIPELINES",
-    "toc": "3.1 CPU 与 GPU 的数值流水线对比",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.1 / PLATFORM PIPELINES",
+    "toc": "4.1 CPU 与 GPU 的数值流水线对比",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 42,
     "title": "换一种格式",
-    "kicker": "3.2 / FORMAT SENSITIVITY",
-    "toc": "3.2 格式变更的敏感性分析",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.2 / FORMAT SENSITIVITY",
+    "toc": "4.2 格式变更的敏感性分析",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 43,
     "title": "时间花在哪",
-    "kicker": "3.3 / BOTTLENECK",
-    "toc": "3.3 指令构成与周期分解",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.3 / BOTTLENECK",
+    "toc": "4.3 指令构成与周期分解",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 44,
     "title": "把瓶颈写成预言",
-    "kicker": "3.4 / PREDICT & VERIFY",
-    "toc": "3.4 从瓶颈到可验证预测",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.4 / PREDICT & VERIFY",
+    "toc": "4.4 从瓶颈到可验证预测",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 45,
     "title": "一次只变一个因素",
-    "kicker": "3.5 / EXPERIMENT DESIGN",
-    "toc": "3.5 控制变量与实验设计",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.5 / EXPERIMENT DESIGN",
+    "toc": "4.5 控制变量与实验设计",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 46,
     "title": "测量边界",
-    "kicker": "3.6 / MEASUREMENT BOUNDARY",
-    "toc": "3.6 测量边界",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.6 / MEASUREMENT BOUNDARY",
+    "toc": "4.6 测量边界",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 47,
     "title": "手算模型失效的地方",
-    "kicker": "3.7 / MODEL LIMITATIONS",
-    "toc": "3.7 手工模型的适用条件",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.7 / MODEL LIMITATIONS",
+    "toc": "4.7 手工模型的适用条件",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 48,
     "title": "换工艺，换尺寸",
-    "kicker": "3.8 / TRANSFERABILITY",
-    "toc": "3.8 跨工艺与跨尺寸的迁移",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.8 / TRANSFERABILITY",
+    "toc": "4.8 跨工艺与跨尺寸的迁移",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 49,
     "title": "四句话",
-    "kicker": "3.9 / WHAT SURVIVES",
-    "toc": "3.9 可迁移的结论",
-    "group": "3 · 架构理解与迁移"
+    "kicker": "4.9 / WHAT SURVIVES",
+    "toc": "4.9 可迁移的结论",
+    "group": "4 · 架构理解与迁移"
   },
   {
     "old": 50,
     "title": "芯片内部：金属堆叠与天线效应",
-    "kicker": "4.0 / SILICON INTERIOR",
-    "toc": "4.0 芯片内部：金属堆叠与天线效应",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.0 / SILICON INTERIOR",
+    "toc": "5.0 芯片内部：金属堆叠与天线效应",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 51,
     "title": "算子快了多少",
-    "kicker": "4.1 / OPERATOR SPEEDUP",
-    "toc": "4.1 算子级结果",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.1 / OPERATOR SPEEDUP",
+    "toc": "5.1 算子级结果",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 52,
     "title": "提速算不算数",
-    "kicker": "4.2 / PROMOTION",
-    "toc": "4.2 晋升条件与签核",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.2 / PROMOTION",
+    "toc": "5.2 晋升条件与签核",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 53,
     "title": "为什么快",
-    "kicker": "4.3 / ATTRIBUTION",
-    "toc": "4.3 速度来源与贡献分解",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.3 / ATTRIBUTION",
+    "toc": "5.3 速度来源与贡献分解",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 54,
     "title": "小模型快了多少",
-    "kicker": "4.4 / NANOCHAT",
-    "toc": "4.4 会话与小模型结果",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.4 / NANOCHAT",
+    "toc": "5.4 会话与小模型结果",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 55,
     "title": "代价报全",
-    "kicker": "4.5 / COSTS",
-    "toc": "4.5 代价与边界条件",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.5 / COSTS",
+    "toc": "5.5 代价与边界条件",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 56,
     "title": "CPU 的物理签核",
-    "kicker": "4.6 / CPU PHYSICAL SIGNOFF",
-    "toc": "4.6 CPU 物理实现与签核",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.6 / CPU PHYSICAL SIGNOFF",
+    "toc": "5.6 CPU 物理实现与签核",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 57,
     "title": "GPU 的物理签核",
-    "kicker": "4.7 / GPU SIGNOFF & CROSSVAL",
-    "toc": "4.7 GPU 物理复用与商业工具复核",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.7 / GPU SIGNOFF & CROSSVAL",
+    "toc": "5.7 GPU 物理复用与商业工具复核",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 58,
     "title": "硅片上的面积与功率",
-    "kicker": "4.8 / SILICON AREA & POWER",
-    "toc": "4.8 面积、功耗与能耗",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.8 / SILICON AREA & POWER",
+    "toc": "5.8 面积、功耗与能耗",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 59,
     "title": "如果把它做成产品",
-    "kicker": "4.9 / APPLICATION SCENARIOS",
-    "toc": "4.9 应用场景（一）：可穿戴与边缘终端",
-    "group": "4 · 代价、物理实现与应用"
+    "kicker": "5.9 / APPLICATION SCENARIOS",
+    "toc": "5.9 应用场景（一）：可穿戴与边缘终端",
+    "group": "5 · 代价、物理实现与应用"
   },
   {
     "old": 60,
     "title": "未完成工作与结果边界",
-    "kicker": "5.0 / LIMITS & DISCLOSURES",
-    "toc": "5.0 未完成工作与结果边界",
-    "group": "5 · 限制、结论与附录"
+    "kicker": "6.0 / LIMITS & DISCLOSURES",
+    "toc": "6.0 未完成工作与结果边界",
+    "group": "6 · 限制、结论与附录"
   },
   {
     "old": 64,
     "title": "结语",
     "kicker": "CONCLUSION / 结语",
     "toc": "结语",
-    "group": "5 · 限制、结论与附录"
+    "group": "6 · 限制、结论与附录"
   },
   {
     "old": 62,
     "title": "应用场景：智能家居、工业与汽车电子",
     "kicker": "APPENDIX A / APPLICATION SCENARIOS",
     "toc": "附录 A 应用场景：智能家居、工业与汽车电子",
-    "group": "5 · 限制、结论与附录"
+    "group": "6 · 限制、结论与附录"
   },
   {
     "old": 63,
     "title": "参考文献与数据索引",
     "kicker": "APPENDIX B / REFERENCES & DATA",
     "toc": "附录 B 参考文献与数据索引",
-    "group": "5 · 限制、结论与附录"
+    "group": "6 · 限制、结论与附录"
   }
 ]

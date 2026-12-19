@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "5 · 限制、结论与附录",
+    part: "6 · 限制、结论与附录",
     title: "未完成工作与结果边界",
-    toc: "5.0 未完成工作与结果边界",
-    tocGroup: "5 · 限制、结论与附录",
+    toc: "6.0 未完成工作与结果边界",
+    tocGroup: "6 · 限制、结论与附录",
     html: `
-    <div class="kicker">5.0 / LIMITS &amp; DISCLOSURES</div>
+    <div class="kicker">6.0 / LIMITS &amp; DISCLOSURES</div>
     <h1>未完成工作与结果边界</h1>
     <p class="lead" style="margin-top:3.4mm">本节列出会影响结论适用范围的主要未完成项、测量边界与条件限制。它们不表示现有结果失效，但决定了各项结果可以支持到哪一层：哪些可以用于同一仿真条件下的相对比较，哪些仍需要额外的工具或硅片验证。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -36,7 +36,7 @@ const pages = [
     part: "附录",
     title: "五分钟技术摘要",
     toc: "附录 A 五分钟技术摘要",
-    tocGroup: "5 · 限制、结论与附录",
+    tocGroup: "6 · 限制、结论与附录",
     skip: true,
     html: `
     <div class="kicker">APPENDIX A / FIVE-MINUTE SUMMARY</div>
@@ -69,7 +69,7 @@ const pages = [
     part: "附录",
     title: "应用场景：智能家居、工业与汽车电子",
     toc: "附录 A 应用场景：智能家居、工业与汽车电子",
-    tocGroup: "5 · 限制、结论与附录",
+    tocGroup: "6 · 限制、结论与附录",
     html: `
     <div class="kicker">APPENDIX A / APPLICATION SCENARIOS</div>
     <h1>附录 A 应用场景：智能家居、工业与汽车电子</h1>
@@ -118,7 +118,7 @@ const pages = [
     part: "附录",
     title: "参考文献与数据索引",
     toc: "附录 B 参考文献与数据索引",
-    tocGroup: "5 · 限制、结论与附录",
+    tocGroup: "6 · 限制、结论与附录",
     html: `
     <div class="kicker">APPENDIX B / REFERENCES &amp; DATA</div>
     <h1>附录 B 参考文献与数据索引</h1>
@@ -172,7 +172,7 @@ const pages = [
     part: "结语",
     title: "结语",
     toc: "结语",
-    tocGroup: "5 · 限制、结论与附录",
+    tocGroup: "6 · 限制、结论与附录",
     bare: true,
     closing: true,
     html: `

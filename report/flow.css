@@ -26,15 +26,15 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 .flow-doc .chapter-head:first-child { margin-top:0; }
 
 /* Tables: body-size type in the new edition */
-.flow-doc table { font-size:10.5pt !important; line-height:1.55 !important; margin:2.2mm 0 1.8mm; }
-.flow-doc th, .flow-doc td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.3mm 1.5mm; overflow-wrap:anywhere; }
+.flow-doc table { font-size:9.5pt !important; line-height:1.45 !important; margin:2.2mm 0 1.8mm; }
+.flow-doc th, .flow-doc td { font-size:9.5pt !important; line-height:1.45 !important; padding:.9mm 1.1mm; overflow-wrap:anywhere; }
 .flow-doc th { font-weight:700; color:#3e372d; background:#f4efe4; border-bottom:.8pt solid #9c907c; }
 .flow-doc tr { break-inside:avoid; }
 .flow-doc thead { display:table-header-group; }
 .flow-doc .tbl-compact th, .flow-doc .tbl-compact td,
 .flow-doc .tbl-verycompact th, .flow-doc .tbl-verycompact td,
 .flow-doc .le-table th, .flow-doc .le-table td,
-.flow-doc .idx th, .flow-doc .idx td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.15mm 1.3mm; }
+.flow-doc .idx th, .flow-doc .idx td { font-size:9.5pt !important; line-height:1.45 !important; padding:.75mm .95mm; }
 .flow-doc .table-note { font-size:8.8pt; line-height:1.55; color:#6f6759; margin-top:1.5mm; }
 .flow-doc .receipt { font-size:9.5pt; line-height:1.55; padding:3.4mm; }
 .flow-doc .receipt .rrow { padding:1.4mm 0; }
@@ -89,12 +89,12 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 /* TOC section */
 .flow-doc .toc-section { }
 .flow-doc .toc-section h1 { font-size:24pt; }
-.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:5mm; }
-.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:1.35mm 0 1.15mm; font-size:10.5pt; break-inside:avoid; }
-.flow-doc .toc-title { font-size:10.5pt; line-height:1.4; color:#24282e; }
+.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:3.5mm; }
+.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:.35mm 0 .3mm; font-size:9.5pt; line-height:1.25; break-inside:avoid; }
+.flow-doc .toc-title { font-size:9.5pt; line-height:1.25; color:#24282e; }
 .flow-doc .toc-title a { color:inherit; text-decoration:none; }
-.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:10.5pt; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
-.flow-doc .toc-part { margin:4mm 0 1mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:9.2pt; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
+.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:9.5pt; line-height:1.25; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
+.flow-doc .toc-part { margin:1.8mm 0 .5mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:8.4pt; line-height:1.3; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
 .flow-doc .toc-part:first-child { margin-top:0; }
 
 /* Simplified poster/overview flow */
@@ -119,7 +119,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 /* Orphans/widows and breaks */
 .flow-doc p { orphans:2; widows:2; }
 .flow-doc h1, .flow-doc h2, .flow-doc h3 { break-after:avoid; }
-.flow-doc table, .flow-doc figure { break-inside:auto; }
+.flow-doc table, .flow-doc figure { break-inside:avoid !important; }
 
 /* In-table inline elements inherit the body table size */
 .flow-doc table :is(span, b, em, small, strong, i, code, a, sup, sub) { font-size:inherit !important; line-height:inherit !important; }
@@ -203,3 +203,24 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 .flow-doc .term .dim { color:#4c5658 !important; }
 .flow-doc .term .ok { color:#2f6b4b !important; }
 .flow-doc .term .warn { color:#98361f !important; }
+
+
+/* Keep whole tables on one page (shrink table body type only where necessary). */
+.flow-doc table { break-inside:avoid !important; page-break-inside:avoid !important; }
+.flow-doc tr, .flow-doc thead, .flow-doc tbody { break-inside:avoid; }
+
+/* Keep P1/P2/P3 operator diagrams with their labels and captions. */
+.flow-doc .card:has(.flow) { break-inside:avoid !important; page-break-inside:avoid !important; }
+
+/* All figures and figure images are horizontally centered. */
+.flow-doc figure, .flow-doc figure.fig { margin-left:auto !important; margin-right:auto !important; }
+.flow-doc figure img, .flow-doc .fig img { display:block !important; margin-left:auto !important; margin-right:auto !important; }
+
+
+/* Contents must occupy its own page, with no other section sharing it. */
+.flow-doc .toc-section { break-before: page; break-after: page; page-break-after: always; }
+
+/* Compact the abstract slightly so it fits on its own page before the TOC. */
+.flow-doc #sec2 .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
+.flow-doc #sec2 .split { display:grid; grid-template-columns:1.05fr .95fr; gap:7mm; }
+.flow-doc #sec2 .grid3 > * + *, .flow-doc #sec2 .split > * + * { margin-top:0; }

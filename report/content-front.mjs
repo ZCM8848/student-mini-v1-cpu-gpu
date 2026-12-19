@@ -61,12 +61,12 @@ const pages = [
     </div>
     <table class="partmap">
       <tr>
-        <td><span>0</span><b>设计与验证</b><em>结构、数值与复现 · 6–16</em></td>
-        <td><span>1</span><b>性能分析与优化</b><em>瓶颈、优化与结果 · 17–27</em></td>
-        <td><span>2</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 · 28–39</em></td>
-        <td><span>3</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 · 40–49</em></td>
-        <td><span>4</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 · 50–59</em></td>
-        <td><span>5</span><b>限制、结论与附录</b><em>边界、文献与图版 · 60–64</em></td>
+        <td><span>1</span><b>设计与验证</b><em>结构、数值与复现 · 6–16</em></td>
+        <td><span>2</span><b>性能分析与优化</b><em>瓶颈、优化与结果 · 17–27</em></td>
+        <td><span>3</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 · 28–39</em></td>
+        <td><span>4</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 · 40–49</em></td>
+        <td><span>5</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 · 50–59</em></td>
+        <td><span>6</span><b>限制、结论与附录</b><em>边界、文献与图版 · 60–64</em></td>
       </tr>
     </table>
     <div class="sidenote">文献与数据索引见第 63 页；图版出处见第 50 页与封底图版。除另有说明，时间均为 100 MHz 下的芯片周期换算，功率与能量均注明计算口径。</div>

@@ -550,15 +550,15 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 .flow-doc .chapter-head:first-child { margin-top:0; }
 
 /* Tables: body-size type in the new edition */
-.flow-doc table { font-size:10.5pt !important; line-height:1.55 !important; margin:2.2mm 0 1.8mm; }
-.flow-doc th, .flow-doc td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.3mm 1.5mm; overflow-wrap:anywhere; }
+.flow-doc table { font-size:9.5pt !important; line-height:1.45 !important; margin:2.2mm 0 1.8mm; }
+.flow-doc th, .flow-doc td { font-size:9.5pt !important; line-height:1.45 !important; padding:.9mm 1.1mm; overflow-wrap:anywhere; }
 .flow-doc th { font-weight:700; color:#3e372d; background:#f4efe4; border-bottom:.8pt solid #9c907c; }
 .flow-doc tr { break-inside:avoid; }
 .flow-doc thead { display:table-header-group; }
 .flow-doc .tbl-compact th, .flow-doc .tbl-compact td,
 .flow-doc .tbl-verycompact th, .flow-doc .tbl-verycompact td,
 .flow-doc .le-table th, .flow-doc .le-table td,
-.flow-doc .idx th, .flow-doc .idx td { font-size:10.5pt !important; line-height:1.55 !important; padding:1.15mm 1.3mm; }
+.flow-doc .idx th, .flow-doc .idx td { font-size:9.5pt !important; line-height:1.45 !important; padding:.75mm .95mm; }
 .flow-doc .table-note { font-size:8.8pt; line-height:1.55; color:#6f6759; margin-top:1.5mm; }
 .flow-doc .receipt { font-size:9.5pt; line-height:1.55; padding:3.4mm; }
 .flow-doc .receipt .rrow { padding:1.4mm 0; }
@@ -613,12 +613,12 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 /* TOC section */
 .flow-doc .toc-section { }
 .flow-doc .toc-section h1 { font-size:24pt; }
-.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:5mm; }
-.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:1.35mm 0 1.15mm; font-size:10.5pt; break-inside:avoid; }
-.flow-doc .toc-title { font-size:10.5pt; line-height:1.4; color:#24282e; }
+.flow-doc .toc.two-col { column-count:2; column-gap:10mm; column-rule:0; margin-top:3.5mm; }
+.flow-doc .toc-row { display:flex; align-items:baseline; gap:1.5mm; border-bottom:.3pt dotted #d4c9b8; padding:.35mm 0 .3mm; font-size:9.5pt; line-height:1.25; break-inside:avoid; }
+.flow-doc .toc-title { font-size:9.5pt; line-height:1.25; color:#24282e; }
 .flow-doc .toc-title a { color:inherit; text-decoration:none; }
-.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:10.5pt; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
-.flow-doc .toc-part { margin:4mm 0 1mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:9.2pt; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
+.flow-doc .toc-page { margin-left:auto; min-width:8mm; text-align:right; font-family:"STSong", serif; font-size:9.5pt; line-height:1.25; font-weight:700; color:#a8402c; font-variant-numeric:tabular-nums; }
+.flow-doc .toc-part { margin:1.8mm 0 .5mm; padding-left:2mm; border-left:2pt solid #0f6662; font-size:8.4pt; line-height:1.3; font-weight:700; letter-spacing:.12em; color:#0f6662; break-after:avoid; }
 .flow-doc .toc-part:first-child { margin-top:0; }
 
 /* Simplified poster/overview flow */
@@ -643,7 +643,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 /* Orphans/widows and breaks */
 .flow-doc p { orphans:2; widows:2; }
 .flow-doc h1, .flow-doc h2, .flow-doc h3 { break-after:avoid; }
-.flow-doc table, .flow-doc figure { break-inside:auto; }
+.flow-doc table, .flow-doc figure { break-inside:avoid !important; }
 
 /* In-table inline elements inherit the body table size */
 .flow-doc table :is(span, b, em, small, strong, i, code, a, sup, sub) { font-size:inherit !important; line-height:inherit !important; }
@@ -728,6 +728,27 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
 .flow-doc .term .ok { color:#2f6b4b !important; }
 .flow-doc .term .warn { color:#98361f !important; }
 
+
+/* Keep whole tables on one page (shrink table body type only where necessary). */
+.flow-doc table { break-inside:avoid !important; page-break-inside:avoid !important; }
+.flow-doc tr, .flow-doc thead, .flow-doc tbody { break-inside:avoid; }
+
+/* Keep P1/P2/P3 operator diagrams with their labels and captions. */
+.flow-doc .card:has(.flow) { break-inside:avoid !important; page-break-inside:avoid !important; }
+
+/* All figures and figure images are horizontally centered. */
+.flow-doc figure, .flow-doc figure.fig { margin-left:auto !important; margin-right:auto !important; }
+.flow-doc figure img, .flow-doc .fig img { display:block !important; margin-left:auto !important; margin-right:auto !important; }
+
+
+/* Contents must occupy its own page, with no other section sharing it. */
+.flow-doc .toc-section { break-before: page; break-after: page; page-break-after: always; }
+
+/* Compact the abstract slightly so it fits on its own page before the TOC. */
+.flow-doc #sec2 .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
+.flow-doc #sec2 .split { display:grid; grid-template-columns:1.05fr .95fr; gap:7mm; }
+.flow-doc #sec2 .grid3 > * + *, .flow-doc #sec2 .split > * + * { margin-top:0; }
+
 </style>
 </head>
 <body>
@@ -759,7 +780,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     <hr class="hr">
     <div class="split" style="align-items:start">
       <div>
-        <p class="small"><strong>阅读路径。</strong>希望先看结论的读者可从第 4 页概览与第 30 页汇总开始；模型与预测见第 31–45 页，优化、代价与物理实现见第 58–71 页，复现步骤见第 17 页。</p>
+        <p class="small"><strong>阅读路径。</strong>希望先看结论的读者可从第 4 页概览与第 30 页汇总开始；模型与预测见第 31–45 页，优化、代价与物理实现见第 57–69 页，复现步骤见第 16 页。</p>
         <p class="small">本报告的数据来自 <code>source/</code>、<code>deliverables/</code> 与 <code>visualizations/</code> 中已有的记录和工具链输出，不新增实验；图表与数值均可回写到原始文件。</p>
       </div>
       <div class="note">
@@ -769,15 +790,15 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     </div>
     <table class="partmap">
       <tr>
-        <td><span>0</span><b>设计与验证</b><em>结构、数值与复现 · 5–17</em></td>
-        <td><span>1</span><b>性能分析与优化</b><em>瓶颈、优化与结果 · 18–30</em></td>
-        <td><span>2</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 · 31–45</em></td>
-        <td><span>3</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 · 46–57</em></td>
-        <td><span>4</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 · 58–71</em></td>
-        <td><span>5</span><b>限制、结论与附录</b><em>边界、文献与图版 · 72–76</em></td>
+        <td><span>1</span><b>设计与验证</b><em>结构、数值与复现 · 5–16</em></td>
+        <td><span>2</span><b>性能分析与优化</b><em>瓶颈、优化与结果 · 18–30</em></td>
+        <td><span>3</span><b>模型、预测与证据</b><em>逻辑努力、Elmore、功耗与预测 · 31–45</em></td>
+        <td><span>4</span><b>架构理解与迁移</b><em>数值语义、瓶颈与迁移 · 46–56</em></td>
+        <td><span>5</span><b>代价、物理实现与应用</b><em>面积、能量、签核与场景 · 57–69</em></td>
+        <td><span>6</span><b>限制、结论与附录</b><em>边界、文献与图版 · 70–74</em></td>
       </tr>
     </table>
-    <div class="sidenote">文献与数据索引见第 75 页；图版出处见第 58 页与封底图版。除另有说明，时间均为 100 MHz 下的芯片周期换算，功率与能量均注明计算口径。</div>
+    <div class="sidenote">文献与数据索引见第 73 页；图版出处见第 57 页与封底图版。除另有说明，时间均为 100 MHz 下的芯片周期换算，功率与能量均注明计算口径。</div>
     
 
     <p class="small" style="margin-top:4mm">报告中的性能与功耗数据来自 RTL/门级仿真、Post-RCX SPEF 与 30-SAIF，没有硅片测量、全芯片 SDF 后仿或晶体管级 LVS。100 MHz 的时序结论限定在 TT 25°C/1.80V 工作角；在 SS 100°C/1.60V 下，CPU 与 GPU 的 Fmax 约为 51.6 与 50.99 MHz，且 SRAM/ROM 宏库仅含 TT。GPU 的 PrimeTime TT Setup 为 −0.102 ns，与 OpenSTA 的 +0.0459 ns 并列保留，本报告不据此给出跨工艺角的时序保证。</p>
@@ -790,64 +811,64 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     <div class="toc two-col"><div class="toc-row"><span class="toc-title"><a href="#sec2">摘要</a></span><span class="toc-page" data-oldpage="2">1</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec4">单位、口径与术语</a></span><span class="toc-page" data-oldpage="4">3</span></div>
 <div class="toc-row"><span class="toc-title"><a href="#sec5">一页看懂</a></span><span class="toc-page" data-oldpage="5">4</span></div>
-<div class="toc-part">0 · 设计与验证</div><div class="toc-row"><span class="toc-title"><a href="#sec6">0.1 两种微架构：CPU 与 GPU</a></span><span class="toc-page" data-oldpage="6">5</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec7">0.2 三类算子与数据通路</a></span><span class="toc-page" data-oldpage="7">5</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec8">0.3 格式、舍入与边界</a></span><span class="toc-page" data-oldpage="8">7</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec9">0.4 四象限验证矩阵</a></span><span class="toc-page" data-oldpage="9">8</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec10">0.5 测试集结构与覆盖率</a></span><span class="toc-page" data-oldpage="10">10</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec11">0.6 NanoChat 模型结构</a></span><span class="toc-page" data-oldpage="11">11</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec12">0.7 NanoChat 的边界行为</a></span><span class="toc-page" data-oldpage="12">12</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec13">0.8 RTL 与门级复现</a></span><span class="toc-page" data-oldpage="13">13</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec14">0.9 数值约束检查</a></span><span class="toc-page" data-oldpage="14">14</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec15">0.10 协议恢复与边界行为</a></span><span class="toc-page" data-oldpage="15">15</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec16">0.11 交付与复现</a></span><span class="toc-page" data-oldpage="16">17</span></div>
-<div class="toc-part">1 · 性能分析与优化</div><div class="toc-row"><span class="toc-title"><a href="#sec17">1.0 瓶颈定位</a></span><span class="toc-page" data-oldpage="17">18</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec18">1.1 CPU 优化的三项改动</a></span><span class="toc-page" data-oldpage="18">19</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec19">1.2 硬件与软件的边际收益</a></span><span class="toc-page" data-oldpage="19">21</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec20">1.3 GPU 优化：纯软件路径</a></span><span class="toc-page" data-oldpage="20">22</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec21">1.4 算子级性能</a></span><span class="toc-page" data-oldpage="21">23</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec22">1.5 分布、尾部与回归</a></span><span class="toc-page" data-oldpage="22">24</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec23">1.6 分类结果与协议覆盖</a></span><span class="toc-page" data-oldpage="23">25</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec24">1.7 13 段会话的端到端性能</a></span><span class="toc-page" data-oldpage="24">27</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec25">1.8 服务级指标</a></span><span class="toc-page" data-oldpage="25">28</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec26">1.9 单题案例：√5 的执行路径</a></span><span class="toc-page" data-oldpage="26">29</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec27">1.10 性能与代价汇总</a></span><span class="toc-page" data-oldpage="27">30</span></div>
-<div class="toc-part">2 · 模型、预测与证据</div><div class="toc-row"><span class="toc-title"><a href="#sec28">2.0 手工模型：作用与边界</a></span><span class="toc-page" data-oldpage="28">31</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec29">2.1 35 级路径的逻辑努力计算</a></span><span class="toc-page" data-oldpage="29">33</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec30">2.2 互连延迟的 Elmore 模型</a></span><span class="toc-page" data-oldpage="30">34</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec31">2.3 开关功耗与内部功耗</a></span><span class="toc-page" data-oldpage="31">35</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec32">2.4 模型偏差与误差来源</a></span><span class="toc-page" data-oldpage="32">36</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec33">2.5 设计期预测</a></span><span class="toc-page" data-oldpage="33">38</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec34">2.6 预测与实测的偏差</a></span><span class="toc-page" data-oldpage="34">39</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec35">2.7 CPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="35">40</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec36">2.8 GPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="36">41</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec37">2.9 时序预算方程</a></span><span class="toc-page" data-oldpage="37">43</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec38">2.10 测量条件与正确性</a></span><span class="toc-page" data-oldpage="38">44</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec39">2.11 产业参照：性能主张如何被验证</a></span><span class="toc-page" data-oldpage="39">45</span></div>
-<div class="toc-part">3 · 架构理解与迁移</div><div class="toc-row"><span class="toc-title"><a href="#sec40">3.0 三类算子的数值语义</a></span><span class="toc-page" data-oldpage="40">46</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec41">3.1 CPU 与 GPU 的数值流水线对比</a></span><span class="toc-page" data-oldpage="41">47</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec42">3.2 格式变更的敏感性分析</a></span><span class="toc-page" data-oldpage="42">49</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec43">3.3 指令构成与周期分解</a></span><span class="toc-page" data-oldpage="43">50</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec44">3.4 从瓶颈到可验证预测</a></span><span class="toc-page" data-oldpage="44">51</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec45">3.5 控制变量与实验设计</a></span><span class="toc-page" data-oldpage="45">52</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec46">3.6 测量边界</a></span><span class="toc-page" data-oldpage="46">54</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec47">3.7 手工模型的适用条件</a></span><span class="toc-page" data-oldpage="47">55</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec48">3.8 跨工艺与跨尺寸的迁移</a></span><span class="toc-page" data-oldpage="48">56</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec49">3.9 可迁移的结论</a></span><span class="toc-page" data-oldpage="49">57</span></div>
-<div class="toc-part">4 · 代价、物理实现与应用</div><div class="toc-row"><span class="toc-title"><a href="#sec50">4.0 芯片内部：金属堆叠与天线效应</a></span><span class="toc-page" data-oldpage="50">58</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec51">4.1 算子级结果</a></span><span class="toc-page" data-oldpage="51">59</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec52">4.2 晋升条件与签核</a></span><span class="toc-page" data-oldpage="52">61</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec53">4.3 速度来源与贡献分解</a></span><span class="toc-page" data-oldpage="53">62</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec54">4.4 会话与小模型结果</a></span><span class="toc-page" data-oldpage="54">64</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec55">4.5 代价与边界条件</a></span><span class="toc-page" data-oldpage="55">65</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec56">4.6 CPU 物理实现与签核</a></span><span class="toc-page" data-oldpage="56">66</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec57">4.7 GPU 物理复用与商业工具复核</a></span><span class="toc-page" data-oldpage="57">68</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec58">4.8 面积、功耗与能耗</a></span><span class="toc-page" data-oldpage="58">69</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec59">4.9 应用场景（一）：可穿戴与边缘终端</a></span><span class="toc-page" data-oldpage="59">71</span></div>
-<div class="toc-part">5 · 限制、结论与附录</div><div class="toc-row"><span class="toc-title"><a href="#sec60">5.0 未完成工作与结果边界</a></span><span class="toc-page" data-oldpage="60">72</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec64">结语</a></span><span class="toc-page" data-oldpage="64">74</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec62">附录 A 应用场景：智能家居、工业与汽车电子</a></span><span class="toc-page" data-oldpage="62">74</span></div>
-<div class="toc-row"><span class="toc-title"><a href="#sec63">附录 B 参考文献与数据索引</a></span><span class="toc-page" data-oldpage="63">75</span></div>
+<div class="toc-part">1 · 设计与验证</div><div class="toc-row"><span class="toc-title"><a href="#sec6">1.1 两种微架构：CPU 与 GPU</a></span><span class="toc-page" data-oldpage="6">5</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec7">1.2 三类算子与数据通路</a></span><span class="toc-page" data-oldpage="7">5</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec8">1.3 格式、舍入与边界</a></span><span class="toc-page" data-oldpage="8">7</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec9">1.4 四象限验证矩阵</a></span><span class="toc-page" data-oldpage="9">8</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec10">1.5 测试集结构与覆盖率</a></span><span class="toc-page" data-oldpage="10">10</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec11">1.6 NanoChat 模型结构</a></span><span class="toc-page" data-oldpage="11">11</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec12">1.7 NanoChat 的边界行为</a></span><span class="toc-page" data-oldpage="12">12</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec13">1.8 RTL 与门级复现</a></span><span class="toc-page" data-oldpage="13">13</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec14">1.9 数值约束检查</a></span><span class="toc-page" data-oldpage="14">14</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec15">1.10 协议恢复与边界行为</a></span><span class="toc-page" data-oldpage="15">15</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec16">1.11 交付与复现</a></span><span class="toc-page" data-oldpage="16">16</span></div>
+<div class="toc-part">2 · 性能分析与优化</div><div class="toc-row"><span class="toc-title"><a href="#sec17">2.0 瓶颈定位</a></span><span class="toc-page" data-oldpage="17">18</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec18">2.1 CPU 优化的三项改动</a></span><span class="toc-page" data-oldpage="18">19</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec19">2.2 硬件与软件的边际收益</a></span><span class="toc-page" data-oldpage="19">20</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec20">2.3 GPU 优化：纯软件路径</a></span><span class="toc-page" data-oldpage="20">21</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec21">2.4 算子级性能</a></span><span class="toc-page" data-oldpage="21">22</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec22">2.5 分布、尾部与回归</a></span><span class="toc-page" data-oldpage="22">24</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec23">2.6 分类结果与协议覆盖</a></span><span class="toc-page" data-oldpage="23">25</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec24">2.7 13 段会话的端到端性能</a></span><span class="toc-page" data-oldpage="24">26</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec25">2.8 服务级指标</a></span><span class="toc-page" data-oldpage="25">27</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec26">2.9 单题案例：√5 的执行路径</a></span><span class="toc-page" data-oldpage="26">29</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec27">2.10 性能与代价汇总</a></span><span class="toc-page" data-oldpage="27">30</span></div>
+<div class="toc-part">3 · 模型、预测与证据</div><div class="toc-row"><span class="toc-title"><a href="#sec28">3.0 手工模型：作用与边界</a></span><span class="toc-page" data-oldpage="28">31</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec29">3.1 35 级路径的逻辑努力计算</a></span><span class="toc-page" data-oldpage="29">32</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec30">3.2 互连延迟的 Elmore 模型</a></span><span class="toc-page" data-oldpage="30">34</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec31">3.3 开关功耗与内部功耗</a></span><span class="toc-page" data-oldpage="31">35</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec32">3.4 模型偏差与误差来源</a></span><span class="toc-page" data-oldpage="32">36</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec33">3.5 设计期预测</a></span><span class="toc-page" data-oldpage="33">37</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec34">3.6 预测与实测的偏差</a></span><span class="toc-page" data-oldpage="34">38</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec35">3.7 CPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="35">40</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec36">3.8 GPU 设计空间与取舍</a></span><span class="toc-page" data-oldpage="36">41</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec37">3.9 时序预算方程</a></span><span class="toc-page" data-oldpage="37">42</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec38">3.10 测量条件与正确性</a></span><span class="toc-page" data-oldpage="38">44</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec39">3.11 产业参照：性能主张如何被验证</a></span><span class="toc-page" data-oldpage="39">45</span></div>
+<div class="toc-part">4 · 架构理解与迁移</div><div class="toc-row"><span class="toc-title"><a href="#sec40">4.0 三类算子的数值语义</a></span><span class="toc-page" data-oldpage="40">46</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec41">4.1 CPU 与 GPU 的数值流水线对比</a></span><span class="toc-page" data-oldpage="41">47</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec42">4.2 格式变更的敏感性分析</a></span><span class="toc-page" data-oldpage="42">48</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec43">4.3 指令构成与周期分解</a></span><span class="toc-page" data-oldpage="43">49</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec44">4.4 从瓶颈到可验证预测</a></span><span class="toc-page" data-oldpage="44">50</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec45">4.5 控制变量与实验设计</a></span><span class="toc-page" data-oldpage="45">51</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec46">4.6 测量边界</a></span><span class="toc-page" data-oldpage="46">53</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec47">4.7 手工模型的适用条件</a></span><span class="toc-page" data-oldpage="47">54</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec48">4.8 跨工艺与跨尺寸的迁移</a></span><span class="toc-page" data-oldpage="48">55</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec49">4.9 可迁移的结论</a></span><span class="toc-page" data-oldpage="49">56</span></div>
+<div class="toc-part">5 · 代价、物理实现与应用</div><div class="toc-row"><span class="toc-title"><a href="#sec50">5.0 芯片内部：金属堆叠与天线效应</a></span><span class="toc-page" data-oldpage="50">57</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec51">5.1 算子级结果</a></span><span class="toc-page" data-oldpage="51">58</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec52">5.2 晋升条件与签核</a></span><span class="toc-page" data-oldpage="52">59</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec53">5.3 速度来源与贡献分解</a></span><span class="toc-page" data-oldpage="53">61</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec54">5.4 会话与小模型结果</a></span><span class="toc-page" data-oldpage="54">62</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec55">5.5 代价与边界条件</a></span><span class="toc-page" data-oldpage="55">63</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec56">5.6 CPU 物理实现与签核</a></span><span class="toc-page" data-oldpage="56">64</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec57">5.7 GPU 物理复用与商业工具复核</a></span><span class="toc-page" data-oldpage="57">66</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec58">5.8 面积、功耗与能耗</a></span><span class="toc-page" data-oldpage="58">67</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec59">5.9 应用场景（一）：可穿戴与边缘终端</a></span><span class="toc-page" data-oldpage="59">69</span></div>
+<div class="toc-part">6 · 限制、结论与附录</div><div class="toc-row"><span class="toc-title"><a href="#sec60">6.0 未完成工作与结果边界</a></span><span class="toc-page" data-oldpage="60">70</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec64">结语</a></span><span class="toc-page" data-oldpage="64">71</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec62">附录 A 应用场景：智能家居、工业与汽车电子</a></span><span class="toc-page" data-oldpage="62">72</span></div>
+<div class="toc-row"><span class="toc-title"><a href="#sec63">附录 B 参考文献与数据索引</a></span><span class="toc-page" data-oldpage="63">73</span></div>
 </div>
   </section><section class="flow-section" id="sec4" data-oldpage="4">
     <div class="kicker">HOW TO READ / UNITS &amp; CONVENTIONS</div>
@@ -924,7 +945,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
           </td>
           <td class="pclaims">
             <div class="claim"><span class="n">1</span><span class="t"><b>验证。</b>两个平台各 1000 题、四个执行点全部 1000/1000；另有 CPU/GPU 各 90 题协议测试，在 RTL 和门级均通过。</span></div>
-            <div class="claim"><span class="n">2</span><span class="t"><b>性能。</b>提升主要集中在 P3：CPU 正常用例 6.9737×，GPU 2.3900×；全 1000 题几何平均分别为 1.8515× 和 1.2358×。逐题分布与微慢用例见第 23–24 页。</span></div>
+            <div class="claim"><span class="n">2</span><span class="t"><b>性能。</b>提升主要集中在 P3：CPU 正常用例 6.9737×，GPU 2.3900×；全 1000 题几何平均分别为 1.8515× 和 1.2358×。逐题分布与微慢用例见第 22–24 页。</span></div>
             <div class="claim"><span class="n">3</span><span class="t"><b>模型。</b>手算关键路径 9.408 ns，STA 门延迟 8.206 ns，相差 14.64%；Elmore 五网平均 +9.46%；αCV²f 只覆盖开关功耗的 32.5%。</span></div>
             <div class="claim"><span class="n">4</span><span class="t"><b>代价。</b>CPU 以 +1.17% 实例面积、同口径 +7.8% 功耗换取 −12.5% 会话能量；GPU 面积 +0、功耗 +0.04%，√5 能量 −22.49%。</span></div>
           </td>
@@ -952,9 +973,9 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     </div>
     
 </section>
-<div class="chapter-head"><span class="chapter-num">0</span><span class="chapter-title">设计与验证</span></div>
+<div class="chapter-head"><span class="chapter-num">1</span><span class="chapter-title">设计与验证</span></div>
 <section class="flow-section" id="sec6" data-oldpage="6">
-    <div class="kicker">0.1 / TWO PLATFORMS</div>
+    <div class="kicker">1.1 / TWO PLATFORMS</div>
     <h1>两种微架构：CPU 与 GPU</h1>
     <p class="lead" style="margin-top:3.4mm">同一块 SKY130HD 晶圆上集成了两种微架构，并以同一套测试负载进行评估。CPU 为 VexRiscv RV32IM [18]，单 hart、4 KiB I/D cache，没有硬件浮点；GPU 为 Vortex [17]，1 core / 2 warps / 4 threads，支持 F 扩展、没有 L2。两者均工作在 100 MHz，但周期开销的来源截然不同。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -979,7 +1000,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     <div class="sidenote">CPU 物理边界：5200 × 4600 µm、38% 利用率、321 信号引脚 + 2 电源引脚、0 条 set_false_path。GPU 物理边界：7400 × 7400 µm、30% 利用率、2366 信号引脚、426,928 个逻辑与宏实例。</div>
     </section>
 <section class="flow-section" id="sec7" data-oldpage="7">
-    <div class="kicker">0.2 / THREE OPERATORS</div>
+    <div class="kicker">1.2 / THREE OPERATORS</div>
     <h1>三类算子与数据通路</h1>
     <p class="lead" style="margin-top:3.4mm">LLM 的一轮推理被分解为三个算子。三者对应不同的算术结构与数据复用模式：P1 处理整段序列，P2 在 KV cache 上逐 token 读取，P3 在多个专家之间做路由与选择。</p>
     <div class="stack" style="margin-top:4mm">
@@ -1022,7 +1043,7 @@ body { color:#1f2328; font-family:"Microsoft YaHei", "Noto Sans SC", sans-serif;
     </div>
     </section>
 <section class="flow-section" id="sec8" data-oldpage="8">
-    <div class="kicker">0.3 / THE NUMERIC CONTRACT</div>
+    <div class="kicker">1.3 / THE NUMERIC CONTRACT</div>
     <h1>格式、舍入与边界</h1>
     <p class="lead" style="margin-top:3.4mm">数值格式容易被当作实现细节，但在 <em>bit-exact</em> 约束下，舍入方向偏差一位就会使整条计算链失效。<strong>位宽决定成本，格式规定语义边界。</strong></p>
     <div class="split" style="margin-top:4mm">
@@ -1058,7 +1079,7 @@ if (lower > 0x8000u ||
       </div>
     </div>
     <p class="takeaway"><strong>INT8 乘加本身并不复杂；决定结果可用性的，是 768 次乘加中每一次舍入与饱和的精确语义。</strong></p>
-    <p class="small">改动任一格式规则都会产生可观测的结果。第 49 页的受控实验显示：BF16 改 RTZ，7,840 个 P3 输出里有 1,737 个发生变化；Q5.11 改为 Q5.7，15,680 个中间值里有 2,560 个发生变化；GPU 早期 Q22 原型丢掉 32 位移位溢出保护，306 个边界里有 56 个算错。数值格式直接决定硬件行为，而非仅作为文档注解。</p>
+    <p class="small">改动任一格式规则都会产生可观测的结果。第 48 页的受控实验显示：BF16 改 RTZ，7,840 个 P3 输出里有 1,737 个发生变化；Q5.11 改为 Q5.7，15,680 个中间值里有 2,560 个发生变化；GPU 早期 Q22 原型丢掉 32 位移位溢出保护，306 个边界里有 56 个算错。数值格式直接决定硬件行为，而非仅作为文档注解。</p>
     
     <div class="grid2" style="margin-top:4mm">
       <div class="card accent">
@@ -1076,7 +1097,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec9" data-oldpage="9">
-    <div class="kicker">0.4 / FOUR QUADRANTS</div>
+    <div class="kicker">1.4 / FOUR QUADRANTS</div>
     <h1>四象限验证矩阵</h1>
     <p class="lead" style="margin-top:3.4mm">验证要求同一批 1000 道题在四个仿真点上各跑一遍：优化前 RTL、优化前布线后网表、优化后 RTL、优化后布线后网表。本工作实际完成了 CPU 4,000 题与 GPU 4,000 题，合计 8,000 次逐位比较。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1109,7 +1130,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec10" data-oldpage="10">
-    <div class="kicker">0.5 / TEST ACCOUNTING</div>
+    <div class="kicker">1.5 / TEST ACCOUNTING</div>
     <h1>测试集结构与覆盖率</h1>
     <p class="lead" style="margin-top:3.4mm">测试集按四类组织，并分别在两个平台、三个算子上统计通过率。1000 题分为 <strong>360 + 360 + 180 + 100</strong>，每一类均为 100%。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -1175,7 +1196,7 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:3.5mm">1000 题中的 30 条 BUS_ERROR 属于题集内的总线错误用例；第 15 页的 90 题 MINI-31/32/33 是独立的引脚级协议用例（P1/P2/P3 × 3 类 × 10 seeds），不计入 1000/1000，也不计入 8,000 次算子比较。后者在 CPU 上施加 UART 反压、保持与中途复位，在 GPU 上施加存储请求/响应与主机响应端口的反压、保持与复位。</p>
   </section>
 <section class="flow-section" id="sec11" data-oldpage="11">
-    <div class="kicker">0.6 / NANOCHAT</div>
+    <div class="kicker">1.6 / NANOCHAT</div>
     <h1>NanoChat 模型结构</h1>
     <p class="lead" style="margin-top:3.4mm">NanoChat 是一个 1 层、hidden=16、1 head、2 个路由专家（激活 1）+ 1 个共享专家的小模型，参数量为 <strong>11,344</strong>。训练数据覆盖四类任务：问候、自我介绍、天气类拒答，以及固定算术。</p>
     <div class="split" style="margin-top:4mm;gap:6mm">
@@ -1235,7 +1256,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec12" data-oldpage="12">
-    <div class="kicker">0.7 / BOUNDARY BEHAVIOR</div>
+    <div class="kicker">1.7 / BOUNDARY BEHAVIOR</div>
     <h1>NanoChat 的边界行为</h1>
     <p class="lead" style="margin-top:3.4mm">对于“根号5等于几？”，NanoChat 的回答是“我无法获知实时天气。”这一结果可由模型的输入编码、词表与训练分布解释。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -1271,7 +1292,7 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:4mm">带问号的“根号5等于几？”输入序列为 <code>[1, 2, 5, 5, 5, 92, 16, 27, 111, 3]</code>，共 10 个 token；第 3–5 位连续为 UNK=5，模型无法区分“根”“号”“5”。这是 GPU 记录的 10 token、有问号版本；CPU 第 13 段为 9 token、无问号版本，两者不可混算。</p>
   </section>
 <section class="flow-section" id="sec13" data-oldpage="13">
-    <div class="kicker">0.8 / REAL EXECUTION</div>
+    <div class="kicker">1.8 / REAL EXECUTION</div>
     <h1>RTL 与门级复现</h1>
     <p class="lead" style="margin-top:3.4mm">功能级模型的行为可以通过软件模拟描述，但本工作对回答的证据要求是：来自 RTL 仿真，并在布线后网表上复现，token 逐个相同。12 道冻结题与“根号五”一起，在 CPU 的四个象限和 GPU 的四个版本上分别运行。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -1322,7 +1343,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec14" data-oldpage="14">
-    <div class="kicker">0.9 / NUMERIC CONSTRAINTS</div>
+    <div class="kicker">1.9 / NUMERIC CONSTRAINTS</div>
     <h1>数值约束检查</h1>
     <p class="lead" style="margin-top:3.4mm">数值一致性检查覆盖四项内容：数据类型与位宽是否保持、取值范围是否受约束、舍入规则是否固定、版本是否可追溯。这四项构成后续正确性判断与性能比较的前提。</p>
     <div class="grid2" style="margin-top:4mm;gap:4mm">
@@ -1338,8 +1359,8 @@ if (lower > 0x8000u ||
       </div>
       <div class="card" style="border-top:2.2pt solid var(--gold)">
         <div class="large-label"><span class="circle-num" style="background:var(--gold)">3</span>舍入与饱和</div>
-        <p class="small" style="margin-top:1.5mm">BF16 就近舍入、正好一半取偶数；Q22→INT8 先 RNE 再饱和；Q5.11 的除法在除以 2 的幂时使用 round-even 移位。13–24 号题逐位对齐 golden；若去掉这些规则，结果会立即改变（见第 49 页的 RTZ 对照）。</p>
-        <div class="source-line" style="font-size:6.6pt;color:#8c8170;margin-top:1.5mm">course_bf16_rne_bits；course_q22_requantize_int8；第 49 页</div>
+        <p class="small" style="margin-top:1.5mm">BF16 就近舍入、正好一半取偶数；Q22→INT8 先 RNE 再饱和；Q5.11 的除法在除以 2 的幂时使用 round-even 移位。13–24 号题逐位对齐 golden；若去掉这些规则，结果会立即改变（见第 48 页的 RTZ 对照）。</p>
+        <div class="source-line" style="font-size:6.6pt;color:#8c8170;margin-top:1.5mm">course_bf16_rne_bits；course_q22_requantize_int8；第 48 页</div>
       </div>
       <div class="card" style="border-top:2.2pt solid var(--blue)">
         <div class="large-label"><span class="circle-num" style="background:var(--blue)">4</span>版本绑定</div>
@@ -1365,7 +1386,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec15" data-oldpage="15">
-    <div class="kicker">0.10 / PROTOCOL & EDGE</div>
+    <div class="kicker">1.10 / PROTOCOL & EDGE</div>
     <h1>协议恢复与边界行为</h1>
     <p class="lead" style="margin-top:3.4mm">除算术正确性外，硬件还需要在握手阻塞、异步复位与错误描述符等条件下保持输出与状态一致。图 3 的波形来自 RTL 仿真的真实周期，并非示意图。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1394,7 +1415,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">CPU 协议测试通过真实 UART 引脚与 <code>asic_reset_i</code> 施加激励，而非测试台直接暂停：目标记录放在 SDRAM slot 0。GPU 则通过 <code>vortex_physical_top</code> 的存储请求/响应与主机命令响应端口施加。来源：SPEC.json protocol_interfaces；<code>CPU_FINAL_REPORT.md §03.1</code>。</div>
     </section>
 <section class="flow-section" id="sec16" data-oldpage="16">
-    <div class="kicker">0.11 / REPRODUCIBILITY</div>
+    <div class="kicker">1.11 / REPRODUCIBILITY</div>
     <h1>交付与复现</h1>
     <p class="lead" style="margin-top:3.4mm">可复现性关注三件事：从安装到结果能否一次跑完、每次运行的种子与输入校验值是否保留、每个结论能否追溯到原始日志。</p>
     <div class="split" style="margin-top:4mm;gap:6mm">
@@ -1450,9 +1471,9 @@ if (lower > 0x8000u ||
       <div class="table-note">工具链版本（<code>cpu_evidence/results/toolchain.json</code>）：ORFS <code>aabf2a39</code>（OpenROAD <code>26Q3-2130-g90e29809c3</code>、OpenSTA <code>3.1.0</code>）、PDK <code>c6d73a35</code>、Yosys <code>0.69+117</code>、Verilator <code>5.020</code>（CPU）/ <code>5.050</code>（GPU）、GCC <code>13.2.0</code>、Python <code>3.13.13</code>、Vortex <code>b8c5a243</code>；商业工具为 PrimeTime/Formality <code>S-2021.06-SP3</code>、VCS <code>2020.12</code>、Conformal <code>20.20</code>。</div>
     </div>
   </section>
-<div class="chapter-head"><span class="chapter-num">1</span><span class="chapter-title">性能分析与优化</span></div>
+<div class="chapter-head"><span class="chapter-num">2</span><span class="chapter-title">性能分析与优化</span></div>
 <section class="flow-section" id="sec17" data-oldpage="17">
-    <div class="kicker">1.0 / WHERE THE TIME GOES</div>
+    <div class="kicker">2.0 / WHERE THE TIME GOES</div>
     <h1>瓶颈定位</h1>
     <p class="lead" style="margin-top:3.4mm">优化通常从瓶颈出发，而非从最想改动的模块出发。周期级 PC 采样显示，CPU 的 P3 中超过一半的周期用于软浮点、缩放与 64 位除法；GPU 的 P1/P2 中，__udivdi3 一项占近六成指令。</p>
     <table class="hotgrid">
@@ -1493,7 +1514,7 @@ if (lower > 0x8000u ||
       <div class="card tealbar"><div class="large-label">软浮点占比</div><div class="bignumber" style="font-size:25pt;margin-top:1mm;color:var(--teal)">71.7% → 10.2%</div><p class="small" style="margin:1mm 0 0">P3 330 题的指令占比；A4 的 exec_p3_body 占 77.8% 的剩余周期。</p></div>
       <div class="card" style="border-top:2.2pt solid var(--gold)"><div class="large-label">I-bus 字节</div><div class="bignumber" style="font-size:25pt;margin-top:1mm;color:var(--gold)">17.6M → 1.08M</div><p class="small" style="margin:1mm 0 0">P3 取指字节，−93.85%；软浮点调用消失后，代码也小了很多。</p></div>
     </div>
-    <div class="sidenote">重绘自 <code>deliverables/p3-optimize/cpu_evidence/results/cpu_profiling.json</code> 与 <code>deliverables/gpu-signoff/gpu_evidence/results/baseline/profiling/gpu_profiling.json</code>；原图见 <code>visualizations/figures/fig07_profiling_hotspots.png</code>。CPU 的分母是 A0 的 1000 题总周期；GPU 的 P1/P2/P3 函数占比各自以该算子为分母，P3 占总周期的 54.6% 是另一条独立读数，不能与前三根柱共分母。GPU 的 8 个线程槽利用率有限，原因是这些代码以标量控制流为主。P3 总周期与函数占比来自 cpu_profiling（A0 P3 25,277,336 → A4 5,003,195）；§1.2 主消融（cpu_ablation）的 A4 P3 为 4,617,439，两套构建不同，绝对周期不逐拍混用。</div>
+    <div class="sidenote">重绘自 <code>deliverables/p3-optimize/cpu_evidence/results/cpu_profiling.json</code> 与 <code>deliverables/gpu-signoff/gpu_evidence/results/baseline/profiling/gpu_profiling.json</code>；原图见 <code>visualizations/figures/fig07_profiling_hotspots.png</code>。CPU 的分母是 A0 的 1000 题总周期；GPU 的 P1/P2/P3 函数占比各自以该算子为分母，P3 占总周期的 54.6% 是另一条独立读数，不能与前三根柱共分母。GPU 的 8 个线程槽利用率有限，原因是这些代码以标量控制流为主。P3 总周期与函数占比来自 cpu_profiling（A0 P3 25,277,336 → A4 5,003,195）；§2.2 主消融（cpu_ablation）的 A4 P3 为 4,617,439，两套构建不同，绝对周期不逐拍混用。</div>
     
     <div class="note" style="margin-top:5mm">
       <span class="label">分母不同，就不要相加</span>
@@ -1503,7 +1524,7 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:3.5mm">图上的 33.12M 周期来自无等待核心测试台，第 8 页的 39.46M 周期为带存储与外设的全 SoC RTL；两者对同一批 1000 题测得，但口径不同。该剖面只反映核心内周期去向，不含外设等待。</p>
   </section>
 <section class="flow-section" id="sec18" data-oldpage="18">
-    <div class="kicker">1.1 / CPU: THREE CHANGES</div>
+    <div class="kicker">2.1 / CPU: THREE CHANGES</div>
     <h1>CPU 优化的三项改动</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 侧的优化集中在三处：一条 m2sPipe 气泡旁路、一个挂在 Wishbone 上的 16-MAC 加速器，以及 P3 固件中的 S1–S7。缓存结构、外设地址与 321 根信号引脚均未改动。</p>
     <div class="grid2" style="margin-top:4mm;gap:5mm">
@@ -1540,7 +1561,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">CPU 的 37 颗硬宏：25 颗 ROM bank + 12 颗 1R1W <code>vortex_sp_32x1024_w4</code> OpenRAM SRAM；后者替代了 signoff_v4 的 1RW 映射，修复了端口冲突与 dma_bytes CSR 缺失。内核是 VexRiscv_Full_4k，4 KiB I/D cache，RV32IM。</div>
 </section>
 <section class="flow-section" id="sec19" data-oldpage="19">
-    <div class="kicker">1.2 / HARDWARE VS. SOFTWARE</div>
+    <div class="kicker">2.2 / HARDWARE VS. SOFTWARE</div>
     <h1>硬件与软件的边际收益</h1>
     <p class="lead" style="margin-top:3.4mm">为量化各部分的独立贡献，本工作将 P3 的改动拆成三项：m2sPipe 旁路（F1）、16-MAC dot16（F2）、固件 S1–S7（F3），并在相同的 1000 题上分别启用其中一项、两项与三项。整体加速并不满足简单相加，而呈现“先解锁、后放大”的乘性关系。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1575,7 +1596,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec20" data-oldpage="20">
-    <div class="kicker">1.3 / GPU: PURE SOFTWARE</div>
+    <div class="kicker">2.3 / GPU: PURE SOFTWARE</div>
     <h1>GPU 优化：纯软件路径</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 路径保持在软件层：RTL、网表与布局均未改动，复用已签核的 54.76 mm² 物理实现。改动集中在运行其上的 C++ 代码：64 位软除改为 32 位，重复的 scale 拆解外提，LUT 内联。P3 正常用例加速 2.3900×。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1600,7 +1621,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">GPU 的零改动边界：<code>vortex_physical_top</code> 的 2,062/2,062 个寄存器阵列与 source/ 一致，前端 0 处功能修改；因此复用了 <code>signoff_v3 + inc4</code> 的 100 MHz 网表与 SPEF，未作重新签核声明。</div>
     </section>
 <section class="flow-section" id="sec21" data-oldpage="21">
-    <div class="kicker">1.4 / 1000 CASES</div>
+    <div class="kicker">2.4 / 1000 CASES</div>
     <h1>算子级性能</h1>
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三个算子统一取几何平均。几何平均使每道题权重相同，避免单个大 P3 用例掩盖 900 道小题的表现。两个平台均超过 5% 的目标线，但加速分布并不均匀。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1644,7 +1665,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec22" data-oldpage="22">
-    <div class="kicker">1.5 / DISTRIBUTION &amp; TAIL</div>
+    <div class="kicker">2.5 / DISTRIBUTION &amp; TAIL</div>
     <h1>分布、尾部与回归</h1>
     <p class="lead" style="margin-top:3.4mm">仅报告平均加速比会掩盖逐题差异。本工作逐题计算“候选 / 基线”比值：CPU 门级仅 25 题略慢（最大 +0.95%），GPU 有 750 题略慢（最大 +2.00%）；没有一题超过 5%。这些回退与收益一并呈现。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1671,7 +1692,7 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:3.5mm">CPU 门级的 25 个微慢点全部在 P1/P2（9 + 16），P3 的 330 题全部改善；RTL 的 574 个回退也集中在 P1/P2（313 + 261，P2 另有 3 题持平）。GPU 的 750 个微慢点分布于未改动的 P1/P2 670 题与快速报错的 P3 短路径 80 题。回退主要发生在优化未直接改动或快速报错的路径，P3 正常用例未见回退。</p>
   </section>
 <section class="flow-section" id="sec23" data-oldpage="23">
-    <div class="kicker">1.6 / FOUR CATEGORIES &amp; PROTOCOL</div>
+    <div class="kicker">2.6 / FOUR CATEGORIES &amp; PROTOCOL</div>
     <h1>分类结果与协议覆盖</h1>
     <p class="lead" style="margin-top:3.4mm">1000/1000 的通过结果可按用例类别拆解：360 道基本功能、360 道数值边界、180 道布局/非法输入、100 道协议/恢复。四类对应不同的正确性要求：数值结果需位精确，非法输入需返回正确状态，协议需保证握手不丢数据，反压与复位后需能重新执行。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1701,7 +1722,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">34 类题之外还有 90 道协议题：P1/P2/P3 × MINI-31/32/33 × seed 1..10。CPU 在 RTL 与 Gate 上各跑一遍（90+90），GPU 在 optimized RTL 上跑 90。稳定性违例均为 0。</div>
     </section>
 <section class="flow-section" id="sec24" data-oldpage="24">
-    <div class="kicker">1.7 / THIRTEEN SESSIONS</div>
+    <div class="kicker">2.7 / THIRTEEN SESSIONS</div>
     <h1>13 段会话的端到端性能</h1>
     <p class="lead" style="margin-top:3.4mm">除算子级测试外，本工作将 12 道冻结对话与“根号5等于几？”组成 13 段端到端会话，每段从 Prefill 执行到 EOS，并逐 token 校验。CPU 门级的 13 段总时间从 1080.18 ms 降至 876.82 ms；GPU 从 1582.07 ms 降至 1204.57 ms。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1731,7 +1752,7 @@ if (lower > 0x8000u ||
     <div class="table-note">CPU 13 段总时间比 1.2319×、几何平均 1.2398×；GPU 1.3134×、1.3228×。总比略低，因 11-token 段倍率最低且权重最高。数据：CPU <code>per_session_comparison</code>；GPU 由 baseline/optimized 会话逐段相除。</div>
   </section>
 <section class="flow-section" id="sec25" data-oldpage="25">
-    <div class="kicker">1.8 / SERVING METRICS</div>
+    <div class="kicker">2.8 / SERVING METRICS</div>
     <h1>服务级指标</h1>
     <p class="lead" style="margin-top:3.4mm">在真实产品中，用户关心的是按下回车后多久看到第一个字，以及后续每个字的输出间隔；这些分别对应 TTFT、TPOT 与 ITL。它们与周期数描述的是同一执行过程的不同切面，分开统计才能定位收益来自哪一阶段。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1758,7 +1779,7 @@ if (lower > 0x8000u ||
     </div>
     </section>
 <section class="flow-section" id="sec26" data-oldpage="26">
-    <div class="kicker">1.9 / THE 100.5 ms ANSWER</div>
+    <div class="kicker">2.9 / THE 100.5 ms ANSWER</div>
     <h1>单题案例：√5 的执行路径</h1>
     <p class="lead" style="margin-top:3.4mm">以 13 段会话中的“根号5等于几？”为例：CPU 候选门级完成该题用时 100.54 ms，GPU 候选 RTL 用时 144.02 ms。两端输出的均为“我无法获知实时天气。”，而非数学答案。该输出的每个毫秒都对应可追溯的硬件周期。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -1796,9 +1817,9 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:3.5mm">CPU Gate 的 100.54 ms 由 29.22 ms 首 token 延迟与 10 个 decode 间隔组成，后者合计 71.32 ms，平均 TPOT 7.13 ms；GPU 的 144.02 ms 中，TTFT 为 44.44 ms，decode 合计约 99.6 ms。两端 TTFT 约为单个 TPOT 的 4–4.5 倍，但整段有 10 个间隔，总时间仍由 decode 主导。</p>
   </section>
 <section class="flow-section" id="sec27" data-oldpage="27">
-    <div class="kicker">1.10 / PERFORMANCE &amp; COST</div>
+    <div class="kicker">2.10 / PERFORMANCE &amp; COST</div>
     <h1>性能与代价汇总</h1>
-    <p class="lead" style="margin-top:3.4mm">本节汇总性能收益与相应代价，逐项给出 CPU 与 GPU 的加速比、面积、同口径功耗与总能量；具体依据在第 58–69 页展开。</p>
+    <p class="lead" style="margin-top:3.4mm">本节汇总性能收益与相应代价，逐项给出 CPU 与 GPU 的加速比、面积、同口径功耗与总能量；具体依据在第 57–67 页展开。</p>
     <div class="receipt" style="margin-top:5mm">
       <div style="display:flex;justify-content:space-between;font-size:7pt;letter-spacing:.1em;color:#8d8270;margin-bottom:2mm"><span>STUDENT-MINI-V1 · 100 MHz · SKY130HD</span><span>SUMMARY · 64</span></div>
       <div class="rrow" style="font-weight:700;border-bottom:1pt solid #b9ad99;padding-bottom:1.8mm"><span>项目</span><span>CPU</span><span>GPU</span></div>
@@ -1820,13 +1841,13 @@ if (lower > 0x8000u ||
       </div>
       <div class="note teal-line">
         <span class="label">未计入“零代价”的项目</span>
-        本工作没有将“0 面积增加”表述为“免费”。GPU 方案不改硬件，但其 CPU 侧代码体积、I-cache 与 DMA 指令流量的变化在第 65 页单独披露。CPU 的功率上升也如实列出：195.93 mW 高于基线的 181.70 mW。
+        本工作没有将“0 面积增加”表述为“免费”。GPU 方案不改硬件，但其 CPU 侧代码体积、I-cache 与 DMA 指令流量的变化在第 63 页单独披露。CPU 的功率上升也如实列出：195.93 mW 高于基线的 181.70 mW。
       </div>
     </div>
     
     <div class="note rust-line" style="margin-top:5mm">
       <span class="label">两个百分比不可直接比较</span>
-      不要把 +7.8% 与 +0.04% 当作 CPU 与 GPU 的功耗对比：它们分别是两个平台从 baseline 到 candidate 的变化，计量对象、功耗基线和工作负载都不同。也不要把 GPU 的 +0.04% 读成零代价：750 道微慢题、DMA +3.47% 都在第 65 页。两个平台的基线、结构与负载不同，这两项变化不能互相替代。
+      不要把 +7.8% 与 +0.04% 当作 CPU 与 GPU 的功耗对比：它们分别是两个平台从 baseline 到 candidate 的变化，计量对象、功耗基线和工作负载都不同。也不要把 GPU 的 +0.04% 读成零代价：750 道微慢题、DMA +3.47% 都在第 63 页。两个平台的基线、结构与负载不同，这两项变化不能互相替代。
     </div>
   
     <div class="note" style="margin-top:4mm">
@@ -1834,9 +1855,9 @@ if (lower > 0x8000u ||
       13 段能量 = 平均功率 × 总 E2E，EDP = 能量 × E2E。CPU：195.93/181.70 × 876.82/1080.18 = 0.875（能量 −12.5%），再乘 0.812 得 EDP 比 0.710（−28.9%）；GPU：1.0004 × 0.761 = 0.762，EDP 比约 0.580。三个指标来自同一组功率与时间读数，不能当作三项独立验证。
     </div>
   </section>
-<div class="chapter-head"><span class="chapter-num">2</span><span class="chapter-title">模型、预测与证据</span></div>
+<div class="chapter-head"><span class="chapter-num">3</span><span class="chapter-title">模型、预测与证据</span></div>
 <section class="flow-section" id="sec28" data-oldpage="28">
-    <div class="kicker">2.0 / HAND MODELS</div>
+    <div class="kicker">3.0 / HAND MODELS</div>
     <h1>手工模型：作用与边界</h1>
     <p class="lead" style="margin-top:3.4mm">在给出加速比之后，本文进一步追问这些数字从何而来。仅以“增加了 dot16”作为回答并不充分；更有价值的做法，是建立一组可以手算、并能用工具核对的结果。本文首先使用的工具是逻辑努力（Logical Effort）。</p>
     <div class="card accent" style="margin-top:5mm;padding:5mm 5.5mm">
@@ -1879,13 +1900,13 @@ if (lower > 0x8000u ||
           <tr><td><strong>αCV²f</strong></td><td>外部开关功耗；V<sub>dd</sub>、f、C、30-SAIF 的 α</td><td>手算 63.77 vs 30-SAIF Switching 53.39 mW（+19.44%）；Cell Internal 141.97 mW 未计</td><td>不含 internal、短路与漏电；手算仅相当于总功耗 195.93 mW 的 32.5%</td></tr>
         </tbody>
       </table>
-      <div class="table-note">三者分别回答门延迟、互连延迟与外部开关功耗的量级问题，输入来自同一套 Liberty/SPEF/SAIF，物理量不同，读数不能相加或相互替代。逐级数值见第 33 页，互连见第 34 页，功耗见第 35 页。来源：<code>visualizations/experiments/exp17_hand_model_vs_sim.json</code>。</div>
+      <div class="table-note">三者分别回答门延迟、互连延迟与外部开关功耗的量级问题，输入来自同一套 Liberty/SPEF/SAIF，物理量不同，读数不能相加或相互替代。逐级数值见第 32 页，互连见第 34 页，功耗见第 35 页。来源：<code>visualizations/experiments/exp17_hand_model_vs_sim.json</code>。</div>
     </div>
   
     <p class="small" style="margin-top:3.5mm">对照范围并不相同：逻辑努力只覆盖 OpenSTA 最差 Setup 路径的 35 级；Elmore 覆盖从 65,880 条 SPEF 网中选出的 5 条；αCV²f 的翻转率来自 30 个窗口、364,109 个周期、102,793 根网。因此这些误差统计不能相加，也不能据此推断模型在全芯片所有路径上成立。</p>
   </section>
 <section class="flow-section" id="sec29" data-oldpage="29">
-    <div class="kicker">2.1 / 35 STAGES, ONE PATH</div>
+    <div class="kicker">3.1 / 35 STAGES, ONE PATH</div>
     <h1>35 级路径的逻辑努力计算</h1>
     <p class="small" style="margin:1.5mm 0 3mm">下表给出该路径 35 级的完整逐级计算。每一行均取自 SPEF/Liberty 的电容、扇出与 STA 延迟，并非示意数据。合计行的总和与逐级均值可在 <code>exp17_hand_model_vs_sim.json</code> 中复算。</p>
     <table class="tbl-verycompact le-table" style="table-layout:fixed">
@@ -1938,7 +1959,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">方法：Logical Effort [14]。来源：<code>deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/sta_signoff.rpt</code>；<code>visualizations/experiments/exp17_hand_model_vs_sim.json → b1_1_logical_effort.stages</code>。g / h / p 由 Liberty 与 SPEF 逐级算出。</div>
     </section>
 <section class="flow-section" id="sec30" data-oldpage="30">
-    <div class="kicker">2.2 / ELMORE</div>
+    <div class="kicker">3.2 / ELMORE</div>
     <h1>互连延迟的 Elmore 模型</h1>
     <p class="lead" style="margin-top:3.4mm">逻辑努力将导线近似为电容，但实际导线是带有电阻的分布式网络。Elmore 模型按“每个节点的电容需要经过多少路径电阻才能被驱动”逐段累加，未将整条线等效为 0.5·RC。其公式只比 RC 多一个下标，却能把 5 条关键网的平均误差压到 10% 以内；最大单网误差为 +15.14%，模型也有明确的适用边界。</p>
     <div class="split" style="margin-top:4mm">
@@ -1982,7 +2003,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec31" data-oldpage="31">
-    <div class="kicker">2.3 / POWER: α C V² f</div>
+    <div class="kicker">3.3 / POWER: α C V² f</div>
     <h1>开关功耗与内部功耗</h1>
     <p class="lead" style="margin-top:3.4mm">P = α C V² f 是常用的功耗公式，但它只涵盖外部节点充放电部分。SKY130HD 的 130 nm 标准单元还存在 internal power（短路电流与内部节点电容），这部分不在 αCV²f 中。因此，手算会系统性地低估总功耗。</p>
     <div class="split" style="margin-top:4mm">
@@ -2030,13 +2051,13 @@ if (lower > 0x8000u ||
           <tr><td>P3（P3-MINI-01，10 seed 窗）</td><td class="r">10</td><td class="r">201.4 mW</td><td class="r">25.179 µJ</td><td>MoE FFN；10 窗均值</td></tr>
         </tbody>
       </table>
-      <div class="table-note">每算子 10 个 SAIF 窗口；三行均值与汇总 195.93 mW 一致。P3 行的 25.179 µJ 是 P3-MINI-01 的 10 窗均值；§4.5 的 30.9 µJ 是全 330 题均值，两者不是同一统计总体。平均功率高不等于总能量高；还要看窗口长度与窗口次数。来源：<code>cpu_summary.json</code> power.by_operator。</div>
+      <div class="table-note">每算子 10 个 SAIF 窗口；三行均值与汇总 195.93 mW 一致。P3 行的 25.179 µJ 是 P3-MINI-01 的 10 窗均值；§5.5 的 30.9 µJ 是全 330 题均值，两者不是同一统计总体。平均功率高不等于总能量高；还要看窗口长度与窗口次数。来源：<code>cpu_summary.json</code> power.by_operator。</div>
     </div>
   
     <p class="small" style="margin-top:2.5mm">GPU 的 30-SAIF 平均功率 1305.52 mW；按算子 P1/P2/P3 为 1304.94 / 1304.92 / 1306.71 mW。每算子能量 1.449 / 1.656 / 1.634 mJ/op，P3 相对基线 3.783 mJ/op 降低 56.8%；功率接近而能量下降，收益来自周期缩短。</p>
   </section>
 <section class="flow-section" id="sec32" data-oldpage="32">
-    <div class="kicker">2.4 / MODEL RESIDUALS</div>
+    <div class="kicker">3.4 / MODEL RESIDUALS</div>
     <h1>模型偏差与误差来源</h1>
     <p class="lead" style="margin-top:3.4mm">仅给出一个误差百分比不足以说明模型的适用范围；还需要交代偏差的大小、来源与数据依据。本文归纳的四类偏差均可对应到具体物理原因；若无法对应，则说明模型尚未被充分理解。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2065,7 +2086,7 @@ if (lower > 0x8000u ||
     
     </section>
 <section class="flow-section" id="sec33" data-oldpage="33">
-    <div class="kicker">2.5 / DESIGN-TIME PREDICTION</div>
+    <div class="kicker">3.5 / DESIGN-TIME PREDICTION</div>
     <h1>设计期预测</h1>
     <p class="lead" style="margin-top:3.4mm">设计期预测关注的是动手之前是否写下了算式与预计数值，而非事后能否解释。本文材料中，CPU 侧保留了这样的记录，GPU 侧没有；两部分据实分开陈述，不将事后分析表述为事前预测。</p>
     <div class="split" style="margin-top:4mm">
@@ -2110,7 +2131,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec34" data-oldpage="34">
-    <div class="kicker">2.6 / PREDICTION VS. MEASUREMENT</div>
+    <div class="kicker">3.6 / PREDICTION VS. MEASUREMENT</div>
     <h1>预测与实测的偏差</h1>
     <p class="lead" style="margin-top:3.4mm">设计期预测节省 6,300 个周期，实测节省 35,557 个周期，相差 5.6 倍。这一差距来自对 __udivdi3 实现成本的低估。将预测、实测、差异与原因并列，才能解释偏差的来源。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2142,7 +2163,7 @@ if (lower > 0x8000u ||
       </div>
       <div class="card tealbar">
         <div class="large-label">GPU 侧预测的缺口</div>
-        <p class="small" style="margin-top:1.5mm">Q22/Q5 的两项贡献来自事后 9 变体消融（L1/L2），不是动手前写下的预测。它们可以被因果解释，但不能被当作事前预测。这一缺口保留在第 38 页；报告不将事后消融作为事前预测。</p>
+        <p class="small" style="margin-top:1.5mm">Q22/Q5 的两项贡献来自事后 9 变体消融（L1/L2），不是动手前写下的预测。它们可以被因果解释，但不能被当作事前预测。这一缺口保留在第 37 页；报告不将事后消融作为事前预测。</p>
       </div>
     </div>
     <div class="note" style="margin-top:3.5mm">
@@ -2151,7 +2172,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec35" data-oldpage="35">
-    <div class="kicker">2.7 / CPU TRADEOFFS</div>
+    <div class="kicker">3.7 / CPU TRADEOFFS</div>
     <h1>CPU 设计空间与取舍</h1>
     <p class="lead" style="margin-top:3.4mm">方案比较需要同时给出速度、面积与功耗三方面的结果。CPU 侧共经历六个方案：有的提升有限，有的只增加硬件，有的出现端口冲突，有的通过物理签核但语义存在缺失。下表汇总这些方案的结果。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2198,7 +2219,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec36" data-oldpage="36">
-    <div class="kicker">2.8 / GPU TRADEOFFS</div>
+    <div class="kicker">3.8 / GPU TRADEOFFS</div>
     <h1>GPU 设计空间与取舍</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 的取舍更接近一项工程经济学判断：增加一个 16-MAC 硬件单元，理论上可以继续提升 P3，但会把 54.76 mm²、426,928 单元、仅剩 +45.9 ps 余量的整颗芯片重新带入综合、布局、RC 提取与签核流程。为一个已经处于同一水平的速度承担全芯片重签核风险，需要结合代价判断。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2248,7 +2269,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec37" data-oldpage="37">
-    <div class="kicker">2.9 / TIMING EQUATIONS</div>
+    <div class="kicker">3.9 / TIMING EQUATIONS</div>
     <h1>时序预算方程</h1>
     <p class="lead" style="margin-top:3.4mm">10 ns 的时钟周期是否足够，需要由时序方程给出答案：建立时间应满足 arrival ≤ required，保持时间应满足 arrival ≥ required。将 launch/capture 时钟树、数据路径与 library constraint 一并代入后，剩余部分即为裕量。以下数值均来自 <code>sta_signoff.rpt</code>。</p>
     <div class="grid2 setup-hold" style="margin-top:4mm">
@@ -2301,7 +2322,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec38" data-oldpage="38">
-    <div class="kicker">2.10 / CONDITIONS &amp; CORRECTNESS</div>
+    <div class="kicker">3.10 / CONDITIONS &amp; CORRECTNESS</div>
     <h1>测量条件与正确性</h1>
     <p class="lead" style="margin-top:3.4mm">“+0.312 ns”若缺少电压、温度、工艺角、时钟与翻转率等条件，其含义便不完整；“1000/1000 通过”若不说明标准答案来源与逐位比对方式，同样不足以作为结论。本节补充这两方面的信息。</p>
     <div class="split" style="margin-top:4mm">
@@ -2343,7 +2364,7 @@ if (lower > 0x8000u ||
     </div>
     </section>
 <section class="flow-section" id="sec39" data-oldpage="39">
-    <div class="kicker">2.11 / INDUSTRY &amp; STANDARDS</div>
+    <div class="kicker">3.11 / INDUSTRY &amp; STANDARDS</div>
     <h1>产业参照：性能主张如何被验证</h1>
     <p class="lead" style="margin-top:3.4mm">本节比较四类公开材料如何陈述性能与证据：芯片规格书、消费终端页面、体系工程标准，以及学术模型与基准。这些材料面向不同产品类别，不能用本报告的 1.85× / 1.24× 与之排序；其中可借鉴的是对条件、基线、方法与限制的交代方式。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2366,21 +2387,21 @@ if (lower > 0x8000u ||
       </div>
       <div class="card tealbar">
         <div class="large-label">本报告采用的规则</div>
-        <p class="small" style="margin-top:1.5mm">1. 性能数字须带基线、频率、工艺、电压、温度与执行点；2. RTL/门级结果与后布线分析分开描述，不称为硅片实测；3. 应用场景属于 validation 讨论，与功能 verification 分开；4. 未完成的晶体管级 LVS、全芯片 SDF 与商业工具差异列在第 72 页。</p>
+        <p class="small" style="margin-top:1.5mm">1. 性能数字须带基线、频率、工艺、电压、温度与执行点；2. RTL/门级结果与后布线分析分开描述，不称为硅片实测；3. 应用场景属于 validation 讨论，与功能 verification 分开；4. 未完成的晶体管级 LVS、全芯片 SDF 与商业工具差异列在第 70 页。</p>
       </div>
     </div>
     <div class="note teal-line" style="margin-top:4mm">
       <span class="label">本报告的证据层级</span>
       已达：模型与手工预测、RTL/门级仿真、后布线 STA/SPEF/SAIF、DRC/ANT 与结构 LVS。未达：晶体管级 LVS、全芯片 SDF 后仿、GPU 形式等价、跨商业工具的一致性与硅片测量。因此，本报告的比较限定在同一仿真条件下，不能据此声称全 PVT、车规或其他任务级资格。
     </div>
-    <div class="sidenote">文献条目见第 75 页。表中外部数字只用于说明“主张如何被限定”，不构成与 100 MHz SoC 的同类比较；NASA/ECSS 是方法参照，不是本工作的认证依据。</div>
+    <div class="sidenote">文献条目见第 73 页。表中外部数字只用于说明“主张如何被限定”，不构成与 100 MHz SoC 的同类比较；NASA/ECSS 是方法参照，不是本工作的认证依据。</div>
     
 
     <p class="small" style="margin-top:2.5mm">CPU P3 候选的 0.1294 ops/cycle 在 100 MHz 下为 0.0129 Gops/s（<code>exp3</code>）；写成 TOPS 也不能与外部规格的 TFLOPS/TOPS 对齐，精度、稀疏性与负载条件仍不同。</p>
   </section>
-<div class="chapter-head"><span class="chapter-num">3</span><span class="chapter-title">架构理解与迁移</span></div>
+<div class="chapter-head"><span class="chapter-num">4</span><span class="chapter-title">架构理解与迁移</span></div>
 <section class="flow-section" id="sec40" data-oldpage="40">
-    <div class="kicker">3.0 / NUMERIC SEMANTICS</div>
+    <div class="kicker">4.0 / NUMERIC SEMANTICS</div>
     <h1>三类算子的数值语义</h1>
     <p class="lead" style="margin-top:3.4mm">仅列出“INT8、INT32、Q5.11、Q1.15、BF16”这些名称并不足够；更重要的是说明为何选择这五种格式、它们位于链路的哪一段，以及替换其中一种会产生什么影响。本文将该数值链路拆成四个转换关口。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -2416,7 +2437,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">来源：<code>operator_scalar.h</code> / <code>operator_scalar.c</code>；<code>SPEC.json</code> numeric；<code>numeric_contract_top.sv</code>；Q1.15 表 <code>numeric_luts.h</code>（1025 exp / 2049 SiLU）；格式规范参考 [19]、[20]。</div>
     </section>
 <section class="flow-section" id="sec41" data-oldpage="41">
-    <div class="kicker">3.1 / PLATFORM PIPELINES</div>
+    <div class="kicker">4.1 / PLATFORM PIPELINES</div>
     <h1>CPU 与 GPU 的数值流水线对比</h1>
     <p class="lead" style="margin-top:3.4mm">同一段 INT8 点积，CPU 由一条 Scalar 流水线执行，GPU 由 8 个线程槽分担。CPU 在 1000 题上的周期数反而更少，原因在于 GPU 的 SIMT 调度、内存协议与线程控制开销高于 CPU 的 4 KiB cache + 1R1W SRAM。两者适合的任务不同，简单比较强弱并不充分。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2459,7 +2480,7 @@ if (lower > 0x8000u ||
     <div class="table-note">CPU 为 A0/A4 核心级 PC 采样的周期占比；GPU 为提交 warp 指令的符号归因。两种口径不可互换，GPU 的指令占比不能直接当作周期占比。来源：<code>visualizations/experiments/exp3_arch_ablation.json</code> 的 <code>cpu_profiling</code> 与 <code>gpu_profiling</code>。</div>
       </section>
 <section class="flow-section" id="sec42" data-oldpage="42">
-    <div class="kicker">3.2 / FORMAT SENSITIVITY</div>
+    <div class="kicker">4.2 / FORMAT SENSITIVITY</div>
     <h1>格式变更的敏感性分析</h1>
     <p class="lead" style="margin-top:3.4mm">仅解释当前格式的正确性并不足够，还需要推论替换格式后的结果并加以验证。本文设置三组受控实验：每次只改一个数值规则，输入、seed、时钟与模型保持不变，然后统计发生变化的 bit 数。这一做法比讨论“精度是否足够”更直接。</p>
     <div class="grid3" style="margin-top:4mm">
@@ -2503,7 +2524,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec43" data-oldpage="43">
-    <div class="kicker">3.3 / BOTTLENECK</div>
+    <div class="kicker">4.3 / BOTTLENECK</div>
     <h1>指令构成与周期分解</h1>
     <p class="lead" style="margin-top:3.4mm">分析时间的去向，需要结合周期数与关键路径。本文按 PC 对每条退休指令分类，得到 P3 330 题的“指令 DNA”：软浮点 LUT 占比从 71.7% 降至 10.2%，剩余时间主要落在定点移位、dot16 访存与不可避免的 Wishbone 边界上。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2529,7 +2550,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">来源：CPU summary 的 <code>profiling_summary</code> 与 <code>cpu_ablation</code>；<code>exp14_inst_dna_and_scaling.json</code>；<code>sta_signoff.rpt</code>。P3 330 题的指令 DNA 来自 Verilator 逐周期退休指令解码，不是采样估计。</div>
     </section>
 <section class="flow-section" id="sec44" data-oldpage="44">
-    <div class="kicker">3.4 / PREDICT &amp; VERIFY</div>
+    <div class="kicker">4.4 / PREDICT &amp; VERIFY</div>
     <h1>从瓶颈到可验证预测</h1>
     <p class="lead" style="margin-top:3.4mm">识别瓶颈本身并不足够；还需要据此预测改动带来的收益，并以实测核对。本文将总周期拆成“指令数 × CPI”，用门级 OLS 模型预测不同改动的收益，再通过 2³ 因子实验验证。模型的作用在于提出可反驳的预测，而非给出无法检验的判断。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2556,7 +2577,7 @@ if (lower > 0x8000u ||
     <p class="small" style="margin-top:3mm">80/20 留出仍来自同一批 1,000 题，MAPE 衡量的是该分布内的插值精度，不是对新输入分布或新编译器布局的外推。模型的解释变量只有指令数与总线字节，不含 PC 地址、缓存组与分支行为。</p>
   </section>
 <section class="flow-section" id="sec45" data-oldpage="45">
-    <div class="kicker">3.5 / EXPERIMENT DESIGN</div>
+    <div class="kicker">4.5 / EXPERIMENT DESIGN</div>
     <h1>控制变量与实验设计</h1>
     <p class="lead" style="margin-top:3.4mm">控制变量要求每次只改变一个因素，并保持输入、时钟与种子相同；设置对照有助于排除其他解释。本文将 CPU 的三项改动组织为 2³ 完整因子实验：除 A0→A4 的路径外，还补齐了其间缺少的三个角。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2591,7 +2612,7 @@ if (lower > 0x8000u ||
     <div class="table-note">C010 是 F2 在 F3=0 时的对照；C101 是 F1 在 F3=1 时的对照；C011 是 F2 与 F3 同开、F1=0 的角。8 角齐全后 7 个效应才有正交估计。</div>
   </section>
 <section class="flow-section" id="sec46" data-oldpage="46">
-    <div class="kicker">3.6 / MEASUREMENT BOUNDARY</div>
+    <div class="kicker">4.6 / MEASUREMENT BOUNDARY</div>
     <h1>测量边界</h1>
     <p class="lead" style="margin-top:3.4mm">“1% 的加速”与“1% 的噪声”之间的区分取决于测量边界。本工作使用周期精确的 RTL/门级仿真、Post-RCX SPEF 与 30-SAIF；未使用全芯片 SDF 后仿、晶体管级 LVS 与实际硅片。这些未覆盖项构成了数据解读的约束，并非免责声明。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2618,7 +2639,7 @@ if (lower > 0x8000u ||
     <div class="sidenote">SDF 规模：67,301 Cell、159,978 IOPATH、167,260 RC interconnect；p3_dot4 SDF 是 13,892 单元、200 个向量、100 MHz、0 X 传播。数据：<code>exp9_sdf_timing_sim.json</code>。</div>
     </section>
 <section class="flow-section" id="sec47" data-oldpage="47">
-    <div class="kicker">3.7 / MODEL LIMITATIONS</div>
+    <div class="kicker">4.7 / MODEL LIMITATIONS</div>
     <h1>手工模型的适用条件</h1>
     <p class="lead" style="margin-top:3.4mm">手工模型的分析需要说明其失效位置与原因，并进一步判断结论在更换设计或工艺后是否成立，给出可验证的预测。本文先将三个手算模型与 OLS 周期模型的失效边界写入一张表，再以一个可验证的外推加以检验。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2661,7 +2682,7 @@ if (lower > 0x8000u ||
     <div class="table-note">计入 0.800 ns 线延迟后，OpenSTA 数据路径为 9.006 ns；LE 手算的 9.4077 ns 仅高 0.402 ns（4.46%），显著小于逐级 MAPE 43.74%，说明逐级误差在求和中部分抵消，不能按最坏单级误差外推整条路径。线延迟占 8.9%，落在 &lt;10% 的适用区间；路径中仍有 0.548 ns 输入 slew 的级，逐级误差主要来自固定 τ、压摆率与复合单元。</div>
   </section>
 <section class="flow-section" id="sec48" data-oldpage="48">
-    <div class="kicker">3.8 / TRANSFERABILITY</div>
+    <div class="kicker">4.8 / TRANSFERABILITY</div>
     <h1>跨工艺与跨尺寸的迁移</h1>
     <p class="lead" style="margin-top:3.4mm">本设计的实测全部在 SKY130HD 130 nm。源数据中的 28/7 nm 外推以 180 nm 为锚点，其基准与本设计不同；本报告不把这些数字当作本设计的定量预测。这里只保留可以由下一代数据检验的判断：随着节点推进，线延迟与漏电占比上升，逻辑努力和 αCV²f 的适用范围会收窄。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2696,7 +2717,7 @@ if (lower > 0x8000u ||
     </div>
         </section>
 <section class="flow-section" id="sec49" data-oldpage="49">
-    <div class="kicker">3.9 / WHAT SURVIVES</div>
+    <div class="kicker">4.9 / WHAT SURVIVES</div>
     <h1>可迁移的结论</h1>
     <p class="lead" style="margin-top:4mm">综合上述分析，以下四点结论值得保留。它们不限于当前设计中的“知识点”，也可作为面对新的芯片设计时优先检查的问题。</p>
     <div class="stack" style="margin-top:6mm">
@@ -2729,9 +2750,9 @@ if (lower > 0x8000u ||
       </tbody>
     </table>
   </section>
-<div class="chapter-head"><span class="chapter-num">4</span><span class="chapter-title">代价、物理实现与应用</span></div>
+<div class="chapter-head"><span class="chapter-num">5</span><span class="chapter-title">代价、物理实现与应用</span></div>
 <section class="flow-section" id="sec50" data-oldpage="50">
-    <div class="kicker">4.0 / SILICON INTERIOR</div>
+    <div class="kicker">5.0 / SILICON INTERIOR</div>
     <h1>芯片内部：金属堆叠与天线效应</h1>
     <p class="lead" style="margin-top:3.4mm">在讨论面积、功耗与签核之前，先回到连接器件的金属本身。图 20 给出 SKY130HD 的纵向层序，图 21 说明制造过程中长金属线为何会收集电荷，以及天线二极管或上层金属跳线如何提供放电路径。两图均为机制示意，不按比例，也不对应某一张版图的提取结果。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2751,7 +2772,7 @@ if (lower > 0x8000u ||
         
 </section>
 <section class="flow-section" id="sec51" data-oldpage="51">
-    <div class="kicker">4.1 / OPERATOR SPEEDUP</div>
+    <div class="kicker">5.1 / OPERATOR SPEEDUP</div>
     <h1>算子级结果</h1>
     <p class="lead" style="margin-top:3.4mm">算子级加速比按每道题计算“优化前周期 ÷ 优化后周期”，再对三类算子取几何平均。报告同时给出总周期比与 95% 置信区间，分别用于反映典型单题与整体工作负载。</p>
     <div class="grid2" style="margin-top:5mm">
@@ -2806,7 +2827,7 @@ if (lower > 0x8000u ||
     <div class="table-note">P3 正常子集倍率：CPU 6.9737× / GPU 2.3900×；GPU 的 80 道错误题为 0.9819×。</div>
   </section>
 <section class="flow-section" id="sec52" data-oldpage="52">
-    <div class="kicker">4.2 / PROMOTION</div>
+    <div class="kicker">5.2 / PROMOTION</div>
     <h1>晋升条件与签核</h1>
     <p class="lead" style="margin-top:3.4mm">优化结果能否被采纳，需要同时满足功能正确、比较条件一致和物理实现可接受等条件。GPU 未改硬件，因而沿用原有物理签核；CPU 改动了 dot16 与 1R1W 映射，重新完成了综合、布局布线、RC 提取与 STA。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2844,7 +2865,7 @@ if (lower > 0x8000u ||
     </div>
     </section>
 <section class="flow-section" id="sec53" data-oldpage="53">
-    <div class="kicker">4.3 / ATTRIBUTION</div>
+    <div class="kicker">5.3 / ATTRIBUTION</div>
     <h1>速度来源与贡献分解</h1>
     <p class="lead" style="margin-top:3.4mm">性能来源需要用逐一关闭改动、计数器和对照实验来支持。CPU 侧有 5 档消融、8 个正交实验组合以及一个 Amdahl 分析；GPU 侧有 9 个变体，其中包含 4 个只关闭单一改动的对照。</p>
     <div class="grid2" style="margin-top:4mm">
@@ -2901,7 +2922,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec54" data-oldpage="54">
-    <div class="kicker">4.4 / NANOCHAT</div>
+    <div class="kicker">5.4 / NANOCHAT</div>
     <h1>会话与小模型结果</h1>
     <p class="lead" style="margin-top:3.4mm">对 P3 的优化以<strong>整次会话时间</strong>为主指标，同时报告首 token（TTFT）与每 token（TPOT）延迟。两个平台还必须满足逐 token 一致，否则加速结果不成立。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -2951,7 +2972,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec55" data-oldpage="55">
-    <div class="kicker">4.5 / COSTS</div>
+    <div class="kicker">5.5 / COSTS</div>
     <h1>代价与边界条件</h1>
     <p class="lead" style="margin-top:3.4mm">面积、功耗、能量、访存流量以及变慢的题，均属于优化的实际代价。未测项应明确标注为未测；本表汇总当前能够提供的全部代价数据。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -2983,7 +3004,7 @@ if (lower > 0x8000u ||
     </div>
   </section>
 <section class="flow-section" id="sec56" data-oldpage="56">
-    <div class="kicker">4.6 / CPU PHYSICAL SIGNOFF</div>
+    <div class="kicker">5.6 / CPU PHYSICAL SIGNOFF</div>
     <h1>CPU 物理实现与签核</h1>
     <p class="lead" style="margin-top:3.4mm">CPU 是唯一修改了硬件的平台，因此需要重新签核。本节给出最差路径的裕量分布、修正后的 Setup/Hold 数值和物理检查结果；它们共同支持对加速结果物理可信性的判断。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -3005,7 +3026,7 @@ if (lower > 0x8000u ||
     </table>
     <div class="note" style="margin-top:3mm">
       <span class="label">签核的边界</span>
-      这次签核是 <strong>OpenSTA + OpenRCX SPEF 在 TT 25°C / 1.8V / 100MHz</strong> 下的结果，不是全芯片 SDF 后仿。p3_dot4 另外做了 200 个向量的 SDF 反标（200/200 PASS，最慢 5.713ns）；但全芯片 67,301 单元只生成了 SDF，没有跑全芯片 SDF 后仿。这个边界写在第 54 页与第 72 页。
+      这次签核是 <strong>OpenSTA + OpenRCX SPEF 在 TT 25°C / 1.8V / 100MHz</strong> 下的结果，不是全芯片 SDF 后仿。p3_dot4 另外做了 200 个向量的 SDF 反标（200/200 PASS，最慢 5.713ns）；但全芯片 67,301 单元只生成了 SDF，没有跑全芯片 SDF 后仿。这个边界写在第 53 页与第 70 页。
     </div>
     <div class="sidenote">CPU 的 16 项检查包括：RTL 1000/1000、Gate 1000/1000、RTL/Gate 等价、Nano 逐位、RTL/Gate 0 题 &gt;5% 回退、Setup/Hold ≥0、DRC/ANT=0、PDN、false_path=0、SAIF 0 失配、覆盖率 98.34% &gt;90%、RTL 90/90 与 Gate 90/90 协议。流程：OpenROAD [16]。来源：<code>candidates.json</code>。</div>
     
@@ -3021,7 +3042,7 @@ if (lower > 0x8000u ||
     </table>
       </section>
 <section class="flow-section" id="sec57" data-oldpage="57">
-    <div class="kicker">4.7 / GPU SIGNOFF &amp; CROSSVAL</div>
+    <div class="kicker">5.7 / GPU SIGNOFF &amp; CROSSVAL</div>
     <h1>GPU 物理复用与商业工具复核</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 没有 RTL 改动，因此沿用 <code>signoff_v3 + inc4</code> 的 100 MHz 物理实现。该实现在 OpenSTA 中具有正裕量，在 PrimeTime 中则为负；两组结果必须同时报告。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -3055,7 +3076,7 @@ if (lower > 0x8000u ||
     </table>
   </section>
 <section class="flow-section" id="sec58" data-oldpage="58">
-    <div class="kicker">4.8 / SILICON AREA &amp; POWER</div>
+    <div class="kicker">5.8 / SILICON AREA &amp; POWER</div>
     <h1>面积、功耗与能耗</h1>
     <p class="lead" style="margin-top:3.4mm">速度、面积与功耗需要放在同一口径下比较。CPU 在 +1.17% 的实例面积与 +7.8% 的同口径功耗下取得 1.85×；其中 13,892 门 dot16 占裸片 0.332%，硬件单改（A2，m2sPipe+dot16）的 P3 正常用例为 1.07×，5.56× 需要完整 A4（含 S1–S7）。GPU 以零面积增量取得 1.24×，但其 54.76 mm² 的基底面积是 CPU 的 2.29 倍。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -3092,7 +3113,7 @@ if (lower > 0x8000u ||
     <div class="table-note" style="margin-top:3.5mm">面积构成（post-route ODB）：12 颗 SRAM 宏 5.556 mm²（裸片 23.2%）、25 颗 ROM 宏 2.250 mm²（9.4%）、阱接触/填料 12.282 mm²（51.3%）、有效标准单元 0.991 mm²（4.1%）；四类合计 88.1%，其余未在该分类中单列。填料与阱接触按物理用途计入，不能视为可回收的功能逻辑面积。来源：<code>exp11</code>。</div>
   </section>
 <section class="flow-section" id="sec59" data-oldpage="59">
-    <div class="kicker">4.9 / APPLICATION SCENARIOS</div>
+    <div class="kicker">5.9 / APPLICATION SCENARIOS</div>
     <h1>应用场景（一）：可穿戴与边缘终端</h1>
     <p class="lead" style="margin-top:3.4mm">本节把周期与能量换算成响应时间、可完成会话数与电池续航，以讨论该 SoC 在可穿戴与边缘终端中的适用边界。以下数值均为模型与仿真结果，不是产品实测。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -3118,9 +3139,9 @@ if (lower > 0x8000u ||
     
     <p class="small" style="margin-top:2.5mm">CPU 候选的 TTFT p50 为 23.30 ms，13 段 TTFT 均在 100 ms 内；但整段 E2E 只有 9/13 段低于 100 ms，最长 110.16 ms。整段 E2E 主要由输出 token 数决定，不能用 TTFT 的余量替代 E2E 判断。</p>
   </section>
-<div class="chapter-head"><span class="chapter-num">5</span><span class="chapter-title">限制、结论与附录</span></div>
+<div class="chapter-head"><span class="chapter-num">6</span><span class="chapter-title">限制、结论与附录</span></div>
 <section class="flow-section" id="sec60" data-oldpage="60">
-    <div class="kicker">5.0 / LIMITS &amp; DISCLOSURES</div>
+    <div class="kicker">6.0 / LIMITS &amp; DISCLOSURES</div>
     <h1>未完成工作与结果边界</h1>
     <p class="lead" style="margin-top:3.4mm">本节列出会影响结论适用范围的主要未完成项、测量边界与条件限制。它们不表示现有结果失效，但决定了各项结果可以支持到哪一层：哪些可以用于同一仿真条件下的相对比较，哪些仍需要额外的工具或硅片验证。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -3157,7 +3178,7 @@ if (lower > 0x8000u ||
           <tr><td>⑤ CPU 顶层 GDS 合并</td><td>“全芯片 GDS 已合并”是否成立</td><td>DEF、宏、网表、SPEF 进入单一顶层；DRC/ANT 与结构 LVS 可复核</td></tr>
         </tbody>
       </table>
-      <div class="table-note">本表按对 100 MHz 结论的影响排序，把本页的缺口转成可验收的工作。尚未完成的项目仍列在第 72 页。</div>
+      <div class="table-note">本表按对 100 MHz 结论的影响排序，把本页的缺口转成可验收的工作。尚未完成的项目仍列在第 70 页。</div>
     </div>
   
     <h3 style="margin-top:5mm">主要结论的可证伪条件</h3>
@@ -3187,7 +3208,7 @@ if (lower > 0x8000u ||
         <div><span>报告</span>2026-12-16</div>
         <div><span>数据</span>source/ · deliverables/ · visualizations/</div>
         <div><span>口径</span>SKY130HD · 100 MHz · TT 25 °C · 1.80 V</div>
-        <div><span>文献</span>第 75 页</div>
+        <div><span>文献</span>第 73 页</div>
       </div>
       
     </div>
@@ -3196,7 +3217,7 @@ if (lower > 0x8000u ||
 <section class="flow-section" id="sec62" data-oldpage="62">
     <div class="kicker">APPENDIX A / APPLICATION SCENARIOS</div>
     <h1>附录 A 应用场景：智能家居、工业与汽车电子</h1>
-    <p class="lead" style="margin-top:3.4mm">第 71 页以可穿戴与边缘终端为例，把周期和能量换算为响应时间与电池续航。本附录沿用同一套证据，讨论智能家居、工业控制与汽车电子：先说明当前证据能支持什么，再列出尚未完成的认证与环境试验，最后给出适用性判断。</p>
+    <p class="lead" style="margin-top:3.4mm">第 69 页以可穿戴与边缘终端为例，把周期和能量换算为响应时间与电池续航。本附录沿用同一套证据，讨论智能家居、工业控制与汽车电子：先说明当前证据能支持什么，再列出尚未完成的认证与环境试验，最后给出适用性判断。</p>
     <table class="tbl-compact" style="margin-top:4mm">
       <thead><tr><th>场景</th><th>当前证据能够支持</th><th>尚缺的验证</th><th>判断</th></tr></thead>
       <tbody>

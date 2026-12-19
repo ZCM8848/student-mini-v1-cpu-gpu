@@ -1,12 +1,12 @@
 
 const pages = [
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "模型不是装饰",
-    toc: "2.0 手工模型：作用与边界",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.0 手工模型：作用与边界",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.0 / HAND MODELS</div>
+    <div class="kicker">3.0 / HAND MODELS</div>
     <h1>手工模型：作用与边界</h1>
     <p class="lead" style="margin-top:3.4mm">在给出加速比之后，本文进一步追问这些数字从何而来。仅以“增加了 dot16”作为回答并不充分；更有价值的做法，是建立一组可以手算、并能用工具核对的结果。本文首先使用的工具是逻辑努力（Logical Effort）。</p>
     <div class="card accent" style="margin-top:5mm;padding:5mm 5.5mm">
@@ -41,12 +41,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "35 级逻辑努力",
-    toc: "2.1 35 级路径的逻辑努力计算",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.1 35 级路径的逻辑努力计算",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.1 / 35 STAGES, ONE PATH</div>
+    <div class="kicker">3.1 / 35 STAGES, ONE PATH</div>
     <h1>35 级路径的逻辑努力计算</h1>
     <p class="small" style="margin:1.5mm 0 3mm">下表给出该路径 35 级的完整逐级计算。每一行均取自 SPEF/Liberty 的电容、扇出与 STA 延迟，并非示意数据。合计行的总和与逐级均值可在 <code>exp17_hand_model_vs_sim.json</code> 中复算。</p>
     <table class="tbl-verycompact le-table" style="table-layout:fixed">
@@ -100,12 +100,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "Elmore",
-    toc: "2.2 互连延迟的 Elmore 模型",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.2 互连延迟的 Elmore 模型",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.2 / ELMORE</div>
+    <div class="kicker">3.2 / ELMORE</div>
     <h1>互连延迟的 Elmore 模型</h1>
     <p class="lead" style="margin-top:3.4mm">逻辑努力将导线近似为电容，但实际导线是带有电阻的分布式网络。Elmore 模型按“每个节点的电容需要经过多少路径电阻才能被驱动”逐段累加，未将整条线等效为 0.5·RC。其公式只比 RC 多一个下标，却能把 5 条关键网的平均误差压到 10% 以内；最大单网误差为 +15.14%，模型也有明确的适用边界。</p>
     <div class="split" style="margin-top:4mm">
@@ -145,12 +145,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "αCV²f",
-    toc: "2.3 开关功耗与内部功耗",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.3 开关功耗与内部功耗",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.3 / POWER: α C V² f</div>
+    <div class="kicker">3.3 / POWER: α C V² f</div>
     <h1>开关功耗与内部功耗</h1>
     <p class="lead" style="margin-top:3.4mm">P = α C V² f 是常用的功耗公式，但它只涵盖外部节点充放电部分。SKY130HD 的 130 nm 标准单元还存在 internal power（短路电流与内部节点电容），这部分不在 αCV²f 中。因此，手算会系统性地低估总功耗。</p>
     <div class="split" style="margin-top:4mm">
@@ -190,12 +190,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "偏差",
-    toc: "2.4 模型偏差与误差来源",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.4 模型偏差与误差来源",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.4 / MODEL RESIDUALS</div>
+    <div class="kicker">3.4 / MODEL RESIDUALS</div>
     <h1>模型偏差与误差来源</h1>
     <p class="lead" style="margin-top:3.4mm">仅给出一个误差百分比不足以说明模型的适用范围；还需要交代偏差的大小、来源与数据依据。本文归纳的四类偏差均可对应到具体物理原因；若无法对应，则说明模型尚未被充分理解。</p>
     <figure class="fig" style="margin-top:4mm">
@@ -225,12 +225,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "预测",
-    toc: "2.5 设计期预测",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.5 设计期预测",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.5 / DESIGN-TIME PREDICTION</div>
+    <div class="kicker">3.5 / DESIGN-TIME PREDICTION</div>
     <h1>设计期预测</h1>
     <p class="lead" style="margin-top:3.4mm">设计期预测关注的是动手之前是否写下了算式与预计数值，而非事后能否解释。本文材料中，CPU 侧保留了这样的记录，GPU 侧没有；两部分据实分开陈述，不将事后分析表述为事前预测。</p>
     <div class="split" style="margin-top:4mm">
@@ -271,12 +271,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "预测 vs 实测",
-    toc: "2.6 预测与实测的偏差",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.6 预测与实测的偏差",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.6 / PREDICTION VS. MEASUREMENT</div>
+    <div class="kicker">3.6 / PREDICTION VS. MEASUREMENT</div>
     <h1>预测与实测的偏差</h1>
     <p class="lead" style="margin-top:3.4mm">设计期预测节省 6,300 个周期，实测节省 35,557 个周期，相差 5.6 倍。这一差距来自对 __udivdi3 实现成本的低估。将预测、实测、差异与原因并列，才能解释偏差的来源。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -303,12 +303,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "CPU 的六条路",
-    toc: "2.7 CPU 设计空间与取舍",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.7 CPU 设计空间与取舍",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.7 / CPU TRADEOFFS</div>
+    <div class="kicker">3.7 / CPU TRADEOFFS</div>
     <h1>CPU 设计空间与取舍</h1>
     <p class="lead" style="margin-top:3.4mm">方案比较需要同时给出速度、面积与功耗三方面的结果。CPU 侧共经历六个方案：有的提升有限，有的只增加硬件，有的出现端口冲突，有的通过物理签核但语义存在缺失。下表汇总这些方案的结果。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -336,12 +336,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "GPU 的五条路",
-    toc: "2.8 GPU 设计空间与取舍",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.8 GPU 设计空间与取舍",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.8 / GPU TRADEOFFS</div>
+    <div class="kicker">3.8 / GPU TRADEOFFS</div>
     <h1>GPU 设计空间与取舍</h1>
     <p class="lead" style="margin-top:3.4mm">GPU 的取舍更接近一项工程经济学判断：增加一个 16-MAC 硬件单元，理论上可以继续提升 P3，但会把 54.76 mm²、426,928 单元、仅剩 +45.9 ps 余量的整颗芯片重新带入综合、布局、RC 提取与签核流程。为一个已经处于同一水平的速度承担全芯片重签核风险，需要结合代价判断。</p>
     <table class="tbl-compact" style="margin-top:4mm">
@@ -368,12 +368,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "时序方程",
-    toc: "2.9 时序预算方程",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.9 时序预算方程",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.9 / TIMING EQUATIONS</div>
+    <div class="kicker">3.9 / TIMING EQUATIONS</div>
     <h1>时序预算方程</h1>
     <p class="lead" style="margin-top:3.4mm">10 ns 的时钟周期是否足够，需要由时序方程给出答案：建立时间应满足 arrival ≤ required，保持时间应满足 arrival ≥ required。将 launch/capture 时钟树、数据路径与 library constraint 一并代入后，剩余部分即为裕量。以下数值均来自 <code>sta_signoff.rpt</code>。</p>
     <div class="split" style="margin-top:4mm">
@@ -413,12 +413,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "条件与正确性",
-    toc: "2.10 测量条件与正确性",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.10 测量条件与正确性",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.10 / CONDITIONS &amp; CORRECTNESS</div>
+    <div class="kicker">3.10 / CONDITIONS &amp; CORRECTNESS</div>
     <h1>测量条件与正确性</h1>
     <p class="lead" style="margin-top:3.4mm">“+0.312 ns”若缺少电压、温度、工艺角、时钟与翻转率等条件，其含义便不完整；“1000/1000 通过”若不说明标准答案来源与逐位比对方式，同样不足以作为结论。本节补充这两方面的信息。</p>
     <div class="split" style="margin-top:4mm">
@@ -461,12 +461,12 @@ const pages = [
     `
   },
   {
-    part: "2 · 模型、预测与证据",
+    part: "3 · 模型、预测与证据",
     title: "产业参照",
-    toc: "2.11 产业参照：性能主张如何被验证",
-    tocGroup: "2 · 模型、预测与证据",
+    toc: "3.11 产业参照：性能主张如何被验证",
+    tocGroup: "3 · 模型、预测与证据",
     html: `
-    <div class="kicker">2.11 / INDUSTRY &amp; STANDARDS</div>
+    <div class="kicker">3.11 / INDUSTRY &amp; STANDARDS</div>
     <h1>产业参照：性能主张如何被验证</h1>
     <p class="lead" style="margin-top:3.4mm">本节比较四类公开材料如何陈述性能与证据：芯片规格书、消费终端页面、体系工程标准，以及学术模型与基准。这些材料面向不同产品类别，不能用本报告的 1.85× / 1.24× 与之排序；其中可借鉴的是对条件、基线、方法与限制的交代方式。</p>
     <table class="tbl-compact" style="margin-top:4mm">
