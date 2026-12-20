@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Generate completion.json for the full-SoC physical implementation via ORFS."""
+import shutil
 import hashlib, json, os, re
 from pathlib import Path
 
-BASE = Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth')
+BASE = Path(os.environ.get('SOC_ROOT', Path(__file__).resolve().parents[3])).resolve() / 'deliverables/p3-optimize/synth'
 ORFS = BASE / 'orfs_run'
 RES = ORFS / 'results/sky130hd/cpu_soc/base'
 LOGS = ORFS / 'logs/sky130hd/cpu_soc/base'
-PLAT = '/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd'
+PLAT = os.environ.get('SKY130_PLAT_DIR', os.path.join(os.environ.get('ORFS_FLOW', '/home/soclab/src/orfs-clean-aabf2a/flow'), 'platforms/sky130hd'))
 
 def sha256(p):
     if not Path(p).exists(): return None
@@ -30,8 +31,8 @@ inputs = {
     'orfs_config': BASE/'orfs_designs/sky130hd/cpu_soc/config.mk',
     'orfs_macro_placement': BASE/'orfs_designs/sky130hd/cpu_soc/macro-placement.tcl',
     'orfs_sdc': BASE/'orfs_designs/sky130hd/cpu_soc/constraint.sdc',
-    'yosys': Path('/home/soclab/tools/oss-cad-suite/bin/yosys'),
-    'openroad': Path('/home/soclab/.local/OpenROAD/bin/openroad'),
+    'yosys': Path(os.environ.get('YOSYS_BIN') or shutil.which('yosys') or '/home/soclab/tools/oss-cad-suite/bin/yosys'),
+    'openroad': Path(os.environ.get('OPENROAD_BIN') or shutil.which('openroad') or '/home/soclab/.local/OpenROAD/bin/openroad'),
     'klayout': Path('/usr/bin/klayout'),
 }
 for i in range(25):

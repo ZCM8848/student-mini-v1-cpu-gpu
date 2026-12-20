@@ -1,9 +1,11 @@
 # Pin-compatible full CPU SoC backend (baseline 321-pin pinout + dot4 on dBus).
 # Adapted from soc_backend_v3.tcl: reads pincmp mapped netlist, outputs to
 # pincmp/build/, uses baseline-matching 0.5ns IO delays.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set out  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/p3-optimize/synth/macros
+set out  ${_soc_root}/deliverables/p3-optimize/synth/pincmp/build
 file mkdir $out
 set_thread_count 64
 
@@ -15,7 +17,7 @@ for {set i 0} {$i < 25} {incr i} {
     read_lef $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i].lef
 }
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
+read_liberty ${_soc_root}/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
     read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
 }
@@ -87,7 +89,7 @@ source $plat/pdn.tcl
 tapcell -distance 14 -tapcell_master sky130_fd_sc_hd__tapvpwrvgnd_1
 # Place all 321 signal pins at exact baseline DEF coordinates (physical pin-compatible).
 # VDD/VSS come from pdn.tcl. pin_placement.tcl has one place_pin per signal pin.
-source /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/pin_placement.tcl
+source ${_soc_root}/deliverables/p3-optimize/synth/pincmp/pin_placement.tcl
 
 # ---- placement (block below macros → force cells above → no macro crossings) ---
 # All cells in y=20-1300 strip (above top SRAM macros). This eliminates the

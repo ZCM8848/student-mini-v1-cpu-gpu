@@ -1,13 +1,15 @@
 # Read-only OpenRCX parasitic extraction + CLEAN ZERO-FALSE-PATH post-route sign-off STA.
 # Does NOT modify or write back the input ODB (OpenRCX reorders dbWires).
 # Env: SIGNOFF_ODB, SIGNOFF_SPEF (output spef path), SIGNOFF_SDC (optional; defaults to clean constraint.sdc)
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set clean_sdc /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow/designs/sky130hd/cpu_soc_pincmp/constraint.sdc
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/p3-optimize/synth/macros
+set clean_sdc ${_soc_root}/deliverables/p3-optimize/synth/pincmp/orfs_flow/designs/sky130hd/cpu_soc_pincmp/constraint.sdc
 
 set_thread_count 32
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
+read_liberty ${_soc_root}/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
   read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
 }

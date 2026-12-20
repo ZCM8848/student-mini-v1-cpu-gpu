@@ -1,13 +1,15 @@
 # ORFS-compatible synth for chip_top with memory_libmap to vortex_sp macro.
 # Mirrors ORFS synth.tcl's cleanup (chformal, splitnets, hilomap, write_verilog
 # -nohex -nodec) so OpenROAD read_verilog accepts the output.
-set mac /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set lib /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-set out /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set mac ${_soc_root}/deliverables/p3-optimize/synth/macros
+set lib [expr {[info exists ::env(SKY130_LIB)] ? $::env(SKY130_LIB) : "${_orfs_flow}/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"}]
+set out ${_soc_root}/deliverables/p3-optimize/synth/chip-top-build
 
-read_verilog /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip_top.v
-read_verilog /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/p3_dot4.v
-read_verilog /home/casey/nano-run/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v
+read_verilog ${_soc_root}/deliverables/p3-optimize/synth/chip_top.v
+read_verilog ${_soc_root}/deliverables/p3-optimize/synth/p3_dot4.v
+read_verilog ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v
 read_verilog $mac/vortex_sp_32x1024_w4_bb.v
 hierarchy -top chip_top
 proc

@@ -1,8 +1,10 @@
 # Step 7: 60-second surgical closure of the last 1 negative pin (bank1 slice6 wmask0[7] -0.28ns)
 # + boost top-2 tight pins (data_out_r[34] 0.00ns, buffer_r[34] +0.15ns) -> SETUP >= +0.23ns, HOLD >= +0.30ns!
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
-set res  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/gpu-signoff/openram/staged
+set res  ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
 
 set_thread_count 48
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
@@ -13,7 +15,7 @@ foreach m {vortex_dp_80x64_w4 vortex_sp_32x256_w1 vortex_sp_64x128_w8 vortex_sp_
 read_db $res/5_4_full_diode_ready.odb
 read_sdc $res/5_4_full_diode_ready.sdc
 source $plat/setRC.tcl
-source /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
+source ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
 set_propagated_clock [get_clocks core_clock]
 set_global_routing_layer_adjustment met1 0.15
 set_global_routing_layer_adjustment met2 0.15

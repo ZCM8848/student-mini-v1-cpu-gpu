@@ -3,10 +3,12 @@
 against baseline 6_final.def.gz. Every signal pin must match (name + layer +
 PLACED coordinate within 1 µm tolerance).
 """
+import os
 import gzip, re, json, sys, pathlib
 
-BASELINE = pathlib.Path('/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.def.gz')
-PINCMP   = pathlib.Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build/cpu_soc_pincmp.def')
+SOC_ROOT = pathlib.Path(os.environ.get('SOC_ROOT', pathlib.Path(__file__).resolve().parents[4])).resolve()
+BASELINE = SOC_ROOT / 'source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.def.gz'
+PINCMP   = SOC_ROOT / 'deliverables/p3-optimize/synth/pincmp/build/cpu_soc_pincmp.def'
 TOL_UM   = 1.0  # tolerance in µm (pin snapping may shift slightly)
 
 def parse_pins(path):

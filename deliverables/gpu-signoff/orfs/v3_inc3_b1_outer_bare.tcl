@@ -1,7 +1,8 @@
 # Batch 1 on DRC=0 5_7_inc3_routed.odb: insert ONLY ~776 outer-chip bare single diodes (ZERO corridor touches!)
 # Uses safe layer adjustments (met1/met2 0.15, met3/met4 0.05) + 48t incremental DRT -> 5_7_inc3_b1.odb.
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/v3_inc3_b1
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work/v3_inc3_b1
 
 set_thread_count 48
 read_db $res/5_7_inc3_routed.odb

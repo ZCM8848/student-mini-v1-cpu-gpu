@@ -1,14 +1,16 @@
 # Surgical delay-balanced clock tree for data_mem_quad0..3 on signoff_v4 (m2sPipe bypass + fixed dot4 SoC).
 # Pure clock-tree buffering (ZERO RTL/logic changes, ZERO false paths).
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set res  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow/results/sky130hd/cpu_soc_pincmp/signoff_v4
-set rpt  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow/reports/sky130hd/cpu_soc_pincmp/signoff_v4
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/p3-optimize/synth/macros
+set res  ${_soc_root}/deliverables/p3-optimize/synth/pincmp/orfs_flow/results/sky130hd/cpu_soc_pincmp/signoff_v4
+set rpt  ${_soc_root}/deliverables/p3-optimize/synth/pincmp/orfs_flow/reports/sky130hd/cpu_soc_pincmp/signoff_v4
 
 set_thread_count 32
 
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_liberty /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
+read_liberty ${_soc_root}/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib
 for {set i 0} {$i < 25} {incr i} {
   read_liberty $mac/rom_banks/student_mini_cpu_rom_bank_[format %02d $i]_typ.lib
 }
@@ -16,7 +18,7 @@ for {set i 0} {$i < 25} {incr i} {
 read_db $res/5_1_grt.odb
 read_sdc $res/5_1_grt.sdc
 source $plat/setRC.tcl
-source /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
+source ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
 
 set_dont_use {
   sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8

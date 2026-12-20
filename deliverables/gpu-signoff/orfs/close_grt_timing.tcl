@@ -1,8 +1,10 @@
 # Clean post-CTS timing closure + low-congestion GRT + useful skew for flat GPU signoff_v2.
 # Starts from saved 4_2_cts_repaired.odb -> produces timing-closed 5_1_grt.odb & 5_1_grt.sdc.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
-set res  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v2
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/gpu-signoff/openram/staged
+set res  ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v2
 
 set_thread_count 32
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
@@ -13,7 +15,7 @@ foreach m {vortex_dp_80x64_w4 vortex_sp_32x256_w1 vortex_sp_64x128_w8 vortex_sp_
 read_db $res/4_2_cts_repaired.odb
 read_sdc $res/4_2_cts_repaired.sdc
 source $plat/setRC.tcl
-source /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
+source ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
 set_propagated_clock [get_clocks core_clock]
 set_dont_use {sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4}
 
@@ -52,7 +54,7 @@ puts "=== POST-GRT PRE-OPT TOP 15 SETUP ==="
 report_checks -path_delay max -group_path_count 15 -endpoint_path_count 1 -format summary
 
 # Step 4: Post-GRT incremental setup repair + hold repair + multi-pass useful skew
-source /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/useful_skew_eco.tcl
+source ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/useful_skew_eco.tcl
 
 global_route -start_incremental -allow_congestion
 repair_timing -setup -setup_margin 0.40 -sequence sizeup,swap,buffer -repair_tns 100 -verbose

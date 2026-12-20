@@ -120,7 +120,27 @@ fi
 echo "==> 1. Verify read-only source/ baseline package"
 "$PY" -B "$SOC_ROOT/source/student-mini-v1-cpu-gpu/verify_release.py"
 
-echo "==> 2. Verify unmodified GPU physical signoff manifest"
+echo "==> 2. Verify unmodified GPU physical signoff manifest (auto-restoring ODB if needed)"
+GPU_ODB="$SOC_ROOT/deliverables/gpu-signoff/build/post_signoff_final.odb"
+GPU_ODB_GZ="$SOC_ROOT/deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+if [[ ! -f "$GPU_ODB" ]]; then
+  if [[ -f "$GPU_ODB_GZ" ]]; then
+    if [[ $(wc -c < "$GPU_ODB_GZ") -lt 1024 ]] && head -c 30 "$GPU_ODB_GZ" | grep -q '^version https://git-lfs\.'; then
+      if [[ -d "$SOC_ROOT/.git" ]] && command -v git >/dev/null; then
+        echo "  Pulling Git LFS object: deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+        git -C "$SOC_ROOT" lfs pull --include="deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+      else
+        echo "ERROR: $GPU_ODB_GZ is an un-hydrated Git LFS pointer and no .git repo is available." >&2
+        exit 1
+      fi
+    fi
+    echo "  Decompressing post_signoff_final.odb.gz -> post_signoff_final.odb"
+    gzip -dk "$GPU_ODB_GZ"
+  else
+    echo "ERROR: Both $GPU_ODB and $GPU_ODB_GZ are missing." >&2
+    exit 1
+  fi
+fi
 (cd "$SOC_ROOT/deliverables/gpu-signoff" && sha256sum -c build/SIGNOFF_MANIFEST.sha256 | tail -n 5)
 
 echo "==> 3. Verify GPU P3 optimization evidence manifest"

@@ -5,13 +5,13 @@
 # Separation avoids chipStar's __host__ __device__ inlining bug.
 set -e
 
-SOC=/mnt/hotmodels/SOC
-SRC=$SOC/source/student-mini-v1-cpu-gpu/sources
-TP=${TOOLDIR:-/home/soclab/tools/vortex-prefix}
 W=$(dirname "$(realpath "$0")")
+SOC="${SOC_ROOT:-$(cd "$W/../../../.." && pwd)}"
+SRC="$SOC/source/student-mini-v1-cpu-gpu/sources"
+TP="${VORTEX_TOOLDIR:-${TOOLDIR:-/home/soclab/tools/vortex-prefix}}"
 
 # GPU build dir (has vortex-build, kernel_compat, device_compat.o)
-GPU_BUILD=/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7
+GPU_BUILD="${GPU_RTLSIM_BUILD:-/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7}"
 
 cd "$GPU_BUILD"
 

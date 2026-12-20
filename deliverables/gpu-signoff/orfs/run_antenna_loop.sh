@@ -10,10 +10,11 @@ OUT_DRC="$3"
 OUT_ANT="$4"
 WORK_DIR="$5"
 
-OPENROAD=/home/soclab/.local/OpenROAD/bin/openroad
-ROUND_TCL=/mnt/hotmodels/SOC/deliverables/gpu-signoff/orfs/signoff_antenna_round.tcl
+SOC_ROOT="${SOC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+OPENROAD="${OPENROAD_BIN:-$(command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)}"
+ROUND_TCL="$SOC_ROOT/deliverables/gpu-signoff/orfs/signoff_antenna_round.tcl"
 
-export TMPDIR=/mnt/hotmodels/SOC/deliverables/gpu-signoff/work/tmp
+export TMPDIR="${TMPDIR:-$SOC_ROOT/deliverables/gpu-signoff/work/tmp}"
 mkdir -p "$WORK_DIR" "$TMPDIR"
 
 count_drc() {

@@ -2,31 +2,32 @@
 # LVS: magic extract top GDS -> spice, then netgen vs final Verilog netlist.
 # Macros treated as blackboxes on both sides (pin-level connectivity match).
 set -e
-cd /mnt/hotmodels/SOC/deliverables/p3-optimize/synth
+SYNTH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SYNTH_DIR"
 OUT=chip-top-build
-MAGIC=/home/soclab/.local/magic/bin/magic
-PDK=/home/soclab/pdk
+MAGIC="${MAGIC_BIN:-$(command -v magic 2>/dev/null || echo /home/soclab/.local/magic/bin/magic)}"
+PDK="${PDK_ROOT:-$PDK}"
 
 echo "=== STEP 1: magic extract top-level GDS to spice (macros as blackbox) ==="
 # magic script: read GDS libs, mark macros as blackbox, extract top, write spice
-cat > $OUT/lvs_extract.tcl <<'MAGIC_EOF'
-source /home/soclab/pdk/sky130A/libs.tech/magic/sky130A.magicrc
+cat > $OUT/lvs_extract.tcl <<MAGIC_EOF
+source $PDK/sky130A/libs.tech/magic/sky130A.magicrc
 # read std cell GDS
-gds read /home/soclab/pdk/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+gds read $PDK/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
 # read SRAM macro GDS
-gds read /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp.gds
+gds read $SYNTH_DIR/openram/output_vortex_sp.gds
 # read 25 ROM bank GDS
-for {set i 0} {$i < 25} {incr i} {
-    set fn [format "/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/rom_gds/student_mini_cpu_rom_bank_%02d.gds" $i]
-    gds read $fn
+for {set i 0} {\$i < 25} {incr i} {
+    set fn [format "$SYNTH_DIR/macros/rom_gds/student_mini_cpu_rom_bank_%02d.gds" \$i]
+    gds read \$fn
 }
 # read top-level GDS (DEF-based merge output)
-gds read /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build/cpu_soc.gds
+gds read $SYNTH_DIR/chip-top-build/cpu_soc.gds
 # mark macros as blackbox (don't extract their internals)
 extract no output_vortex_sp
-for {set i 0} {$i < 25} {incr i} {
-    set nm [format "student_mini_cpu_rom_bank_%02d" $i]
-    extract no $nm
+for {set i 0} {\$i < 25} {incr i} {
+    set nm [format "student_mini_cpu_rom_bank_%02d" \$i]
+    extract no \$nm
 }
 # load top cell and extract
 load cpu_student_mini_physical_top_asic
@@ -48,7 +49,7 @@ NETGEN_EOF
 
 # read SRAM LVS spice for the macro subcircuit definition
 timeout 1800 netgen -batch source $OUT/lvs_setup.tcl \
-    "lvs /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp.lvs.sp output_vortex_sp" \
+    "lvs $SYNTH_DIR/openram/output_vortex_sp.lvs.sp output_vortex_sp" \
     "$OUT/cpu_soc_final.v cpu_student_mini_physical_top_asic" \
     $OUT/lvs_result.out 2>&1 | tail -20 || true
 

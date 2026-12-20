@@ -116,6 +116,10 @@ echo "==> 5. Reparse vectorless & 30-SAIF power logs (clean-clone safe)"
 "$PY" -B "$H/parse_v5_power.py"
 
 echo "==> 6. Rebuild consolidated rubric/toolchain/candidates/summary JSONs"
-"$PY" -B "$H/build_cpu_summary.py"
+if [[ "$MODE" == "--full" || "$MODE" == "--full-with-signoff" ]]; then
+  "$PY" -B "$H/build_cpu_summary.py"
+else
+  "$PY" -B "$H/build_cpu_summary.py" --preserve-toolchain
+fi
 
 echo "==> Done. See cpu_evidence/CPU_FINAL_REPORT.md and cpu_evidence/results/summary.json"

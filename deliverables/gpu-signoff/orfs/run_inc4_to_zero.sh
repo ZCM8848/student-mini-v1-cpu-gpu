@@ -9,9 +9,10 @@ OUT_DRC="$4"
 OUT_ANT="$5"
 WORK_DIR="$6"
 
-export TMPDIR=/mnt/hotmodels/SOC/deliverables/gpu-signoff/work/tmp
-OPENROAD=/home/soclab/.local/OpenROAD/bin/openroad
-ORFS=/mnt/hotmodels/SOC/deliverables/gpu-signoff/orfs
+SOC_ROOT="${SOC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+export TMPDIR="${TMPDIR:-$SOC_ROOT/deliverables/gpu-signoff/work/tmp}"
+OPENROAD="${OPENROAD_BIN:-$(command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)}"
+ORFS="$SOC_ROOT/deliverables/gpu-signoff/orfs"
 mkdir -p "$WORK_DIR" "$TMPDIR"
 
 count_drc() { [[ -f "$1" ]] && (grep -c "violation type:" "$1" || true) || echo 999999; }

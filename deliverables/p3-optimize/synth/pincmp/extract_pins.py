@@ -5,11 +5,13 @@ OpenROAD place_pin commands so the pincmp build is PHYSICALLY pin-compatible
 
 VDD/VSS (power/ground) are handled by PDN (pdn.tcl), not place_pin.
 """
+import os
 import gzip, re, json, pathlib
 
-BASE_DEF = pathlib.Path('/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.def.gz')
-OUT_TCL  = pathlib.Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/pin_placement.tcl')
-OUT_JSON = pathlib.Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/pin_locations.json')
+SOC_ROOT = pathlib.Path(os.environ.get('SOC_ROOT', pathlib.Path(__file__).resolve().parents[4])).resolve()
+BASE_DEF = SOC_ROOT / 'source/student-mini-v1-cpu-gpu/physical/cpu/top/6_final.def.gz'
+OUT_TCL  = SOC_ROOT / 'deliverables/p3-optimize/synth/pincmp/pin_placement.tcl'
+OUT_JSON = SOC_ROOT / 'deliverables/p3-optimize/synth/pincmp/pin_locations.json'
 
 text = gzip.open(BASE_DEF, 'rt').read()
 

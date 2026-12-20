@@ -1,3 +1,4 @@
+_SOC_ROOT := $(if $(SOC_ROOT),$(SOC_ROOT),$(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../../../../..))
 export DESIGN_NICKNAME = cpu_soc
 export DESIGN_NAME     = cpu_student_mini_physical_top_asic
 export PLATFORM        = sky130hd
@@ -26,8 +27,8 @@ export MACRO_PLACE_HALO = 35 35
 # Macro LEFs + Liberty + GDS (12 SRAM + 25 ROM = 37 macros)
 export ADDITIONAL_LEFS = $(wildcard $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/lef/*.lef)
 
-export ADDITIONAL_LIBS = /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib \
-  $(wildcard /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/rom_banks/*_typ.lib)
+export ADDITIONAL_LIBS = $(_SOC_ROOT)/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib \
+  $(wildcard $(_SOC_ROOT)/deliverables/p3-optimize/synth/macros/rom_banks/*_typ.lib)
 
 export ADDITIONAL_GDS = $(wildcard $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/gds/*.gds)
 

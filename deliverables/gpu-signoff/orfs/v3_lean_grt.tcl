@@ -1,9 +1,11 @@
 # Lean Step 1: Legalize ONLY newly added lean diodes, release FIRM, run clean met1-met4 GRT,
 # and save 5_4_lean_grt_base.odb.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
-set res  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/gpu-signoff/openram/staged
+set res  ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk  ${_soc_root}/deliverables/gpu-signoff/work
 
 set_thread_count 48
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
@@ -14,7 +16,7 @@ foreach m {vortex_dp_80x64_w4 vortex_sp_32x256_w1 vortex_sp_64x128_w8 vortex_sp_
 read_db $res/5_4_lean_pre.odb
 read_sdc $res/5_2_ant_grt.sdc
 source $plat/setRC.tcl
-source /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
+source ${_soc_root}/source/student-mini-v1-cpu-gpu/sources/integration/student-mini/rc_calibrated.tcl
 set_propagated_clock [get_clocks core_clock]
 
 detailed_placement

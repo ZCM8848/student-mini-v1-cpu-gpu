@@ -71,7 +71,7 @@ sudo apt-get update && sudo apt-get install -y \
    - **Vortex GPGPU 工具链**：`Vortex` (`b8c5a243`) + chipStar/OpenCL 运行时（`VORTEX_TOOLDIR` 与 `OCL_ICD_VENDORS`）
    - **可选商业 EDA（独立交叉复核）**：Synopsys PrimeTime `S-2021.06-SP3`、Formality `S-2021.06-SP3`、VCS `2020.12` 及 Cadence Conformal LEC `20.20`（`--verify-only` 不依赖商业工具，所有商业原始日志已归档校验）
 
-3. **常用可覆盖环境变量**（全部脚本均通过相对路径动态定位 `SOC_ROOT`，不含硬编码绝对路径约束）：
+3. **常用可覆盖环境变量**（全部脚本均支持相对路径或环境变量动态定位 `SOC_ROOT` 及外部工具链）：
    - `SOC_ROOT`：仓库根目录（默认自动定位）
    - `PYTHON_BIN` / `VIZ_PYTHON_BIN`：校验 Python（默认 `python3`）与绘图/打包 Python（需含 `numpy`/`PIL`/`cairo`/`gi`，默认 `/usr/bin/python3`）
    - `OPENROAD_BIN` / `ORFS_FLOW` / `SKY130_LIB` / `VORTEX_TOOLDIR` / `OCL_ICD_VENDORS`：按需指向本地 OpenROAD、ORFS/Liberty 与 Vortex 安装路径
@@ -82,7 +82,7 @@ sudo apt-get update && sudo apt-get install -y \
 
 ### 1. 拉取 Git LFS 大文件并还原 GPU 签核 ODB
 
-因 `deliverables/gpu-signoff/build/post_signoff_final.odb` 原始体积为 2.54 GiB（超过 GitHub LFS 单文件 2 GB 限制），仓库内以 470 MB 的 `post_signoff_final.odb.gz` 存放在 LFS 中，全新克隆后请先还原：
+因 `deliverables/gpu-signoff/build/post_signoff_final.odb` 原始体积为 2.54 GiB（超过 GitHub LFS 单文件 2 GB 限制），仓库内以 470 MB 的 `post_signoff_final.odb.gz` 存放在 LFS 中，全新克隆后请先还原（若使用已打包的 `.tar.gz` 独立工作包，包内已包含真实 LFS 文件，无需执行 `git lfs pull`，`reproduce_all.sh --verify-only` 和 `deliverables/gpu-p3-optimize/reproduce.sh --verify-only` 都会自动解压 `post_signoff_final.odb.gz`）：
 
 ```bash
 git lfs pull
@@ -90,6 +90,8 @@ gzip -dk deliverables/gpu-signoff/build/post_signoff_final.odb.gz
 ```
 
 ### 2. 一键环境检测、全量校验与完整重跑
+
+> `--verify-only` 同时兼容完整包（含 `demo/`、`report/`）与纯工作包（不含 `demo/`、`report/`）；当 `demo/` 不存在时会自动跳过 `demo/index.html` 校验并提示。
 
 ```bash
 # 1) 检查全套必需/可选工具与 Python 绘图库

@@ -3,13 +3,16 @@
 and emit ORFS IO_CONSTRAINTS (pin_placement.tcl) with exact coordinates and pin sizes."""
 from __future__ import annotations
 
+import os
+
 import gzip
 import json
 from pathlib import Path
 import re
 
-BASE_DEF = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/physical/gpu/top/6_final.def.gz")
-OUT_DIR = Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/orfs")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
+BASE_DEF = SOC_ROOT / "source/student-mini-v1-cpu-gpu/physical/gpu/top/6_final.def.gz"
+OUT_DIR = SOC_ROOT / "deliverables/gpu-signoff/orfs"
 OUT_TCL = OUT_DIR / "pin_placement.tcl"
 OUT_JSON = OUT_DIR / "pin_locations.json"
 

@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 RTLSIM_BUILD = Path(os.environ.get(
     "GPU_RTLSIM_BUILD",
-    "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7",
+    os.environ.get("GPU_RTLSIM_BUILD", "/home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7"),
 ))
 IMAGE = ROOT / "rtl/image-sqrt5"
 GPU = ROOT / "rtl/gpu-rtlsim"

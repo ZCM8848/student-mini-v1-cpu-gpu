@@ -12,4 +12,5 @@ check_lvsdrc = False
 route_supplies = "ring"
 uniquify = True
 output_name = "vortex_sp_64x128_w8"
-output_path = "/mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/vortex_sp_64x128_w8"
+import os
+output_path = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.join(os.environ.get("SOC_ROOT", os.getcwd()), "deliverables/gpu-signoff/openram/vortex_sp_64x128_w8")

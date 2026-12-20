@@ -1,8 +1,8 @@
-VORTEX_BUILD := /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build
+VORTEX_BUILD ?= /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build
 include $(VORTEX_BUILD)/config.mk
 ROOT_DIR := $(VORTEX_BUILD)
-VORTEX_RT_SRC := /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime
-VORTEX_RT_LIB := /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime
+VORTEX_RT_SRC ?= /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime
+VORTEX_RT_LIB ?= /home/soclab/work/student-mini-v1-cpu-gpu-I2/build/student-mini/gpu/7b34c735d172525619b0b1f620f720c05e6dabfad538fa50b056647f939588c7/vortex-build/sw/runtime
 VORTEX_KN_PATH := $(CURDIR)/kernel_compat
 PROJECT := student_mini
 SRCS := $(CURDIR)/student_mini.cu

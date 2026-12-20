@@ -8,10 +8,12 @@
 #   2. Legalizes ONLY newly inserted cells (existing 1M cells stay FIXED -> zero perturbation!).
 #   3. Wipes stale dbWires cleanly so fresh DRT has ZERO wire-vs-diode collisions.
 #   4. Runs clean met1-met4 GRT (met5 power-only, 0/0/0 congestion) -> saves 5_2_ant_pre_grt.odb.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/gpu-signoff/openram/staged
-set res  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk  /mnt/hotmodels/SOC/deliverables/gpu-signoff/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/gpu-signoff/openram/staged
+set res  ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk  ${_soc_root}/deliverables/gpu-signoff/work
 
 set_thread_count 48
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

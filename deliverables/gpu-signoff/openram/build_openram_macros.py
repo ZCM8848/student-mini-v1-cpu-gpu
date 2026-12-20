@@ -10,11 +10,12 @@ import subprocess
 import sys
 import time
 
-DELIV = Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
+DELIV = SOC_ROOT / "deliverables/gpu-signoff"
 OUT_ROOT = DELIV / "openram"
 TMP_ROOT = DELIV / "work/openram_tmp"
-OPENRAM_DIR = Path("/home/soclab/src/OpenRAM")
-PY = Path("/home/soclab/venv/bin/python")
+OPENRAM_DIR = Path(os.environ.get("OPENRAM_HOME", "/home/soclab/src/OpenRAM"))
+PY = Path(os.environ.get("OPENRAM_PYTHON", "/home/soclab/venv/bin/python"))
 
 MACROS = [
     ("vortex_dp_80x64_w4",   dict(word_size=80, num_words=64,   write_size=20)),
@@ -53,7 +54,7 @@ output_path = "{mdir}"
     env.update({
         "OPENRAM_HOME": str(OPENRAM_DIR / "compiler"),
         "OPENRAM_TECH": str(OPENRAM_DIR / "technology"),
-        "PDK_ROOT": "/home/soclab/pdk",
+        "PDK_ROOT": os.environ.get("PDK_ROOT", "/home/soclab/pdk"),
         "OPENRAM_TMP": str(tdir),
         "TMPDIR": str(tdir),
     })

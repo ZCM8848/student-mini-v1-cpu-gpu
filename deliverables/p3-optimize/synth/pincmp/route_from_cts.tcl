@@ -2,9 +2,11 @@
 # Reads ORFS's CTS-stage DB (best placement) and runs global_route + detailed_route
 # WITHOUT repair_timing in between (keeps guide congestion low enough for DRT).
 # Combines ORFS placement quality with custom routing that accepts congested guides.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set orfs /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/orfs_flow
-set out  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/build
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set orfs ${_soc_root}/deliverables/p3-optimize/synth/pincmp/orfs_flow
+set out  ${_soc_root}/deliverables/p3-optimize/synth/pincmp/build
 set_thread_count 64
 
 # read ORFS CTS output (best placement + CTS, before routing)

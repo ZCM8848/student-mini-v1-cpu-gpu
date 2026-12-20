@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Generate completion.json for the full-SoC physical implementation.
 
+import shutil
 Records SHA256 of every input (RTL, macros, libs, scripts) and every output
 (GDS, DEF, SPEF, SDC, netlist), plus acceptance metrics parsed from logs.
 """
 import hashlib, json, os, re, sys
 from pathlib import Path
 
-BASE = Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth')
+BASE = Path(os.environ.get('SOC_ROOT', Path(__file__).resolve().parents[3])).resolve() / 'deliverables/p3-optimize/synth'
 OUT = BASE / 'chip-top-build'
-PLAT = '/home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd'
+PLAT = os.environ.get('SKY130_PLAT_DIR', os.path.join(os.environ.get('ORFS_FLOW', '/home/soclab/src/orfs-clean-aabf2a/flow'), 'platforms/sky130hd'))
 
 def sha256(p):
     h = hashlib.sha256()
@@ -31,8 +32,8 @@ inputs = {
     'OpenRAM SRAM GDS': BASE/'openram/output_vortex_sp.gds',
     'soc_backend.tcl': BASE/'soc_backend.tcl',
     'sky130hd pdn.tcl': Path(PLAT)/'pdn.tcl',
-    'yosys': Path('/home/soclab/tools/oss-cad-suite/bin/yosys'),
-    'openroad': Path('/home/soclab/.local/OpenROAD/bin/openroad'),
+    'yosys': Path(os.environ.get('YOSYS_BIN') or shutil.which('yosys') or '/home/soclab/tools/oss-cad-suite/bin/yosys'),
+    'openroad': Path(os.environ.get('OPENROAD_BIN') or shutil.which('openroad') or '/home/soclab/.local/OpenROAD/bin/openroad'),
 }
 for i in range(25):
     inputs[f'rom_bank_{i:02d}.lef'] = BASE/f'macros/rom_banks/student_mini_cpu_rom_bank_{i:02d}.lef'

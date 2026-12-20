@@ -1,7 +1,8 @@
 # Round 1A: Insert ONLY the ~825 met1-wire-free buf_12/buf_16 shields for high-ratio (>2300 / already-dioded) pins
 # on DRC=0 5_5_inc2_routed.odb -> incremental DRT -> 5_6_inc2_r1a_shielded.odb (DRC=0, zero >2773 diode piles!).
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/v3_inc2_r1a
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work/v3_inc2_r1a
 
 set_thread_count 48
 read_db $res/5_5_inc2_routed.odb

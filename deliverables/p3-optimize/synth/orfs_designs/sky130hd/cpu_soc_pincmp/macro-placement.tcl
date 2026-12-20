@@ -1,1 +1,1 @@
-/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_designs/sky130hd/cpu_soc/macro-placement.tcl
+../cpu_soc/macro-placement.tcl

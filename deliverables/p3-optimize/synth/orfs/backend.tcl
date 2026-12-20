@@ -2,8 +2,10 @@
 # Self-contained OpenROAD flow: floorplan -> pdn -> place -> CTS -> route
 # (full capacity, 200 congestion iterations, continue past residual congestion)
 # -> fill -> RC extract -> final STA -> DEF + GDS.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set out  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set out  ${_soc_root}/deliverables/p3-optimize/synth/orfs/work
 set odb  $out/results/sky130hd/p3_dot4/base/1_synth.odb
 file mkdir $out
 

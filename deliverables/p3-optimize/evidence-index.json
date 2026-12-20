@@ -248,13 +248,13 @@
     },
     {
       "path": "cpu_evidence/CPU_EVIDENCE_MANIFEST.sha256",
-      "sha256": "7a2877e3832b7feb29f923e814fe6277c91853e1c38236dcccdf779c0fd57e14",
+      "sha256": "1f71acc9f8c45dfd4efc7e734a113aa91fdc33e45542629372b4c6ba7ef5bc09",
       "bytes": 8220
     },
     {
       "path": "cpu_evidence/harness/build_cpu_summary.py",
-      "sha256": "cf17f8af98400e30fc2994d18cdf4fb803dec2fb08125831418dff36b3eb729c",
-      "bytes": 26541
+      "sha256": "0844e35fb2aab8910f7ea432a9b6ccc1bcf86e9d64f583d977d12aa8898d8261",
+      "bytes": 27574
     },
     {
       "path": "cpu_evidence/results/toolchain.json",

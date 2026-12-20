@@ -1,3 +1,4 @@
+_SOC_ROOT := $(if $(SOC_ROOT),$(SOC_ROOT),$(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../../../../..))
 # Pin-compatible full CPU SoC (baseline 321-pin pinout + dot4 on dBus).
 # Identical to cpu_soc config but reads soc_macro_pincmp.v (DFI exposed as
 # top-level ports matching baseline; asic_reset_i added; bankmodel rddata
@@ -31,8 +32,8 @@ export MACRO_PLACE_HALO = 35 35
 # Macro LEFs + Liberty + GDS (12 SRAM + 25 ROM = 37 macros, shared with cpu_soc)
 export ADDITIONAL_LEFS = $(wildcard $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/lef/*.lef)
 
-export ADDITIONAL_LIBS = /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib \
-  $(wildcard /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/rom_banks/*_typ.lib)
+export ADDITIONAL_LIBS = $(_SOC_ROOT)/deliverables/p3-optimize/synth/openram/output_vortex_sp_TT_1p8V_25C.lib \
+  $(wildcard $(_SOC_ROOT)/deliverables/p3-optimize/synth/macros/rom_banks/*_typ.lib)
 
 export ADDITIONAL_GDS = $(wildcard $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/gds/*.gds)
 
@@ -59,9 +60,9 @@ export GRT_CONGESTION_ITERATIONS = 100
 export GENERATE_ARTIFACTS_ON_FAILURE = 1
 
 # Tool paths (writable ORFS flow)
-export YOSYS = /home/soclab/tools/oss-cad-suite/bin/yosys
-export OPENROAD = /home/soclab/.local/OpenROAD/bin/openroad
-export OPENROAD_EXE = /home/soclab/.local/OpenROAD/bin/openroad
+export YOSYS        ?= $(shell command -v yosys 2>/dev/null || echo /home/soclab/tools/oss-cad-suite/bin/yosys)
+export OPENROAD     ?= $(shell command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)
+export OPENROAD_EXE ?= $(OPENROAD)
 export KLAYOUT = /usr/bin/klayout
 
 # Allow congestion in global routing (let detailed_route resolve it)

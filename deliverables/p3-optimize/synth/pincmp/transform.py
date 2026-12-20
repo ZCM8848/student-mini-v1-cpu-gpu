@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Transform soc_macro.v -> soc_macro_pincmp.v: pin-compatible with baseline.
 
+import os
 Baseline `source/.../physical/cpu/top/6_final.v` exposes a 321-bit pinout:
   asic_reset_i, DFI DDR4 PHY (14 ctrl + address/bank/rddata/wrdata/wrdata_mask),
   UART serial (sink/source data+valid+ready), sim_trace, sys_clk.
@@ -25,7 +26,7 @@ left byte-identical to soc_macro.v.  source/ is read-only and untouched.
 """
 import re, sys, hashlib, pathlib
 
-BASE = pathlib.Path('/mnt/hotmodels/SOC/deliverables/p3-optimize/synth')
+BASE = pathlib.Path(os.environ.get('SOC_ROOT', pathlib.Path(__file__).resolve().parents[4])).resolve() / 'deliverables/p3-optimize/synth'
 SRC  = (BASE / 'soc_macro.v').read_text()
 
 def sub1(text, pat, repl, tag, flags=0):

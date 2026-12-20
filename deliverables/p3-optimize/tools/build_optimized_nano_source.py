@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the optimized student_mini_native_nano.c for the real-SoC RTL run.
 
+import os
 Takes the shipped student_mini_native_nano.c (read-only, SHA-bound) and replaces
 ONLY the mini_native_scalar_expert function body with the algorithm-optimised
 version (hoist + q5.11 shift-specialisation + q22 param precompute), plus the
@@ -12,8 +13,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/mnt/hotmodels/SOC")
-ORIG = Path("/home/casey/nano-run/sources/software/student_mini_native_nano.c")
+ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
+ORIG = Path(os.environ.get("NANO_ORIG_C", str(ROOT / "source/student-mini-v1-cpu-gpu/sources/software/student_mini_native_nano.c")))
 EXPERT_ALGO = ROOT / "deliverables/p3-optimize/firmware/expert_algo.c"
 OUT = ROOT / "deliverables/p3-optimize/rtl/overlay/software/student_mini_native_nano.c"
 

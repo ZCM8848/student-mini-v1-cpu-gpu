@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate inputs.bin (1000 x 1936 bytes) from read-only source/ vectors.jsonl."""
+import os
 import json, struct
 from pathlib import Path
 
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
-OUT = Path("/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/inputs.bin")
+SOC_ROOT = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[6])).resolve()
+VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
+OUT = SOC_ROOT / "deliverables/p3-optimize/synth/pincmp/rtl_verify/test1000/inputs.bin"
 RECORD_BYTES = 1936
 
 def flatten(value):

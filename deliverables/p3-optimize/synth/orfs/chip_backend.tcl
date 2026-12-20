@@ -1,8 +1,10 @@
 # Full-chip physical design for chip_top = VexRiscv + p3_dot4 + 12 SRAM macros.
 # Independent build (sky130hd, 100 MHz). Hierarchical netlist -> link flattens.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
-set mac  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros
-set out  /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/chip-top-build
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../../..]]}]
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
+set mac  ${_soc_root}/deliverables/p3-optimize/synth/macros
+set out  ${_soc_root}/deliverables/p3-optimize/synth/chip-top-build
 file mkdir $out
 
 read_lef $plat/lef/sky130_fd_sc_hd.tlef

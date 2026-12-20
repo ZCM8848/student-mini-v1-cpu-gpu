@@ -7,8 +7,9 @@
 #   - Step B: Run OpenROAD repair_antennas -allow_congestion -ratio_margin 5 on the remaining
 #     ~4,350 intact small-ratio nets (all <= 2300 -> max 1-2 diodes/pin, ZERO 50-diode clusters!).
 #   - Step C: 48-thread incremental detailed_route (-verbose 1) -> DRC=0 and huge drop in ANT!
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work
 
 set_thread_count 48
 read_db $res/5_3_ant_routed.odb

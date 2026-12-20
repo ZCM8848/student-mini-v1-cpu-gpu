@@ -74,9 +74,14 @@ verify_only() {
   GPU_ODB_GZ="$SOC_ROOT/deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
   if [[ ! -f "$GPU_ODB" ]]; then
     if [[ -f "$GPU_ODB_GZ" ]]; then
-      if [[ $(head -c 30 "$GPU_ODB_GZ" 2>/dev/null || true) == "version https://git-lfs."* ]] || [[ $(wc -c < "$GPU_ODB_GZ") -lt 1024 ]]; then
-        echo "  Pulling Git LFS object: deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
-        git -C "$SOC_ROOT" lfs pull --include="deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+      if [[ $(wc -c < "$GPU_ODB_GZ") -lt 1024 ]] && head -c 30 "$GPU_ODB_GZ" | grep -q '^version https://git-lfs\.'; then
+        if [[ -d "$SOC_ROOT/.git" ]] && command -v git >/dev/null; then
+          echo "  Pulling Git LFS object: deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+          git -C "$SOC_ROOT" lfs pull --include="deliverables/gpu-signoff/build/post_signoff_final.odb.gz"
+        else
+          echo "ERROR: $GPU_ODB_GZ is an un-hydrated Git LFS pointer and no .git repo is available." >&2
+          exit 1
+        fi
       fi
       echo "  Decompressing post_signoff_final.odb.gz -> post_signoff_final.odb"
       gzip -dk "$GPU_ODB_GZ"
@@ -96,7 +101,7 @@ verify_only() {
   echo "==> [6/7] Verifying GPU P3 pure-software optimization package"
   bash "$SOC_ROOT/deliverables/gpu-p3-optimize/reproduce.sh" --verify-only
 
-  echo "==> [7/7] Verifying visualization packs, 74 figures, 20 tables & demo/index.html"
+  echo "==> [7/7] Verifying visualization packs, 74 figures (37 SVG + 37 PNG), 21 tables & optional demo/index.html"
   "$PY" -B - "$SOC_ROOT" <<'PYVIZ'
 import pathlib, sys
 root = pathlib.Path(sys.argv[1])
@@ -107,7 +112,6 @@ required_files = [
     root / "visualizations/report_tables.md",
     root / "visualizations/report_tables.tex",
     root / "visualizations/gallery.html",
-    root / "demo/index.html",
 ]
 for p in required_files:
     assert p.is_file() and p.stat().st_size > 0, f"Missing or empty: {p}"
@@ -117,7 +121,13 @@ pngs = sorted(fig_dir.glob("fig*.png"))
 assert len(svgs) >= 37 and len(pngs) >= 37, f"Expected >=37 SVG+PNG pairs, got {len(svgs)}/{len(pngs)}"
 for p in svgs + pngs:
     assert p.stat().st_size > 0, f"Empty figure: {p}"
-print(f"VIZ_AND_DEMO_ARTIFACTS: OK ({len(svgs)} SVG + {len(pngs)} PNG + 21 tables + demo/index.html)")
+if (root / "demo").is_dir():
+    demo_html = root / "demo/index.html"
+    assert demo_html.is_file() and demo_html.stat().st_size > 0, f"Missing or empty: {demo_html}"
+    demo_status = "demo/index.html"
+else:
+    demo_status = "demo/ omitted (workpackage-only archive)"
+print(f"VIZ_AND_DEMO_ARTIFACTS: OK ({len(svgs)} SVG + {len(pngs)} PNG + 21 tables + {demo_status})")
 PYVIZ
   echo "ALL_SOC_VERIFY_CHECKS_PASSED"
 }
@@ -138,9 +148,12 @@ elif [[ "$MODE" == "--full" ]]; then
   echo "==> [Full 3/4] Visualizations full suite (exp1-exp19 + 37 figs + 21 tables)"
   PYTHON_BIN="$VIZ_PY" bash "$SOC_ROOT/visualizations/scripts/run_all.sh"
   echo "==> [Full 4/4] Demo rebuild"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/prep_assets.py"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/pack_data.py"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/build.py"
+  if [[ -f "$SOC_ROOT/demo/build.mjs" ]]; then
+    command -v node >/dev/null || { echo "ERROR: node is required to rebuild demo/index.html" >&2; exit 1; }
+    node "$SOC_ROOT/demo/build.mjs"
+  else
+    echo "  INFO: demo/build.mjs not present (workpackage-only archive); skipping demo rebuild"
+  fi
   echo "ALL_SOC_FULL_REBUILD_PASSED"
 elif [[ "$MODE" == "--full-signoff" ]]; then
   verify_only
@@ -151,9 +164,12 @@ elif [[ "$MODE" == "--full-signoff" ]]; then
   echo "==> [Full-Signoff 3/4] Visualizations full suite (exp1-exp19 + 37 figs + 21 tables)"
   PYTHON_BIN="$VIZ_PY" bash "$SOC_ROOT/visualizations/scripts/run_all.sh"
   echo "==> [Full-Signoff 4/4] Demo rebuild"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/prep_assets.py"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/pack_data.py"
-  "$VIZ_PY" -B "$SOC_ROOT/demo/build/build.py"
+  if [[ -f "$SOC_ROOT/demo/build.mjs" ]]; then
+    command -v node >/dev/null || { echo "ERROR: node is required to rebuild demo/index.html" >&2; exit 1; }
+    node "$SOC_ROOT/demo/build.mjs"
+  else
+    echo "  INFO: demo/build.mjs not present (workpackage-only archive); skipping demo rebuild"
+  fi
   echo "ALL_SOC_FULL_SIGNOFF_REBUILD_PASSED"
 else
   echo "Unknown option: $MODE" >&2

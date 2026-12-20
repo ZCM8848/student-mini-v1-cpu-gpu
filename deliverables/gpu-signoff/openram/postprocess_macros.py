@@ -2,6 +2,7 @@
 """Post-process the 4 freshly generated OpenRAM GPU macros (via3 dogbones + 1000 DBU LEF)
 and generate a clean, grid-aligned, non-overlapping 37-macro placement on the 7400x7400 um die."""
 from __future__ import annotations
+import os
 
 import json
 import math
@@ -11,15 +12,15 @@ import shutil
 import subprocess
 import sys
 
-SOC = Path("/mnt/hotmodels/SOC")
+SOC = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve()
 SRC_ROOT = SOC / "source/student-mini-v1-cpu-gpu/sources"
 DELIV = SOC / "deliverables/gpu-signoff"
 OPENRAM_DIR = DELIV / "openram"
 STAGED_DIR = OPENRAM_DIR / "staged"
 ORFS_DIR = DELIV / "orfs"
 RTL_MANIFEST = DELIV / "rtl/rtl_export_manifest.json"
-OPENRAM_COMPILER = Path("/home/soclab/src/OpenRAM/compiler")
-VENV_PY = Path("/home/soclab/venv/bin/python")
+OPENRAM_COMPILER = Path(os.environ.get("OPENRAM_HOME", "/home/soclab/src/OpenRAM")) / "compiler"
+VENV_PY = Path(os.environ.get("OPENRAM_PYTHON", "/home/soclab/venv/bin/python"))
 
 sys.path.insert(0, str(SRC_ROOT))
 from scripts.normalize_student_mini_macro_lef import normalize as normalize_lef  # noqa: E402

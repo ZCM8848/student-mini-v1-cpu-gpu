@@ -1,7 +1,8 @@
 # Clean fresh-process 48-thread Detailed Route for timing-closed flat GPU signoff_v2 (5_1_grt.odb -> 5_2_route.odb).
 # Runs without liberty for low RAM / fast convergence to DRC=0.
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v2
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v2
+set wrk ${_soc_root}/deliverables/gpu-signoff/work
 
 set_thread_count 48
 read_db $res/5_1_grt.odb

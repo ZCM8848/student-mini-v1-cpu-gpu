@@ -1,6 +1,7 @@
 #
 # Extracts and returns module names from Verilog file
 #
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
 proc get_module_names { file_path } {
   set module_list [list]
   if { [catch { set fid [open $file_path r] } err] } {
@@ -277,7 +278,7 @@ if {
   ![env_var_equals SYNTH_WRAPPED_OPERATORS 1] &&
   ![env_var_equals SWAP_ARITH_OPERATORS 1]
 } {
-  log_cmd abc -exe /mnt/hotmodels/SOC/deliverables/gpu-signoff/orfs/run_abc_batch.sh {*}$abc_args
+  log_cmd abc -exe ${_soc_root}/deliverables/gpu-signoff/orfs/run_abc_batch.sh {*}$abc_args
 } else {
   scratchpad -set abc9.script $::env(SCRIPTS_DIR)/abc_speed_gia_only.script
   # crop out -script from arguments

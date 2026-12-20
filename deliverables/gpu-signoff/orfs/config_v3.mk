@@ -5,8 +5,8 @@ export DESIGN_NICKNAME = gpu_vortex_pincmp
 export DESIGN_NAME     = vortex_physical_top
 export PLATFORM        = sky130hd
 
-GPU_ROOT := /mnt/hotmodels/SOC/deliverables/gpu-signoff
-SRC_ROOT := /mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/sources
+GPU_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+SRC_ROOT := $(abspath $(GPU_ROOT)/../../source/student-mini-v1-cpu-gpu/sources)
 STAGED   := $(GPU_ROOT)/openram/staged
 
 export VERILOG_FILES = \
@@ -85,10 +85,10 @@ export SKIP_ANTENNA_REPAIR_POST_DRT = 1
 
 # Parallelism & tool paths
 export NUM_CORES    = 48
-export YOSYS        = /home/soclab/.local/yosys/bin/yosys
-export YOSYS_EXE    = /home/soclab/.local/yosys/bin/yosys
+export YOSYS        ?= $(shell command -v yosys 2>/dev/null || echo /home/soclab/.local/yosys/bin/yosys)
+export YOSYS_EXE    ?= $(YOSYS)
 export SYNTH_SCRIPT = $(GPU_ROOT)/orfs/synth_batch_abc.tcl
-export OPENROAD     = /home/soclab/.local/OpenROAD/bin/openroad
-export OPENROAD_EXE = /home/soclab/.local/OpenROAD/bin/openroad
+export OPENROAD     ?= $(shell command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)
+export OPENROAD_EXE ?= $(OPENROAD)
 export KLAYOUT      = /usr/bin/klayout
 export GDS_FINAL_FILE =

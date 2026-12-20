@@ -7,6 +7,7 @@ Outputs:
   results/candidates.json
   results/summary.json
 """
+import argparse
 import hashlib
 import json
 import os
@@ -94,7 +95,15 @@ def parse_finish_v5():
     }
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--preserve-toolchain",
+        action="store_true",
+        help="Keep existing results/toolchain.json (verify frozen_bindings_sha256 match) instead of overwriting with live host info.",
+    )
+    args = parser.parse_args(argv)
+
     v5_sta = parse_finish_v5()
     base_comp = json.loads(BASE_COMP.read_text())
     ablation = json.loads((RES / "cpu_ablation.json").read_text())
@@ -197,60 +206,72 @@ def main():
     (phys_dir / "cpu.json").write_text(json.dumps(phys_cpu, indent=2) + "\n")
 
     # 2. toolchain.json
-    def resolve_tool(env_key: str, preferred: str, cmd_name: str) -> str:
-        if env_key in os.environ and os.environ[env_key]:
-            return os.environ[env_key]
-        if Path(preferred).exists():
-            return preferred
-        return shutil.which(cmd_name) or preferred
-
-    yosys_bin = resolve_tool("YOSYS_BIN", "/home/soclab/tools/oss-cad-suite/bin/yosys", "yosys")
-    openroad_bin = resolve_tool("OPENROAD_BIN", "/home/soclab/.local/OpenROAD/bin/openroad", "openroad")
-    opensta_bin = resolve_tool("OPENSTA_BIN", "/home/soclab/.local/OpenROAD/bin/sta", "sta")
-    verilator_bin = resolve_tool("VERILATOR_BIN", "/usr/bin/verilator", "verilator")
-    gcc_bin = resolve_tool("RISCV_GCC_BIN", "/usr/bin/riscv64-unknown-elf-gcc", "riscv64-unknown-elf-gcc")
-    orfs_commit = run_ver(["git", "-c", "safe.directory=*", "-C", str(ORFS_FLOW.parent), "log", "-1", "--format=%H %ci"])
-    if orfs_commit.startswith("unknown") or "fatal:" in orfs_commit:
-        orfs_commit = "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000"
     ptq_path = SRC_PKG / "sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/ptq.npz"
-
-    toolchain = {
-        "schema_version": 1,
-        "host": {
-            "cpu_threads": os.cpu_count(),
-            "os": run_ver(["uname", "-srvm"]),
-        },
-        "hardware_profile": {
-            "core": "VexRiscv",
-            "isa": "RV32IM",
-            "source_profile": "VexRiscv_Full_4k",
-            "cache_profile_kib": 4,
-            "clock_hz": 100000000,
-            "platform": "sky130hd",
-        },
-        "tools": {
-            "verilator": run_ver([verilator_bin, "--version"]),
-            "yosys": run_ver([yosys_bin, "-V"]),
-            "openroad": run_ver([openroad_bin, "-version"]),
-            "opensta": run_ver([opensta_bin, "-version"]),
-            "orfs_commit": orfs_commit,
-            "riscv_gcc": run_ver([gcc_bin, "--version"]),
-            "python3": run_ver(["python3", "--version"]),
-            "sky130_pdk_version": "c6d73a35f524070e85faff4a6a9eef49553ebc2b",
-            "sky130_liberty": str(ORFS_FLOW / "platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"),
-            "openram_macro_lib": "deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib",
-        },
-        "frozen_bindings_sha256": {
-            "SPEC.json": sha256(SRC_PKG / "SPEC.json"),
-            "vectors.jsonl": sha256(SRC_PKG / "data/golden/vectors.jsonl"),
-            "sessions.json": sha256(SRC_PKG / "data/nano/sessions.json"),
-            "rubric.json": sha256(RUBRIC),
-            "model-card.json": sha256(SRC_PKG / "data/nano/model-card.json"),
-            "ptq.npz": sha256(ptq_path),
-            "frozen_cpu_jsonl": sha256(SRC_PKG / "data/records/cpu.jsonl"),
-        },
+    frozen_bindings = {
+        "SPEC.json": sha256(SRC_PKG / "SPEC.json"),
+        "vectors.jsonl": sha256(SRC_PKG / "data/golden/vectors.jsonl"),
+        "sessions.json": sha256(SRC_PKG / "data/nano/sessions.json"),
+        "rubric.json": sha256(RUBRIC),
+        "model-card.json": sha256(SRC_PKG / "data/nano/model-card.json"),
+        "ptq.npz": sha256(ptq_path),
+        "frozen_cpu_jsonl": sha256(SRC_PKG / "data/records/cpu.jsonl"),
     }
-    (RES / "toolchain.json").write_text(json.dumps(toolchain, indent=2) + "\n")
+    toolchain_path = RES / "toolchain.json"
+    if args.preserve_toolchain and toolchain_path.is_file():
+        toolchain = json.loads(toolchain_path.read_text())
+        recorded_bindings = toolchain.get("frozen_bindings_sha256")
+        if recorded_bindings != frozen_bindings:
+            raise SystemExit(
+                "frozen_bindings_sha256 mismatch against results/toolchain.json:\n"
+                f"  recorded={recorded_bindings}\n"
+                f"  computed={frozen_bindings}"
+            )
+    else:
+        def resolve_tool(env_key: str, preferred: str, cmd_name: str) -> str:
+            if env_key in os.environ and os.environ[env_key]:
+                return os.environ[env_key]
+            if Path(preferred).exists():
+                return preferred
+            return shutil.which(cmd_name) or preferred
+
+        yosys_bin = resolve_tool("YOSYS_BIN", "/home/soclab/tools/oss-cad-suite/bin/yosys", "yosys")
+        openroad_bin = resolve_tool("OPENROAD_BIN", "/home/soclab/.local/OpenROAD/bin/openroad", "openroad")
+        opensta_bin = resolve_tool("OPENSTA_BIN", "/home/soclab/.local/OpenROAD/bin/sta", "sta")
+        verilator_bin = resolve_tool("VERILATOR_BIN", "/usr/bin/verilator", "verilator")
+        gcc_bin = resolve_tool("RISCV_GCC_BIN", "/usr/bin/riscv64-unknown-elf-gcc", "riscv64-unknown-elf-gcc")
+        orfs_commit = run_ver(["git", "-c", "safe.directory=*", "-C", str(ORFS_FLOW.parent), "log", "-1", "--format=%H %ci"])
+        if orfs_commit.startswith("unknown") or "fatal:" in orfs_commit:
+            orfs_commit = "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5 2026-09-15 17:06:16 +0000"
+
+        toolchain = {
+            "schema_version": 1,
+            "host": {
+                "cpu_threads": os.cpu_count(),
+                "os": run_ver(["uname", "-srvm"]),
+            },
+            "hardware_profile": {
+                "core": "VexRiscv",
+                "isa": "RV32IM",
+                "source_profile": "VexRiscv_Full_4k",
+                "cache_profile_kib": 4,
+                "clock_hz": 100000000,
+                "platform": "sky130hd",
+            },
+            "tools": {
+                "verilator": run_ver([verilator_bin, "--version"]),
+                "yosys": run_ver([yosys_bin, "-V"]),
+                "openroad": run_ver([openroad_bin, "-version"]),
+                "opensta": run_ver([opensta_bin, "-version"]),
+                "orfs_commit": orfs_commit,
+                "riscv_gcc": run_ver([gcc_bin, "--version"]),
+                "python3": run_ver(["python3", "--version"]),
+                "sky130_pdk_version": "c6d73a35f524070e85faff4a6a9eef49553ebc2b",
+                "sky130_liberty": str(ORFS_FLOW / "platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"),
+                "openram_macro_lib": "deliverables/gpu-signoff/openram/staged/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib",
+            },
+            "frozen_bindings_sha256": frozen_bindings,
+        }
+        toolchain_path.write_text(json.dumps(toolchain, indent=2) + "\n")
 
     proto_rtl = json.loads((RES / "candidate/rtl/cpu_protocol.json").read_text())
     proto_gate = json.loads((RES / "candidate/gate/cpu_protocol.json").read_text())

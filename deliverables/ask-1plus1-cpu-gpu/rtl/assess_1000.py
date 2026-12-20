@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SOC_ROOT = Path(os.environ.get("SOC_ROOT", HERE.parents[2])).resolve()
-SOURCE = Path(os.environ.get("NANO_RUN_SOURCES", "/home/casey/nano-run/sources"))
+SOURCE = Path(os.environ.get("NANO_RUN_SOURCES", SOC_ROOT / "source/student-mini-v1-cpu-gpu/sources"))
 VECTORS = SOC_ROOT / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 BASELINE = Path(os.environ.get(
     "BASELINE_INPUTS_BIN",

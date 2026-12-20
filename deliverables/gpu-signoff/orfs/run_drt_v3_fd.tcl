@@ -1,7 +1,8 @@
 # Clean 48-thread Detailed Route on proactive-diode timing-locked signoff_v3 GPU (5_4_full_diode_locked.odb -> 5_5_fd_routed.odb).
 # Zero stale dbWires -> zero DRT-1231 / DRT-0206, met1-met4 signal / met3-met4 clock (met5 power-only).
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work
 
 set_thread_count 48
 read_db $res/5_4_full_diode_locked.odb

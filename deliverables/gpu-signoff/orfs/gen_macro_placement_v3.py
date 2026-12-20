@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate congestion-free, wide-channel 37-macro floorplan (signoff_v3) for 7400x7400 um GPU die."""
+import os
 import json, re
 from pathlib import Path
 
-ORFS_DIR = Path("/mnt/hotmodels/SOC/deliverables/gpu-signoff/orfs")
+ORFS_DIR = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[3])).resolve() / "deliverables/gpu-signoff/orfs"
 OLD_TCL = ORFS_DIR / "macro_placement.tcl"
 OUT_TCL = ORFS_DIR / "macro_placement_v3.tcl"
 OUT_JSON = ORFS_DIR / "macro_placement_v3.json"

@@ -10,8 +10,9 @@ OUT_DRC="$3"
 OUT_ANT="$4"
 WORK_DIR="$5"
 
-OPENROAD=/home/soclab/.local/OpenROAD/bin/openroad
-ROUND_TCL=/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/pincmp/signoff_antenna_round.tcl
+SOC_ROOT="${SOC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)}"
+OPENROAD="${OPENROAD_BIN:-$(command -v openroad 2>/dev/null || echo /home/soclab/.local/OpenROAD/bin/openroad)}"
+ROUND_TCL="$SOC_ROOT/deliverables/p3-optimize/synth/pincmp/signoff_antenna_round.tcl"
 
 mkdir -p "$WORK_DIR"
 

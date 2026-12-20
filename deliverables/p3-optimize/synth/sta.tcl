@@ -1,5 +1,6 @@
 # OpenROAD STA: verify p3_dot4 meets 100 MHz (10 ns) on SKY130HD, tt 25C 1.8V.
-set plat /home/soclab/src/orfs-clean-aabf2a/flow/platforms/sky130hd
+set _orfs_flow [expr {[info exists ::env(ORFS_FLOW)] ? $::env(ORFS_FLOW) : "/home/soclab/src/orfs-clean-aabf2a/flow"}]
+set plat [expr {[info exists ::env(SKY130_PLAT_DIR)] ? $::env(SKY130_PLAT_DIR) : "${_orfs_flow}/platforms/sky130hd"}]
 read_lef $plat/lef/sky130_fd_sc_hd.tlef
 read_lef $plat/lef/sky130_fd_sc_hd_merged.lef
 read_liberty $plat/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

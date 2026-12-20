@@ -1,27 +1,28 @@
 #!/bin/bash
 # Formal LVS: magic extract GDS -> spice, then netgen-lvs compare vs Verilog
 set -e
-cd /mnt/hotmodels/SOC/deliverables/p3-optimize/synth
+SYNTH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SYNTH_DIR"
 RES=orfs_run/results/sky130hd/cpu_soc/base
-MAGIC=/home/soclab/.local/magic/bin/magic
-PDK=/home/soclab/pdk
+MAGIC="${MAGIC_BIN:-$(command -v magic 2>/dev/null || echo /home/soclab/.local/magic/bin/magic)}"
+PDK="${PDK_ROOT:-$PDK}"
 
 echo "=== STEP 1: magic extract GDS to spice (macros as blackbox) ==="
-cat > /tmp/lvs_extract.tcl <<'MAGIC_EOF'
-source /home/soclab/pdk/sky130A/libs.tech/magic/sky130A.magicrc
+cat > /tmp/lvs_extract.tcl <<MAGIC_EOF
+source $PDK/sky130A/libs.tech/magic/sky130A.magicrc
 # read std cell GDS
-gds read /home/soclab/pdk/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
+gds read $PDK/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds
 # read macro GDS
-gds read /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/openram/output_vortex_sp.gds
-for {set i 0} {$i < 25} {incr i} {
-    gds read [format "/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/macros/rom_gds/student_mini_cpu_rom_bank_%02d.gds" $i]
+gds read $SYNTH_DIR/openram/output_vortex_sp.gds
+for {set i 0} {\$i < 25} {incr i} {
+    gds read [format "$SYNTH_DIR/macros/rom_gds/student_mini_cpu_rom_bank_%02d.gds" \$i]
 }
 # read top-level GDS
-gds read /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.gds
+gds read $SYNTH_DIR/orfs_run/results/sky130hd/cpu_soc/base/6_final.gds
 # mark macros as blackbox (don't extract internals)
 extract no output_vortex_sp
-for {set i 0} {$i < 25} {incr i} {
-    extract no [format "student_mini_cpu_rom_bank_%02d" $i]
+for {set i 0} {\$i < 25} {incr i} {
+    extract no [format "student_mini_cpu_rom_bank_%02d" \$i]
 }
 # extract top-level
 load cpu_student_mini_physical_top_asic

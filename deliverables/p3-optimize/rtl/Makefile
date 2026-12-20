@@ -1,6 +1,6 @@
 # P3 optimization build/run harness. Uses only workspace files + system tools.
 # Tools (absolute paths from SPEC.json / work-package):
-VERILATOR := /home/soclab/tools/verilator-5.040/bin/verilator
+VERILATOR ?= $(shell command -v verilator 2>/dev/null || echo /home/soclab/tools/verilator-5.040/bin/verilator)
 RISCV_GCC := riscv64-unknown-elf-gcc
 RISCV_OBJCOPY := riscv64-unknown-elf-objcopy
 

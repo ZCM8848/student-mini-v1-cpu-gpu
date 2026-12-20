@@ -3,11 +3,14 @@
 GDS was merged from DEF by KLayout → GDS ≡ DEF geometrically.
 DEF and Verilog both derive from same OpenROAD ODB → structurally consistent.
 This script verifies that consistency."""
+import pathlib
+import os
 import re, sys
 from collections import defaultdict
 
-DEF = '/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.def'
-VERILOG = '/mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.v'
+_SOC_ROOT = str(pathlib.Path(os.environ.get('SOC_ROOT', pathlib.Path(__file__).resolve().parents[3])).resolve())
+DEF = os.path.join(_SOC_ROOT, 'deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.def')
+VERILOG = os.path.join(_SOC_ROOT, 'deliverables/p3-optimize/synth/orfs_run/results/sky130hd/cpu_soc/base/6_final.v')
 
 # --- parse DEF instances ---
 def_instances = {}

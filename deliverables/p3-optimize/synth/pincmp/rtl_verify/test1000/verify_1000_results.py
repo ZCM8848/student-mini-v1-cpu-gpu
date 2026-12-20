@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compare 1000 RTL execution outputs against source/ golden vectors.jsonl (read-only)."""
+import os
 import json, sys
 from collections import Counter
 from pathlib import Path
 
-VECTORS = Path("/mnt/hotmodels/SOC/source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl")
+VECTORS = Path(os.environ.get("SOC_ROOT", Path(__file__).resolve().parents[6])).resolve() / "source/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl"
 STATUSES = {"OK": 0, "BAD_DESCRIPTOR": 1, "BAD_LENGTH": 2, "BAD_PAGE": 3, "NUMERIC_ERROR": 4, "BUS_ERROR": 5}
 
 def main():

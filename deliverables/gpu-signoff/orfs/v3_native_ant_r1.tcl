@@ -1,8 +1,9 @@
 # Native OpenROAD antenna_round.tcl flow on DRC=0 pre-shielded 5_3_ant_routed.odb -> 5_4_ant_r1.odb.
 # Fixes the single gcell-border DRT-1231 on _354467_/S0 (net88908) by re-routing net88908 cleanly
 # and shifting worker tile boundary via -or_seed 2.
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/v3_native_ant
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work/v3_native_ant
 
 set_thread_count 48
 read_db $res/5_3_ant_routed.odb

@@ -1,5 +1,6 @@
 """Execute the OPTIMISED native Nano image on the real VexRiscv + LiteX SoC RTL.
 
+import shutil
 Identical flow to ask-1plus1-cpu-gpu/rtl/run_cpu_rtl.py but with COURSE_ROOT
 pointing at the overlay tree (rtl/overlay) whose software/student_mini_native_nano.c
 has the algorithm-optimised P3 expert injected (see tools/build_optimized_nano_source.py).
@@ -88,7 +89,7 @@ def main():
         (work/'heartbeat.json').write_text(json.dumps(dict(stage=stage,
             updated_at=datetime.now(timezone.utc).isoformat(), elapsed_seconds=time.monotonic()-started))+'\n')
     env = dict(os.environ, COURSE_ROOT=str(ROOT), COURSE_NATIVE_IMAGE_DIR=str(image_dir),
-        COURSE_VERILATOR_BIN='/home/soclab/tools/verilator-5.040/bin/verilator',
+        COURSE_VERILATOR_BIN=(os.environ.get('VERILATOR_BIN') or shutil.which('verilator') or '/home/soclab/tools/verilator-5.040/bin/verilator'),
         MAKEFLAGS='-j2', PYTHONUNBUFFERED='1', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='')
     env.pop('COURSE_STUDENT_MINI', None)
     try:

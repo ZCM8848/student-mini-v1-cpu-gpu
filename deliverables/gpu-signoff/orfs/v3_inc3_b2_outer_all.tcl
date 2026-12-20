@@ -1,7 +1,8 @@
 # Batch 2 on DRC=0 5_7_inc3_b1.odb: clear ALL remaining ~408 outer-chip antennas (ZERO corridor touches!)
 # Executes DIODE, UPSIZE (in-place swapMaster + local-only DPL), and local SHIELD (<=30um) -> 5_7_inc3_b2.odb.
-set res /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
-set wrk /mnt/hotmodels/SOC/deliverables/gpu-signoff/work/v3_inc3_b2
+set _soc_root [expr {[info exists ::env(SOC_ROOT)] ? $::env(SOC_ROOT) : [file normalize [file join [file dirname [info script]] ../../..]]}]
+set res ${_soc_root}/deliverables/gpu-signoff/work/orfs_work/results/sky130hd/gpu_vortex_pincmp/signoff_v3
+set wrk ${_soc_root}/deliverables/gpu-signoff/work/v3_inc3_b2
 
 set_thread_count 48
 read_db $res/5_7_inc3_b1.odb

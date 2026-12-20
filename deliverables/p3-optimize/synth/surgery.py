@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """RTL surgery: replace inferred memories with hard-macro instances.
 
+import pathlib
+import os
 Produces (deterministic, verified single-occurrence replacements):
   VexRiscv_macro.v  : 6 vortex_sp instances (I$ data/tags, D$ data merged/tags, regfile x2)
   soc_macro.v       : 2 sram + 4 data_mem_quad vortex_sp + 25 ROM banks + SDRAM model storage removed
@@ -9,7 +11,7 @@ Total macros after synthesis: 12 SRAM + 25 ROM = 37.
 """
 import re, sys
 
-BASE = '/mnt/hotmodels/SOC/deliverables/p3-optimize/synth'
+BASE = str(pathlib.Path(os.environ.get('SOC_ROOT', pathlib.Path(__file__).resolve().parents[3])).resolve() / 'deliverables/p3-optimize/synth')
 
 def sub1(text, pat, repl, tag, flags=0):
     new, n = re.subn(pat, repl, text, count=1, flags=flags)

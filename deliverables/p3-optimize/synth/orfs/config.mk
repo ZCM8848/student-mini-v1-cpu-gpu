@@ -3,8 +3,9 @@
 export DESIGN_NAME = p3_dot4
 export PLATFORM    = sky130hd
 
-export VERILOG_FILES = /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/p3_dot4.v
-export SDC_FILE      = /mnt/hotmodels/SOC/deliverables/p3-optimize/synth/orfs/constraint.sdc
+_CFG_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+export VERILOG_FILES = $(abspath $(_CFG_DIR)/../p3_dot4.v)
+export SDC_FILE      = $(_CFG_DIR)/constraint.sdc
 
 export CORE_UTILIZATION = 30
 export TNS_END_PERCENT  = 100
