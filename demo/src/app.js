@@ -670,7 +670,7 @@
   function buildOverview() {
     const mainHost = $('#ovMain');
     const appHost = $('#ovAppendix');
-    if (!mainHost || !appHost) return;
+    if (!mainHost) return;
     let mh = '', ah = '';
     slideEls.forEach((s, idx) => {
       const app = s.dataset.appendix === '1';
@@ -687,7 +687,7 @@
       if (app) ah += card.outerHTML; else mh += card.outerHTML;
     });
     mainHost.innerHTML = mh;
-    appHost.innerHTML = ah;
+    if (appHost) appHost.innerHTML = ah;
   }
   buildOverview();
 
