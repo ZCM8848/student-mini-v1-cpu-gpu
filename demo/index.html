@@ -1544,6 +1544,175 @@ html.still .ant-flow-line{opacity:.75!important}
   .cover h1 .line>span{transform:none!important}
 }
 
+/* === visual refresh: generous emphasis; charts keep their area === */
+
+/* Page 02: six-member speedups, 3 x 2 readable boxes */
+.team-ov-band.roster{flex-direction:column;align-items:stretch;gap:6px;padding:8px 14px 9px}
+.tob-speedups{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;position:relative;z-index:1}
+.tob-speedup{border:1px solid rgba(226,198,148,.32);background:rgba(255,255,255,.065);padding:5px 10px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;white-space:nowrap}
+.tob-speedup b{font:750 10.6px/1.25 var(--body-font);color:#fff7e2;flex:none}
+.tob-speedup b i{font:600 9px/1.25 var(--body-font);font-style:normal;color:#c7bca9;margin-left:3px}
+.tob-speedup strong{font:800 14px/1.2 var(--mono);color:var(--gold-l);letter-spacing:-.02em}
+.team-ov-band.roster .tob-main{font-size:11.2px;line-height:1.45}
+
+/* Page 06: operator cards grow; KPI boxes carry the numbers */
+.op-simple-grid{flex:1;min-height:0}
+.op-simple{padding:22px 20px 18px;min-height:0}
+.op-simple .op-top{margin-bottom:6px}
+.op-name{font-size:20px}
+.op-simple .op-sub{font-size:12.8px;margin-bottom:12px}
+.op-flow{gap:6px 7px;margin-bottom:11px}
+.op-simple .flow-chip{font-size:13.4px;padding:7px 10px}
+.op-simple .op-desc{font-size:14.2px;line-height:1.68;margin-bottom:12px}
+.op-keypair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-soft)}
+.op-kpi{border:1px solid rgba(185,173,153,.55);background:rgba(252,249,242,.8);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.op-kpi b{font:800 29px/1.05 var(--mono);color:var(--ink);letter-spacing:-.03em}
+.op-kpi.rust b{color:var(--rust)} .op-kpi.gold b{color:var(--gold-d)} .op-kpi.teal b{color:var(--teal-d)}
+.op-kpi span{font:600 11px/1.35 var(--body-font);color:var(--muted)}
+.bitexact-band{padding:21px 24px;gap:24px}
+.bx-left .bx-k{margin-bottom:11px}
+.bx-step{font-size:13px;padding:8px 11px}
+.bx-right{padding-left:20px}
+.bx-r-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bx-r-k span{font:600 9.8px/1.4 var(--mono);color:var(--soft)}
+.bx-fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.bx-fact-box{border:1px solid rgba(185,173,153,.55);background:rgba(252,249,242,.78);padding:11px 12px;display:flex;flex-direction:column;gap:3px}
+.bx-fact-box b{font:800 28px/1.05 var(--mono);color:var(--rust);letter-spacing:-.03em}
+.bx-fact-box span{font:650 12px/1.35 var(--body-font);color:var(--ink2)}
+.bx-fact-box em{font:500 10px/1.4 var(--mono);color:var(--soft);font-style:normal;white-space:normal}
+
+/* Page 10: taller bars, larger corner matrix and verdict strip */
+.abl2-right{gap:10px}
+.abl2-left .abl-row{grid-template-columns:130px 1fr 112px;margin:18px 0}
+.abl2-left .abl-row .bar-track{height:29px}
+.abl2-left .abl-row .abl-name{font-size:15.5px}
+.abl2-left .abl-row .abl-val{font-size:20px;font-weight:800;padding:5px 7px;border:1px solid transparent;border-radius:4px;text-align:center;line-height:1.15}
+.abl2-left .abl-row.r3 .abl-val{font-size:24px;color:var(--rust);background:rgba(183,75,51,.10);border-color:rgba(183,75,51,.35)}
+.abl2-left .abl-row.r5 .abl-val{font-size:26px;color:var(--teal-d);background:rgba(15,102,102,.10);border-color:rgba(15,102,102,.35)}
+.equation-line{align-items:center}
+.equation-line .eq-chip{display:inline-block;padding:5px 10px;border:1px solid rgba(226,198,148,.35);background:rgba(255,255,255,.07);border-radius:4px;font:800 20px/1.1 var(--mono);letter-spacing:-.02em;color:#f7f0e2}
+.equation-line .eq-chip.eq-rust{color:#e9a58c}
+.equation-line .eq-chip.eq-gold{color:var(--gold-l);font-size:31px;border-color:rgba(226,198,148,.6);background:rgba(226,198,148,.10)}
+.abl-corners{padding:12px 14px 13px}
+.abl-corners .ac-grid{gap:6px}
+.ac-cell{padding:6px 8px;gap:1px}
+.ac-cell code{font-size:9.4px;line-height:1.3}
+.ac-cell b{font-size:12.6px}
+.ac-cell span{font-size:9.2px}
+.abl-verdict{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.abl-verdict div{border:1px solid var(--line);background:rgba(255,255,255,.65);padding:8px 9px;display:flex;flex-direction:column;gap:2px}
+.abl-verdict span{font:600 10px/1.3 var(--body-font);color:var(--muted);white-space:nowrap}
+.abl-verdict b{font:800 18px/1.15 var(--mono);color:var(--teal-d);letter-spacing:-.02em;white-space:nowrap}
+.abl-verdict .bad{border-color:rgba(183,75,51,.35);background:rgba(253,243,239,.72)}
+.abl-verdict .bad b{color:var(--rust);font-size:14px}
+
+/* Page 11: left panel breathing room; 9-group bars stay a real chart */
+.gpu-zero{padding:22px 22px 18px}
+.gpu-zero .gz-num{font-size:134px;margin:8px 0}
+.gpu-zero .gz-lab{font-size:17px;line-height:1.62;margin-bottom:18px}
+.gpu-zero .gz-keyrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px;position:relative;z-index:1}
+.gz-keyrow div{border:1px solid rgba(226,198,148,.28);background:rgba(255,255,255,.05);padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-height:62px}
+.gz-keyrow b{font:800 21px/1.15 var(--mono);color:#fff7e2;letter-spacing:-.02em;white-space:nowrap}
+.gz-keyrow b small{font-size:11px;color:#d5c7ae}
+.gz-keyrow span{font:600 10px/1.4 var(--body-font);color:#c5d8cf}
+.gz-extra{margin:0 0 18px;padding:12px 13px;gap:9px}
+.gz-extra .gze-row{grid-template-columns:60px 1fr auto;gap:8px}
+.gz-extra .gze-k{font-size:10px}
+.gz-extra .gze-v{font-size:12.6px;line-height:1.5}
+.gz-extra .gze-n{font-size:11.8px}
+.gpu-zero .gz-note{margin:0 0 16px;padding:12px 13px;font-size:12.6px;line-height:1.65}
+.gpu-zero .gz-foot{font-size:11.5px}
+.gpu-right{gap:12px}
+.gpu-change{padding:13px 14px}
+.gpu-change .gc-tag{font-size:10.4px;margin-bottom:5px}
+.gpu-change h4{font-size:15.5px;margin-bottom:5px}
+.gpu-change .gc-kpi{display:flex;align-items:baseline;gap:7px;margin:2px 0 6px}
+.gpu-change .gc-kpi b{font:800 25px/1.1 var(--mono);color:var(--teal-d);letter-spacing:-.03em;white-space:nowrap}
+.gpu-change .gc-kpi span{font:600 10.5px/1.3 var(--body-font);color:var(--muted)}
+.gpu-change p{font-size:12.3px;line-height:1.6}
+.gz-res{padding:12px 13px}
+.gz-res .gr-k{font-size:10.5px}
+.gz-res .gr-v{font-size:32px}
+.gz-res.rust-r .gr-v{font-size:25px}
+.gz-res.gold-r .gr-v{font-size:30px}
+.gz-res .gr-s{font-size:10.8px;line-height:1.5}
+.gpu-ablation.simple{padding:13px 15px 12px;display:flex;flex-direction:column;min-height:0;flex:1}
+.gpu-ablation .ga-head{margin-bottom:6px}
+.ga2-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:7px 0 5px;padding-top:6px;border-top:1px dashed rgba(185,173,153,.45)}
+.ga2-sub.first{border-top:0;margin-top:2px;padding-top:0}
+.ga2-sub b{font:750 10.4px/1.4 var(--body-font);color:var(--ink2);letter-spacing:.04em}
+.ga2-sub span{font:500 9.4px/1.4 var(--mono);color:var(--soft)}
+.ga2-rows{display:flex;flex-direction:column;gap:4px}
+.ga2-row{display:grid;grid-template-columns:82px 1fr 60px 62px;align-items:center;gap:8px}
+.ga2-k{font:650 11px/1.3 var(--body-font);color:var(--ink2);white-space:nowrap}
+.ga2-row .bar-track{height:14px;background:rgba(32,36,42,.06)}
+.ga2-row .bar-fill{background:#c8a278}
+.ga2-row .ga2-cum{background:linear-gradient(90deg,#cfa97c,#bd8b45)}
+.ga2-row .ga2-best{background:linear-gradient(90deg,#0f6662,#0b4a47)}
+.ga2-row .ga2-bad{background:linear-gradient(90deg,#d08a72,var(--rust))}
+.ga2-row .ga2-zero{background:#d6cab6}
+.ga2-row .ga2-fast{background:#7fa6a1}
+.ga2-v{font:750 11.6px/1.2 var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
+.ga2-d{font:600 10.2px/1.2 var(--mono);color:var(--soft);text-align:right;font-style:normal;white-space:nowrap}
+.ga2-row.hl .ga2-k,.ga2-row.hl .ga2-v{color:var(--teal-d);font-weight:800}
+.ga2-row.hl .ga2-d{color:var(--teal)}
+.ga2-row.bad .ga2-v,.ga2-row.bad .ga2-d{color:var(--rust)}
+.gpu-ablation .ga-foot{font-size:11.3px;line-height:1.5;margin-top:7px}
+.ga-cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:auto;padding-top:7px;border-top:1px dashed rgba(185,173,153,.55);font:600 10.4px/1.45 var(--body-font);color:var(--muted)}
+.ga-cost > b{font:750 9.6px/1.45 var(--body-font);letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.ga-cost strong{font:750 11.4px/1.45 var(--mono);color:var(--ink)}
+.ga-cost strong.down{color:var(--teal-d)} .ga-cost strong.up{color:var(--rust)}
+
+/* Page 13: larger prediction panel; right cards breathe again */
+.pred-left{padding:16px 18px}
+.pred-flow{padding:12px 14px;margin-bottom:10px}
+.pred-flow .pf-k{font-size:11px;margin-bottom:6px}
+.pred-flow .pf-row{font-size:14px;line-height:1.75}
+.pred-flow .pf-row b{font-size:14.8px}
+.pred-flow .pf-total{font-size:14.5px;padding-top:7px;margin-top:5px}
+.pred-flow .pf-total b{font-size:25px}
+.pred-bars{margin-top:8px}
+.pred-bars .bar-row{grid-template-columns:162px 1fr 92px;margin:12px 0}
+.pred-bars .bar-row .blab{font-size:13.8px}
+.pred-bars .bar-row .bar-track{height:18px}
+.pred-bars .bar-row .bar-val{font-size:16px;font-weight:800}
+.pred-delta{margin-top:14px;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pred-delta .pd-box{padding:11px 13px}
+.pred-delta .pd-box .pd-k{font-size:11px;margin-bottom:3px}
+.pred-delta .pd-box .pd-v{font-size:32px}
+.pred-delta .pd-box .pd-v small{font-size:12px}
+.pred-delta .pd-box .pd-s{font-size:12px;line-height:1.5;margin-top:3px}
+.pred-delta .pd-box.gap{border-color:rgba(183,75,51,.35);background:rgba(253,243,239,.72)}
+.pred-delta .pd-box.gap .pd-v{color:var(--rust)}
+.pred-gap-banner{margin-top:14px;display:grid;grid-template-columns:216px 1fr;gap:16px;align-items:center;border:1px solid rgba(183,75,51,.35);background:rgba(253,243,239,.68);padding:13px 16px}
+.pg-main{display:flex;flex-direction:column;gap:1px}
+.pg-main > span{font:700 9.8px/1.3 var(--mono);letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+.pg-main b{font:800 40px/1.03 var(--mono);color:var(--rust);letter-spacing:-.03em;white-space:nowrap}
+.pg-main b small{font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+.pg-main em{font:600 10.8px/1.45 var(--body-font);color:var(--muted);font-style:normal}
+.pg-side p{margin:0 0 7px;font-size:12.8px;line-height:1.55;color:var(--ink2)}
+.pg-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pg-tags span{font:650 11.4px/1.35 var(--body-font);color:var(--ink2);border:1px solid rgba(185,173,153,.55);background:rgba(255,255,255,.68);padding:5px 9px;border-radius:3px}
+.pred-right{gap:12px}
+.pred-right > .why-card{padding:15px 17px}
+.why-card h4{font-size:18px;margin-bottom:6px}
+.why-card p{font-size:13.4px;line-height:1.62;margin-bottom:9px}
+.why-tags .pill{font-size:11.2px;padding:4px 9px}
+.attr-card{padding:14px 17px}
+.attr-card .attr-h{font-size:11.6px;margin-bottom:7px}
+.attr-card .attr-h span{font-size:10.2px}
+.attr-row{font-size:13.8px;padding:7px 0}
+.attr-row b{font-size:14.6px}
+.attr-row em{font-size:11.4px}
+.attr-row.total{padding-top:8px}
+.mini-compare{gap:11px}
+.mc-card{padding:13px 14px}
+.mc-card .mc-k{font-size:10.4px;margin-bottom:4px}
+.mc-card .mc-t{font-size:17px;line-height:1.35}
+.mc-card .mc-t b{font-size:19px}
+.mc-card p{font-size:12.8px;line-height:1.56}
+.honest-card{font-size:13px;line-height:1.6;padding:12px 14px}
+
 </style>
 </head>
 <body>
@@ -1560,7 +1729,6 @@ html.still .ant-flow-line{opacity:.75!important}
     <dl class="cover-meta">
       <dt>项目</dt><dd>student-mini-v1-cpu-gpu · NanoChat MoE 异构 SoC</dd>
       <dt>工艺 / 目标</dt><dd>SKY130HD · 100 MHz · TT 25 °C · 1.80 V</dd>
-      <dt>答辩形式</dt><dd>5 分钟陈述 + 5 分钟问答（同学 3 min / 老师 2 min）</dd>
       <dt>数据来源</dt><dd>source/ · deliverables/ · report/ · 全部可回查</dd>
     </dl>
     <div class="cover-team">
@@ -1576,7 +1744,7 @@ html.still .ant-flow-line{opacity:.75!important}
     </div>
     <div class="cover-bottom">
       <div class="cover-tagline">设计 · 验证 · 建模 · 优化</div>
-      <div class="cover-defense"><i></i>团队答辩 · 5 + 5 min</div>
+      <div class="cover-defense"><i></i>同一 golden · 逐位一致</div>
     </div>
   </div>
   <div class="hero-host js-hero" data-variant="cover"></div>
@@ -1650,12 +1818,12 @@ html.still .ant-flow-line{opacity:.75!important}
 
       <div class="team-ov-band roster" data-reveal style="--d:240ms">
         <div class="tob-speedups">
-          <span><b>张宸铭</b> 组长主线 · CPU 1.8515× / GPU 1.2358×</span>
-          <span><b>田家臣</b> 硬件单元 · CPU 1.324× / GPU 1.178×</span>
-          <span><b>葛罡</b> 重签核 · GPU 1.25741× / CPU 1.2769×</span>
-          <span><b>沈若涵</b> 精确算术 · P3 2.918×</span>
-          <span><b>杨文涛</b> 独立物理 · GPU 1.25750× / CPU 1.34205×</span>
-          <span><b>李首项</b> 编译档 · CPU 1.3048× / GPU 1.3959×</span>
+          <span class="tob-speedup"><b>张宸铭 <i>组长主线</i></b><strong>CPU 1.8515× / GPU 1.2358×</strong></span>
+          <span class="tob-speedup"><b>田家臣 <i>硬件单元</i></b><strong>CPU 1.324× / GPU 1.178×</strong></span>
+          <span class="tob-speedup"><b>葛罡 <i>重签核</i></b><strong>GPU 1.25741× / CPU 1.2769×</strong></span>
+          <span class="tob-speedup"><b>沈若涵 <i>精确算术</i></b><strong>P3 2.918× / 几何 2.3614×</strong></span>
+          <span class="tob-speedup"><b>杨文涛 <i>独立物理</i></b><strong>GPU 1.25750× / CPU 1.34205×</strong></span>
+          <span class="tob-speedup"><b>李首项 <i>编译档</i></b><strong>CPU 1.3048× / GPU 1.3959×</strong></span>
         </div>
         <div class="tob-main"><b>口径：</b>团队终版由张宸铭（仓库 ZCM8848）集成；组员仓库是独立分支 / 候选路线，独立口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>；队内分工与陈述人数不加分也不扣分。</div>
       </div>
@@ -1854,30 +2022,39 @@ html.still .ant-flow-line{opacity:.75!important}
       <div class="op-simple-grid">
         <div class="card rust op-simple" data-reveal style="--d:40ms">
           <div class="op-top"><div class="op-name">P1<small>Prefill / Attention</small></div><span class="pill rust">QKᵀ · 整段 prompt</span></div>
-          <div class="op-sub">330 题 · 一次处理整段输入</div>
+          <div class="op-sub">一次处理整段 prompt · 稳定 Top-K</div>
           <div class="op-flow">
             <span class="flow-chip"><b>INT8</b> Q / K</span><span class="flow-chip">点积 · <b>INT32</b></span><span class="flow-chip">分数 · <b>Q5.11</b></span><span class="flow-chip">exp 查表 · <b>Q1.15</b></span><span class="flow-chip">Top-K <small>K ≤ 4</small></span><span class="flow-chip"><b>BF16</b> 输出</span>
           </div>
-          <p class="op-desc">读整段 prompt；Top-K 保持稳定：分数降序、token id 升序。</p>
-          <div class="op-stat"><span>题型</span><span><b>330</b> 题</span></div>
+          <p class="op-desc">读整段 prompt；Top-K 固定：分数降序、token id 升序。</p>
+          <div class="op-keypair">
+            <div class="op-kpi rust"><b>330</b><span>题 · 10 seeds</span></div>
+            <div class="op-kpi teal"><b>K ≤ 4</b><span>稳定 Top-K · 逐位一致</span></div>
+          </div>
         </div>
         <div class="card gold op-simple" data-reveal style="--d:120ms">
           <div class="op-top"><div class="op-name">P2<small>Decode / KV cache</small></div><span class="pill gold">单 token · 切 split</span></div>
-          <div class="op-sub">340 题 · 每生成一个 token 读全部历史 KV</div>
+          <div class="op-sub">每生成一个 token 读全部历史 KV</div>
           <div class="op-flow">
             <span class="flow-chip"><b>Q</b> + KV cache</span><span class="flow-chip">点积 · <b>INT32</b></span><span class="flow-chip">softmax · <b>Q1.15</b></span><span class="flow-chip">split ∈ {1,2,4}</span><span class="flow-chip">按 ID 升序合并</span><span class="flow-chip"><b>BF16</b> 输出</span>
           </div>
           <p class="op-desc">并行切分不改变结果：合并顺序固定，浮点不重结合。</p>
-          <div class="op-stat"><span>题型</span><span><b>340</b> 题</span></div>
+          <div class="op-keypair">
+            <div class="op-kpi gold"><b>340</b><span>题 · 10 seeds</span></div>
+            <div class="op-kpi teal"><b>1/2/4</b><span>split 任选 · 结果一致</span></div>
+          </div>
         </div>
         <div class="card rust op-simple p3" data-reveal style="--d:200ms">
           <div class="op-top"><div class="op-name">P3<small>MoE FFN</small></div><span class="pill rust">主战场 · W8A8</span></div>
-          <div class="op-sub">330 题 · 16 维内积 · 768 次 INT8 MAC</div>
+          <div class="op-sub">16 维小专家 · W8A8 逐行 FFN</div>
           <div class="op-flow">
             <span class="flow-chip"><b>INT8</b> x / W</span><span class="flow-chip">16 维点积 · <b>INT32</b></span><span class="flow-chip"><b>Q5.11</b></span><span class="flow-chip"><b>SiLU</b> LUT</span><span class="flow-chip">Q22 → <b>INT8 RNE + 饱和</b></span><span class="flow-chip">down → <b>BF16</b></span>
           </div>
-          <p class="op-desc">768 次 MAC 并非最难；难在 SiLU 与 Q22→INT8 两次“非线性 + 再量化”。</p>
-          <div class="op-stat"><span>正常 + 边界/非法</span><span><b>250</b> + 80 题</span></div>
+          <p class="op-desc">最难不在 768 次 MAC，而在 SiLU 与 Q22→INT8 两次非线性 / 再量化。</p>
+          <div class="op-keypair">
+            <div class="op-kpi rust"><b>330</b><span>题 · 10 seeds</span></div>
+            <div class="op-kpi teal"><b>768</b><span>次 INT8 MAC / 行</span></div>
+          </div>
         </div>
       </div>
       <div class="bitexact-band" data-reveal style="--d:280ms">
@@ -1891,10 +2068,12 @@ html.still .ant-flow-line{opacity:.75!important}
           </div>
         </div>
         <div class="bx-right">
-          <div class="bx-r-k">改一条规则会怎样？</div>
-          <div class="bx-fact"><b>22.16%</b><span>BF16 RNE→RTZ：7,840 个输出中 1,737 位变化</span></div>
-          <div class="bx-fact"><b>16.33%</b><span>Q5.11→Q5.7：15,680 个中间值中 2,560 个变化</span></div>
-          <div class="bx-fact"><b>56/306</b><span>Q22 去移位保护：306 个边界中 56 个误量化</span></div>
+          <div class="bx-r-k">改一条规则会怎样？<span>不设容差 · 逐位比较</span></div>
+          <div class="bx-fact-grid">
+            <div class="bx-fact-box"><b>22.16%</b><span>BF16 RNE→RTZ</span><em>1,737 / 7,840 位变化</em></div>
+            <div class="bx-fact-box"><b>16.33%</b><span>Q5.11→Q5.7</span><em>2,560 / 15,680 中间值变化</em></div>
+            <div class="bx-fact-box"><b>56/306</b><span>Q22 去移位保护</span><em>306 边界中 56 个误量化</em></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2148,12 +2327,12 @@ html.still .ant-flow-line{opacity:.75!important}
           <div class="abl-row r3"><div class="abl-name">A2<small>+ m2sPipe + dot16</small></div><div class="bar-track"><div class="bar-fill" style="--w:19.32%;--d:240ms"></div></div><div class="abl-val">1.070×</div><div class="abl-note"><em>10 题慢 &gt;5%</em> · 仅硬件方案被淘汰 · 全集 1.0459×</div></div>
           <div class="abl-row r4"><div class="abl-name">A3<small>+ S1–S7（仅软件）</small></div><div class="bar-track"><div class="bar-fill" style="--w:58.07%;--d:310ms"></div></div><div class="abl-val">3.215×</div><div class="abl-note"><em>1 题慢 &gt;5%</em> · 暂缓 · 全集 1.3661×</div></div>
           <div class="abl-row r5"><div class="abl-name">A4<small>三项全部启用</small></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--d:380ms"></div></div><div class="abl-val">5.536×</div><div class="abl-note"><span class="okn">0 题回退</span> · 最终门级 1,000 题 1.8515×</div></div>
-          <div class="abl-legend"><span>2³ 全因子 8/8 角实跑、0/1000 失配</span><span>2³ 8 角全实跑</span></div>
+          <div class="abl-legend"><span>核心消融为 2³ 独立构建 · 8/8 角实跑</span><span>与最终签核不同构建 · 绝对周期不混用</span></div>
         </div>
         <div class="abl2-right">
           <div class="equation-card" data-reveal="right" style="--d:100ms">
             <div class="eq-k">NAIVE PRODUCT ≠ MEASURED · 软硬不独立</div>
-            <div class="equation-line"><span class="eq-rust">1.070<span style="color:#8f8576;margin:0 4px">×</span>3.215</span><span style="color:#8f8576">=</span><span>3.44×</span><span style="color:#8f8576">→</span><span>实测</span><b class="eq-gold">5.536×</b></div>
+            <div class="equation-line"><span class="eq-chip eq-rust">1.070×</span><span>×</span><span class="eq-chip">3.215</span><span>=</span><span class="eq-chip">3.44×</span><span>→ 实测</span><span class="eq-chip eq-gold">5.536×</span></div>
             <p>超出朴素乘积 <strong>+60.9%</strong>。软件先删掉约 55% 的格式转换与除法开销，MAC 在 P3 中的占比升到约 <strong>42%</strong>；dot16 的边际收益从 1.070× 放大到 <strong>1.722×</strong>。</p>
           </div>
           <div class="abl-steps">
@@ -2180,6 +2359,12 @@ html.still .ant-flow-line{opacity:.75!important}
             <span class="label">Yates 分解（占 A0 总周期）</span>
             F3 软件 <b>−54.99%</b> · F2 dot16 <b>−7.49%</b> · F2×F3 交互 <b>−2.35%</b> · 其余交互 ≤ 0.02%。
           </div>
+          <div class="abl-verdict" data-reveal="right" style="--d:420ms">
+            <div><span>最终门级 1000 题</span><b>1.8515×</b></div>
+            <div><span>P3 正常用例</span><b>5.536×</b></div>
+            <div><span>&gt;5% 回退</span><b>0 题</b></div>
+            <div class="bad"><span>单加硬件 A2</span><b>1.070× · 淘汰</b></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2201,17 +2386,17 @@ html.still .ant-flow-line{opacity:.75!important}
         <div class="card gpu-zero" data-reveal="left" style="--d:40ms">
           <div class="gz-k">ZERO HARDWARE CHANGE / 零重签核</div>
           <div class="gz-num"><span class="count" data-val="0">0</span><small>处 RTL 改动</small></div>
-          <div class="gz-lab"><b>2,062 / 2,062</b> 寄存器阵列与 source/ 一致；复用 <b>signoff_v3 + inc4</b> 的 100 MHz 网表与 SPEF。</div>
-          <ul>
-            <li><b>物理对象没变：</b>不是跳过签核，而是没有新硬件需要签发。</li>
-            <li><b>避开重签风险：</b>原设计 OpenSTA Setup 余量仅 +45.9 ps；PrimeTime TT 已报 −102 ps。</li>
-            <li><b>边界清楚：</b>曾考虑的 dot16 MMIO 需改 VX_cache 并重签整颗 54.76 mm²，因此落选。</li>
-          </ul>
+          <div class="gz-lab">直接复用 <b>signoff_v3 + inc4</b> 的 100 MHz 网表与 SPEF；只改运行其上的 C++ 软件。</div>
+          <div class="gz-keyrow">
+            <div><b>2,062<small>/2,062</small></b><span>寄存器与 source/ 一致</span></div>
+            <div><b>+0.00%</b><span>面积增量 · 0 重签核</span></div>
+            <div><b>0</b><span>RTL / Gate 失配 · 1000/1000</span></div>
+          </div>
           <div class="gz-extra">
             <div class="gze-row"><span class="gze-k">CPU 路线</span><span class="gze-v"><b>改硬件</b> → 重做 signoff_v5 全流程</span><span class="gze-n">+1.17% 实例面积</span></div>
             <div class="gze-row"><span class="gze-k">GPU 路线</span><span class="gze-v"><b>不改 RTL</b> → 复用已签核网表与 SPEF</span><span class="gze-n">+0.00% 面积</span></div>
           </div>
-          <div class="gz-note"><b>不重签核 ≠ 不设防：</b>同一张已签核网表上回放 1,000 题 RTL / Gate 全部 0 失配；软件只改变指令流，不改变时序与物理对象。</div>
+          <div class="gz-note" style="margin:0 0 12px"><b>不重签核 ≠ 不设防：</b>同一张网表回放 1,000 题 RTL / Gate 全部 0 失配；dot16 需改 VX_cache 并整颗重签，落选。</div>
           <div class="gz-foot">0 新增加速器面积 · 0 改引脚 · 1000 题 RTL / Gate <b>0 失配</b></div>
         </div>
         <div class="gpu-right">
@@ -2219,17 +2404,20 @@ html.still .ant-flow-line{opacity:.75!important}
             <div class="gpu-change" data-reveal style="--d:100ms">
               <div class="gc-tag"><span>S1</span><span>Q22</span></div>
               <h4>修正量化溢出</h4>
-              <p>早期 <code>mag &lt;&lt; shift</code> 在 shift≥32 时静默截断；终版先判越界再移位/饱和。缺保护：306 个边界 56 个误量化，最大差 128 个 INT8 台阶。</p>
+              <div class="gc-kpi"><b>56/306</b><span>边界误量化修复</span></div>
+              <p>先判越界再移位/饱和；缺保护时最大差 128 个 INT8 台阶。</p>
             </div>
             <div class="gpu-change" data-reveal style="--d:170ms">
               <div class="gc-tag"><span>S2</span><span>Q5.11</span></div>
               <h4>scale 外提</h4>
-              <p>每 expert 的 gate/up FP32 scale 拆解从 32 次外提到循环外 2 次，并内联 p3_q5_apply。留一影响：关闭它 P3 慢 69.06%。</p>
+              <div class="gc-kpi"><b>32 → 2</b><span>次 scale 拆解外提</span></div>
+              <p>并内联 p3_q5_apply；关 Q5 留一影响 <b>+69.06%</b>。</p>
             </div>
             <div class="gpu-change" data-reveal style="--d:240ms">
               <div class="gc-tag"><span>S3 + S4</span><span>LUT / dot16</span></div>
               <h4>内联与展开</h4>
-              <p>SiLU LUT、p3_q5_apply 内联，dot16 展开；但 16 次手动展开（S4）反让 P3 慢约 0.48%，因代码体积与 I-cache 压力。</p>
+              <div class="gc-kpi"><b>−0.48%</b><span>16 次手动展开反慢</span></div>
+              <p>SiLU LUT / apply 内联；S4 负结果因代码体积与 I-cache 压力，如实保留。</p>
             </div>
           </div>
           <div class="gpu-result-row">
@@ -2238,18 +2426,24 @@ html.still .ant-flow-line{opacity:.75!important}
             <div class="gz-res gold-r" data-reveal style="--d:380ms"><div class="gr-k">微慢题 / &gt;5% 回退</div><div class="gr-v">≤ +2.00%</div><div class="gr-s">750 题微慢（P1-MINI-12 最大）· 0 题 &gt;5%</div></div>
           </div>
           <div class="gpu-ablation simple" data-reveal style="--d:430ms">
-            <div class="ga-head"><b>9 组消融 · P3 330 题：周期越低越快</b><span>全部 330/330 位精确 · 0 失配</span></div>
-            <div class="ga-bars">
-              <div class="ga-item ok"><div class="ga-t"><span>A4 全开</span><b>41.27M</b></div><div class="bar-track"><div class="bar-fill" style="--w:59.2%;--d:500ms;--bar:var(--teal)"></div></div></div>
-              <div class="ga-item"><div class="ga-t"><span>L1 关 Q22</span><b>64.83M · +57.1%</b></div><div class="bar-track"><div class="bar-fill" style="--w:92.9%;--d:560ms;--bar:var(--rust)"></div></div></div>
-              <div class="ga-item"><div class="ga-t"><span>L2 关 Q5</span><b>69.77M · +69.1%</b></div><div class="bar-track"><div class="bar-fill" style="--w:100%;--d:620ms;--bar:var(--rust)"></div></div></div>
+            <div class="ga-head"><b>GPU 9 组消融 · P3 330 题总周期（越低越快）</b><span>全部 330/330 位精确 · 0 失配</span></div>
+            <div class="ga2-sub first"><b>累计路径 A0 → A4</b><span>逐项叠加</span></div>
+            <div class="ga2-rows">
+              <div class="ga2-row"><span class="ga2-k">A0 基线</span><div class="bar-track"><div class="bar-fill ga2-cum" style="--w:100%;--d:480ms"></div></div><b class="ga2-v">95.66M</b><em class="ga2-d">1.000×</em></div>
+              <div class="ga2-row"><span class="ga2-k">A1 + Q22</span><div class="bar-track"><div class="bar-fill ga2-cum" style="--w:72.7%;--d:520ms"></div></div><b class="ga2-v">69.56M</b><em class="ga2-d">−27.3%</em></div>
+              <div class="ga2-row"><span class="ga2-k">A2 + Q5</span><div class="bar-track"><div class="bar-fill ga2-cum" style="--w:42.9%;--d:560ms"></div></div><b class="ga2-v">41.07M</b><em class="ga2-d">−57.1%</em></div>
+              <div class="ga2-row"><span class="ga2-k">A3 + SiLU</span><div class="bar-track"><div class="bar-fill ga2-cum" style="--w:42.9%;--d:600ms"></div></div><b class="ga2-v">41.07M</b><em class="ga2-d">0%</em></div>
+              <div class="ga2-row hl"><span class="ga2-k">A4 全开</span><div class="bar-track"><div class="bar-fill ga2-best" style="--w:43.1%;--d:640ms"></div></div><b class="ga2-v">41.27M</b><em class="ga2-d">P3 2.39×</em></div>
             </div>
-            <div class="ga-foot"><b>留一影响不是贡献份额：</b>Q22 与 Q5 必须同时作用才把 P3 推到 2.3900×；L4 关闭 dot16 反而快 0.48%，这个负结果也保留并报告。</div>
-            <div class="ga-extra">
-              <div class="ga-note"><div class="gan-k">累计 A0 → A1</div><div class="gan-v">95.66M → 69.56M<br><b>−27.3%</b>（Q22 修复）</div></div>
-              <div class="ga-note"><div class="gan-k">A2 / A3 / A4</div><div class="gan-v">41.07M / 41.07M / 41.27M<br>SiLU 内联不变，S4 略慢</div></div>
-              <div class="ga-note"><div class="gan-k">9 组 = 5 累计 + 4 留一</div><div class="gan-v">L3 关 SiLU 41.27M（0%）<br>L4 关 dot16 41.07M（−0.48%）</div></div>
+            <div class="ga2-sub"><b>留一影响 · 从 A4 拿掉一项</b><span>不是贡献份额</span></div>
+            <div class="ga2-rows">
+              <div class="ga2-row bad"><span class="ga2-k">L1 关 Q22</span><div class="bar-track"><div class="bar-fill ga2-bad" style="--w:67.8%;--d:680ms"></div></div><b class="ga2-v">64.83M</b><em class="ga2-d">+57.1%</em></div>
+              <div class="ga2-row bad"><span class="ga2-k">L2 关 Q5</span><div class="bar-track"><div class="bar-fill ga2-bad" style="--w:72.9%;--d:720ms"></div></div><b class="ga2-v">69.77M</b><em class="ga2-d">+69.1%</em></div>
+              <div class="ga2-row"><span class="ga2-k">L3 关 SiLU</span><div class="bar-track"><div class="bar-fill ga2-zero" style="--w:43.1%;--d:760ms"></div></div><b class="ga2-v">41.27M</b><em class="ga2-d">0%</em></div>
+              <div class="ga2-row"><span class="ga2-k">L4 关 dot16</span><div class="bar-track"><div class="bar-fill ga2-fast" style="--w:42.9%;--d:800ms"></div></div><b class="ga2-v">41.07M</b><em class="ga2-d">−0.48%</em></div>
             </div>
+            <div class="ga-foot"><b>留一影响不是贡献份额：</b>Q22 与 Q5 必须同时作用才把 P3 推到 2.3900×；L4 关闭 dot16 反而快 0.48%，负结果也如实保留。</div>
+            <div class="ga-cost"><b>代价</b><span>面积 <strong>+0.00%</strong></span><span>30-SAIF 功耗 <strong>+0.04%</strong></span><span>13 段能量 <strong class="down">−23.8%</strong></span><span>DMA 流量 <strong class="up">+3.47%</strong></span><span>微慢题 <strong>≤ +2.00%</strong></span></div>
           </div>
         </div>
       </div>
@@ -2340,14 +2534,21 @@ html.still .ant-flow-line{opacity:.75!important}
           </div>
           <div class="pred-delta">
             <div class="pd-box"><div class="pd-k">预测节省</div><div class="pd-v">≈ 6,300<small>cyc</small></div><div class="pd-s">−12.9%（相对基线）</div></div>
-            <div class="pd-box"><div class="pd-k">实测节省</div><div class="pd-v">35,557<small>cyc</small></div><div class="pd-s">−73.0% · 是预测的 5.6×；随后 4-MAC dot4 13,188→12,193（−7.54%）</div></div>
+            <div class="pd-box"><div class="pd-k">实测节省</div><div class="pd-v">35,557<small>cyc</small></div><div class="pd-s">−73.0% · 预测的 5.6×</div></div>
+            <div class="pd-box gap"><div class="pd-k">预测未覆盖差额</div><div class="pd-v">29,257<small>cyc</small></div><div class="pd-s">≈ 4.6× 预测节省</div></div>
           </div>
-          <div class="pred-quote" style="margin-top:12px"><b>预测的价值不在“猜中”，而在暴露未知：</b>6,300 与 35,557 的差距直接定位了静态估计漏掉的 libgcc 软除法实现成本；下一步的 4-MAC 与 16-MAC 也因此有据可依。</div>
+          <div class="pred-gap-banner">
+            <div class="pg-main"><span>差额归因 / GAP</span><b>29,257<small>cyc</small></b><em>≈ 4.6× 预测节省 · 暴露未知</em></div>
+            <div class="pg-side">
+              <p>静态估计只算“每条约 62 拍”，漏掉 libgcc 软除法的实现成本：</p>
+              <div class="pg-tags"><span>__udivdi3 64 位软除</span><span>调用 prologue</span><span>寄存器溢出</span><span>有限性检查</span></div>
+            </div>
+          </div>
         </div>
         <div class="pred-right">
           <div class="card rust why-card" data-reveal="right" style="--d:100ms">
             <h4>为什么差 5.6 倍？</h4>
-            <p>静态估计只计入“每条约 62 拍”，没有计入 GCC <code>__udivdi3</code> 的 64 位 shift-subtract 循环、函数调用 prologue、寄存器溢出与循环展开后的指令体，也未计入 3 次有限性比较与分支现场保存。</p>
+            <p>静态估计只算“每条约 62 拍”，漏掉 GCC <code>__udivdi3</code> 的 64 位 shift-subtract 循环、调用 prologue、寄存器溢出与有限性检查。</p>
             <div class="why-tags"><span class="pill rust">__udivdi3 循环</span><span class="pill rust">调用 prologue</span><span class="pill rust">寄存器溢出</span><span class="pill rust">有限性检查 3 次浮点比较</span></div>
           </div>
           <div class="card flat attr-card" data-reveal="right" style="--d:150ms">
