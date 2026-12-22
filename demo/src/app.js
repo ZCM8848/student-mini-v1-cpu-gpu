@@ -240,23 +240,30 @@
 
   function buildLEChart() {
     $$('.le-chart').forEach((host) => {
+      const wide = host.dataset.wide === '1';
       const mini = host.dataset.mini === '1';
-      const W = mini ? 460 : 830, H = mini ? 228 : 352, ml = mini ? 27 : 36, mr = mini ? 5 : 10, mt = mini ? 28 : 42, mb = mini ? 18 : 28;
+      const W = wide ? 700 : (mini ? 460 : 830);
+      const H = wide ? 204 : (mini ? 228 : 352);
+      const ml = wide ? 34 : (mini ? 27 : 36);
+      const mr = wide ? 12 : (mini ? 5 : 10);
+      const mt = wide ? 26 : (mini ? 28 : 42);
+      const mb = wide ? 24 : (mini ? 18 : 28);
       const pw = W - ml - mr, ph = H - mt - mb, maxY = 2.0, step = pw / 35;
-      const fsAxis = mini ? 8.4 : 10;
+      const fsAxis = wide ? 10.5 : (mini ? 8.4 : 10);
       let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="35 级逻辑努力与 OpenSTA 逐级延迟">';
       // horizontal grid
       [0, 0.5, 1.0, 1.5, 2.0].forEach((v) => {
         const y = mt + ph - (v / maxY) * ph;
         s += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="#d9d0bf" stroke-width="' + (v === 0 ? 1.4 : 1) + '" stroke-dasharray="' + (v === 0 ? '0' : '3 4') + '"/>';
         if (!mini || v === 0 || v === 1 || v === 2) {
-          s += '<text x="' + (ml - (mini ? 5 : 6)) + '" y="' + (y + 3.2).toFixed(1) + '" text-anchor="end" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="' + fsAxis + '" fill="#9a907f">' + (v === 0 ? '0' : v.toFixed(1)) + '</text>';
+          s += '<text x="' + (ml - 6) + '" y="' + (y + 3.4).toFixed(1) + '" text-anchor="end" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="' + fsAxis + '" fill="#8d8577">' + (v === 0 ? '0' : v.toFixed(1)) + '</text>';
         }
       });
-      // highlight stages 8 & 10 (indices 7 & 9)
-      [7, 9].forEach((i) => {
+      // highlight stages 8, 10, 27, 33 (indices 7, 9, 26, 32)
+      [7, 9, 26, 32].forEach((i) => {
         const x = ml + i * step;
-        s += '<rect x="' + (x - 0.8).toFixed(1) + '" y="' + mt + '" width="' + (step + 1.6).toFixed(1) + '" height="' + ph + '" fill="' + (i === 9 ? 'rgba(183,75,51,.085)' : 'rgba(15,102,98,.075)') + '"/>';
+        const fill = i === 7 ? 'rgba(15,102,98,.09)' : 'rgba(183,75,51,.09)';
+        s += '<rect x="' + (x - 0.8).toFixed(1) + '" y="' + mt + '" width="' + (step + 1.6).toFixed(1) + '" height="' + ph + '" fill="' + fill + '"/>';
       });
       for (let i = 0; i < 35; i++) {
         const x = ml + i * step;
@@ -264,29 +271,103 @@
         const ySTA = mt + ph - (STA[i] / maxY) * ph;
         const hLE = (LE[i] / maxY) * ph;
         const hSTA = (STA[i] / maxY) * ph;
-        const delay = Math.round(i * (mini ? 11 : 14));
-        const bw = step * 0.34;
+        const delay = Math.round(i * (mini ? 11 : 10));
+        const bw = step * 0.36;
         s += '<g><title>第 ' + (i + 1) + ' 级：LE ' + LE[i].toFixed(3) + ' ns · STA 门 ' + STA[i].toFixed(3) + ' ns</title>';
-        s += '<rect x="' + (x + step * 0.1).toFixed(1) + '" y="' + yLE.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.6, hLE).toFixed(1) + '" fill="#b74b33" rx="0.7" class="le-bar" style="--d:' + delay + 'ms"/>';
-        s += '<rect x="' + (x + step * 0.54).toFixed(1) + '" y="' + ySTA.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.6, hSTA).toFixed(1) + '" fill="#0f6662" rx="0.7" class="le-bar" style="--d:' + (delay + 90) + 'ms"/>';
+        s += '<rect x="' + (x + step * 0.09).toFixed(1) + '" y="' + yLE.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.8, hLE).toFixed(1) + '" fill="#b74b33" rx="0.8" class="le-bar" style="--d:' + delay + 'ms"/>';
+        s += '<rect x="' + (x + step * 0.53).toFixed(1) + '" y="' + ySTA.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.8, hSTA).toFixed(1) + '" fill="#0f6662" rx="0.8" class="le-bar" style="--d:' + (delay + 70) + 'ms"/>';
         s += '</g>';
-        const axTicks = mini ? [1, 10, 20, 30, 35] : [1, 5, 10, 15, 20, 25, 30, 35];
-        if (axTicks.includes(i + 1)) {
-          s += '<text x="' + (x + step * 0.5).toFixed(1) + '" y="' + (H - (mini ? 5 : 9)) + '" text-anchor="middle" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="' + fsAxis + '" fill="#8d8577">' + (i + 1) + '</text>';
+        const axTicks = [1, 5, 10, 15, 20, 25, 30, 35];
+        if ((mini ? [1, 10, 20, 30, 35] : axTicks).includes(i + 1)) {
+          s += '<text x="' + (x + step * 0.5).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="' + fsAxis + '" fill="#6d675d">' + (i + 1) + '</text>';
         }
       }
       // annotations
       const x8 = ml + 7 * step + step * 0.5, x10 = ml + 9 * step + step * 0.5;
-      s += '<g font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="' + (mini ? 9 : 10.5) + '" font-weight="700">';
-      s += '<text x="' + x8.toFixed(1) + '" y="' + (mt + ph - (STA[7] / maxY) * ph - (mini ? 6 : 7)).toFixed(1) + '" text-anchor="middle" fill="#0f6662">−55%</text>';
-      s += '<text x="' + (x10 + (mini ? 3 : 8)).toFixed(1) + '" y="' + (mt - (mini ? 11 : 12)).toFixed(1) + '" text-anchor="start" fill="#b74b33">' + (mini ? '10级 +170%' : '第 10 级 +170%') + '</text>';
-      s += '<line x1="' + (x10 + (mini ? 2 : 6)).toFixed(1) + '" y1="' + (mt - (mini ? 4 : 8)) + '" x2="' + (x10 + (mini ? 2 : 6)).toFixed(1) + '" y2="' + (mt + ph - (LE[9] / maxY) * ph - 3).toFixed(1) + '" stroke="#b74b33" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>';
+      const x27 = ml + 26 * step + step * 0.5, x33 = ml + 32 * step + step * 0.5;
+      s += '<g font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="' + (wide ? 10.5 : (mini ? 9 : 10.5)) + '" font-weight="700">';
+      s += '<text x="' + (x8 - 3).toFixed(1) + '" y="' + (mt + ph - (STA[7] / maxY) * ph - 7).toFixed(1) + '" text-anchor="middle" fill="#0b4a47">#8 −55%</text>';
+      s += '<text x="' + (x10 + 10).toFixed(1) + '" y="' + (mt - 9).toFixed(1) + '" text-anchor="start" fill="#8f3524">#10 mux4_2 +170% (1.925 vs 0.713)</text>';
+      s += '<line x1="' + (x10 + 3).toFixed(1) + '" y1="' + (mt - 6) + '" x2="' + (x10 + 3).toFixed(1) + '" y2="' + (mt + ph - (LE[9] / maxY) * ph - 2).toFixed(1) + '" stroke="#b74b33" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>';
+      if (wide) {
+        s += '<text x="' + x27.toFixed(1) + '" y="' + (mt + ph - (LE[26] / maxY) * ph - 7).toFixed(1) + '" text-anchor="middle" fill="#8f3524">#27 +171%</text>';
+        s += '<text x="' + (x33 - 2).toFixed(1) + '" y="' + (mt + ph - (LE[32] / maxY) * ph - 7).toFixed(1) + '" text-anchor="middle" fill="#8f3524">#33 +204%</text>';
+      }
       s += '</g>';
       s += '</svg>';
       host.innerHTML = s;
     });
   }
   buildLEChart();
+
+  /* -------------------------------------------------------------------------
+     C.4 Hidden-dimension scaling chart (from exp14_inst_dna_and_scaling.json)
+     ------------------------------------------------------------------------- */
+  function buildScalingChart() {
+    const host = $('#scalingChart');
+    if (!host) return;
+    const data = [
+      { d: 16,  ws: 272,   marg: 3.061, cpi: 1.899 },
+      { d: 32,  ws: 1056,  marg: 3.541, cpi: 2.324 },
+      { d: 48,  ws: 2352,  marg: 3.729, cpi: 2.507 },
+      { d: 64,  ws: 4160,  marg: 3.989, cpi: 2.482 },
+      { d: 96,  ws: 9312,  marg: 4.121, cpi: 2.580 },
+      { d: 128, ws: 16512, marg: 4.209, cpi: 2.623 },
+      { d: 192, ws: 37056, marg: 4.288, cpi: 2.677 },
+      { d: 256, ws: 65792, marg: 4.316, cpi: 2.705 },
+    ];
+    const W = 680, H = 208, ml = 46, mr = 46, mt = 24, mb = 30;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const n = data.length;
+    const xOf = (i) => ml + (pw * i) / (n - 1);
+    const yMarg = (v) => mt + ph - ((v - 2.6) / (4.6 - 2.6)) * ph;
+    const yCpi = (v) => mt + ph - ((v - 1.6) / (3.0 - 1.6)) * ph;
+
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="d=16 到 256 边际加速与 CPI 曲线">';
+    // horizontal grid & left/right ticks
+    [2.8, 3.2, 3.6, 4.0, 4.4].forEach((v) => {
+      const y = yMarg(v);
+      s += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="#d9d0bf" stroke-width="1" stroke-dasharray="3 4"/>';
+      s += '<text x="' + (ml - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.5" fill="#b74b33">' + v.toFixed(1) + '×</text>';
+    });
+    [1.8, 2.1, 2.4, 2.7].forEach((v) => {
+      const y = yCpi(v);
+      s += '<text x="' + (W - mr + 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.5" fill="#0f6662">' + v.toFixed(1) + '</text>';
+    });
+    // D-cache knee highlight (d=64 index=3)
+    const xKnee = xOf(3);
+    s += '<rect x="' + xKnee.toFixed(1) + '" y="' + mt + '" width="' + (W - mr - xKnee).toFixed(1) + '" height="' + ph + '" fill="rgba(189,139,69,.075)"/>';
+    s += '<line x1="' + xKnee.toFixed(1) + '" y1="' + (mt - 2) + '" x2="' + xKnee.toFixed(1) + '" y2="' + (mt + ph) + '" stroke="#bd8b45" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    s += '<text x="' + (xKnee + 6).toFixed(1) + '" y="' + (mt + 11) + '" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10.2" font-weight="700" fill="#87602a">4 KB D$ 溢出拐点 (d=64, 4,160 B)</text>';
+
+    let pMarg = '', pCpi = '';
+    data.forEach((pt, i) => {
+      const cmd = i === 0 ? 'M' : 'L';
+      pMarg += cmd + xOf(i).toFixed(1) + ',' + yMarg(pt.marg).toFixed(1) + ' ';
+      pCpi += cmd + xOf(i).toFixed(1) + ',' + yCpi(pt.cpi).toFixed(1) + ' ';
+    });
+    s += '<path class="scaling-line" d="' + pMarg.trim() + '" fill="none" stroke="#b74b33" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>';
+    s += '<path class="scaling-line" d="' + pCpi.trim() + '" fill="none" stroke="#0f6662" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>';
+
+    data.forEach((pt, i) => {
+      const x = xOf(i), ym = yMarg(pt.marg), yc = yCpi(pt.cpi);
+      s += '<g><title>d=' + pt.d + ' · 工作集 ' + pt.ws + ' B · dot16 边际 ' + pt.marg.toFixed(2) + '× · CPI ' + pt.cpi.toFixed(2) + '</title>';
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="4.2" fill="#fcf9f2" stroke="#b74b33" stroke-width="2.2"/>';
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="4.0" fill="#fcf9f2" stroke="#0f6662" stroke-width="2.2"/>';
+      s += '</g>';
+      if (i === 0 || i === 3 || i === n - 1) {
+        s += '<text x="' + x.toFixed(1) + '" y="' + (ym - 9).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle')) + '" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.2" font-weight="700" fill="#8f3524">' + pt.marg.toFixed(2) + '×</text>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yc + 15).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle')) + '" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.2" font-weight="700" fill="#0b4a47">' + pt.cpi.toFixed(2) + '</text>';
+      }
+      s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.5" font-weight="650" fill="#6d675d">' + pt.d + '</text>';
+    });
+    s += '<text x="' + (ml - 6) + '" y="' + (mt - 8) + '" text-anchor="end" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.8" font-weight="700" fill="#b74b33">边际加速</text>';
+    s += '<text x="' + (W - mr + 6) + '" y="' + (mt - 8) + '" text-anchor="start" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.8" font-weight="700" fill="#0f6662">CPI</text>';
+    s += '<text x="' + (ml + pw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" fill="#9a907f"></text>';
+    s += '</svg>';
+    host.innerHTML = s;
+  }
+  buildScalingChart();
 
   /* =========================================================================
      BACKEND 01 · exploded standard-cell row (die -> layers)
@@ -517,153 +598,6 @@
   buildAntChart(ANT_SERIES.cpu);
   buildAntChart(ANT_SERIES.gpu);
 
-  /* =========================================================================
-     BACKEND 03 · interactive antenna diode / upper-metal jumper animation
-     ========================================================================= */
-  const ANT_MODES = {
-    none: {
-      pill: 'A · 无保护', k: 'UNPROTECTED · 风险', t: '电荷在栅极堆积',
-      p: '长金属线像天线一样收集等离子体电荷；没有到衬底的泄放通路，电荷只能压向薄栅氧，带来隧穿或击穿风险。',
-      to: '栅氧化层（无泄放通路）', stress: '高 · 承压 / 风险', ratio: '高 · 长线直接接栅极'
-    },
-    diode: {
-      pill: 'B · 天线二极管', k: 'PROTECTED · 二极管泄放', t: '二极管把电荷送去衬底',
-      p: '天线二极管反偏接在栅极节点与 GND / p-sub 之间：正常工作时截止；等离子体充电时提供就近泄放通路，电荷经 p 衬底流向 GND，栅氧被旁路。',
-      to: 'p 衬底 → GND', stress: '低 · 被旁路', ratio: '中 · 长线仍在低层'
-    },
-    jumper: {
-      pill: 'C · 二极管 + 上层跳线', k: 'PROTECTED · 双重保护', t: '上层跳线 + 天线二极管',
-      p: '把长走线跳到 met2 / met3 上层金属，低层刻蚀时只留短 met1 引线到栅极，降低低层天线比；上层刻蚀时由二极管继续泄放，栅氧被双重保护。',
-      to: 'p 衬底 → GND', stress: '低 · 被旁路', ratio: '低 · 长线移到上层'
-    }
-  };
-  function sheetParticle(relPath, dur, begin, color) {
-    // all particle paths start at (100,188); outer translate keeps the rest position on the metal line
-    // even before SMIL begins (prevents a first-frame flash at SVG 0,0 and keeps still previews clean)
-    return '<g transform="translate(100,188)"><g class="ant-particle"><circle r="9" fill="#f4c4ae" stroke="#b74b33" stroke-width="1.2"/><text x="0" y="3.4" text-anchor="middle" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="11" font-weight="700" fill="#7f2f20">+</text><animateMotion dur="' + dur + 's" begin="' + begin + 's" repeatCount="indefinite" path="' + relPath + '"/></g></g>';
-  }
-  function buildAntennaSVG() {
-    const pl = (x, y) => '<g><line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 30) + '" stroke="#bd8b45" stroke-width="1.6" stroke-dasharray="4 5" opacity=".85"/><path d="M ' + (x - 5) + ' ' + (y + 29) + ' l 5 9 l 5 -9 z" fill="#bd8b45"/></g>';
-    let s = '<svg viewBox="0 0 1000 530" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="天线效应与天线二极管保护机制动态示意">';
-    // plasma
-    s += '<g class="ant-plasma">';
-    s += '<text x="26" y="26" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="13.5" font-weight="750" fill="#394047">等离子体刻蚀 · plasma</text>';
-    [120, 200, 280, 360, 440, 520].forEach((x, i) => { s += pl(x, 42 + (i % 2) * 4); });
-    [70, 160, 250, 340, 430, 500].forEach((x, i) => {
-      s += '<circle class="ant-plasma-dot" cx="' + x + '" cy="' + (46 + i * 2) + '" r="2.2" fill="#bd8b45" style="--d:' + (i * 0.3) + 's"/>';
-    });
-    s += '</g>';
-    // substrate
-    s += '<g class="ant-substrate">';
-    s += '<rect x="48" y="392" width="904" height="116" rx="8" fill="#e9dfce" stroke="#b9a88e" stroke-width="1.8"/>';
-    s += '<rect x="48" y="392" width="904" height="24" rx="8" fill="#f0e5d3" stroke="#cbbda6" stroke-width="1"/>';
-    s += '<rect x="48" y="392" width="904" height="24" fill="#f0e5d3" opacity=".65"/>';
-    s += '<text x="70" y="500" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="13" font-weight="650" fill="#6d675d">p-substrate · p 衬底 / n-well</text>';
-    // p+ tap and GND
-    s += '<rect x="576" y="392" width="48" height="30" rx="3" fill="#dcc49f" stroke="#bd8b45" stroke-width="1.4"/>';
-    s += '<text x="600" y="412" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" font-weight="700" fill="#6d4b1d">p+ tap</text>';
-    s += '<line x1="600" y1="422" x2="600" y2="444" stroke="#39434b" stroke-width="2.4"/>';
-    s += '<line x1="586" y1="444" x2="614" y2="444" stroke="#39434b" stroke-width="2.4"/><line x1="591" y1="451" x2="609" y2="451" stroke="#39434b" stroke-width="2.2"/><line x1="596" y1="458" x2="604" y2="458" stroke="#39434b" stroke-width="2"/>';
-    s += '<text x="624" y="456" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="10.5" font-weight="600" fill="#6d675d">GND / p-sub</text>';
-    // gate assembly
-    s += '<rect x="742" y="383" width="64" height="39" fill="#f5ecdc" stroke="none"/><rect x="742" y="378" width="64" height="5" fill="#d7a34e"/>';
-    s += '<rect x="702" y="392" width="40" height="30" rx="2" fill="#b9d6cf" stroke="#0f6662" stroke-width="1.3"/><rect x="806" y="392" width="40" height="30" rx="2" fill="#b9d6cf" stroke="#0f6662" stroke-width="1.3"/>';
-    s += '<text x="722" y="411" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" font-weight="700" fill="#0b4a47">n+ S/D</text><text x="826" y="411" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" font-weight="700" fill="#0b4a47">n+ S/D</text>';
-    s += '<text x="774" y="408" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" fill="#8d8577">沟道</text>';
-    s += '<rect x="742" y="338" width="64" height="40" rx="3" fill="#ca7a64" stroke="#8f3524" stroke-width="1.6"/><text x="774" y="362" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="11" font-weight="750" fill="#fffaf2">poly 栅极</text>';
-    s += '<text x="814" y="373" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="9.5" fill="#87602a">薄栅氧</text>';
-    // via stack
-    s += '<rect x="768" y="188" width="12" height="150" fill="#46515a" stroke="#2f3a43" stroke-width="1"/>';
-    for (let y = 206; y < 330; y += 30) s += '<rect x="766" y="' + y + '" width="16" height="9" rx="1" fill="#2f3a43"/>';
-    s += '<g class="ant-tag"><rect x="642" y="244" width="118" height="24" rx="4" fill="#fcf9f2" stroke="#b9ad99"/><text x="701" y="260" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10.8" font-weight="700" fill="#394047">接触孔 + 通孔</text><line x1="760" y1="256" x2="768" y2="256" stroke="#b9ad99"/></g>';
-    // metal base stubs
-    s += '<g class="ant-metal-base">';
-    s += '<line x1="90" y1="188" x2="300" y2="188" stroke="#39434b" stroke-width="9" stroke-linecap="round"/>';
-    s += '<line x1="560" y1="188" x2="774" y2="188" stroke="#39434b" stroke-width="9" stroke-linecap="round"/>';
-    s += '<line x1="90" y1="188" x2="300" y2="188" stroke="#6b747b" stroke-width="2.2" opacity=".55"/>';
-    s += '<line x1="560" y1="188" x2="774" y2="188" stroke="#6b747b" stroke-width="2.2" opacity=".55"/>';
-    s += '</g>';
-    // direct middle segment (long lower metal)
-    s += '<g class="ant-direct"><line x1="300" y1="188" x2="560" y2="188" stroke="#39434b" stroke-width="9" stroke-linecap="round"/><line x1="300" y1="188" x2="560" y2="188" stroke="#6b747b" stroke-width="2.2" opacity=".55"/></g>';
-    // upper jumper
-    s += '<g class="ant-jumper">';
-    s += '<path d="M 300 188 V 106 H 560 V 188" fill="none" stroke="#405d75" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>';
-    s += '<path d="M 300 188 V 106 H 560 V 188" fill="none" stroke="#8197aa" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>';
-    s += '<rect x="292" y="98" width="16" height="16" rx="2" fill="#39434b"/><rect x="552" y="98" width="16" height="16" rx="2" fill="#39434b"/>';
-    s += '<text x="308" y="93" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="9" font-weight="600" fill="#405d75">via up</text>';
-    s += '<g><rect x="562" y="62" width="236" height="25" rx="4" fill="#fcf9f2" stroke="#405d75" stroke-width="1.2"/><text x="680" y="78.5" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="11.5" font-weight="700" fill="#2f475b">上层金属跳线（可选）met2 / met3</text><line x1="562" y1="80" x2="560" y2="106" stroke="#405d75" stroke-width="1"/></g>';
-    s += '</g>';
-    // long metal label
-    s += '<g class="ant-tag"><rect x="92" y="130" width="170" height="26" rx="4" fill="#fcf9f2" stroke="#b74b33" stroke-width="1.2"/><text x="177" y="147" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="12" font-weight="750" fill="#8f3524">长金属线（天线）</text><line x1="170" y1="156" x2="170" y2="182" stroke="#b74b33" stroke-width="1"/></g>';
-    // antenna diode (solid) & off mark
-    s += '<g class="ant-diode-solid">';
-    s += '<line x1="600" y1="188" x2="600" y2="296" stroke="#39434b" stroke-width="3.2"/><line x1="600" y1="334" x2="600" y2="392" stroke="#39434b" stroke-width="3.2"/>';
-    s += '<polygon points="578,334 622,334 600,300" fill="#e8b29d" stroke="#8f3524" stroke-width="2"/><line x1="579" y1="300" x2="621" y2="300" stroke="#8f3524" stroke-width="3.2"/>';
-    s += '<text x="626" y="310" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="9.5" font-weight="700" fill="#8f3524">K</text><text x="626" y="346" font-family="\'Cascadia Mono\',\'Consolas\',monospace" font-size="9.5" font-weight="700" fill="#8f3524">A</text>';
-    s += '<path class="ant-flow-line" d="M 600 188 V 438" fill="none" stroke="#bd8b45" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 11" opacity=".65"/>';
-    s += '</g>';
-    // diode off mark
-    s += '<g class="ant-diode-off"><line x1="600" y1="188" x2="600" y2="392" stroke="#9a8f7e" stroke-width="2" stroke-dasharray="5 6"/><line x1="588" y1="252" x2="612" y2="276" stroke="#a53a2b" stroke-width="3" stroke-linecap="round"/><line x1="612" y1="252" x2="588" y2="276" stroke="#a53a2b" stroke-width="3" stroke-linecap="round"/><rect x="634" y="250" width="132" height="24" rx="4" fill="#f7e3dd" stroke="#a53a2b" stroke-width="1"/><text x="700" y="266" text-anchor="middle" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10.5" font-weight="700" fill="#a53a2b">无衬底泄放通路</text></g>';
-    // diode callout
-    s += '<g class="ant-tag"><rect x="330" y="288" width="176" height="42" rx="4" fill="#fcf9f2" stroke="#bd8b45" stroke-width="1.2"/><text x="342" y="305" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="12" font-weight="750" fill="#394047">天线二极管</text><text x="342" y="321" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10" fill="#6d675d">反偏 · 接栅极节点与 GND</text><line x1="506" y1="312" x2="578" y2="316" stroke="#bd8b45" stroke-width="1"/></g>';
-    // gate stress (none only)
-    s += '<g class="ant-gate-stress"><polyline points="748,382 742,368 752,358 746,344" fill="none" stroke="#a53a2b" stroke-width="2.4" stroke-linejoin="round"/><polyline points="800,382 806,368 796,358 802,344" fill="none" stroke="#a53a2b" stroke-width="2.4" stroke-linejoin="round"/><path d="M 738 384 q 36 -14 72 0" fill="none" stroke="#a53a2b" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/></g>';
-    // gate safe ring (protected)
-    s += '<g class="ant-gate-safe"><rect x="732" y="328" width="84" height="108" rx="10" fill="none" stroke="#0f6662" stroke-width="1.8" stroke-dasharray="6 5" opacity=".85"/></g>';
-    // risk / safe badges
-    s += '<g class="ant-risk-badge"><rect x="766" y="5" width="212" height="44" rx="5" fill="#f7e3dd" stroke="#a53a2b" stroke-width="1.4"/><text x="780" y="24" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="12.5" font-weight="750" fill="#8f2f1f">⚠ 薄栅氧承压</text><text x="780" y="40" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10.5" fill="#8f2f1f">电荷堆积 → 隧穿 / 击穿风险</text></g>';
-    s += '<g class="ant-safe-badge"><rect x="766" y="5" width="212" height="44" rx="5" fill="#e2efe7" stroke="#0f6662" stroke-width="1.4"/><text x="780" y="24" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="12.5" font-weight="750" fill="#0b4a47">✓ 栅氧受保护</text><text x="780" y="40" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-size="10.5" fill="#0b4a47">电荷经二极管 → p 衬底 / GND</text></g>';
-    // charge particle groups
-    s += '<g class="ant-charges ant-charges-none">';
-    [0, 0.62, 1.24, 1.86, 2.48].forEach((b) => { s += sheetParticle('M 0 0 H 674 V 142', 3.3, b, '#b74b33'); });
-    s += '</g>';
-    s += '<g class="ant-charges ant-charges-diode">';
-    [0, 0.55, 1.1, 1.65, 2.2].forEach((b) => { s += sheetParticle('M 0 0 H 500 V 250', 2.9, b, '#0f6662'); });
-    s += '</g>';
-    s += '<g class="ant-charges ant-charges-jumper">';
-    [0, 0.62, 1.24, 1.86, 2.48].forEach((b) => { s += sheetParticle('M 0 0 H 200 V -82 H 460 V 0 H 500 V 250', 3.6, b, '#0f6662'); });
-    s += '</g>';
-    // tiny footer note inside plate? omitted (HTML handles)
-    s += '</svg>';
-    return s;
-  }
-  (function initAntennaDemo() {
-    const demo = $('#antDemo'), host = $('#antDemoHost');
-    if (!demo || !host) return;
-    host.innerHTML = buildAntennaSVG();
-    const modeBtns = $$('.ant-mode-btn'), pill = $('#antModePill');
-    const kEl = $('#antStatusK'), tEl = $('#antStatusT'), pEl = $('#antStatusP');
-    const toEl = $('#antStateTo'), stEl = $('#antStateStress'), raEl = $('#antStateRatio');
-    const autoBtn = $('#antAutoBtn');
-    let autoTimer = null;
-    function stopAuto() {
-      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-      if (autoBtn) { autoBtn.classList.remove('playing'); autoBtn.innerHTML = '▶ 播放三步'; }
-    }
-    function setMode(mode) {
-      if (!ANT_MODES[mode]) mode = 'jumper';
-      demo.dataset.mode = mode;
-      modeBtns.forEach((b) => { const on = b.dataset.antMode === mode; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      const cfg = ANT_MODES[mode];
-      if (pill) pill.textContent = cfg.pill;
-      if (kEl) kEl.textContent = cfg.k;
-      if (tEl) tEl.textContent = cfg.t;
-      if (pEl) pEl.textContent = cfg.p;
-      if (toEl) toEl.textContent = cfg.to;
-      if (stEl) stEl.textContent = cfg.stress;
-      if (raEl) raEl.textContent = cfg.ratio;
-    }
-    modeBtns.forEach((b) => b.addEventListener('click', () => { stopAuto(); setMode(b.dataset.antMode); }));
-    if (autoBtn) autoBtn.addEventListener('click', () => {
-      if (autoTimer) { stopAuto(); return; }
-      const seq = ['none', 'diode', 'jumper']; let i = 0; setMode(seq[0]);
-      autoBtn.classList.add('playing'); autoBtn.innerHTML = '■ 停止轮播';
-      autoTimer = setInterval(() => { i = (i + 1) % seq.length; setMode(seq[i]); }, 2800);
-    });
-    setMode('jumper');
-    slideEnterHooks.p3 = function () { stopAuto(); setMode('jumper'); };
-  })();
-
   /* -------------------------------------------------------------------------
      Overview cards
      ------------------------------------------------------------------------- */
@@ -703,7 +637,7 @@
       const app = s.dataset.appendix === '1';
       const group = s.dataset.jumpGroup || (app ? '问答备用' : '其他');
       if (!map.has(group)) {
-        const g = { name: group, app: app, backend: group.indexOf('后端动态') >= 0 || s.dataset.backend === '1', commercial: group.indexOf('商业签核') >= 0 || s.dataset.commercial === '1', contrib: group.indexOf('团队贡献') >= 0 || s.dataset.contrib === '1', items: [] };
+        const g = { name: group, app: app, backend: group.indexOf('后端') >= 0 || group.indexOf('物理') >= 0 || s.dataset.backend === '1', commercial: group.indexOf('模型与仿真') >= 0 || group.indexOf('商业签核') >= 0 || s.dataset.commercial === '1', contrib: group.indexOf('团队贡献') >= 0 || s.dataset.contrib === '1', items: [] };
         map.set(group, g);
         groups.push(g);
       }

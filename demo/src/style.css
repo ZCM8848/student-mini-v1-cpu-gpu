@@ -1703,4 +1703,362 @@ html.still .ant-flow-line{opacity:.75!important}
 .mc-card .mc-t{font-size:17px;line-height:1.35}
 .mc-card .mc-t b{font-size:19px}
 .mc-card p{font-size:12.8px;line-height:1.56}
-.honest-card{font-size:13px;line-height:1.6;padding:12px 14px}
+.honest-card{font-size:12.8px;line-height:1.58;padding:11px 14px}
+
+/* ==========================================================================
+   V3 · Editorial Hierarchy, Readability Floor & Model-vs-EDA Showcase
+   ========================================================================== */
+
+/* Global readability uplift on existing components */
+.runhead{font-size:11px}
+.runfoot{font-size:10.5px}
+.srcnote{font-size:11.5px}
+.deck{font-size:17.2px;line-height:1.5;margin:0 0 14px}
+.title{font-size:44px;margin:0 0 8px}
+
+/* Page 03: real layout captions */
+.real-die-head b{font-size:11.2px}
+.real-die-head span{font-size:10.5px}
+.real-die-card figcaption{padding:8px 10px}
+.real-die-card figcaption b{font-size:13px;margin-bottom:3px}
+.real-die-card figcaption span{font-size:11.2px;line-height:1.45}
+.real-die-stage .ratio-plate .rp-k{font-size:10.5px}
+.real-die-stage .ratio-plate .rp-v{font-size:24px}
+.real-die-stage .ratio-plate .rp-s{font-size:11px}
+.spec-box span{font-size:10.2px}
+.plat-sub{font-size:11.8px}
+.plat-card p{font-size:14px;line-height:1.58}
+
+/* Page 04: explode left card wireline stats */
+.dc-wire-stat{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;margin:0 0 7px;padding:7px 8px;border:1px solid rgba(226,198,148,.24);background:rgba(255,255,255,.05);font-size:10.5px;line-height:1.4}
+.dc-wire-stat > div{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.dc-wire-stat span{color:#b9ae9b;white-space:nowrap}
+.dc-wire-stat b{font-family:var(--mono);font-size:10.6px;color:#f1d69b;white-space:nowrap}
+.dc-meta span{font-size:9.8px}
+.dc-note{font-size:11.4px;line-height:1.52}
+.ex-info-k{font-size:11.5px}
+.ex-info-v{font-size:12.4px}
+
+/* Page 05: operator platform diff */
+.bx-plat-diff{display:flex;flex-direction:column;gap:5px;font-size:12.4px;line-height:1.52;color:var(--ink2);margin-bottom:4px}
+.bx-plat-diff code{font-size:11.5px}
+.bx-fact-box{padding:10px 10px}
+.bx-fact-box b{font-size:25px}
+.bx-fact-box span{font-size:11.8px}
+.bx-fact-box em{font-size:10.8px;line-height:1.38}
+
+/* Page 06: version binding grid */
+.hashline{font-size:11.2px;flex-wrap:wrap;gap:6px 8px}
+.hashline code{font-size:11.2px}
+.tc-bind-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.6px;line-height:1.45;color:var(--ink2)}
+.tc-bind-grid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-bind-grid b{color:var(--ink);font-weight:700;margin-right:3px}
+.tc-bind-grid code{font-size:11px;padding:1px 4px}
+.golden-card p{font-size:12.4px}
+
+/* Page 07: bottleneck mini-take */
+.bn-bottom .mini-take{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:12px 18px}
+.bn-bottom .mini-take b{font-size:23px}
+.bn-bottom .mini-take span{font-size:12px;line-height:1.48;color:#d8cebc}
+.bn-bottom .mini-take code{background:rgba(255,255,255,.1);color:#f3d79e;font-size:11px;padding:0 4px}
+
+/* Page 08: CPU changes */
+.change-card p{font-size:13.2px;line-height:1.58}
+.change-metric{font-size:11.5px}
+.change-foot .small{font-size:12.5px}
+
+/* Page 09: ablation corner matrix readable */
+.abl-corners .ac-head b{font-size:11.8px}
+.abl-corners .ac-head span{font-size:10.5px}
+.ac-cell{padding:7px 8px}
+.ac-cell code{font-size:10.5px}
+.ac-cell b{font-size:13.5px}
+.ac-cell span{font-size:10.4px}
+.abl-verdict span{font-size:10.8px}
+.abl-verdict b{font-size:17.5px}
+.abl-verdict .bad b{font-size:13.5px}
+.abl2-left .abl-row{margin:13px 0}
+.abl2-left .abl-note{font-size:12px}
+
+/* Page 10: GPU pure software */
+.gz-keyrow span{font-size:10.8px}
+.gz-extra .gze-v{font-size:12.6px}
+.gpu-change p{font-size:12.4px}
+.ga2-k{font-size:11.6px}
+.ga2-v{font-size:11.8px}
+.ga2-d{font-size:10.8px}
+.ga-cost{font-size:11.2px}
+
+/* ---------- Page 11 (m1a): Logical Effort + Elmore ---------- */
+.model-split{display:grid;grid-template-columns:1.02fr .98fr;gap:14px;flex:1;min-height:0}
+.ms-card{padding:12px 15px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ms-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px}
+.ms-tag{display:block;font:750 10.5px/1.3 var(--body-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:2px}
+.ms-tag.teal{color:var(--teal)} .ms-tag.gold{color:var(--gold-d)}
+.ms-head h3{margin:0;font:800 20px/1.25 var(--body-font);color:var(--ink);letter-spacing:-.01em}
+.formula-pill{font:700 13px/1.3 var(--mono);color:var(--rust-d);background:var(--rust-p);border:1px solid rgba(183,75,51,.35);padding:6px 11px;border-radius:4px;white-space:nowrap}
+.formula-pill.teal{color:var(--teal-d);background:var(--teal-p);border-color:rgba(15,102,98,.35)}
+.formula-pill.gold{color:var(--gold-d);background:var(--gold-p);border-color:rgba(189,139,69,.42)}
+.ms-params{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:11.8px;color:var(--muted);margin-bottom:8px}
+.ms-params code{font-size:11.2px;padding:2px 6px}
+.ms-kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.ms-kpi-strip.three{grid-template-columns:repeat(3,1fr)}
+.ms-kpi-strip > div{border:1px solid var(--line);background:rgba(252,249,242,.82);padding:7px 9px;display:flex;flex-direction:column;gap:1px}
+.ms-kpi-strip span{font:600 10.6px/1.3 var(--body-font);color:var(--soft);white-space:nowrap}
+.ms-kpi-strip b{font:800 21px/1.12 var(--mono);color:var(--ink);letter-spacing:-.025em;white-space:nowrap}
+.ms-kpi-strip b.rust{color:var(--rust)} .ms-kpi-strip b.teal{color:var(--teal)} .ms-kpi-strip b.gold{color:var(--gold-d)}
+.ms-kpi-strip small{font:500 10.4px/1.3 var(--body-font);color:var(--muted)}
+.le-legend-row{display:flex;align-items:center;gap:14px;font-size:11.4px;color:var(--muted);margin-bottom:3px}
+.le-legend-row i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:1px}
+.le-legend-row em{margin-left:auto;color:var(--rust-d);font-weight:650;font-size:11.2px}
+.ms-card .le-chart{flex:none;height:184px;min-height:0;margin:0 0 6px}
+.le-mini-table,.elmore-table{font-size:11.6px;line-height:1.34}
+.le-mini-table th,.elmore-table th{font-size:10.4px;padding:4.5px 5px}
+.le-mini-table td,.elmore-table td{padding:4.5px 5px}
+.elmore-table td small{color:var(--soft);font-size:10px}
+.pos-t{color:var(--rust);font-weight:700} .neg-t{color:var(--teal-d);font-weight:700}
+.ms-card .err-band{padding:9px 12px}
+.ms-card .err-head b{font-size:11.8px}
+.ms-card .err-head span{font-size:10.4px;display:inline}
+.ms-card .err-row{grid-template-columns:76px 1fr 112px;margin:7px 0}
+.ms-card .err-row .er-k{font-size:11.5px}
+.ms-card .err-row .er-val{font-size:11.2px}
+
+/* ---------- Page 12 (m1b): αCV²f + Deviations ---------- */
+.pwr-split{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;flex:1;min-height:0}
+.pwr-calc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 12px}
+.pwr-calc-box{border:1px solid var(--line);border-left:4px solid var(--rust);background:rgba(252,249,242,.82);padding:10px 13px;display:flex;flex-direction:column;gap:4px}
+.pwr-calc-box.teal-b{border-left-color:var(--teal)}
+.pcb-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.pcb-head b{font:800 13.8px/1.3 var(--body-font);color:var(--ink)}
+.pcb-head span{font:600 11px/1.3 var(--mono);color:var(--soft)}
+.pcb-line{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:baseline;font-size:12px;line-height:1.45;color:var(--ink2)}
+.pcb-line > span:first-child{font-weight:700;color:var(--muted);font-size:11.4px}
+.pcb-line code{font-size:11.4px;padding:1px 5px;background:rgba(185,173,153,.15)}
+.pcb-res{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:5px;margin-top:3px;border-top:1px dashed var(--line);font-size:12.4px;color:var(--ink)}
+.pcb-res b{font-family:var(--mono);font-size:13.6px}
+.pwr-bars-card{margin-top:auto;border:1px solid var(--line-soft);background:rgba(255,255,255,.55);padding:12px 14px}
+.pb-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+.pb-title b{font:750 13px/1.3 var(--body-font);color:var(--ink)}
+.pb-title span{font-size:11.2px;color:var(--rust-d);font-weight:650}
+.pb-group{margin-bottom:9px}
+.pb-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:var(--ink2)}
+.pb-label b{color:var(--ink)}
+.pb-label span{font-family:var(--mono);font-weight:700;color:var(--ink)}
+.pwr-bars-card .ruler-stack{height:38px;margin-bottom:0}
+.pwr-bars-card .rs-seg{font-size:11.5px;font-weight:700}
+.pwr-bars-card .ruler-stack-legend{margin-top:9px;font-size:11.3px;gap:5px 14px}
+.dev-summary-table{font-size:12.2px;line-height:1.5;margin-top:2px}
+.dev-summary-table th{font-size:10.6px;padding:6px 7px}
+.dev-summary-table td{padding:9px 7px;vertical-align:top}
+.dev-summary-table td code{font-size:10.8px}
+.dev-summary-table .tiny{font-size:10.6px}
+.take-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tr-box{border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.2px;line-height:1.52;color:var(--ink2)}
+.tr-box.ok{background:rgba(220,235,230,.5);border-left:3px solid var(--teal)}
+.tr-box.no{background:rgba(243,222,214,.48);border-left:3px solid var(--rust)}
+.tr-box b{font-size:13px;color:var(--ink)}
+
+/* ---------- Page 13 (s12): Prediction vs Measured (deduped) ---------- */
+.pred-table-card{padding:14px 16px;flex:1;display:flex;flex-direction:column;min-height:0}
+.pred-table{font-size:12.2px;line-height:1.45}
+.pred-table th{font-size:10.6px;padding:6px 6px}
+.pred-table td{padding:9px 6px;vertical-align:top}
+.pred-table .tiny{font-size:10.6px}
+.pred-takeaway-card{padding:12px 15px;font-size:13px;line-height:1.55;color:#e7dcc8}
+.pred-takeaway-card code{background:rgba(255,255,255,.12);color:#f3d79e;font-size:11.6px}
+.pred-gap-banner .pg-main b{font-size:32px}
+.pg-tags span{font-size:11.4px}
+
+/* ---------- Page 14 (m2): Tradeoffs ---------- */
+.trade-grid{grid-template-columns:1.03fr .97fr;gap:15px}
+.trade-panel{padding:14px 16px 12px}
+.trade-head{margin-bottom:8px}
+.trade-head h3{font-size:18px}
+.trade-head span{font-size:11.2px}
+.trade-table{font-size:12.2px;line-height:1.42}
+.trade-table th{font-size:10.6px;padding:6px 7px}
+.trade-table td{padding:8px 7px;vertical-align:middle}
+.trade-table .tn{font-size:12.4px}
+.trade-table .tn small{font-size:10.6px}
+.trade-table .tiny{font-size:10.6px;line-height:1.35}
+.trade-foot{font-size:12px;line-height:1.52;padding-top:9px;color:var(--ink2)}
+.trade-takeaway{padding:12px 16px}
+.trade-takeaway p{font-size:13.4px}
+.trade-takeaway .tt-quote{font-size:20px}
+
+/* ---------- Page 15 (m3): Timing & Costs (zero truncation) ---------- */
+.tc-eq .large-label{font-size:10.8px}
+.tc-eq .rrow{font-size:12.4px;padding:4.5px 0}
+.tc-eq .rrow span:last-child{font-size:12px}
+.tc-eq .eq-note{font-size:11.4px;line-height:1.48}
+.tc-cond-grid{font-size:12.2px;gap:7px 12px}
+.tc-cond-grid em{font-size:11px;min-width:40px}
+.tc-cond-grid b{font-size:11.6px}
+.tc-cond-note{font-size:11.8px;line-height:1.55}
+.tc-cost-card{min-height:178px;padding:14px 16px 12px}
+.tc-name{font-size:14.2px}
+.tc-result{font-size:11.5px}
+.tc-stats span{font-size:11px}
+.tc-stats b{font-size:23px}
+.tc-stats small{font-size:10.5px;white-space:normal;line-height:1.3}
+.tc-detail-grid{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45;color:var(--ink2)}
+.tc-detail-grid strong.down{color:var(--teal-d)} .tc-detail-grid strong.up{color:var(--rust)}
+.tc-sign-row{grid-template-columns:86px 1fr}
+.tc-sign-row .ts-name{font-size:11.6px}
+.tc-sign-row .ts-name small{font-size:10px}
+.tc-sign-row .ts-v{font-size:11.3px;line-height:1.55}
+.tc-sign-foot{font-size:10.8px}
+
+/* ---------- Page 16 (p2): Antenna ---------- */
+.at-k{font-size:10.6px}
+.at-s{font-size:11.8px}
+.ant-step{font-size:11px;padding:3px 7px}
+.ant-step b{font-size:10.4px}
+.ant-step em{font-size:11px}
+.ant-bottom-note{font-size:12.6px}
+
+/* ---------- Page 17 (x1): Commercial EDA ---------- */
+.xval-card{min-height:184px;padding:12px 13px 11px}
+.xv-tool{font-size:14px}
+.xv-head .pill{font-size:10px}
+.xv-main{font-size:26px}
+.xv-sub{font-size:12px}
+.xv-rows > div{font-size:11.4px;line-height:1.45;grid-template-columns:44px 1fr}
+.xv-rows span{font-size:10.6px}
+.xv-axis{font-size:10.4px;height:15px}
+.xv-lab{font-size:11.8px}
+.xv-val{font-size:10.8px}
+.xv-chart-foot{font-size:11.6px}
+.xv-b-list > div{font-size:11.8px;line-height:1.54}
+.xb-main{font-size:12.6px}
+.xb-pills .pill{font-size:10.6px}
+
+/* ---------- Page 18 (s16): NanoChat ---------- */
+.sess-table{font-size:12px}
+.sess-table td{font-size:11.8px}
+.sess-table td:first-child{font-size:12px}
+.single-row{font-size:12px}
+.single-row b{font-size:11.8px}
+.ne-card p{font-size:11.8px;line-height:1.5}
+.nano-note{font-size:12.2px}
+
+/* ---------- Page 19 (s17): Sources, Limits & Scaling Migration ---------- */
+.bound-mig-grid{display:grid;grid-template-columns:.96fr 1.04fr;gap:15px;flex:1;min-height:0}
+.bm-left,.bm-right{display:flex;flex-direction:column;gap:11px;min-height:0}
+.bm-card{padding:12px 15px 11px;display:flex;flex-direction:column}
+.bm-card.teal{border-top:3px solid var(--teal)}
+.bm-card.rust{border-left:4px solid var(--rust)}
+.bm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.bm-head .large-label{font-size:11.6px}
+.bm-head .pill{font-size:10.2px;padding:2px 8px}
+.bm-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5.5px;font-size:12px;line-height:1.52;color:var(--ink2)}
+.bm-list li{position:relative;padding-left:12px}
+.bm-list li::before{content:"";position:absolute;left:0;top:7px;width:4.5px;height:4.5px;border-radius:50%;background:var(--blue)}
+.bm-card.teal .bm-list li::before{background:var(--teal)}
+.bm-card.rust .bm-list li::before{background:var(--rust)}
+.bm-list b{color:var(--ink);font-weight:700}
+.bm-list code{font-size:11px;padding:0 4px}
+.bm-list.two-col{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.scaling-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:11.2px;color:var(--muted);margin-bottom:4px}
+.scaling-legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:3px;border-radius:2px}
+.scaling-legend em{font-size:11px;color:var(--gold-d);font-weight:650;margin-left:auto}
+.scaling-chart{flex:none;height:196px;width:100%;display:flex;align-items:center;justify-content:center}
+.scaling-chart svg{width:100%;height:100%;display:block}
+.scaling-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
+.scaling-stats > div{border:1px solid var(--line-soft);background:rgba(252,249,242,.82);padding:6px 8px;display:flex;flex-direction:column;gap:1px}
+.scaling-stats span{font-size:10.4px;color:var(--soft);font-weight:600;white-space:nowrap}
+.scaling-stats b{font:750 12.6px/1.25 var(--mono);color:var(--ink);white-space:nowrap}
+.scaling-stats b.rust{color:var(--rust)} .scaling-stats b.teal{color:var(--teal-d)}
+.bm-mig-card{padding:13px 16px;margin-top:auto}
+.bm-mig-k{font:750 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--gold-l);text-transform:uppercase;margin-bottom:7px}
+.bm-mig-items{display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.5;color:#ddd3c1}
+.bm-mig-items b{color:#fff7e2}
+.team-collab-bar{flex:none;margin-top:10px;padding:8px 14px;border:1px solid var(--line);background:rgba(255,255,255,.65);border-left:4px solid var(--gold);font-size:12px;line-height:1.45;color:var(--ink2)}
+.team-collab-bar b{color:var(--ink)}
+
+/* Still / Print coverage for new scaling chart SVG */
+.scaling-line{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .scaling-line{animation:drawIn 1.3s var(--ease) .25s forwards}
+html.still .scaling-line{stroke-dashoffset:0!important}
+@media print{.scaling-line{stroke-dashoffset:0!important}}
+
+/* ==========================================================================
+   V3.1 · Enriched Information Density Styles (9 key slides)
+   ========================================================================== */
+
+/* Page 02: KPI meta strip */
+.kpi .kmeta{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font:600 11.2px/1.4 var(--mono);color:var(--ink2)}
+.kpi .kmeta b{color:var(--ink);font-weight:750}
+.kpi .kfoot{margin-top:6px;padding-top:6px}
+
+/* Page 03: 3x2 spec grid */
+.spec-row.six{grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0 8px}
+.spec-row.six .spec-box{padding:6px 8px}
+.spec-row.six .spec-box b{font-size:14.2px}
+.spec-row.six .spec-box span{font-size:10px;text-transform:none;letter-spacing:.01em}
+
+/* Page 04: CPU real metal layer bars + bottom PDN/thermal split */
+.dc-metal-bars{position:relative;z-index:1;margin:0 0 7px;padding:7px 8px;border:1px solid rgba(226,198,148,.24);background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:4px}
+.dmb-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:2px}
+.dmb-head b{font:700 10.2px/1.3 var(--body-font);color:var(--gold-l)}
+.dmb-head span{font:500 9.6px/1.3 var(--mono);color:#c3b9a6}
+.dmb-row{display:grid;grid-template-columns:34px 1fr 82px;gap:6px;align-items:center;font:600 9.8px/1.2 var(--mono);color:#ddd3c1}
+.dmb-row i{display:block;height:6px;background:rgba(255,255,255,.1);border-radius:1px;overflow:hidden}
+.dmb-row i em{display:block;height:100%;background:#d87a62;border-radius:1px}
+.dmb-row b{text-align:right;font-size:9.5px;color:#f4ecdd;white-space:nowrap}
+.ex-bottom-split{display:grid;grid-template-columns:1.12fr .88fr;gap:8px;margin-top:6px;align-items:stretch}
+.ex-bottom-split .ex-info{margin-top:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.ex-pdn-card{padding:7px 10px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--paper2);display:flex;flex-direction:column;justify-content:center;gap:2.5px}
+.epc-k{font:750 10.2px/1.3 var(--body-font);color:var(--gold-d);letter-spacing:.02em;margin-bottom:1px}
+.epc-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1.38;color:var(--ink2)}
+.epc-row b{font-family:var(--mono);font-size:10.8px;color:var(--ink);white-space:nowrap}
+
+/* Page 07: RV32IM DNA & GPU counter strips */
+.dna-strip{margin-top:auto;padding:8px 11px;border:1px solid rgba(183,75,51,.28);background:rgba(243,222,214,.36);display:flex;flex-direction:column;gap:4px}
+.dna-strip.teal{border-color:rgba(15,102,98,.28);background:rgba(220,235,230,.42)}
+.ds-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ds-h b{font:750 11.4px/1.3 var(--body-font);color:var(--ink)}
+.ds-h span{font:600 10.6px/1.3 var(--mono);color:var(--muted)}
+.ds-g{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.6px;line-height:1.4;color:var(--ink2)}
+.ds-g b{font-family:var(--mono);font-size:11.4px;color:var(--ink)}
+
+/* Page 08: S1-S7 chips + bottom 4-cell KPI strip */
+.change-card .change-head{justify-content:space-between}
+.change-card .change-head .pill{margin-left:auto;font-size:10px;padding:2px 7px}
+.s7-chips{display:flex;flex-wrap:wrap;gap:4px 5px;margin:2px 0 4px}
+.s7-chips span{font:600 10.8px/1.35 var(--body-font);color:var(--ink2);background:rgba(243,231,209,.65);border:1px solid rgba(189,139,69,.38);padding:2.5px 6px;border-radius:2px;white-space:nowrap}
+.s7-chips b{font-family:var(--mono);color:var(--gold-d);margin-right:2px}
+.s7-kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:9px}
+.s7-kpi-strip > div{border:1px solid var(--line);background:rgba(255,255,255,.68);padding:7px 11px;display:flex;flex-direction:column;gap:1px;border-left:3px solid var(--rust)}
+.s7-kpi-strip > div:nth-child(2),.s7-kpi-strip > div:nth-child(3){border-left-color:var(--teal)}
+.s7-kpi-strip > div:nth-child(4){border-left-color:var(--gold)}
+.s7-kpi-strip span{font:650 10.6px/1.3 var(--body-font);color:var(--soft)}
+.s7-kpi-strip b{font:800 19px/1.12 var(--mono);color:var(--ink)}
+.s7-kpi-strip b.rust{color:var(--rust)} .s7-kpi-strip b.teal{color:var(--teal-d)}
+.s7-kpi-strip small{font:500 10.4px/1.3 var(--body-font);color:var(--muted)}
+
+/* Page 09: category speedups & bootstrap CI box */
+.abl2-left .abl-row{margin:10px 0}
+.abl-stat-box{margin-top:auto;margin-bottom:8px;padding:9px 12px;border:1px solid rgba(15,102,98,.3);background:rgba(220,235,230,.38);display:flex;flex-direction:column;gap:4px}
+.asb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.asb-h b{font:750 11.4px/1.3 var(--body-font);color:var(--teal-d)}
+.asb-h span{font:600 10.4px/1.3 var(--mono);color:var(--muted)}
+.asb-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11.6px;color:var(--ink2)}
+.asb-g span{border:1px solid rgba(15,102,98,.2);background:rgba(255,255,255,.65);padding:3px 6px;text-align:center;white-space:nowrap}
+.asb-g b{font-family:var(--mono);color:var(--ink)}
+.asb-f{font:600 10.9px/1.35 var(--mono);color:var(--ink2)}
+.asb-f b{color:var(--teal-d)}
+
+/* Page 16: antenna bottom split + 6-gate summary */
+.ant-bottom-split{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:10px;align-items:stretch}
+.ant-gate-grid{border:1px solid var(--line);background:#20262d;color:#f1e8d9;padding:8px 13px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.agg-h{font:750 10.6px/1.3 var(--body-font);letter-spacing:.08em;color:var(--gold-l);text-transform:uppercase}
+.agg-items{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;font:600 11px/1.4 var(--mono);color:#e7dcc8}
+.agg-items b{color:#8fc9a8;font-weight:750;margin-right:3px}
+
+/* Page 20: 4 closing points */
+.closing-points.four{grid-template-columns:repeat(4,1fr);max-width:680px;gap:10px}
+.closing-points.four .closing-point{padding:11px 10px}
+.closing-points.four .closing-point b{font-size:18.5px}
+.closing-points.four .closing-point:nth-child(4){border-top-color:var(--blue)}

@@ -15,7 +15,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="两颗芯片，一种答案 — student-mini-v1 CPU + GPU 团队答辩演示文稿（5 分钟陈述 + 5 分钟问答；后端动态演示 + 商业 EDA 交叉验证）">
+<meta name="description" content="两颗芯片，一种答案 — student-mini-v1 CPU + GPU 团队答辩演示文稿（5 分钟陈述 + 5 分钟问答；模型与仿真对照双页、后端签核与商业 EDA 复核）">
 <title>两颗芯片，一种答案 · 团队答辩演示</title>
 <style>
 ${css}
@@ -39,7 +39,7 @@ ${slides}
 
 <div class="controls" role="toolbar" aria-label="演示控制">
   <button type="button" data-act="prev" title="上一页 (←)" aria-label="上一页">←</button>
-  <span class="ctrl-pos" id="ctrlPos">01 / 20</span>
+  <span class="ctrl-pos" id="ctrlPos">01 / 22</span>
   <button type="button" data-act="next" title="下一页 (→ / 空格)" aria-label="下一页">→</button>
   <span class="ctrl-sep"></span>
   <button type="button" data-act="quick" title="快速跳转栏 (J)">跳转</button>
@@ -76,11 +76,11 @@ ${slides}
   <div class="overlay-head">
     <div>
       <h2>幻灯片总览</h2>
-      <p>主陈述 <strong>20 页</strong>，约 <strong>4 分 30 秒</strong>，含团队工作总览、2 页物理版图/后端动态演示与商业 EDA 交叉验证。点击任意卡片跳转，按 Esc 或 O 关闭。</p>
+      <p>主陈述 <strong>22 页</strong>，约 <strong>4 分 50 秒</strong>，保留团队工作总览与自评页，并以“模型与仿真对照”双页为核心，涵盖结论、物理版图、逐位验证、双平台优化、商业 EDA 复核与迁移边界。点击任意卡片跳转，按 Esc 或 O 关闭。</p>
     </div>
     <button type="button" class="overlay-close" data-act="close-overview" aria-label="关闭总览">×</button>
   </div>
-  <div class="ov-section">主陈述 · 约 4 分 30 秒 · 20 页</div>
+  <div class="ov-section">主陈述 · 约 4 分 50 秒 · 22 页</div>
   <div class="ov-grid" id="ovMain"></div>
 </div>
 
@@ -100,7 +100,7 @@ ${slides}
       <div class="help-row"><span>关闭浮层</span><span><kbd>Esc</kbd></span></div>
       <div class="help-row"><span>导出 PDF / 打印</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd>（横向，每页一张）</span></div>
     </div>
-    <p style="margin:10px 0 0"><strong>时间与节奏：</strong>主陈述 20 页约 4:30；计时条到 5:00 变红。第 02 页是团队工作总览（六位成员、四个方向与各自代表加速比）；物理版图/后端动态演示在第 05 页（单元行爆炸图）、第 16 页（天线消除折线图）；第 14 页是 CPU 六条路 / GPU 五条路取舍全表；商业 EDA 交叉验证在第 17 页。仅保留主陈述，不设问答备用页。</p>
+    <p style="margin:10px 0 0"><strong>时间与节奏：</strong>主陈述 22 页约 4:50；计时条到 5:00 变红。第 02 页为团队工作总览，第 12–13 页是课程核心“模型与仿真对照”（35 级逻辑努力、Elmore 5 网、双平台 αCV²f）；第 05 页为交互式单元行爆炸图，第 17 页为天线消除折线图，第 18 页为商业 EDA 交叉验证，第 20 页为来源、边界与 d=16→256 迁移分析，第 21 页为团队自评。</p>
   </div>
 </div>
 
