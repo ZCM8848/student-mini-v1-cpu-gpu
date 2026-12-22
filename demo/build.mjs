@@ -77,11 +77,11 @@ ${slides}
   <div class="overlay-head">
     <div>
       <h2>幻灯片总览</h2>
-      <p>主陈述 <strong>21 页</strong>，约 <strong>4 分 45 秒</strong>，含团队工作总览、3 页物理版图/后端动态演示与商业 EDA 交叉验证；A1–A13 为问答备用与团队贡献档案（A12–A13）。点击任意卡片跳转，按 Esc 或 O 关闭。</p>
+      <p>主陈述 <strong>20 页</strong>，约 <strong>4 分 30 秒</strong>，含团队工作总览、2 页物理版图/后端动态演示与商业 EDA 交叉验证；A1–A13 为问答备用与团队贡献档案（A12–A13）。点击任意卡片跳转，按 Esc 或 O 关闭。</p>
     </div>
     <button type="button" class="overlay-close" data-act="close-overview" aria-label="关闭总览">×</button>
   </div>
-  <div class="ov-section">主陈述 · 约 4 分 45 秒 · 21 页</div>
+  <div class="ov-section">主陈述 · 约 4 分 30 秒 · 20 页</div>
   <div class="ov-grid" id="ovMain"></div>
   <div class="ov-section">问答备用与团队贡献档案 · 不计入 5 分钟主陈述 · A1–A13</div>
   <div class="ov-grid" id="ovAppendix"></div>
@@ -103,7 +103,7 @@ ${slides}
       <div class="help-row"><span>关闭浮层</span><span><kbd>Esc</kbd></span></div>
       <div class="help-row"><span>导出 PDF / 打印</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd>（横向，每页一张）</span></div>
     </div>
-    <p style="margin:10px 0 0"><strong>时间与节奏：</strong>主陈述 21 页约 4:45；计时条到 5:00 变红。第 02 页是团队工作总览（六位成员与四个方向）；物理版图/后端动态演示在第 05 页（单元行爆炸图）、第 16 页（天线消除折线图）、第 17 页（天线二极管放电过程）；商业 EDA 交叉验证在第 18 页。备用页 A1–A13 覆盖验证明细、模型与消融、芯片内部图版、速答卡、证据索引与团队贡献档案（A12–A13）。</p>
+    <p style="margin:10px 0 0"><strong>时间与节奏：</strong>主陈述 20 页约 4:30；计时条到 5:00 变红。第 02 页是团队工作总览（六位成员与四个方向）；物理版图/后端动态演示在第 05 页（单元行爆炸图）、第 16 页（天线消除折线图）；商业 EDA 交叉验证在第 17 页。备用页 A1–A13 覆盖验证明细、模型与消融、芯片内部图版、速答卡、证据索引与团队贡献档案（A12–A13）。</p>
   </div>
 </div>
 

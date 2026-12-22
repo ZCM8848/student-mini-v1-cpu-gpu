@@ -48,7 +48,7 @@
           <div class="tov-members"><span>张宸铭 · 组长主线</span><span>田家臣 · tjc866</span></div>
           <ul class="tov-list">
             <li><b>张宸铭（ZCM8848 团队主线）：</b>CPU v5 软硬协同终版——m2sPipe 旁路 + p3_dot4 dot16（16-MAC）+ 固件 S1–S7，团队主线 <b>1.8515×</b> 的最终集成与交付。</li>
-            <li><b>田家臣（tjc866）：</b>CPU P3 重量化 Q5.11/RQ8 内存映射硬件单元 + GPU custom-2 指令；个人分支 CPU <b>1.324×</b> / GPU <b>1.178×</b>，并做门级回放与单元级签核。</li>
+            <li><b>田家臣（tjc866）：</b>CPU P3 重量化 Q5.11/RQ8 内存映射单元 + GPU custom-2 指令；分支 CPU <b>1.324×</b> / GPU <b>1.178×</b>；A2 四处整芯片门级补齐、Nano 12/12。</li>
             <li>共同点：改动落在数据格式往返与重复换算上；用 RTL/Gate 逐位一致与资源副作用证明收益。</li>
           </ul>
           <div class="tov-foot">团队终版 1.8515× · 分支 1.324× / 1.178×</div>
@@ -57,13 +57,13 @@
         <div class="card flat team-ov-card t2" data-reveal style="--d:90ms">
           <div class="tov-head"><b>软件 / 编译</b><span>02 · SOFTWARE</span></div>
           <div class="tov-tag">不改或极少改硬件：编译档、内核改写与精确整数快路径</div>
-          <div class="tov-members"><span>李首项 · dhfhfkdvfj</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>葛罡 · Qunqing321</span></div>
+          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>李首项 · dhfhfkdvfj</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>葛罡 · Qunqing321</span></div>
           <ul class="tov-list">
-            <li><b>李首项：</b>CPU 编译档 <code>-Os→-O2b</code>（含 LTO）+ GPU 内核 G1–G5 改写；个人分支 CPU <b>1.3048×</b> / GPU <b>1.3959×</b>，0 题变慢，双平台 NanoChat 12/12 token。</li>
-            <li><b>杨文涛：</b>CPU/GPU P3 fast-numeric 设备端/固件精确移位、RNE 与 32 位 divu；GPU 1000 题几何 <b>1.25750×</b>，P3 1.97605×。</li>
-            <li><b>沈若涵：</b>CPU P3 精确整数算术 T1 循环外提 + T2 无 64 位除法；分支 P3 总周期比 <b>2.918×</b>、逐题几何 2.3614×。</li>
-            <li><b>葛罡：</b>GPU P3 软件候选 fast-RNE + route-zero；候选 1000/1000，几何 <b>1.25741×</b>（P3 1.86269×）。</li>
             <li><b>张宸铭（团队主线）：</b>GPU 纯软终版 <b>1.2358×</b>、0 处 RTL 改动、0 面积增量。</li>
+            <li><b>李首项：</b>CPU 编译档 <code>-Os→-O2b</code>（含 LTO）+ GPU 内核 G1–G5 改写；分支 CPU <b>1.3048×</b> / GPU <b>1.3959×</b>，v9 自评 <b>100.0/100</b>。</li>
+            <li><b>杨文涛：</b>P3 精确移位 / RNE / divu；GPU RTL 几何 <b>1.25750×</b>、后布线门级 1000+1000 零失配（1.30768×）；CPU 1000 题 RTL 1.34205×。</li>
+            <li><b>沈若涵：</b>CPU P3 精确整数算术；分支 P3 总周期比 <b>2.918×</b>、几何 2.3614×。</li>
+            <li><b>葛罡：</b>GPU P3 候选 1000/1000、几何 <b>1.25741×</b>（P3 1.86269×）；官方 latency-2 重签核 HOLD 全关（STA +0.020/+0.055 ns、门级 2000/2000、全芯片 1005.44 mW）；CPU Nano v2final PROMOTE、自评 84/85。</li>
           </ul>
           <div class="tov-foot">分支独立口径 · 零 RTL 或最小硬件改动</div>
         </div>
@@ -71,12 +71,13 @@
         <div class="card flat team-ov-card t3" data-reveal style="--d:140ms">
           <div class="tov-head"><b>物理实现 / 重签核</b><span>03 · SILICON</span></div>
           <div class="tov-tag">把版图、时序、天线与 DRC 闭合到可签核状态</div>
-          <div class="tov-members"><span>葛罡 · Qunqing321</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>田家臣 · tjc866</span></div>
+          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>葛罡 · Qunqing321</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>田家臣 · tjc866</span></div>
           <ul class="tov-list">
-            <li><b>葛罡：</b>GPU q0–q3 + top 基线重签核、30-workload 功耗（1179.81 vs 1263.79 mW）、协议 90/90 与 Nano SimX 12/12。</li>
-            <li><b>杨文涛：</b>CPU A2 独立物理（13 ROM + 15 SRAM，真实 SPEF <b>+0.029/+0.119 ns</b>）与 GPU 顶层 v3（10000 µm，DRC 0、天线 762→0、真 top SPEF）。</li>
-            <li><b>沈若涵：</b>方案2 CPU 重签核（13 SRAM 宏扁平 + DFI 边界，DRC/天线 0、VDD/VSS PASS，面积 10.409 mm²，setup +0.0218 / hold +0.2024 ns）。</li>
-            <li><b>田家臣：</b>CPU/GPU 单元级物理晋升与整芯片 P&amp;R 探索；<b>张宸铭（团队主线）：</b>CPU v5 + GPU 终版签核与商业 EDA 复核。</li>
+            <li><b>张宸铭（团队主线）：</b>CPU v5 + GPU 终版签核与商业 EDA 复核。</li>
+            <li><b>葛罡：</b>GPU 官方 latency-2 重签核 <b>HOLD 全关</b>（DRC/天线 0、STA +0.020/+0.055 ns、全芯片 1005.44 mW）；CPU v2final top +0.7596/+0.2540 ns、自评 84/85。</li>
+            <li><b>杨文涛：</b>CPU A2 独立物理（13 ROM + 15 SRAM，SPEF <b>+0.029/+0.119 ns</b>；四格矩阵补齐，布后门级 1000/1000 同 RTL）；GPU 顶层 v3（DRC 0、天线 762→0；全芯片时序 HOLD）。</li>
+            <li><b>沈若涵：</b>方案2 CPU 重签核（13 SRAM 宏扁平 + DFI 边界，DRC/天线 0，10.409 mm²，setup +0.0218 / hold +0.2024 ns）。</li>
+            <li><b>田家臣：</b>CPU/GPU 单元级签核（DRC/天线 0）+ 整芯片功能级门级四处补齐；Vortex 整颗布线但 gatesim WIP。</li>
           </ul>
           <div class="tov-foot">DRC / Antenna 0/0 · 三仓库独立实现边界</div>
         </div>
@@ -84,12 +85,12 @@
         <div class="card flat team-ov-card t4" data-reveal style="--d:190ms">
           <div class="tov-head"><b>验证 / 模型 / 交付</b><span>04 · EVIDENCE</span></div>
           <div class="tov-tag">同一把尺子：逐位正确、手算对照、可复现与诚实披露</div>
-          <div class="tov-members"><span>全员协作</span><span>张宸铭 · 组长主线</span></div>
+          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>全员协作</span></div>
           <ul class="tov-list">
+            <li><b>张宸铭（团队主线）：</b>商业 EDA 复核（PrimeTime / Formality / Conformal / VCS，59 项证据 SHA-256 锁定）、最终 78 页报告与本演示。</li>
             <li><b>全员共同：</b>1,000 题 × 10 seed × 4 执行点 = <b>8,000/8,000</b> 逐位通过；协议 90+90/90；Nano CPU 52/52、GPU 52/52，0 token 失配。</li>
             <li><b>各仓库自证：</b>门级回放 0 失配、SAIF 功耗与一键校验（tjc866 <code>verify_all</code> 6/6 · 沈若涵 15/15 · 杨文涛 <code>verify_submission</code> all_pass）。</li>
             <li><b>模型与手算：</b>逻辑努力 35 级、Elmore 5 网、αCV²f 与 Setup/Hold 方程全部与 EDA 原始报告对照，偏差如实解释。</li>
-            <li><b>张宸铭（团队主线）：</b>商业 EDA 复核（PrimeTime / Formality / Conformal / VCS，59 项有效证据 SHA-256 锁定）、最终 78 页报告与本演示。</li>
           </ul>
           <div class="tov-foot">逐位一致 · 原始证据可回查 · 未完成边界公开</div>
         </div>
@@ -100,10 +101,10 @@
         <div class="tob-pills"><span class="pill">A12–A13 贡献档案</span><span class="pill">四个方向 · 协同闭环</span></div>
       </div>
     </div>
-    <div class="srcnote"><span class="src-l">来源：成员仓库 README / REPORT / 证据索引（2026-12-17 克隆）· 团队主线报告与 59 项商业复核证据 · 每位成员的数字均为各自仓库自报口径</span><span class="src-r">团队工作总览 · 主陈述 02 / 21</span></div>
+    <div class="srcnote"><span class="src-l">来源：成员仓库 README / REPORT / 证据索引（2026-12-22 只读巡检，快照见 demo/automation/）· 团队主线报告与 59 项商业复核证据 · 每位成员的数字均为各自仓库自报口径</span><span class="src-r">团队工作总览 · 主陈述 02 / 20</span></div>
   </div>
   <template class="slide-notes">
-    <p><strong>【0:05–0:14 · 团队工作总览】</strong>先用十秒把全组工作分成四个方向。硬件/架构：张宸铭（组长主线）做 CPU v5 软硬协同终版，田家臣做 P3 硬件单元与 GPU custom-2 指令；软件/编译：李首项改编译档和 GPU 内核，杨文涛、沈若涵、葛罡分别做 CPU/GPU 的精确整数快路径与软件候选，张宸铭主线是 GPU 纯软终版；物理实现/重签核：葛罡做 GPU 基线重签核，杨文涛做 CPU A2 与 GPU 顶层 v3，沈若涵做方案2 CPU 重签核，田家臣做单元级晋升，张宸铭主线完成 CPU v5 与 GPU 终版签核和商业 EDA 复核；验证/模型/交付由全员共同完成逐位验证、门级回放、手算模型和张宸铭主线的 78 页报告与 59 项商业证据。</p>
+    <p><strong>【0:05–0:14 · 团队工作总览】</strong>先用十秒把全组工作分成四个方向。硬件/架构：张宸铭（组长主线）做 CPU v5 软硬协同终版，田家臣做 P3 硬件单元与 GPU custom-2 指令；软件/编译：张宸铭主线是 GPU 纯软终版，李首项改编译档和 GPU 内核，杨文涛、沈若涵、葛罡分别做 CPU/GPU 的精确整数快路径与软件候选；物理实现/重签核：张宸铭主线完成 CPU v5 与 GPU 终版签核和商业 EDA 复核，葛罡做 GPU 基线重签核，杨文涛做 CPU A2 与 GPU 顶层 v3，沈若涵做方案2 CPU 重签核，田家臣做单元级晋升；验证/模型/交付：张宸铭主线交付 78 页报告与 59 项商业证据，全员共同完成逐位验证、门级回放与手算模型。</p>
     <p>口径先说清：五位组员仓库是独立分支/候选路线，不与团队终版 1.8515× / 1.2358× 混算；详见 A12–A13。分工与陈述人数按团队清单不加分也不扣分。接下来看结论。</p>
   </template>
 </section>
@@ -969,7 +970,7 @@
   </template>
 </section>
 
-<section class="slide" id="p2" data-chapter="06 · 后端动态 ② 天线消除" data-kicker="BACKEND 02 / ANTENNA CLOSURE" data-title="天线消除：438 → 0 与 1,271 → 0 的折线" data-sub="CPU 5 轮 Diode+Jumper：438→43→8→4→2→0；GPU 7 阶段：1271→309→172→146→31→1→0；全程 DRC=0" data-time="3:04–3:20" data-jump-group="05 后端动态 · 天线与保护" data-short="折线图：天线消除 438→0 / 1,271→0" data-backend="1">
+<section class="slide" id="p2" data-chapter="06 · 后端动态 ② 天线消除" data-kicker="BACKEND 02 / ANTENNA CLOSURE" data-title="天线消除：438 → 0 与 1,271 → 0 的折线" data-sub="CPU 5 轮 Diode+Jumper：438→43→8→4→2→0；GPU 7 阶段：1271→309→172→146→31→1→0；全程 DRC=0" data-time="3:04–3:20" data-jump-group="05 后端动态 · 天线消除" data-short="折线图：天线消除 438→0 / 1,271→0" data-backend="1">
   <div class="slide-inner">
     <div class="slide-body">
       <div class="kicker">BACKEND 02 / ANTENNA CLOSURE <span class="k-sep">/</span> <span class="k-extra">动态折线：每轮修完都保持 DRC=0</span></div>
@@ -1033,61 +1034,10 @@
   </template>
 </section>
 
-<section class="slide" id="p3" data-chapter="06 · 后端动态 ③ 天线二极管" data-kicker="BACKEND 03 / ANTENNA DIODE IN ACTION" data-title="天线二极管：给电荷一条去衬底的路" data-sub="无保护电荷堆积栅极 · 加天线二极管经 p-sub→GND 泄放 · 再加 met2/met3 上层跳线降低低层天线比 · 可切换模式 / 自动演示" data-time="3:20–3:37" data-jump-group="05 后端动态 · 天线与保护" data-short="动态过程：天线二极管如何放电" data-backend="1">
+<section class="slide" id="x1" data-chapter="06 · 商业签核 · 交叉验证" data-kicker="BACKEND 03 / COMMERCIAL EDA CROSS-VALIDATION" data-title="商业 EDA 交叉验证：第二把尺子，独立复核" data-sub="PrimeTime 时序 · Formality + Conformal 双 LEC · VCS 仿真 · 独立原始日志与 SHA-256 锁定 · 59 项有效证据" data-time="3:20–3:37" data-jump-group="06 商业签核 · 独立复核" data-short="商业 EDA 交叉验证：PT / Formality / Conformal / VCS" data-commercial="1">
   <div class="slide-inner">
     <div class="slide-body">
-      <div class="kicker">BACKEND 03 / ANTENNA DIODE IN ACTION <span class="k-sep">/</span> <span class="k-extra">动态演示：点击模式或播放三步</span></div>
-      <h1 class="title">天线二极管：给电荷一条<span class="accent">去衬底的路</span></h1>
-      <p class="deck">等离子体刻蚀时长金属线会收集电荷。没有泄放通路，电荷只能压向薄栅氧；加上天线二极管（必要时把长线跳到上层金属），电荷经 p 衬底 / GND 流走，栅氧被保护。</p>
-      <div class="ant-demo-layout">
-        <div class="card ant-stage-card" data-reveal>
-          <div class="ant-demo" id="antDemo" data-mode="jumper">
-            <div class="ant-demo-host" id="antDemoHost"></div>
-          </div>
-          <div class="ant-demo-foot"><span class="pill blue" id="antModePill">C · 二极管 + 上层跳线</span><span>机制示意（schematic, not to scale）· 不代表某一版图的具体截面</span></div>
-        </div>
-        <aside class="ant-side">
-          <div class="ant-modes" role="tablist" aria-label="天线保护模式">
-            <button type="button" class="ant-mode-btn" data-ant-mode="none" role="tab" aria-selected="false"><b>A</b><span>无保护</span></button>
-            <button type="button" class="ant-mode-btn" data-ant-mode="diode" role="tab" aria-selected="false"><b>B</b><span>天线二极管</span></button>
-            <button type="button" class="ant-mode-btn active" data-ant-mode="jumper" role="tab" aria-selected="true"><b>C</b><span>二极管 + 上层跳线</span></button>
-            <button type="button" class="ant-auto-btn" id="antAutoBtn" title="自动演示 A → B → C">▶ 播放三步</button>
-          </div>
-          <div class="card flat ant-status" data-reveal="right" style="--d:80ms">
-            <div class="as-k" id="antStatusK">PROTECTED · 双重保护</div>
-            <h3 id="antStatusT">上层跳线 + 天线二极管</h3>
-            <p id="antStatusP">把长走线跳到 met2 / met3 上层金属，低层刻蚀时只留短 met1 引线到栅极，降低低层天线比；上层刻蚀时由二极管继续泄放，栅氧被双重保护。</p>
-            <div class="as-rows">
-              <div><span>电荷去向</span><b id="antStateTo">p 衬底 → GND</b></div>
-              <div><span>栅氧应力</span><b id="antStateStress">低 · 被旁路</b></div>
-              <div><span>低层天线比</span><b id="antStateRatio">低 · 长线移到上层</b></div>
-            </div>
-          </div>
-          <div class="card tint ant-signoff" data-reveal="right" style="--d:150ms">
-            <div class="large-label" style="margin-bottom:5px">从机制到本项目签核</div>
-            <div class="ant-sign-row"><span>CPU v5 · 5 轮清零</span><b>438 → 43 → 8 → 4 → 2 → 0</b></div>
-            <div class="ant-sign-row"><span>GPU 终版 · diode_2 保留</span><b>51,983 个 · LVS 匹配</b></div>
-            <div class="ant-sign-row"><span>最终 DRC / Antenna</span><b>0 / 0（两颗）</b></div>
-            <p class="tiny" style="margin:7px 0 0">天线二极管反偏接在栅极节点与 GND/p-sub 之间：正常工作时截止，等离子体充电时提供就近泄放通路。图为机制示意，不代表某一版图的具体截面。</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-    <div class="srcnote"><span class="src-l">来源：报告 §4.0 / 图 21 / p.50（SkyWater SKY130 PDK 天线规则重绘）· exp8_physical_extras.json · SIGNOFF_REPORT.md · CPU_FINAL_REPORT.md §4</span><span class="src-r">机制示意，不按比例；实际签核以 DRC / Antenna / 结构 LVS 原始记录为准</span></div>
-  </div>
-  <template class="slide-notes">
-    <p><strong>【3:20–3:37 · 后端动态 ③ 天线二极管动态过程】</strong>最后一个后端演示，用三段动态看天线二极管到底怎么保护栅氧。右侧可以点 A / B / C 切换，也可以点“播放三步”自动演示。</p>
-    <p><strong>A 无保护：</strong>等离子体刻蚀时，长金属线像天线一样收集正电荷。它只通过接触孔和通孔连到薄栅氧上的多晶硅栅极，没有到衬底的通路，电荷只能在栅极堆积，栅氧承受高电压，可能隧穿甚至击穿。</p>
-    <p><strong>B 天线二极管：</strong>在栅极节点旁加一个反偏的天线二极管，阴极接栅极、阳极接 p 衬底 / GND。正常工作时它截止，不影响电路；等离子体充电时它提供就近泄放通路，电荷经 p 衬底流向 GND，栅氧被旁路保护。</p>
-    <p><strong>C 二极管 + 上层跳线：</strong>再把长走线跳到 met2 / met3 上层金属，低层刻蚀时只留一小段 met1 引线接到栅极，降低低层天线比；上层刻蚀时二极管继续泄放，形成双重保护。</p>
-    <p>最后落到项目：CPU v5 通过 5 轮 Diode + Jumper 把天线网从 438 清到 0；GPU 终版保留 51,983 个 diode_2 且结构 LVS 匹配；两颗最终 DRC/Antenna 都是 0/0。上一页的折线就是这些轮次的实际读数。</p>
-  </template>
-</section>
-
-<section class="slide" id="x1" data-chapter="06 · 商业签核 · 交叉验证" data-kicker="BACKEND 04 / COMMERCIAL EDA CROSS-VALIDATION" data-title="商业 EDA 交叉验证：第二把尺子，独立复核" data-sub="PrimeTime 时序 · Formality + Conformal 双 LEC · VCS 仿真 · 独立原始日志与 SHA-256 锁定 · 59 项有效证据" data-time="3:37–3:54" data-jump-group="06 商业签核 · 独立复核" data-short="商业 EDA 交叉验证：PT / Formality / Conformal / VCS" data-commercial="1">
-  <div class="slide-inner">
-    <div class="slide-body">
-      <div class="kicker">BACKEND 04 / COMMERCIAL EDA CROSS-VALIDATION <span class="k-sep">/</span> <span class="k-extra">第二把尺子：独立复核</span></div>
+      <div class="kicker">BACKEND 03 / COMMERCIAL EDA CROSS-VALIDATION <span class="k-sep">/</span> <span class="k-extra">第二把尺子：独立复核</span></div>
       <h1 class="title">开源流程之外，再用<span class="accent">商业签核工具</span>独立复核</h1>
       <p class="deck">OpenROAD / OpenSTA 之外，我们用 Synopsys PrimeTime、Formality、VCS 与 Cadence Conformal 做交叉验证：CPU v5 时序与双 LEC 全通过；GPU 跨工具差异与未完成项如实保留。</p>
       <div class="xval-tools">
@@ -1158,7 +1108,7 @@
     <div class="srcnote"><span class="src-l">来源：deliverables/commercial-crossval/ · pt/PT_STA_REPORT.md · pt_gpu/PT_STA_REPORT.md · COMMERCIAL_MANIFEST.sha256 · 报告 §4.7 / p.57 与 §2.10 / p.38</span><span class="src-r">商业 EDA 独立复核：Synopsys PrimeTime / Formality / VCS + Cadence Conformal LEC</span></div>
   </div>
   <template class="slide-notes">
-    <p><strong>【3:37–3:54 · 商业 EDA 交叉验证】</strong>我们的一个特色，是不只用开源流程自证，还拿商业签核工具做独立交叉验证。</p>
+    <p><strong>【3:20–3:37 · 商业 EDA 交叉验证】</strong>我们的一个特色，是不只用开源流程自证，还拿商业签核工具做独立交叉验证。</p>
     <p>第一，Synopsys PrimeTime 复核 CPU v5 时序：OpenSTA 是 Setup/Hold +0.312 / +0.322 ns，PrimeTime 独立给出 <em>+0.385 / +0.279 ns</em>，TNS 0，MET，而且关键路径是同一条；也就是说 100 MHz 收敛得到第二套商业工具确认。</p>
     <p>第二，形式等价用了两套商业工具：Synopsys Formality 核对 17,257 个功能点全部等价、0 功能失败（50 个 ROM PG 引脚伪影已核查披露）；Cadence Conformal LEC 核对 16,327 个可达点全部 Equivalent，0 Non-eq、0 Abort。两套独立工具互相背书。</p>
     <p>第三，Synopsys VCS 复现 CPU baseline RTL 根号五：11/11 个 golden token 一致、11,080,339 周期逐位对齐；GPU 侧完成了 426,928 单元、395 MB SDF 的连通性反标检查，但不是完整功能后仿。</p>
@@ -1166,7 +1116,7 @@
   </template>
 </section>
 
-<section data-short="NanoChat 13 会话与 √5：0 mismatch" data-jump-group="07 NanoChat 与收束" class="slide" id="s16" data-chapter="07 · NanoChat 与 √5" data-kicker="12 / NANOCHAT · 13 SESSIONS · √5" data-title="同一个根号五，同一种“诚实”" data-sub="CPU E2E 1.2398× · GPU 1.3228× · 52/52 + 52/52 零 token 失配 · 词表 / 训练域解释 √5 拒答" data-time="3:54–4:12">
+<section data-short="NanoChat 13 会话与 √5：0 mismatch" data-jump-group="07 NanoChat 与收束" class="slide" id="s16" data-chapter="07 · NanoChat 与 √5" data-kicker="12 / NANOCHAT · 13 SESSIONS · √5" data-title="同一个根号五，同一种“诚实”" data-sub="CPU E2E 1.2398× · GPU 1.3228× · 52/52 + 52/52 零 token 失配 · 词表 / 训练域解释 √5 拒答" data-time="3:37–3:55">
   <div class="slide-inner">
     <div class="slide-body">
       <div class="kicker">12 / NANOCHAT · 13 SESSIONS <span class="k-sep">/</span> <span class="k-extra">同一个根号五</span></div>
@@ -1235,14 +1185,14 @@
     <div class="srcnote"><span class="src-l">来源：CPU_FINAL_REPORT.md §07 · gpu-p3-optimize/OPTIMIZATION_REPORT.md §六 · exp2_nano_llm.json · sessions.json · 图 12 / p.26 · 图 27 / p.59</span><span class="src-r">Token 失配 = 0 · 权重冻结</span></div>
   </div>
   <template class="slide-notes">
-    <p><strong>【3:54–4:12 · NanoChat 与 √5】</strong>小模型端到端。13 段会话从 12 道冻结题加“根号5等于几？”组成，从 Prefill 跑到 EOS，逐 token 校验。</p>
+    <p><strong>【3:37–3:55 · NanoChat 与 √5】</strong>小模型端到端。13 段会话从 12 道冻结题加“根号5等于几？”组成，从 Prefill 跑到 EOS，逐 token 校验。</p>
     <p>CPU 门级 13 段总时间 1080.18 降到 876.82 ms，E2E 几何平均 1.2398×；GPU RTL 1582.07 降到 1204.57 ms，几何平均 1.3228×。两边各自 RTL/Gate 都是 52/52、0 token 失配。主指标是整次会话，因为 P3 每个 decode token 都执行；TTFT 和 TPOT 也列出来。92 个输出 token 含 EOS，不含 EOS 79 个；权重和分词器都没变，所以不是换模型或缩短输出。</p>
     <p>看“根号5等于几？”。CPU 和 GPU 都回答“我无法获知实时天气。”，tokens 完全相同。为什么？不是它算错了，也不是编造：词表只有 106 个字符，“根”“号”“5”全部变成 UNK=5；训练域只有问候、身份、天气诚实拒答、固定算术四类，没有开方；它没有查表，runtime_answer_lookup=false。它的行为是训练域内的模式补全，所以不确定输入落到拒答模板。</p>
     <p>时间口径也要分清：CPU √5 门级 10,054,160 周期 = 100.54 ms，GPU RTL 14,402,376 周期 = 144.02 ms；两者输入分别是 9 token 和 10 token，不能直接相减。宿主墙钟 CPU Gate 约 390 秒，是芯片时间的 3,880 倍，墙钟只用于衡量复现成本，所有性能口径都是 100 MHz 芯片时间。</p>
   </template>
 </section>
 
-<section class="slide" id="s17" data-chapter="07 · 团队自评" data-kicker="13 / TEAM SELF-ASSESSMENT" data-title="团队自评：按 100 分评分清单逐项对照" data-sub="报告与交付 19.5/20 · 合规与正确 38/40 · 理解与研究 19/20 · 优化与交互 18.5/20 · 合计自评 95.0/100（教师复核为准）" data-time="4:12–4:29" data-jump-group="07 NanoChat 与收束" data-short="团队自评：评分清单逐项对照">
+<section class="slide" id="s17" data-chapter="07 · 团队自评" data-kicker="13 / TEAM SELF-ASSESSMENT" data-title="团队自评：按 100 分评分清单逐项对照" data-sub="报告与交付 19.5/20 · 合规与正确 38/40 · 理解与研究 19/20 · 优化与交互 18.5/20 · 合计自评 95.0/100（教师复核为准）" data-time="3:55–4:12" data-jump-group="07 NanoChat 与收束" data-short="团队自评：评分清单逐项对照">
   <div class="slide-inner">
     <div class="slide-body">
       <div class="kicker">13 / TEAM SELF-ASSESSMENT <span class="k-sep">/</span> <span class="k-extra">按课程 rubric.json 四个维度逐项自评</span></div>
@@ -1327,12 +1277,12 @@
     <div class="srcnote"><span class="src-l">来源：source/student-mini-v1-cpu-gpu/sources/grading/student-mini/rubric.json · 报告摘要 / §2–5 · 演示 A1–A13 · 自评为团队判断，最终成绩以教师人工复核为准</span><span class="src-r">100 分制 · 自评 95.0 · 扣分 5.0</span></div>
   </div>
   <template class="slide-notes">
-    <p><strong>【4:12–4:29 · 团队自评】</strong>最后一页不再列未完成清单，而是按课程 100 分制 rubric.json 的四个维度展示团队自评：合规与正确性 38.0/40、技术报告与交付表达 19.5/20、项目理解与研究能力 19.0/20、优化晋升与交互性能 18.5/20，合计 <b>95.0/100</b>。</p>
+    <p><strong>【3:55–4:12 · 团队自评】</strong>最后一页不再列未完成清单，而是按课程 100 分制 rubric.json 的四个维度展示团队自评：合规与正确性 38.0/40、技术报告与交付表达 19.5/20、项目理解与研究能力 19.0/20、优化晋升与交互性能 18.5/20，合计 <b>95.0/100</b>。</p>
     <p>扣分共 5.0：Nano 开放 √5 落拒答模板合理性扣 1.0；可复现性因 GPU LEC 未达成与单 GDS 边界扣 1.0；报告交付物理条件性扣 0.5；实验设计缺事前预测/ELF 对照扣 0.5；反思迁移未跨工艺实测扣 0.5；GPU 晋升因 PrimeTime TT 负余量与全芯片 SDF 未跑扣 1.0；GPU 因果无事前预测扣 0.5。自评只是团队判断，最终以教师人工复核为准。</p>
   </template>
 </section>
 
-<section data-short="结语：谢谢 & Q&A" data-jump-group="07 NanoChat 与收束" class="slide closing bare" id="s18" data-chapter="结语" data-kicker="CONCLUSION" data-title="两颗芯片，一种答案。" data-sub="谢谢 · 欢迎提问与质询 · Q&A 5 min" data-time="4:29–4:45">
+<section data-short="结语：谢谢 & Q&A" data-jump-group="07 NanoChat 与收束" class="slide closing bare" id="s18" data-chapter="结语" data-kicker="CONCLUSION" data-title="两颗芯片，一种答案。" data-sub="谢谢 · 欢迎提问与质询 · Q&A 5 min" data-time="4:12–4:28">
   <div class="hero-host js-hero" data-variant="closing"></div>
   <div class="closing-inner">
     <div class="closing-course">CONCLUSION / 结语 · 团队答辩</div>
@@ -1349,7 +1299,7 @@
     </div>
   </div>
   <template class="slide-notes">
-    <p><strong>【4:29–4:45 · 结语】</strong>两颗芯片，一种答案。我们的陈述到这里，谢谢各位老师和同学。下面是 5 分钟问答：同学 3 分钟、老师 2 分钟；如果需要追问细节，可以按 O 打开总览，跳到 A1–A5 备用页，或按 N 看讲稿提示。</p>
-    <p><strong>时间检查：</strong>主陈述共 21 页，预计 4 分 45 秒；0:05–0:14 用一页团队工作总览交代六位成员与四个方向。若超时，优先保留第 16 页天线折线、第 17 页二极管动态、第 18 页商业复核、第 20 页团队自评与第 21 页结语，压缩第 06–07 与 13–15 页。</p>
+    <p><strong>【4:12–4:28 · 结语】</strong>两颗芯片，一种答案。我们的陈述到这里，谢谢各位老师和同学。下面是 5 分钟问答：同学 3 分钟、老师 2 分钟；如果需要追问细节，可以按 O 打开总览，跳到 A1–A5 备用页，或按 N 看讲稿提示。</p>
+    <p><strong>时间检查：</strong>主陈述共 20 页，预计 4 分 28 秒；0:05–0:14 用一页团队工作总览交代六位成员与四个方向。若超时，优先保留第 16 页天线折线、第 17 页商业复核、第 19 页团队自评与第 20 页结语，压缩第 06–07 与 13–15 页。</p>
   </template>
 </section>

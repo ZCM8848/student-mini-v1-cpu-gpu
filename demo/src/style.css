@@ -1382,8 +1382,8 @@ kbd{font:600 10.5px/1.4 var(--mono);background:rgba(32,36,42,.07);border:1px sol
 .cc-m.long b{font-size:13.4px;letter-spacing:-.04em;line-height:1.3}
 .cc-m span{display:block;margin-top:2px;font:600 9.25px/1.3 var(--body-font);color:var(--muted)}
 .cc-m.rust{color:var(--rust)} .cc-m.teal{color:var(--teal)} .cc-m.gold{color:var(--gold-d)} .cc-m.blue{color:var(--blue)} .cc-m.green{color:var(--green)}
-.cc-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;flex:1;min-height:0}
-.cc-list li{position:relative;padding-left:10px;font-size:11px;line-height:1.62;color:var(--ink2)}
+.cc-list{display:flex;flex-direction:column;gap:4.5px;margin:0;padding:0;list-style:none;flex:1;min-height:0}
+.cc-list li{position:relative;padding-left:10px;font-size:10.35px;line-height:1.49;color:var(--ink2)}
 .cc-list li::before{content:"";position:absolute;left:0;top:6px;width:3.8px;height:3.8px;background:var(--gold);border-radius:50%}
 .cc-list li b{font-weight:700;color:var(--ink)}
 .cc-list li code{font-size:9.2px;padding:.02em .2em;white-space:normal;word-break:break-all}
@@ -1393,9 +1393,9 @@ kbd{font:600 10.5px/1.4 var(--mono);background:rgba(32,36,42,.07);border:1px sol
 .contrib-notes b{color:var(--ink)}
 .contrib-detail-grid{display:grid;grid-template-columns:1fr 286px;gap:11px;flex:1;min-height:0}
 .contrib-table-card{display:flex;flex-direction:column;min-height:0;padding:5px 8px 5px;overflow:hidden}
-.contrib-table-card .data-table{font-size:9px;line-height:1.31}
-.contrib-table-card .data-table th{font-size:8.7px;letter-spacing:.02em;padding:2.5px 5px}
-.contrib-table-card .data-table td{padding:1.5px 5px;vertical-align:top}
+.contrib-table-card .data-table{font-size:8.3px;line-height:1.16}
+.contrib-table-card .data-table th{font-size:8.3px;letter-spacing:.02em;padding:2px 5px}
+.contrib-table-card .data-table td{padding:1px 5px;vertical-align:top}
 .contrib-table-card .data-table td b{font-weight:700;color:var(--ink)}
 .contrib-table-card .data-table code{font-size:8.1px;padding:.02em .16em;white-space:normal;word-break:break-all}
 .contrib-table-card .tiny{font-size:9.2px;line-height:1.35}

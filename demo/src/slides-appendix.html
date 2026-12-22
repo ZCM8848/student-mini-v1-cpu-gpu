@@ -272,7 +272,7 @@
             <h4>引用、改动与未完成边界</h4>
             <p><b>引用：</b>Sutherland 1999 (Logical Effort)、Elmore 1948、SkyWater SKY130 PDK、OpenROAD、VexRiscv、Vortex、BF16/量化参考等，完整列表见报告附录 B / p.75–76。</p>
             <p><b>工作包自带：</b><code>source/</code> 只读课程包、golden、测试台与物理基线。<b>新增/修改：</b>CPU <code>signoff_v5_1r1w</code>（m2sPipe + dot16 + 1R1W SRAM + DMA bridge + S1–S7）、GPU P3 纯软件 <code>G_A4_p3_sw_opt</code>、商业 EDA 复核、报告与可视化套件。</p>
-            <p><b>未完成：</b>见主陈述第 20 页与报告 §5.0：全芯片 SDF 后仿、SS 宏库角、晶体管级 LVS、GPU LEC、代码布局 ELF 对照、CPU 顶层 GDS 合并、流片/板级。</p>
+            <p><b>未完成：</b>见主陈述第 19 页与报告 §5.0：全芯片 SDF 后仿、SS 宏库角、晶体管级 LVS、GPU LEC、代码布局 ELF 对照、CPU 顶层 GDS 合并、流片/板级。</p>
             <div class="ev-badges" style="margin-top:8px">
               <span class="pill teal">source/ 只读未改</span><span class="pill gold">SHA-256 绑定</span><span class="pill rust">seed 1..10 全保留</span><span class="pill blue">Q&A 备用</span>
             </div>
@@ -284,7 +284,7 @@
   </div>
   <template class="slide-notes">
     <p><strong>【Q&A · A5 证据索引】</strong>如果老师问“你这个数字从哪来”“能不能复现”，翻到这页。</p>
-    <p>左边是结论—读数—原始路径的对应表，右边是一键命令和引用/改动边界。强调三点：source 只读未改；原始日志、JSON、SHA-256 清单都在 deliverables 各包；新增的是 CPU v5、GPU 纯软优化、商业复核与报告/可视化，未完成项已在第 20 页和报告 §5.0 如实列出。</p>
+    <p>左边是结论—读数—原始路径的对应表，右边是一键命令和引用/改动边界。强调三点：source 只读未改；原始日志、JSON、SHA-256 清单都在 deliverables 各包；新增的是 CPU v5、GPU 纯软优化、商业复核与报告/可视化，未完成项已在第 19 页和报告 §5.0 如实列出。</p>
   </template>
 </section>
 
@@ -463,7 +463,7 @@
               <div class="signoff-row"><span>PDN VDD &amp; VSS</span><b class="ok">PASS</b></div>
               <div class="signoff-row"><span>天线违例 5 轮清零</span><b>438 → 43 → 8 → 4 → 2 → 0</b></div>
             </div>
-            <div class="signoff-foot">替换 1 颗探针单元 place21863；p3_dot4 200 向量 SDF 反标 PASS（全芯片 SDF 未跑，见第 20 页自评扣分台账）。</div>
+            <div class="signoff-foot">替换 1 颗探针单元 place21863；p3_dot4 200 向量 SDF 反标 PASS（全芯片 SDF 未跑，见第 19 页自评扣分台账）。</div>
           </div>
           <div class="card flat signoff-card gpu" data-reveal="right" style="--d:160ms">
             <div class="signoff-head"><h4>GPU 物理复用 · signoff_v3 + inc4</h4><span>0 处 RTL 改动 · 无需重签</span></div>
@@ -680,7 +680,7 @@
   </template>
 </section>
 
-<section class="slide" id="a12" data-appendix="1" data-contrib="1" data-jump-group="团队贡献" data-short="团队贡献总览" data-chapter="Q&amp;A 备用 A12 · 团队贡献档案" data-kicker="BACKUP A12 / CONTRIBUTION ARCHIVE" data-title="团队贡献总览：五条组员路线 + 组长主线" data-sub="140+31+7+41+3 commits · 硬件单元 / 重签核 / 精确算术 / 软件快路径 / 前端编译档 · 独立口径，不与主线终版混算" data-time="Q&amp;A">
+<section class="slide" id="a12" data-appendix="1" data-contrib="1" data-jump-group="团队贡献" data-short="团队贡献总览" data-chapter="Q&amp;A 备用 A12 · 团队贡献档案" data-kicker="BACKUP A12 / CONTRIBUTION ARCHIVE" data-title="团队贡献总览：五条组员路线 + 组长主线" data-sub="192+110+7+65+14 commits · 硬件单元 / 重签核 / 精确算术 / 软件快路径 / 前端编译档 · 独立口径，不与主线终版混算" data-time="Q&amp;A">
   <div class="slide-inner">
     <div class="slide-body">
       <div class="kicker">BACKUP A12 / CONTRIBUTION ARCHIVE <span class="k-sep">/</span> <span class="k-extra">问答备用：团队贡献档案 · 提交材料补充</span></div>
@@ -690,7 +690,7 @@
       <div class="contrib-mainline" data-reveal style="--d:20ms">
         <span class="cm-tag"><b>团队主线 · 组长张宸铭</b><strong>ZCM8848</strong></span>
         <div class="cm-copy"><b>本地集成与最终交付（组长张宸铭仓库 ZCM8848）：</b>最终 78 页报告 + 20 页陈述 + 贡献档案 + 商业 EDA 交叉验证（59 项有效证据）；主线终版 <b>CPU 1000 题 Gate 1.8515× · GPU 纯软 1.2358× · Nano CPU 1.2398× / GPU 1.3228×</b>。主线数据归团队终版，<b>不归任一成员分支个人</b>，也不与下方五条分支相加或混算。</div>
-        <div class="cm-pills"><span class="pill">93 commits · ZCM 团队主线</span><span class="pill">11-19 → 12-17</span></div>
+        <div class="cm-pills"><span class="pill">95 commits · ZCM 团队主线</span><span class="pill">11-19 → 12-17</span></div>
       </div>
 
       <div class="contrib-grid">
@@ -704,30 +704,30 @@
             <div class="cc-m teal"><b>1.178×</b><span>GPU custom-2 指令</span></div>
           </div>
           <ul class="cc-list">
-            <li><b>贡献：</b>把 P3 两个换算函数做成内存映射硬件单元；GPU 增加 custom-2 指令；CPU/GPU 布线后门级回放 0 失配（208,604 / 684 拍）。</li>
-            <li><b>签核：</b>CPU 单元 setup <b>+1.1083</b> / hold <b>+0.2684</b> ns；GPU 终版 <b>+2.6283 / +0.3881</b> ns，DRC 0、天线 0，面积 154,065 µm²、31 diode。</li>
-            <li><b>证据：</b><code>交付说明.md</code>、<code>cpu/REPORT.md</code>、<code>gate/</code>；<code>verify_all.sh</code> 6/6 PASS。</li>
-            <li><b>边界：</b>整芯片 P&amp;R 12-17 重启中（18 宏 3×6、5200×4600）；缺 12 SRAM 宏真实 LIB；块级 WNS −357 ns（64 位组合除法根因）。</li>
+            <li><b>贡献：</b>CPU P3 重量化 Q5.11/RQ8 内存映射单元 + GPU custom-2 指令；CPU <b>1.324×</b>（P3 1.786×）/ GPU <b>1.178×</b>；单元门级 208,604/684 拍 0 失配；<b>A2 四处整芯片门级补齐</b>（前/后布后网表 109,998,624 / 100,845,160 事件 0 失配）；A3.5 CPU 9,490,542 事件 0 失配；Nano 12/12；verify_all 6/6。</li>
+            <li><b>签核：</b>CPU 单元 <b>+1.1083/+0.2684</b> ns、130,742 µm²；GPU 终版 <b>+2.6283/+0.3881</b> ns、154,065 µm²，DRC/天线 0；证据 <code>交付说明.md</code>、<code>cpu/REPORT.md</code>、<code>gate/</code>。</li>
+            <li><b>边界：</b>整芯片网表仅全局布线（-allow_congestion）功能级，非签核级全芯片 STA/DRC/天线；缺真实 SRAM LIB（近似模型）；Vortex 整颗布线网表已出但 gatesim 回放 WIP（首失配 1790），未完成。</li>
           </ul>
-          <div class="cc-foot"><span><b>main</b> · 140 commits</span><span>12-07 → 12-17</span></div>
+          <div class="cc-foot"><span><b>main</b> · 192 commits</span><span>12-07 → 12-21</span></div>
         </div>
 
         <div class="card flat contrib-card" data-reveal style="--d:100ms">
           <div class="cc-top">
-            <div class="cc-id"><b>葛罡 · Qunqing321</b><span>GPU 基线重签核 · P3 软件候选</span></div>
+            <div class="cc-id"><b>葛罡 · Qunqing321</b><span>GPU 重签核 · GPU/CPU 软件候选</span></div>
             <span class="cc-no">02</span>
           </div>
           <div class="cc-metrics">
             <div class="cc-m teal"><b>1.25741×</b><span>P3 软件候选 · 1000 题几何</span></div>
-            <div class="cc-m gold long"><b>+0.048/+0.022</b><span>ns · 基线 GPU 全芯片 STA 记录</span></div>
+            <div class="cc-m gold long"><b>+0.020/+0.055</b><span>ns · 官方 latency-2 全芯片 STA</span></div>
           </div>
           <ul class="cc-list">
-            <li><b>贡献：</b>q0–q3 四象限 + top 从 RTL 重建；30-workload 功耗均值 <b>1179.81 vs 1263.79 mW</b>（27 可比 −6.64%）；协议 90/90、Nano SimX 12/12。</li>
-            <li><b>候选：</b><code>GPU-P3-A1-fast-rne-route-zero</code> 1000/1000，总周期 164.37M→113.22M，P3 <b>1.86269×</b>；Nano RTL 几何 1.396825×。</li>
-            <li><b>门级：</b>基线 + 候选 8/8、候选 30/30 功耗题回放 0 失配，块级能耗 51.82→38.96 mJ（−24.81%）；证据 <code>gpu-p3-opt/{GPU_REPORT,SIGNOFF}.md</code>。</li>
-            <li><b>边界：</b>全量 1000×2 门级 / top 级门级仍 HOLD；旧 top 13,498 个 port buffer 丢失已披露并修正；q2 latency-3 与官方 latency-2 待等价。</li>
+            <li><b>GPU 重签核：</b>官方 latency-2 top+q0–q3 路由 PASS、DRC 0/天线 0；10 ns STA <b>+0.020/+0.055</b> ns、TNS 0；full 1000×2 门级 <b>2000/2000</b> + Nano 门级 12/12 精确，0 mismatch/0 races。</li>
+            <li><b>GPU 候选：</b><code>GPU-P3-A1-fast-rne-route-zero</code> 1000/1000，总周期 164.37M→113.22M，P3 <b>1.86269×</b>、几何 1.25741×，Nano RTL 1.396825×；30 candidate 全芯片均值 <b>1005.44 mW</b> / 30.65 mJ，配对 power +0.029%、能量 −24.50%。</li>
+            <li><b>CPU v2final：</b>25 v2final ROM bank + top 物理闭环 <b>PROMOTE</b>；D.1 逐题几何 <b>1.2769×</b>（3 算子均值比辅助 1.2851×）、P3 1.7185×、Nano E2E −24.25%；A2 四格/routed gate/Nano12/协议 90/90 全过；top <b>+0.7596/+0.2540</b> ns、DRC/天线 0；CPU 自评 <b>84/85</b>。</li>
+            <li><b>功耗与复现：</b>D.5 P1 +2.42% / P2 +3.00%（均 &lt;5%）/ P3 −3.62%；能量 −24.6 / −24.5 / −40.5%；A4.1 一键 CPU 复现全链路 ALL CHECKS PASSED；证据 <code>candidate_nano_sw/</code>、<code>gpu-p3-opt/</code>。</li>
+            <li><b>边界：</b>GPU 官方 latency-2 HOLD 全部关闭；功耗仅 30+3 workload、非 1000 全量，OpenRAM internal_power 剔除；CPU A3.2 √5 仍 0/1（routed gate 复现同为天气模板）；CPU v2final GDS/ODB 未随包、完整 EDA 重建仍需外部环境；旧 latency-3 / v1canonical 仅历史。</li>
           </ul>
-          <div class="cc-foot"><span><b>main + 分支</b> · 31 commits</span><span>12-07 → 12-15</span></div>
+          <div class="cc-foot"><span><b>main+分支</b> · 110 commits</span><span>12-07 → 12-21</span></div>
         </div>
 
         <div class="card flat contrib-card" data-reveal style="--d:140ms">
@@ -758,12 +758,12 @@
             <div class="cc-m teal long"><b>+0.0290/+0.1187</b><span>ns · CPU A2 真实 SPEF</span></div>
           </div>
           <ul class="cc-list">
-            <li><b>贡献：</b>GPU 设备端精确移位 / RNE / 32 位 divu；host 1,650 万比较 0 失败；P3 全 330 题几何 <b>1.97605×</b>、valid 250 题 2.4440×；Nano P3 GPU 几何 1.3022×。</li>
-            <li><b>CPU A2：</b>13 ROM + 15 SRAM 平坦布线，DRC 0 / 天线 0，面积 8.1919 mm²；SDF 42,423/42,423 标注；零延迟门级完整 11-token 交互通过（10,686,632 拍）。CPU P3 快路径 Q&amp;A −18.23%。</li>
-            <li><b>GPU 顶层 v3：</b>10000 µm die，top DRC 0、天线 <b>762→0</b>、PDN PASS、真 top SPEF；全芯片时序仍 HOLD（−19.302 / −1.511 ns），9 条块级残余；见 <code>gpu/evidence/top-route-v3.md</code>。</li>
-            <li><b>边界：</b>CPU Icarus SDF 完整 11-token 长跑仍在运行（不宣称通过）；GPU 重签核 HOLD；软件快路径未重测功耗；后布线门级仅代表 3 题。</li>
+            <li><b>贡献：</b>GPU 设备端精确移位/RNE/32 位 divu；host 1,650 万比较 0 失败；GPU 1000 题 RTL 几何 1.25750×（P3 全 330 题 <b>1.97605×</b>）；CPU 全 1000 题 RTL 几何 <b>1.34205×</b>（999 快 / 1 慢）；<b>A2 四格矩阵补齐</b>（布后网表 1000/1000、结果与 RTL 全同，零延迟功能门级）。</li>
+            <li><b>CPU A2：</b>13 ROM + 15 SRAM 平坦布线，DRC 0/天线 0，面积 8.1919 mm²；SDF 42,423/42,423 全标注；零延迟门级 11-token PASS（10,686,632 拍）。CPU P3 快路径 Q&amp;A −18.23%。</li>
+            <li><b>GPU 顶层 v3：</b>10000 µm die，top DRC 0、天线 <b>762→0</b>、PDN PASS、真 top SPEF；后布线门级 1000+1000 完成（0 mismatch/0 races，gate 几何 <b>1.30768×</b>）；Nano 门级 A3.5 单题 4 token 一致。</li>
+            <li><b>边界：</b>CPU 矩阵为零延迟功能门级（非 SDF）；Icarus SDF 暂停 5.2M 拍存快照（已正确回显 prompt，无完整 11-token）；A2 活动功耗/GDS 合并/干净机一键未完成；GPU 重签核仍 HOLD（STA −19.302/−1.511 ns，块残余 DRC 0/0/1/0、天线 9）；Nano 门级仅 1/12；软件快路径未重测功耗/未全量重签核；整合包 55/55、自评 99/100（A4.1 1/2）。</li>
           </ul>
-          <div class="cc-foot"><span><b>p3-fast-numeric</b> · 41 commits</span><span>12-07 → 12-17</span></div>
+          <div class="cc-foot"><span><b>p3-fast-numeric</b> · 65 commits</span><span>12-07 → 12-22</span></div>
         </div>
 
         <div class="card flat contrib-card" data-reveal style="--d:220ms">
@@ -776,32 +776,32 @@
             <div class="cc-m rust"><b>1.3959×</b><span>GPU 1000 题 · −28.4%</span></div>
           </div>
           <ul class="cc-list">
-            <li><b>优化：</b>CPU <code>-Os→-O2b</code>（含 LTO）；GPU 内核 G1–G5 改写 + 官方 fault 核；0 题变慢（最差题仍快 7.47% / 2.20%）；四臂 / 双臂 1000/1000。</li>
+            <li><b>优化：</b>CPU <code>-Os→-O2b</code>（含 LTO）；GPU 内核 G1–G5 改写 + 官方 fault 核；0 题变慢（最差题仍快 7.47% / 2.20%）；v9：CPU/GPU×优化前/后×RTL/布后网表 8 臂各 1000/1000。</li>
             <li><b>Nano：</b>CPU 首 token 1.3621× / 每 token 1.3942× / 会话 1.3794×；GPU 1.0406× / 1.0890× / 1.0669×，均 12/12 token；门级开放题 √5=？11 token 一致（19,547,456 拍）。</li>
-            <li><b>真库复核：</b>OpenRAM 宏重建 STA CPU +0.1071/+0.2189 ns、GPU +0.0418/+0.1781 ns 均 MET（3/4 类 Liberty 逐字节一致）；自评 <b>90.2/100</b>，报告 v1.1（26 页）+ 127 MB 提交包。</li>
-            <li><b>证据与边界：</b><code>report/report-v1.1.md</code>、<code>final-delivery/</code>、<code>submission-final.zip</code>；布线后网表 1000 题四格未跑，CPU 门级开放题 harness 缺；原始 GDS/LEF 不在包内（GPU top LVS mismatch / CPU top DRC 未完成）。</li>
+            <li><b>真库复核与交付：</b>OpenRAM 宏重建 STA CPU +0.1071/+0.2189 ns、GPU +0.0418/+0.1781 ns 均 MET；自评 <b>100.0/100</b>（v9，A2 16/16、A3.5/D.2 CPU 补齐）；最终交付 163 文件/145.2 MB；单包整合 v9 提交包 3,851 文件/232.1 MB（zip 26.1 MB），工作包 3,846 文件、SHA256SUMS 3,850 项，自评复核 100.0。</li>
+            <li><b>门级与边界：</b>A3.5 CPU 网表 11 token=RTL；D.2 CPU 25 ROM bank 重签核（DRC/天线 0、top +0.1071/+0.2189 ns）网表 1000/1000（47.51M→41.11M 拍，1.1558×，逐题几何 1.2052×，354 题变慢）；GPU D.2 门级 1000/1000；物理签核 CPU 14/14 PASS、GPU 13 PASS+1 PARTIAL（G3）；原始 GDS/LEF 仍不在包内，vortex_dp_80x64_w4 Liberty residual；证据 <code>final-delivery/</code> v9。</li>
           </ul>
-          <div class="cc-foot"><span><b>main</b> · 3 commits</span><span>12-17</span></div>
+          <div class="cc-foot"><span><b>main</b> · 14 commits</span><span>12-17 → 12-22</span></div>
         </div>
       </div>
 
       <div class="contrib-notes" data-reveal style="--d:260ms"><b>读法：</b>五位组员仓库均为独立分支 / 候选路线，数字为各自仓库自报口径，<b>不与团队主线终版 1.8515× 混算</b>；同名列在不同行可能是 RTL / Gate / 重建边界 / 单元级，不可横向相加或平均。逐项证据路径、提交刻度与未完成边界见 A13。</div>
     </div>
-    <div class="srcnote"><span class="src-l">来源：五位组员仓库 git 历史（tjc866 140 · Qunqing321 31 · somn62455-hash 7 · Yywwtt-h 41 · dhfhfkdvfj 3 commits，克隆至 2026-12-17）与各自 README / REPORT / 证据索引；团队主线 ZCM8848 为组长张宸铭仓库</span><span class="src-r">团队贡献档案 · 提交材料补充 · 非评分加分项</span></div>
+    <div class="srcnote"><span class="src-l">来源：五位组员仓库 git 历史（tjc866 192 · Qunqing321 110 · somn62455-hash 7 · Yywwtt-h 65 · dhfhfkdvfj 14 commits，只读巡检 2026-12-22 快照）与各自 README / REPORT / 证据索引；团队主线 ZCM8848 为组长张宸铭仓库</span><span class="src-r">团队贡献档案 · 提交材料补充 · 非评分加分项</span></div>
   </div>
   <template class="slide-notes">
     <p><strong>【Q&amp;A · A12 团队贡献档案总览】</strong>如果被问“五位组员各做了什么、数据在哪”，用这页回答。先声明：团队评分清单明确队内分工、由谁陈述、由谁回答、有几个人不加分也不扣分；本页是贡献档案与提交材料补充，不宣称分工加分。</p>
     <p>再区分口径：团队主线 ZCM8848 是组长张宸铭仓库集成的最终 78 页报告与 20 页陈述终版（CPU 1000 题 Gate 1.8515×、GPU 纯软 1.2358×），主线数据归团队终版、不归任一成员分支个人；五位组员仓库是五条独立分支 / 候选路线，数据不与主线终版相加或混算。</p>
-    <p>五位组员：田家臣（tjc866，140 commits）做 P3 内存映射硬件单元 + GPU custom-2 指令，CPU 1.324× / GPU 1.178×，单元级签核与门级 0 失配，整芯片 P&amp;R 重启中；葛罡（Qunqing321，31 commits）做 GPU 基线重签核与 P3 软件候选，候选 1000 题几何 1.25741×、P3 1.86269×，30-workload 功耗 1179.81 vs 1263.79 mW，全量门级仍 HOLD；沈若涵（somn62455-hash，7 commits）做 CPU P3 精确算术与方案2 物理重签核，P3 总周期比 2.918×、几何 2.3614×，全 1000 题几何 1.4155×，setup +0.021784 / hold +0.202363 ns；杨文涛（Yywwtt-h / 提交作者 Tomy-boop，41 commits）做 CPU/GPU 软件快路径与独立物理，GPU 1000 题 RTL 几何 1.25750×，CPU A2 +0.0290/+0.1187 ns，GPU 顶层 v3 DRC 0/天线 762→0 但全芯片时序 HOLD；李首项（dhfhfkdvfj，3 commits）做前端编译档与算子改写，CPU 1.3048× / GPU 1.3959×，Nano 双平台 12/12 token，OpenRAM 真库 STA 复核，自评 90.2/100。</p>
+    <p>五位组员：田家臣（tjc866，192 commits）做 P3 内存映射硬件单元 + GPU custom-2 指令，CPU 1.324× / GPU 1.178×，单元级签核 +1.1083/+0.2684、+2.6283/+0.3881 ns（DRC/天线 0），A2 四处整芯片门级补齐（前/后布后网表 109,998,624 / 100,845,160 事件 0 失配），A3.5 CPU 9,490,542 事件 0 失配，Nano 12/12，verify_all 6/6；边界：整芯片网表仅 -allow_congestion 全局布线功能级、非签核级 STA/DRC/天线，缺真实 SRAM LIB，Vortex 整颗布线网表已出但 gatesim 回放 WIP（首失配 1790）；葛罡（Qunqing321，110 commits）做 GPU 官方 latency-2 全芯片重签核（top+q0–q3 DRC/天线 0、STA +0.020/+0.055 ns、full 1000×2 门级 2000/2000 + Nano 12/12 精确、全芯片 30 candidate 均值 1005.44 mW、配对能量 −24.50%，HOLD 全部关闭）与 GPU P3 软件候选（几何 1.25741×、P3 1.86269×）、CPU 软件 Nano v2final 物理闭环 PROMOTE（D.1 逐题几何 1.2769×、辅助 3 算子均值比 1.2851×、P3 1.7185×、Nano E2E −24.25%、top +0.759638/+0.254039 ns、DRC/天线 0、CPU 自评 84/85、A4.1 一键全链路复现已通过；A3.2 √5 仍 0/1），整合包统一报告/交付校验已收口，CPU v2final GDS/ODB 未随包、完整 EDA 重建仍需外部环境；沈若涵（somn62455-hash，7 commits）做 CPU P3 精确算术与方案2 物理重签核，P3 总周期比 2.918×、几何 2.3614×，全 1000 题几何 1.4155×，setup +0.021784 / hold +0.202363 ns；杨文涛（Yywwtt-h / 提交作者 Tomy-boop，65 commits）做 CPU/GPU 软件快路径与独立物理，GPU 1000 题 RTL 几何 1.25750×、后布线门级 1000+1000 零失配（1.30768×），CPU 全 1000 题 RTL 1.34205×、A2 四格矩阵补齐（布后网表双臂 1000/1000，cycles/指令/总线与 RTL 全同，零延迟功能门级非 SDF 时序）、A2 +0.0290/+0.1187 ns，GPU 顶层 v3 DRC 0/天线 762→0 但全芯片时序 HOLD，Icarus SDF 暂停 5.2M 拍存快照（已正确回显 prompt、无完整 11-token），A2 新网表活动功耗/GDS 合并/干净机一键仍待完成，整合包 55/55、自评 99/100（A4.1 1/2）；李首项（dhfhfkdvfj，14 commits）做前端编译档与算子改写，CPU 1.3048× / GPU 1.3959×，Nano 双平台 12/12 token，OpenRAM 真库 STA 复核，v9 自评 100.0/100（A2 四格×两平台 8 臂、A3.5/D.2 CPU 补齐），最终交付 163 文件/145.2 MB，新增单包整合提交包 v9（3,851 文件/232.1 MB，zip 26.1 MB，SHA 2124b3f1…），工作包 3,846 文件/SHA256 3,850 项，原始 GDS/LEF 仍不在包内。</p>
   </template>
 </section>
 
-<section class="slide" id="a13" data-appendix="1" data-contrib="1" data-jump-group="团队贡献" data-short="贡献明细与口径对照" data-chapter="Q&amp;A 备用 A13 · 团队贡献明细" data-kicker="BACKUP A13 / CONTRIBUTION LEDGER" data-title="贡献明细：仓库、提交与口径边界" data-sub="140+31+7+41+3 commits · 五条独立路线 · 证据路径 / 未完成边界 / 团队主线终版对照" data-time="Q&amp;A">
+<section class="slide" id="a13" data-appendix="1" data-contrib="1" data-jump-group="团队贡献" data-short="贡献明细与口径对照" data-chapter="Q&amp;A 备用 A13 · 团队贡献明细" data-kicker="BACKUP A13 / CONTRIBUTION LEDGER" data-title="贡献明细：仓库、提交与口径边界" data-sub="192+110+7+65+14 commits · 五条独立路线 · 证据路径 / 未完成边界 / 团队主线终版对照" data-time="Q&amp;A">
   <div class="slide-inner">
     <div class="slide-body">
       <div class="kicker">BACKUP A13 / CONTRIBUTION LEDGER <span class="k-sep">/</span> <span class="k-extra">问答备用：团队贡献明细与口径对照</span></div>
       <h1 class="title" style="font-size:38px;margin-bottom:5px">贡献明细：<span class="accent">仓库、提交与口径边界</span></h1>
-      <p class="deck" style="font-size:12.4px;line-height:1.42;margin-bottom:5px;max-width:none">本页为五位组员仓库明细台账：提交数与日期取自 <code>git rev-list --all</code>（克隆至 2026-12-17）；数据取自各仓库自报证据文件，均标“独立口径”，<b>不可横向相加、平均或替代团队主线终版</b>。</p>
+      <p class="deck" style="font-size:12.4px;line-height:1.42;margin-bottom:5px;max-width:none">本页为五位组员仓库明细台账：提交数与日期取自 <code>git rev-list --all</code>（只读巡检 2026-12-22 快照）；数据取自各仓库自报证据文件，均标“独立口径”，<b>不可横向相加、平均或替代团队主线终版</b>。</p>
 
       <div class="contrib-detail-grid">
         <div class="card flat contrib-table-card">
@@ -809,16 +809,16 @@
             <thead><tr><th style="width:112px">组员 / 仓库与分支</th><th>方向与代表数据（各自独立口径）</th><th style="width:196px">关键证据路径</th><th style="width:200px">未完成 / 边界</th></tr></thead>
             <tbody>
               <tr>
-                <td><div class="contrib-note-line">01 · tjc866</div><b>田家臣</b><br><span class="mono">main · 140 commits</span><br><span class="tiny">12-07 → 12-17</span></td>
-                <td><b>CPU 硬件单元 + GPU custom-2 指令。</b>CPU 1000 题 45.79M→34.57M 拍（1.324×），P3 1.786×；GPU 指令 37.30M→31.66M 拍（1.178×）；门级 208,604 / 684 拍 0 失配；CPU 单元签核 +1.1083/+0.2684 ns；GPU 终版 +2.6283/+0.3881 ns、面积 154,065 µm²、31 diode、DRC/天线 0；verify_all 6/6。</td>
-                <td><code>交付说明.md</code><br><code>cpu/REPORT.md</code><br><code>优化最终报告-技术交底书.md</code><br><code>gate/</code> · <code>verify_all.sh</code></td>
-                <td>整芯片 P&amp;R 12-17 重启（18 宏 3×6、5200×4600）；缺 12 SRAM 宏真实 LIB；块级 WNS −357 ns（64 位组合除法根因）；GPU 指令版未做 SimX 同步、整芯门级未完成。</td>
+                <td><div class="contrib-note-line">01 · tjc866</div><b>田家臣</b><br><span class="mono">main · 192 commits</span><br><span class="tiny">12-07 → 12-21</span></td>
+                <td><b>CPU 硬件单元 + GPU custom-2 指令。</b>CPU <b>1.324×</b>（P3 1.786×）/ GPU <b>1.178×</b>；单元门级 208,604/684 拍 0 失配；CPU 单元 +1.1083/+0.2684、GPU +2.6283/+0.3881 ns（DRC/天线 0，面积 130,742/154,065 µm²）；<b>A2 整芯片四处补齐</b>：前/后布后网表 109,998,624 / 100,845,160 事件 0 失配；A3.5 CPU 9,490,542 事件 0 失配；Nano 12/12；verify_all 6/6。</td>
+                <td><code>交付说明.md</code> · <code>cpu/REPORT.md</code><br><code>gate/out-{full-pnr,opt,nano}/gatesim.json</code><br><code>gate/pnr/vortex_ramfull_routed.v</code><br><code>gate/</code> · <code>verify_all.sh</code></td>
+                <td>整芯片网表仅 -allow_congestion 全局布线功能级、非签核级 STA/DRC/天线；缺真实 SRAM LIB（近似）；Vortex 整颗网表已布线但 gatesim WIP（首失配 1790）；RQ8 未接、1 线程/block；14 缺失件用替代补齐。</td>
               </tr>
               <tr>
-                <td><div class="contrib-note-line t2">02 · Qunqing321</div><b>葛罡</b><br><span class="mono">main 30 + 分支 1</span><br><span class="tiny">31 commits · 12-07 → 12-15</span></td>
-                <td><b>GPU 基线重签核 + P3 软件候选。</b>q0–q3 / top 路由 DRC 0、天线 0；10 ns 全芯片 STA setup +0.048 / hold +0.022 ns；30-workload 均值 1179.81 vs 1263.79 mW（27 可比 −6.64%）；协议 90/90、Nano SimX 12/12；候选 1000/1000，1000 题几何 1.25741×（P3 1.86269×），Nano RTL 几何 1.396825×；门级 8/8 + 30/30 0 失配，块级能耗 −24.81%。</td>
-                <td><code>sources/experiments/gpu-p3-opt/{GPU_REPORT,SIGNOFF,STATUS}.md</code><br><code>work/optimization/summary_full/</code><br><code>work/runs/top-fullchip-sta-signoff.completion.json</code></td>
-                <td>全量 1000×2 门级 / top 级门级仍 HOLD；旧 top 13,498 个 port buffer 丢失已披露并修正逻辑；q2 latency-3 与官方 latency-2 待等价；CPU 侧软件 Nano 候选与 CFU 路线另记于 main。</td>
+                <td><div class="contrib-note-line t2">02 · Qunqing321</div><b>葛罡</b><br><span class="mono">main 99 + 分支 11</span><br><span class="tiny">110 commits · 12-07 → 12-21</span></td>
+                <td><b>GPU 官方 latency-2 重签核 + GPU/CPU 软件候选。</b>GPU top+q0–q3 PASS、DRC 0/天线 0；10 ns STA +0.020/+0.055 ns、TNS 0；full 1000×2 门级 2000/2000 + Nano 12/12 精确（0 mismatch/0 races）；全芯片 1005.44 mW/30.65 mJ，配对 +0.029%/−24.50%；GPU P3 候选 1000/1000、几何 1.25741×（P3 1.86269×）；<b>CPU 软件 Nano v2final 物理闭环 PROMOTE</b>：D.1 逐题 <b>1.2769×</b>（辅助 1.2851×）、P3 1.7185×、Nano E2E −24.25%，A2 四格+routed gate/12/12+协议 90/90，top +0.759638/+0.254039 ns、DRC/天线 0；CPU 自评 84/85；D.5 P1/P2 +2.42%/+3.00%、P3 −3.62%。</td>
+                <td><code>sources/experiments/gpu-p3-opt/{GPU_REPORT,SIGNOFF,STATUS}.md</code><br><code>sources/experiments/p3-opt/candidate_nano_sw/report/</code><br><code>gpu-p3-opt/work/optimization/official_latency2_evidence/</code></td>
+                <td>CPU A3.2 √5 仍 0/1（routed gate 同为天气模板）；latency-2 HOLD 全关，功耗仅 30+3 workload、非 1000 全量，OpenRAM internal_power 剔除；CPU v2final GDS/ODB 未随包、完整 EDA 重建仍需外部环境；旧 latency-3 / v1canonical 仅历史。</td>
               </tr>
               <tr>
                 <td><div class="contrib-note-line t3">03 · somn62455-hash</div><b>沈若涵</b><br><span class="mono">main · 7 commits</span><br><span class="tiny">12-08 → 12-17</span></td>
@@ -827,16 +827,16 @@
                 <td>重建 RTL profile 与冻结包不同，只与同基线对比；物理是方案2 13 宏扁平 + DFI 边界（非 37 宏冻结基线）；优化前布线后网表同条件对照未做（A2 ×0.85 披露）；几何宏引脚审计未跑；Nano 布线后门级曾 HOLD，后按匹配 57-cycle cut 边界 3 sessions PASS。</td>
               </tr>
               <tr>
-                <td><div class="contrib-note-line t4">04 · Yywwtt-h</div><b>杨文涛</b><br><span class="mono">p3-fast-numeric · 41</span><br><span class="tiny">Tomy-boop 提交 · 12-07 → 12-17</span></td>
-                <td><b>CPU/GPU 软件快路径 + 独立物理。</b>GPU 1000 题 RTL 几何 1.25750×（P3 全 330 题 1.97605×；valid 250 题 2.4440×）；host 16,501,000 比较 0 失败；Nano P3 GPU 4 题几何 1.3022×；CPU P3 快路径 Q&amp;A −18.23%、P3 −45.71%；A2 真实 SPEF setup +0.029032 / hold +0.118721 ns，DRC 0 / 天线 0，8.1919 mm²，SDF 42,423 全标注，零延迟门级 11-token PASS；GPU top v3 10000 µm：DRC 0、天线 762→0、PDN PASS / IR 0.02%、真 top SPEF。</td>
-                <td><code>cpu/submission/report/REPORT.md</code><br><code>cpu/optimizations/p3-cpu-fast-numeric/</code><br><code>gpu/optimizations/p3-gpu-fast-numeric/README.md</code><br><code>gpu/evidence/top-route-v3.md</code></td>
-                <td>CPU Icarus SDF 完整 11-token 长跑仍在运行（不宣称通过）；GPU 全芯片 STA −19.302/−1.511 ns → 重签核 HOLD，块残余 DRC 0/0/1/0、天线 9 条；软件快路径未重测功耗 / 未全量重签核；后布线门级仅代表 3 题。</td>
+                <td><div class="contrib-note-line t4">04 · Yywwtt-h</div><b>杨文涛</b><br><span class="mono">p3-fast-numeric · 65</span><br><span class="tiny">Tomy-boop 提交 · 12-07 → 12-22</span></td>
+                <td><b>CPU/GPU 软件快路径 + 独立物理。</b>GPU RTL 几何 1.25750×（P3 1.97605×）、后布线门级 1000+1000（0 mismatch，1.30768×）、Nano 门级 A3.5 单题 4 token；CPU 全 1000 题 RTL 1.34205×（999 快/1 慢），<b>A2 四格矩阵补齐</b>：布后双臂 1000/1000，cycles/指令/总线与 RTL 全同（零延迟功能门级）；CPU A2 真实 SPEF +0.029032/+0.118721 ns、DRC/天线 0、8.1919 mm²；GPU top v3 DRC 0、天线 762→0、真 top SPEF。</td>
+                <td><code>cpu/submission/report/REPORT.md</code><br><code>cpu/optimizations/p3-cpu-fast-numeric/results/{cpu-1000-rtl,cpu-1000-gate}/</code><br><code>gpu/optimizations/p3-gpu-fast-numeric/results/gate-matrix.json</code><br><code>gpu/evidence/top-route-v3.md</code></td>
+                <td>GPU 重签核 HOLD（−19.302/−1.511 ns；块残余 DRC 0/0/1/0、天线 9）；CPU 矩阵零延迟功能门级；Icarus SDF 暂停 5.2M 拍存快照（无完整 11-token）；A2 活动功耗/GDS/干净机一键未完成；Nano 门级 1/12；软件快路径未重测功耗；整合包 55/55、自评 99/100（A4.1 1/2）。</td>
               </tr>
               <tr>
-                <td><div class="contrib-note-line t5">05 · dhfhfkdvfj</div><b>李首项</b><br><span class="mono">main · 3 commits</span><br><span class="tiny">12-17</span></td>
-                <td><b>前端编译档 / 算子改写 / 真库 STA。</b>CPU 1000 题 42,654,314→32,691,143 拍（1.3048×、−23.36%，逐题几何 1.3916×）；GPU 187,088,542→134,027,053 拍（1.3959×、−28.4%，几何 1.2373×、P3 1.4612×）；0 题变慢；CPU/GPU Nano 会话 1.3794× / 1.0669×，12/12 token；GPU 门级开放题 11 token 一致 19,547,456 拍；OpenRAM 真库 STA CPU +0.1071/+0.2189、GPU +0.0418/+0.1781 ns 均 MET；自评 90.2。</td>
-                <td><code>report/report-v1.1.md</code><br><code>final-delivery/README-最终交付.md</code><br><code>03-最终提交包/submission-final.zip</code>（127 MB / 2,942 文件）<br><code>04-核心数据/</code></td>
-                <td>优化前/后布线后网表 1000 题四格未跑（A2 系数 0.7、D.2 = 0）；CPU A3.5 门级开放题 harness 缺；原始 GDS/LEF 不在包内；GPU top LVS 实测 Netlists don't match，CPU top DRC 内存不足未完成；<code>vortex_dp_80x64_w4</code> Liberty 为 residual。</td>
+                <td><div class="contrib-note-line t5">05 · dhfhfkdvfj</div><b>李首项</b><br><span class="mono">main · 14 commits</span><br><span class="tiny">12-17 → 12-22</span></td>
+                <td><b>前端编译档 / 算子改写 / 真库 STA / 交付。</b>CPU 1000 题 42,654,314→32,691,143 拍（1.3048×、−23.36%，几何 1.3916×）；GPU 187,088,542→134,027,053 拍（1.3959×、−28.4%，几何 1.2373×、P3 1.4612×）；0 题变慢；Nano 双平台 12/12 token；GPU 门级开放题 11 token 一致；<b>v9 自评 100.0</b>：A2 四格×两平台 8 臂各 1000/1000（16/16），A3.5 CPU 网表 11 token=RTL，D.2 CPU 25 ROM bank 重签核+网表 1000/1000（47,514,384→41,109,644 拍，1.1558×，几何 1.2052×，354 题变慢），GPU D.2 门级 1000/1000；OpenRAM 真库 STA CPU +0.1071/+0.2189、GPU +0.0418/+0.1781 ns 均 MET；物理签核 CPU 14/14、GPU 13 PASS+1 PARTIAL。</td>
+                <td><code>final-delivery/01-报告与评分/清单个人-自评-v9.md</code><br><code>final-delivery/04-核心数据/{cpu_netlist_post,d2_gpu_gate}.json</code><br><code>final-delivery/05-文档/CPU布线后网表1000题与A3.5-CPU复现.md</code><br><code>delivery-materials/</code> · <code>单包提交包-v9/</code> 全量快照</td>
+                <td>原始 GDS/LEF 仍不在提交包内（全内容为 OpenRAM 重建，早期 DRC/LVS 负结果保留历史）；GPU G3 门级抽样 PARTIAL；<code>vortex_dp_80x64_w4</code> Liberty residual；route A GDS/LVS 未闭合（不影响 route B 前端结论）。</td>
               </tr>
             </tbody>
           </table>
@@ -845,17 +845,17 @@
         <div class="contrib-side">
           <div class="card flat cs-card" data-reveal style="--d:80ms">
             <div class="large-label">组员仓库提交刻度 · git rev-list --all</div>
-            <div class="cs-row"><span>tjc866</span><div class="cs-track"><i class="cs-fill" style="--w:100%;--c:#b74b33;--d:120ms"></i></div><b>140</b></div>
-            <div class="cs-row"><span>Yywwtt-h</span><div class="cs-track"><i class="cs-fill" style="--w:29.3%;--c:#405d75;--d:200ms"></i></div><b>41</b></div>
-            <div class="cs-row"><span>Qunqing321</span><div class="cs-track"><i class="cs-fill" style="--w:22.1%;--c:#0f6662;--d:280ms"></i></div><b>31</b></div>
-            <div class="cs-row"><span>somn62455-hash</span><div class="cs-track"><i class="cs-fill" style="--w:5%;--c:#bd8b45;--d:360ms"></i></div><b>7</b></div>
-            <div class="cs-row"><span>dhfhfkdvfj</span><div class="cs-track"><i class="cs-fill" style="--w:2.1%;--c:#3c7a58;--d:440ms"></i></div><b>3</b></div>
-            <div class="tiny" style="margin-top:5px;font-size:9.2px;line-height:1.45">合计 222 commits；Qunqing321 含 gpu-p3-opt-latest 分支 1、Yywwtt-h 为 p3-fast-numeric 分支 41（main 仅冻结基线 1 commit）。</div>
+            <div class="cs-row"><span>tjc866</span><div class="cs-track"><i class="cs-fill" style="--w:100%;--c:#b74b33;--d:120ms"></i></div><b>192</b></div>
+            <div class="cs-row"><span>Yywwtt-h</span><div class="cs-track"><i class="cs-fill" style="--w:33.9%;--c:#405d75;--d:200ms"></i></div><b>65</b></div>
+            <div class="cs-row"><span>Qunqing321</span><div class="cs-track"><i class="cs-fill" style="--w:57.3%;--c:#0f6662;--d:280ms"></i></div><b>110</b></div>
+            <div class="cs-row"><span>somn62455-hash</span><div class="cs-track"><i class="cs-fill" style="--w:3.6%;--c:#bd8b45;--d:360ms"></i></div><b>7</b></div>
+            <div class="cs-row"><span>dhfhfkdvfj</span><div class="cs-track"><i class="cs-fill" style="--w:7.3%;--c:#3c7a58;--d:440ms"></i></div><b>14</b></div>
+            <div class="tiny" style="margin-top:5px;font-size:9.2px;line-height:1.45">合计 388 commits；Qunqing321 main 99 + 分支独立 11（gpu/final 9 + reports 2）；Yywwtt-h 65（含 main 基线 1）；李首项 main 14。</div>
           </div>
 
           <div class="card cs-mainline" data-reveal style="--d:160ms">
             <div class="large-label">团队主线 · 组长张宸铭仓库 ZCM8848（独立口径）</div>
-            <p><b>本地集成仓库（组长张宸铭个人仓库）</b> remote = <b>ZCM8848/student-mini-v1-cpu-gpu.git</b>；93 commits（2026-11-19 → 12-17）。最终 78 页技术报告 + 20 页陈述 + 贡献/备用档案 + 商业 EDA 复核。</p>
+            <p><b>本地集成仓库（组长张宸铭个人仓库）</b> remote = <b>ZCM8848/student-mini-v1-cpu-gpu.git</b>；95 commits（2026-11-19 → 12-17）。最终 78 页技术报告 + 20 页陈述 + 贡献/备用档案 + 商业 EDA 复核。</p>
             <div class="cs-stats">
               <div><strong>1.8515×</strong><span>CPU 1000 题 Gate 几何（终版）</span></div>
               <div><strong>1.2358×</strong><span>GPU 纯软 1000 题几何（终版）</span></div>
@@ -879,10 +879,10 @@
         </div>
       </div>
     </div>
-    <div class="srcnote"><span class="src-l">来源：五仓库 README / REPORT / 证据索引与 git 历史（commit 数、作者、首末日期；克隆至 2026-12-17）· 团队主线本地 git 历史与最终报告/演示归档</span><span class="src-r">贡献档案 · 口径以各仓库原始证据文件为准 · 不与主线终版混算</span></div>
+    <div class="srcnote"><span class="src-l">来源：五仓库 README / REPORT / 证据索引与 git 历史（commit 数、作者、首末日期；只读巡检 2026-12-22 快照）· 团队主线本地 git 历史与最终报告/演示归档</span><span class="src-r">贡献档案 · 口径以各仓库原始证据文件为准 · 不与主线终版混算</span></div>
   </div>
   <template class="slide-notes">
-    <p><strong>【Q&amp;A · A13 团队贡献明细】</strong>如果追问“commit 数怎么统计、证据文件在哪、未完成是什么”，用这页。五位组员对应 01 田家臣（tjc866）、02 葛罡（Qunqing321）、03 沈若涵（somn62455-hash）、04 杨文涛（Yywwtt-h，提交作者 Tomy-boop）、05 李首项（dhfhfkdvfj）。提交刻度取自五个组员仓库的 <code>git rev-list --all</code> 与分支引用：田家臣 main 140；杨文涛 p3-fast-numeric 41（main 仅 1 个冻结基线 commit）；葛罡 main 30 + gpu-p3-opt-latest 1 共 31；沈若涵 main 7；李首项 main 3；合计 222。</p>
-    <p>右侧是团队主线 ZCM8848（组长张宸铭个人仓库，承担团队集成与最终交付）的独立口径：本地 93 commits（2026-11-19 → 12-17），最终 78 页报告与 20 页陈述，终版 CPU 1000 题 Gate 1.8515×、GPU 纯软 1.2358×，商业 EDA 复核 59 项有效证据；主线数据归团队终版，不归任一成员分支个人，也不与上表五条分支相加或混算。</p>
+    <p><strong>【Q&amp;A · A13 团队贡献明细】</strong>如果追问“commit 数怎么统计、证据文件在哪、未完成是什么”，用这页。五位组员对应 01 田家臣（tjc866）、02 葛罡（Qunqing321）、03 沈若涵（somn62455-hash）、04 杨文涛（Yywwtt-h，提交作者 Tomy-boop）、05 李首项（dhfhfkdvfj）。提交刻度取自五个组员仓库的 <code>git rev-list --all</code> 与分支引用（2026-12-22 快照）：田家臣 main 192；葛罡 main 99 + 分支独立 11（gpu/final 9 + reports 2）共 110；沈若涵 main 7；杨文涛 p3-fast-numeric 65（含 main 冻结基线 1）；李首项 main 14；合计 388。2026-12-22 更新：田家臣补齐 A2 整芯片四处门级（前/后布后网表 109,998,624 / 100,845,160 事件 0 失配）与 A3.5 CPU 整芯片 9,490,542 事件 0 失配、Nano 12/12，但整芯片网表仅为 -allow_congestion 全局布线功能级、非签核级 STA/DRC/天线，缺真实 SRAM LIB；整颗 Vortex 布线网表已出、gatesim 回放 WIP 首失配 1790。杨文涛整合包 55/55 校验通过、自评 99/100（A4.1 1/2），CPU A2 四格矩阵补齐（零延迟功能门级），Icarus SDF 暂停 5.2M 拍存快照（已正确回显 prompt、无完整 11-token），A2 活动功耗/GDS 合并/干净机一键仍待完成。李首项 v9 自评维持 100.0/100，交付更新为 163 文件 145,151,937 B、单包整合提交包 v9（3,851 文件/232,135,418 B；zip 26,123,523 B），工作包 3,846 文件/SHA256 3,850 项，原始 GDS/LEF 仍不在包内。</p>
+    <p>右侧是团队主线 ZCM8848（组长张宸铭个人仓库，承担团队集成与最终交付）的独立口径：本地 95 commits（2026-11-19 → 12-17），最终 78 页报告与 20 页陈述，终版 CPU 1000 题 Gate 1.8515×、GPU 纯软 1.2358×，商业 EDA 复核 59 项有效证据；主线数据归团队终版，不归任一成员分支个人，也不与上表五条分支相加或混算。</p>
   </template>
 </section>
