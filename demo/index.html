@@ -2092,12 +2092,12 @@ html.still .scaling-line{stroke-dashoffset:0!important}
     <div class="cover-team">
       <span class="ct-k">团队成员 / TEAM</span>
       <div class="ct-names">
-        <b><i>01</i>张宸铭</b>
-        <b><i>02</i>葛罡</b>
-        <b><i>03</i>田家臣</b>
-        <b><i>04</i>杨文涛</b>
-        <b><i>05</i>沈若涵</b>
-        <b><i>06</i>李首项</b>
+        <b><i>01</i>Member 1</b>
+        <b><i>02</i>Member 2</b>
+        <b><i>03</i>Member 3</b>
+        <b><i>04</i>Member 4</b>
+        <b><i>05</i>Member 5</b>
+        <b><i>06</i>Member 6</b>
       </div>
     </div>
     <div class="cover-bottom">
@@ -2111,7 +2111,7 @@ html.still .scaling-line{stroke-dashoffset:0!important}
   </template>
 </section>
 
-<section class="slide" id="t1" data-chapter="01 · 团队工作总览" data-kicker="TEAM OVERVIEW / SIX MEMBERS · FOUR DIRECTIONS" data-title="团队工作总览：六位成员，四个方向" data-sub="硬件/架构 · 软件/编译 · 物理实现/重签核 · 验证/模型/签核交付；张宸铭（组长主线）+ 五位组员" data-time="0:14–0:24" data-jump-group="01 开场与结论" data-short="团队工作总览：四个方向">
+<section class="slide" id="t1" data-chapter="01 · 团队工作总览" data-kicker="TEAM OVERVIEW / SIX MEMBERS · FOUR DIRECTIONS" data-title="团队工作总览：六位成员，四个方向" data-sub="硬件/架构 · 软件/编译 · 物理实现/重签核 · 验证/模型/签核交付；Member 1（组长主线）+ 五位组员" data-time="0:14–0:24" data-jump-group="01 开场与结论" data-short="团队工作总览：四个方向">
   <img class="t1-git-bg" src="assets/team-git-tree.svg" alt="" aria-hidden="true">
   <div class="slide-inner">
     <div class="slide-body">
@@ -2122,10 +2122,10 @@ html.still .scaling-line{stroke-dashoffset:0!important}
         <div class="card flat team-ov-card" data-reveal style="--d:40ms">
           <div class="tov-head"><b>硬件 / 架构</b><span>01 · HARDWARE</span></div>
           <div class="tov-tag">把关键路径做进芯片：新单元、新指令与软硬协同</div>
-          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>田家臣 · tjc866</span></div>
+          <div class="tov-members"><span>Member 1 · 组长主线</span><span>Member 3 · member-3</span></div>
           <ul class="tov-list">
-            <li><b>张宸铭（ZCM8848 团队主线）：</b>CPU v5 软硬协同终版——m2sPipe 旁路 + p3_dot4 dot16（16-MAC）+ 固件 S1–S7，团队主线 <b>1.8515×</b> 的最终集成与交付。</li>
-            <li><b>田家臣（tjc866）：</b>CPU P3 重量化 Q5.11/RQ8 内存映射单元 + GPU custom-2 指令；分支 CPU <b>1.324×</b> / GPU <b>1.178×</b>；A2 四处整芯片门级补齐、Nano 12/12。</li>
+            <li><b>Member 1（member-1 团队主线）：</b>CPU v5 软硬协同终版——m2sPipe 旁路 + p3_dot4 dot16（16-MAC）+ 固件 S1–S7，团队主线 <b>1.8515×</b> 的最终集成与交付。</li>
+            <li><b>Member 3（member-3）：</b>CPU P3 重量化 Q5.11/RQ8 内存映射单元 + GPU custom-2 指令；分支 CPU <b>1.324×</b> / GPU <b>1.178×</b>；A2 四处整芯片门级补齐、Nano 12/12。</li>
             <li>共同点：改动落在数据格式往返与重复换算上；用 RTL/Gate 逐位一致与资源副作用证明收益。</li>
           </ul>
           <div class="tov-foot">团队终版 1.8515× · 分支 1.324× / 1.178×</div>
@@ -2134,13 +2134,13 @@ html.still .scaling-line{stroke-dashoffset:0!important}
         <div class="card flat team-ov-card t2" data-reveal style="--d:90ms">
           <div class="tov-head"><b>软件 / 编译</b><span>02 · SOFTWARE</span></div>
           <div class="tov-tag">不改或极少改硬件：编译档、内核改写与精确整数快路径</div>
-          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>李首项 · dhfhfkdvfj</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>葛罡 · Qunqing321</span></div>
+          <div class="tov-members"><span>Member 1 · 组长主线</span><span>Member 6 · member-6</span><span>Member 4 · member-4</span><span>Member 5 · member-5</span><span>Member 2 · member-2</span></div>
           <ul class="tov-list">
-            <li><b>张宸铭（团队主线）：</b>GPU 纯软终版 <b>1.2358×</b>、0 处 RTL 改动、0 面积增量。</li>
-            <li><b>李首项：</b>CPU 编译档 <code>-Os→-O2b</code>（含 LTO）+ GPU 内核 G1–G5 改写；分支 CPU <b>1.3048×</b> / GPU <b>1.3959×</b>，v9 自评 <b>100.0/100</b>。</li>
-            <li><b>杨文涛：</b>P3 精确移位 / RNE / divu；GPU RTL 几何 <b>1.25750×</b>、后布线门级 1000+1000 零失配（1.30768×）；CPU 1000 题 RTL 1.34205×。</li>
-            <li><b>沈若涵：</b>CPU P3 精确整数算术；分支 P3 总周期比 <b>2.918×</b>、几何 2.3614×。</li>
-            <li><b>葛罡：</b>GPU P3 候选 1000/1000、几何 <b>1.25741×</b>（P3 1.86269×）；官方 latency-2 重签核 HOLD 全关（STA +0.020/+0.055 ns、门级 2000/2000、全芯片 1005.44 mW）；CPU Nano v2final PROMOTE、自评 84/85。</li>
+            <li><b>Member 1（团队主线）：</b>GPU 纯软终版 <b>1.2358×</b>、0 处 RTL 改动、0 面积增量。</li>
+            <li><b>Member 6：</b>CPU 编译档 <code>-Os→-O2b</code>（含 LTO）+ GPU 内核 G1–G5 改写；分支 CPU <b>1.3048×</b> / GPU <b>1.3959×</b>，v9 自评 <b>100.0/100</b>。</li>
+            <li><b>Member 4：</b>P3 精确移位 / RNE / divu；GPU RTL 几何 <b>1.25750×</b>、后布线门级 1000+1000 零失配（1.30768×）；CPU 1000 题 RTL 1.34205×。</li>
+            <li><b>Member 5：</b>CPU P3 精确整数算术；分支 P3 总周期比 <b>2.918×</b>、几何 2.3614×。</li>
+            <li><b>Member 2：</b>GPU P3 候选 1000/1000、几何 <b>1.25741×</b>（P3 1.86269×）；官方 latency-2 重签核 HOLD 全关（STA +0.020/+0.055 ns、门级 2000/2000、全芯片 1005.44 mW）；CPU Nano v2final PROMOTE、自评 84/85。</li>
           </ul>
           <div class="tov-foot">分支独立口径 · 零 RTL 或最小硬件改动</div>
         </div>
@@ -2148,13 +2148,13 @@ html.still .scaling-line{stroke-dashoffset:0!important}
         <div class="card flat team-ov-card t3" data-reveal style="--d:140ms">
           <div class="tov-head"><b>物理实现 / 重签核</b><span>03 · SILICON</span></div>
           <div class="tov-tag">把版图、时序、天线与 DRC 闭合到可签核状态</div>
-          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>葛罡 · Qunqing321</span><span>杨文涛 · Yywwtt-h</span><span>沈若涵 · somn62455-hash</span><span>田家臣 · tjc866</span></div>
+          <div class="tov-members"><span>Member 1 · 组长主线</span><span>Member 2 · member-2</span><span>Member 4 · member-4</span><span>Member 5 · member-5</span><span>Member 3 · member-3</span></div>
           <ul class="tov-list">
-            <li><b>张宸铭（团队主线）：</b>CPU v5 + GPU 终版签核与商业 EDA 复核。</li>
-            <li><b>葛罡：</b>GPU 官方 latency-2 重签核 <b>HOLD 全关</b>（DRC/天线 0、STA +0.020/+0.055 ns、全芯片 1005.44 mW）；CPU v2final top +0.7596/+0.2540 ns、自评 84/85。</li>
-            <li><b>杨文涛：</b>CPU A2 独立物理（13 ROM + 15 SRAM，SPEF <b>+0.029/+0.119 ns</b>；四格矩阵补齐，布后门级 1000/1000 同 RTL）；GPU 顶层 v3（DRC 0、天线 762→0；全芯片时序 HOLD）。</li>
-            <li><b>沈若涵：</b>方案2 CPU 重签核（13 SRAM 宏扁平 + DFI 边界，DRC/天线 0，10.409 mm²，setup +0.0218 / hold +0.2024 ns）。</li>
-            <li><b>田家臣：</b>CPU/GPU 单元级签核（DRC/天线 0）+ 整芯片功能级门级四处补齐；Vortex 整颗布线但 gatesim WIP。</li>
+            <li><b>Member 1（团队主线）：</b>CPU v5 + GPU 终版签核与商业 EDA 复核。</li>
+            <li><b>Member 2：</b>GPU 官方 latency-2 重签核 <b>HOLD 全关</b>（DRC/天线 0、STA +0.020/+0.055 ns、全芯片 1005.44 mW）；CPU v2final top +0.7596/+0.2540 ns、自评 84/85。</li>
+            <li><b>Member 4：</b>CPU A2 独立物理（13 ROM + 15 SRAM，SPEF <b>+0.029/+0.119 ns</b>；四格矩阵补齐，布后门级 1000/1000 同 RTL）；GPU 顶层 v3（DRC 0、天线 762→0；全芯片时序 HOLD）。</li>
+            <li><b>Member 5：</b>方案2 CPU 重签核（13 SRAM 宏扁平 + DFI 边界，DRC/天线 0，10.409 mm²，setup +0.0218 / hold +0.2024 ns）。</li>
+            <li><b>Member 3：</b>CPU/GPU 单元级签核（DRC/天线 0）+ 整芯片功能级门级四处补齐；Vortex 整颗布线但 gatesim WIP。</li>
           </ul>
           <div class="tov-foot">DRC / Antenna 0/0 · 三仓库独立实现边界</div>
         </div>
@@ -2162,11 +2162,11 @@ html.still .scaling-line{stroke-dashoffset:0!important}
         <div class="card flat team-ov-card t4" data-reveal style="--d:190ms">
           <div class="tov-head"><b>验证 / 模型 / 交付</b><span>04 · EVIDENCE</span></div>
           <div class="tov-tag">同一把尺子：逐位正确、手算对照、可复现与诚实披露</div>
-          <div class="tov-members"><span>张宸铭 · 组长主线</span><span>全员协作</span></div>
+          <div class="tov-members"><span>Member 1 · 组长主线</span><span>全员协作</span></div>
           <ul class="tov-list">
-            <li><b>张宸铭（团队主线）：</b>商业 EDA 复核（PrimeTime / Formality / Conformal / VCS，59 项证据 SHA-256 锁定）、最终 78 页报告与本演示。</li>
+            <li><b>Member 1（团队主线）：</b>商业 EDA 复核（PrimeTime / Formality / Conformal / VCS，59 项证据 SHA-256 锁定）、最终 78 页报告与本演示。</li>
             <li><b>全员共同：</b>1,000 题 × 10 seed × 4 执行点 = <b>8,000/8,000</b> 逐位通过；协议 90+90/90；Nano CPU 52/52、GPU 52/52，0 token 失配。</li>
-            <li><b>各仓库自证：</b>门级回放 0 失配、SAIF 功耗与一键校验（tjc866 <code>verify_all</code> 6/6 · 沈若涵 15/15 · 杨文涛 <code>verify_submission</code> all_pass）。</li>
+            <li><b>各仓库自证：</b>门级回放 0 失配、SAIF 功耗与一键校验（member-3 <code>verify_all</code> 6/6 · Member 5 15/15 · Member 4 <code>verify_submission</code> all_pass）。</li>
             <li><b>模型与手算：</b>逻辑努力 35 级、Elmore 5 网、αCV²f 与 Setup/Hold 方程全部与 EDA 原始报告对照，偏差如实解释。</li>
           </ul>
           <div class="tov-foot">逐位一致 · 原始证据可回查 · 未完成边界公开</div>
@@ -2175,14 +2175,14 @@ html.still .scaling-line{stroke-dashoffset:0!important}
 
       <div class="team-ov-band roster" data-reveal style="--d:240ms">
         <div class="tob-speedups">
-          <span class="tob-speedup"><b>张宸铭 <i>组长主线</i></b><strong>CPU 1.8515× / GPU 1.2358×</strong></span>
-          <span class="tob-speedup"><b>田家臣 <i>硬件单元</i></b><strong>CPU 1.324× / GPU 1.178×</strong></span>
-          <span class="tob-speedup"><b>葛罡 <i>重签核</i></b><strong>GPU 1.25741× / CPU 1.2769×</strong></span>
-          <span class="tob-speedup"><b>沈若涵 <i>精确算术</i></b><strong>P3 2.918× / 几何 2.3614×</strong></span>
-          <span class="tob-speedup"><b>杨文涛 <i>独立物理</i></b><strong>GPU 1.25750× / CPU 1.34205×</strong></span>
-          <span class="tob-speedup"><b>李首项 <i>编译档</i></b><strong>CPU 1.3048× / GPU 1.3959×</strong></span>
+          <span class="tob-speedup"><b>Member 1 <i>组长主线</i></b><strong>CPU 1.8515× / GPU 1.2358×</strong></span>
+          <span class="tob-speedup"><b>Member 3 <i>硬件单元</i></b><strong>CPU 1.324× / GPU 1.178×</strong></span>
+          <span class="tob-speedup"><b>Member 2 <i>重签核</i></b><strong>GPU 1.25741× / CPU 1.2769×</strong></span>
+          <span class="tob-speedup"><b>Member 5 <i>精确算术</i></b><strong>P3 2.918× / 几何 2.3614×</strong></span>
+          <span class="tob-speedup"><b>Member 4 <i>独立物理</i></b><strong>GPU 1.25750× / CPU 1.34205×</strong></span>
+          <span class="tob-speedup"><b>Member 6 <i>编译档</i></b><strong>CPU 1.3048× / GPU 1.3959×</strong></span>
         </div>
-        <div class="tob-main"><b>口径：</b>团队终版由张宸铭（仓库 ZCM8848）集成；组员仓库是独立分支 / 候选路线，独立口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>；队内分工与陈述人数不加分也不扣分。</div>
+        <div class="tob-main"><b>口径：</b>团队终版由Member 1（仓库 member-1）集成；组员仓库是独立分支 / 候选路线，独立口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>；队内分工与陈述人数不加分也不扣分。</div>
       </div>
     </div>
     <div class="srcnote"><span class="src-l">来源：成员仓库 README / REPORT / 证据索引（2026-12-22 只读巡检，快照见 demo/automation/）· 团队主线报告与 59 项商业复核证据 · 每位成员的数字均为各自仓库自报口径</span><span class="src-r">团队工作总览 · 主陈述 02 / 22</span></div>
@@ -3498,7 +3498,7 @@ html.still .scaling-line{stroke-dashoffset:0!important}
         </div>
       </div>
       <div class="team-collab-bar" data-reveal style="--d:240ms">
-        <b>六人协同说明：</b>团队终版由张宸铭（主线）集成交付；葛罡、田家臣、杨文涛、沈若涵、李首项的独立分支加速比（见 README §7）采用各自口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>；按课程规则，分工与陈述人数不加分也不扣分。
+        <b>六人协同说明：</b>团队终版由Member 1（主线）集成交付；Member 2、Member 3、Member 4、Member 5、Member 6的独立分支加速比（见 README §7）采用各自口径，<b>不与终版 1.8515× / 1.2358× 相加或混算</b>；按课程规则，分工与陈述人数不加分也不扣分。
       </div>
     </div>
     <div class="srcnote"><span class="src-l">来源：exp14_inst_dna_and_scaling.json · report_tables.md 表 11 &amp; 17 · report/FACTCHECK.md（130 nm / d²+d 口径）</span><span class="src-r">不引用未经实测的跨工艺具体数值外推</span></div>

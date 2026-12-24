@@ -13,11 +13,11 @@ fs.mkdirSync(SNAP, { recursive: true });
 fs.mkdirSync(REPORTS, { recursive: true });
 
 const MEMBERS = [
-  { key: 'tjc866', name: '田家臣', url: 'https://github.com/tjc866/student-mini-v1-cpu-gpu.git' },
-  { key: 'Qunqing321', name: '葛罡', url: 'https://github.com/Qunqing321/student-mini-v1-cpu-gpu.git' },
-  { key: 'somn62455-hash', name: '沈若涵', url: 'https://github.com/somn62455-hash/student-mini-v1-cpu-gpu.git' },
-  { key: 'Yywwtt-h', name: '杨文涛', url: 'https://github.com/Yywwtt-h/student-mini-v1-cpu-gpu.git' },
-  { key: 'dhfhfkdvfj', name: '李首项', url: 'https://github.com/dhfhfkdvfj/student-mini-v1-cpu-gpu.git' }
+  { key: 'member-3', name: 'Member 3', url: 'https://example.invalid/member-3/student-mini-v1-cpu-gpu.git' },
+  { key: 'member-2', name: 'Member 2', url: 'https://example.invalid/member-2/student-mini-v1-cpu-gpu.git' },
+  { key: 'member-5', name: 'Member 5', url: 'https://example.invalid/member-5/student-mini-v1-cpu-gpu.git' },
+  { key: 'member-4', name: 'Member 4', url: 'https://example.invalid/member-4/student-mini-v1-cpu-gpu.git' },
+  { key: 'member-6', name: 'Member 6', url: 'https://example.invalid/member-6/student-mini-v1-cpu-gpu.git' }
 ];
 
 function dateKey(d = new Date()) {

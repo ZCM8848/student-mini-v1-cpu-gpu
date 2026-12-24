@@ -21,10 +21,10 @@
 
 ## 运行环境
 
-- **服务器**：`vm002`（CentOS 7, 10.52.130.238），学校 EDA 服务器
+- **服务器**：独立商业 EDA 服务器（CentOS 7）
 - **商业 EDA**：Synopsys PrimeTime `S-2021.06-SP3`、Library Compiler `S-2021.06-SP3`（`lc_shell`）、Formality `S-2021.06-SP3`、VCS `2020.12`
 - **PDK**：SkyWater sky130A（open_pdks via volare `c6d73a35f524070e85faff4a6a9eef49553ebc2b`），与原开源构建同版本
-- **许可**：`SNPSLMD_LICENSE_FILE=27000@LIC01`（`LIC01=10.52.130.241`）；该服务器间歇性不可达，脚本含重试循环
+- **许可**：`SNPSLMD_LICENSE_FILE`（商业许可服务器）；该服务器间歇性不可达，脚本含重试循环
 
 ## 关键工程决策（解决的技术障碍）
 
@@ -39,7 +39,7 @@
 - **SPEF 注解（CPU vs GPU 实测差异）**：
   - **CPU**：OpenRCX SPEF → PrimeTime 存在局部总线/转义命名差异，产生 `19,157` 条 `PARA-124` 与 `3,943` 条 `PARA-044`（约 28% 网未完整寄生注解；Top-20 setup `8/644` 与 hold `17/73` 节点标为 `H`），但 OpenSTA #1 路径 `_73544_ -> data_mem_quad3` 在 PT 中 **36/36 全为完整 RC 注解（`&`）** 且仍以 `+0.40 ns` MET。
   - **GPU**：实查 `pt_gpu_console.log` 可确认 **`PARA-124 = 0`、`PARA-044 = 0`**，Top-20 setup（`513/513`）与 hold（`95/95`）节点 **100% 完整 RC 注解（`&`）**，跨工具 -148 / -239 ps 差异纯粹反映商业工具更保守的延迟模型。
-- **许可间歇性**：`LIC01` 偶发不可达，所有 PT/VCS 运行均带重试循环。
+- **许可间歇性**：许可服务器偶发不可达，所有 PT/VCS 运行均带重试循环。
 - **Cadence 工具限制**：Innovus 与 Tempus 读取 Verilog 网表依赖 `genus`（该服务器缺失），已被剔除；Cadence Conformal LEC 不依赖 Genus，已完整通过（16,327 等价）。
 - **GPU 第二轮增补诚实剔除项**（对应清单 B4.3“未完成/局限”）：
   - **PT PX 3-SAIF**：因 `-strip_path TOP/vortex_physical_top` 命中率 `0%`（`PSW-218`），仅保留有效的 `power_vectorless.rpt` 并剔除 3 份 SAIF 报告；

@@ -10,7 +10,7 @@ const pages = [
       <h1>两颗芯片，<br><span class="second">一种答案</span></h1>
       <div class="sub">VexRiscv RV32IM 与 Vortex GPU 在 SKY130HD、100 MHz、1.80 V 下的设计、验证、优化与代价</div>
       <div class="ruleline"></div>
-      <div class="meta"><b>张宸铭</b> &nbsp;·&nbsp; 20242051 &nbsp;·&nbsp; 人工智能学部<br>项目：student-mini-v1-cpu-gpu<br>GitHub：<a href="https://github.com/ZCM8848/student-mini-v1-cpu-gpu">https://github.com/ZCM8848/student-mini-v1-cpu-gpu</a><br>工艺 / 目标：SKY130HD · 100 MHz · 1.80 V · TT 25 °C<br>报告日期：2026 年 12 月 16 日</div>
+      <div class="meta"><b>student-mini-v1 Team</b><br>项目：student-mini-v1-cpu-gpu<br>GitHub：<a href="https://github.com/ZCM8848/student-mini-v1-cpu-gpu">https://github.com/ZCM8848/student-mini-v1-cpu-gpu</a><br>工艺 / 目标：SKY130HD · 100 MHz · 1.80 V · TT 25 °C<br>报告日期：2026 年 12 月 16 日</div>
       <div class="footerline">
         <div class="tiny-label">设计 · 验证 · 建模 · 优化</div>
       </div>

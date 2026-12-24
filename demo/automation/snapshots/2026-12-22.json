@@ -2,16 +2,16 @@
   "date": "2026-12-22",
   "checkedAt": "2026-12-22 22:12:23 +08:00",
   "repos": {
-    "tjc866": {
-      "name": "田家臣",
-      "url": "https://github.com/tjc866/student-mini-v1-cpu-gpu.git",
+    "member-3": {
+      "name": "Member 3",
+      "url": "https://example.invalid/member-3/student-mini-v1-cpu-gpu.git",
       "refs": {
         "main": "2781b362dbbfe7bc5a30a579011e99a0c1393154"
       }
     },
-    "Qunqing321": {
-      "name": "葛罡",
-      "url": "https://github.com/Qunqing321/student-mini-v1-cpu-gpu.git",
+    "member-2": {
+      "name": "Member 2",
+      "url": "https://example.invalid/member-2/student-mini-v1-cpu-gpu.git",
       "refs": {
         "final-deliverable-20261220-r2": "42a20355b483459de3400fb8bf3fc2f109df157f",
         "gpu-p3-opt-latest": "42a20355b483459de3400fb8bf3fc2f109df157f",
@@ -19,24 +19,24 @@
         "reports-20261220-r2": "2732b38b208a28120610317b45d812d5fab3820a"
       }
     },
-    "somn62455-hash": {
-      "name": "沈若涵",
-      "url": "https://github.com/somn62455-hash/student-mini-v1-cpu-gpu.git",
+    "member-5": {
+      "name": "Member 5",
+      "url": "https://example.invalid/member-5/student-mini-v1-cpu-gpu.git",
       "refs": {
         "main": "edb923e82a86bbea725ec6aff3db52b2bf2e408f"
       }
     },
-    "Yywwtt-h": {
-      "name": "杨文涛",
-      "url": "https://github.com/Yywwtt-h/student-mini-v1-cpu-gpu.git",
+    "member-4": {
+      "name": "Member 4",
+      "url": "https://example.invalid/member-4/student-mini-v1-cpu-gpu.git",
       "refs": {
         "main": "1b930e41830c7a11437e47f0cb08caea1ef07fd1",
         "p3-fast-numeric": "f225919f666e43296fc54132d2510cc2616759c6"
       }
     },
-    "dhfhfkdvfj": {
-      "name": "李首项",
-      "url": "https://github.com/dhfhfkdvfj/student-mini-v1-cpu-gpu.git",
+    "member-6": {
+      "name": "Member 6",
+      "url": "https://example.invalid/member-6/student-mini-v1-cpu-gpu.git",
       "refs": {
         "main": "d8a5f0e46fb3e2b94f33c69321d87a4928930e18"
       }

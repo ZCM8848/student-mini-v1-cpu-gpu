@@ -150,7 +150,7 @@ demo/
     └── app.js                    # 导航、快速跳转、爆炸图、天线折线、35 级 LE 图、d=16→256 曲线
 ```
 
-> 历史团队拼图 `team-defense-main-slides.png`（旧 21 页快照）与未引用图版素材保留原样，不影响 `index.html` 运行。
+> 未引用图版素材保留原样，不影响 `index.html` 运行。
 
 ---
 
@@ -164,10 +164,10 @@ demo/
 ## 6. 团队协同与成员分支存档说明
 
 - 按《打分清单 · 团队》规则：**队内分工、由谁陈述、由谁回答、人数不加分也不扣分**。
-- **团队主线终版（张宸铭，`ZCM8848`）**：CPU `signoff_v5_1r1w` Gate 1000 题 `1.8515×`、Nano `1.2398×`；GPU 纯软 `G_A4_p3_sw_opt` `1.2358×`、Nano `1.3228×`；59 项商业 EDA 交叉复核证据 SHA-256 锁定。
+- **团队主线终版（Member 1，组长主线）**：CPU `signoff_v5_1r1w` Gate 1000 题 `1.8515×`、Nano `1.2398×`；GPU 纯软 `G_A4_p3_sw_opt` `1.2358×`、Nano `1.3228×`；59 项商业 EDA 交叉复核证据 SHA-256 锁定。
 - **组员独立分支口径（不与终版相加或混算，2026-12-22 快照见 `demo/automation/`）**：
-  - 田家臣（`tjc866`，192 commits）：CPU P3 重量化硬件单元 / GPU custom-2；分支 CPU `1.324×` / GPU `1.178×`。
-  - 葛罡（`Qunqing321`，110 commits）：GPU P3 候选 `1.25741×` + 官方 latency-2 重签核 HOLD 全关；CPU Nano v2final 几何 `1.276881×`。
-  - 杨文涛（`Yywwtt-h`，65 commits）：精确移位/RNE/divu；GPU RTL `1.25750×` / 后布线门级 `1.30768×`；CPU 1000 题 RTL/功能门级 `1.34205×`。
-  - 沈若涵（`somn62455-hash`，7 commits）：CPU P3 精确整数算术（P3 总周期比 `2.918×` / 几何 `2.3614×`）+ 方案 2 重签核。
-  - 李首项（`dhfhfkdvfj`，14 commits）：CPU `-Os→-O2b` LTO + GPU 内核改写；分支 CPU `1.3048×` / GPU `1.3959×`，v9 自评 100.0/100。
+  - Member 3（`member-3`，192 commits）：CPU P3 重量化硬件单元 / GPU custom-2；分支 CPU `1.324×` / GPU `1.178×`。
+  - Member 2（`member-2`，110 commits）：GPU P3 候选 `1.25741×` + 官方 latency-2 重签核 HOLD 全关；CPU Nano v2final 几何 `1.276881×`。
+  - Member 4（`member-4`，65 commits）：精确移位/RNE/divu；GPU RTL `1.25750×` / 后布线门级 `1.30768×`；CPU 1000 题 RTL/功能门级 `1.34205×`。
+  - Member 5（`member-5`，7 commits）：CPU P3 精确整数算术（P3 总周期比 `2.918×` / 几何 `2.3614×`）+ 方案 2 重签核。
+  - Member 6（`member-6`，14 commits）：CPU `-Os→-O2b` LTO + GPU 内核改写；分支 CPU `1.3048×` / GPU `1.3959×`，v9 自评 100.0/100。
