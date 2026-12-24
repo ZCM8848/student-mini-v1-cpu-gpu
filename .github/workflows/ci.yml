@@ -1,0 +1,266 @@
+name: Verify Repository (Zero-LFS)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Integrity, Numerics, Demo & Portability
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository (zero-LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify read-only source/ baseline package
+        run: |
+          python3 -B - <<'PY'
+          import json, subprocess
+          out = subprocess.check_output(
+              ["python3", "-B", "source/student-mini-v1-cpu-gpu/verify_release.py"],
+              text=True,
+          )
+          data = json.loads(out)
+          print(json.dumps(data, indent=2))
+          assert data["problem_count"] == 0, f"source verify failed: {data['problems']}"
+          assert data["record_status"]["cpu"]["PASS"] == 1000
+          assert data["record_status"]["gpu"]["PASS"] == 1000
+          print("SOURCE_VERIFY: OK")
+          PY
+
+      - name: Verify all SHA-256 manifests (zero-LFS pointer aware)
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, re
+          from pathlib import Path
+
+          repo = Path(".").resolve()
+          ptr_re = re.compile(r"^oid sha256:([0-9a-f]{64})$", re.M)
+
+          def file_or_lfs_sha(p: Path) -> tuple[str, bool]:
+              data = p.read_bytes()
+              if len(data) < 1024 and data.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                  m = ptr_re.search(data.decode("utf-8", errors="replace"))
+                  if not m:
+                      raise AssertionError(f"Malformed LFS pointer: {p}")
+                  return m.group(1), True
+              h = hashlib.sha256()
+              h.update(data)
+              return h.hexdigest(), False
+
+          manifests = [
+              ("deliverables/commercial-crossval/COMMERCIAL_MANIFEST.sha256", repo / "deliverables/commercial-crossval"),
+              ("report/MANIFEST.sha256", repo / "report"),
+              ("deliverables/p3-optimize/MANIFEST.sha256", repo / "deliverables/p3-optimize"),
+              ("deliverables/p3-optimize/cpu_evidence/CPU_EVIDENCE_MANIFEST.sha256", repo / "deliverables/p3-optimize/cpu_evidence"),
+              ("deliverables/p3-optimize/synth/pincmp/build/SIGNOFF_MANIFEST.sha256", repo / "deliverables/p3-optimize/synth/pincmp"),
+              ("deliverables/p3-optimize/synth/pincmp/build_v5_1r1w/SIGNOFF_MANIFEST.sha256", repo / "deliverables/p3-optimize/synth/pincmp/build_v5_1r1w"),
+              ("deliverables/gpu-signoff/build/SIGNOFF_MANIFEST.sha256", repo / "deliverables/gpu-signoff"),
+              ("deliverables/gpu-signoff/gpu_evidence/EVIDENCE_MANIFEST.sha256", repo / "deliverables/gpu-signoff/gpu_evidence"),
+              ("deliverables/gpu-p3-optimize/GPU_OPT_EVIDENCE_MANIFEST.sha256", repo / "deliverables/gpu-p3-optimize"),
+          ]
+
+          failures = []
+          for mf_rel, base in manifests:
+              mf = repo / mf_rel
+              assert mf.is_file(), f"Missing manifest: {mf_rel}"
+              reg_ok = lfs_ok = skipped = 0
+              for raw in mf.read_text(encoding="utf-8").splitlines():
+                  s = raw.strip()
+                  if not s or s.startswith("#"):
+                      continue
+                  parts = s.split(None, 1)
+                  if len(parts) != 2:
+                      failures.append(f"{mf_rel}: unparsed line: {s}")
+                      continue
+                  exp, rel = parts[0].lower(), parts[1].lstrip("*").replace("\\", "/").strip()
+                  target = (base / rel).resolve()
+                  if mf_rel == "deliverables/gpu-signoff/build/SIGNOFF_MANIFEST.sha256" and rel == "build/post_signoff_final.odb":
+                      gz = base / "build/post_signoff_final.odb.gz"
+                      assert gz.is_file(), "Missing post_signoff_final.odb.gz"
+                      _, is_ptr = file_or_lfs_sha(gz)
+                      print(f"  [SKIP-GZ] {mf_rel}: {rel} (backed by {gz.name}, lfs_ptr={is_ptr})")
+                      skipped += 1
+                      continue
+                  if not target.is_file():
+                      failures.append(f"{mf_rel}: MISSING {rel}")
+                      continue
+                  got, is_ptr = file_or_lfs_sha(target)
+                  if got != exp:
+                      failures.append(f"{mf_rel}: MISMATCH {rel} (got={got[:12]}, exp={exp[:12]}, lfs_ptr={is_ptr})")
+                  elif is_ptr:
+                      lfs_ok += 1
+                  else:
+                      reg_ok += 1
+              print(f"OK {mf_rel}: regular={reg_ok}, lfs_ptr={lfs_ok}, skipped={skipped}")
+
+          if failures:
+              for f in failures:
+                  print("FAIL:", f)
+              raise SystemExit(1)
+          print("ALL_9_DELIVERABLE_AND_REPORT_MANIFESTS: OK")
+          PY
+
+      - name: Run GPU P3 exact numeric C++ unit test
+        run: |
+          TMP_BIN="$(mktemp)"
+          trap 'rm -f "$TMP_BIN"' EXIT
+          g++ -O2 -std=c++17 \
+            -I source/student-mini-v1-cpu-gpu/sources/software/include \
+            deliverables/gpu-p3-optimize/harness/test_p3_numeric_exact.cpp \
+            -o "$TMP_BIN"
+          OUT="$("$TMP_BIN")"
+          echo "$OUT"
+          test "$OUT" = "P3_NUMERIC_EXACT_TEST: silu=65536 q22=100560 q5=50208 mismatches=0"
+
+      - name: Verify CPU/GPU summaries, rubric parity & visualization artifacts
+        run: |
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path(".")
+          cpu_sum = json.loads((root / "deliverables/p3-optimize/cpu_evidence/results/summary.json").read_text())
+          assert cpu_sum["rubric_auto_cpu"]["optimization_cpu_max_10"]["subtotal"] == 10
+          assert cpu_sum["soc_4grid"]["candidate_rtl"]["ops_passed"] == 1000
+          assert cpu_sum["soc_4grid"]["candidate_gate"]["ops_passed"] == 1000
+
+          opt = root / "deliverables/gpu-p3-optimize"
+          gpu_sum = json.loads((opt / "results/summary.json").read_text())
+          rtl_1000 = json.loads((opt / "results/optimized/rtl/gpu.json").read_text())
+          gate_1000 = json.loads((opt / "results/optimized/gate/gpu.json").read_text())
+          nano_rtl = json.loads((opt / "results/optimized/rtl/gpu_nano.json").read_text())
+          nano_gate = json.loads((opt / "results/optimized/gate/gpu_nano_13.json").read_text())
+          power = json.loads((opt / "results/optimized/power/gpu_workload.json").read_text())
+          proto = json.loads((opt / "results/optimized/protocol/gpu_protocol.json").read_text())
+          report = (opt / "OPTIMIZATION_REPORT.md").read_text()
+
+          assert gpu_sum["hardware_re_signoff_required"] is False
+          assert rtl_1000["passed"] == 1000 and gate_1000["passed"] == 1000
+          assert gate_1000["total_mismatched_cycles"] == 0 and gate_1000["total_races"] == 0
+          assert nano_rtl["token_mismatches"] == 0 and nano_gate["all_pass"]
+          assert power["workloads_count"] == 30 and power["all_zero_mismatches"]
+          assert proto["passed"] == 90 and proto["total_stability_violations"] == 0
+          assert gpu_sum["rubric_auto_gpu"]["optimization_gpu_max_10"]["subtotal"] == 10
+
+          for tok in (
+              f"{rtl_1000['overall_geomean_speedup']:.4f}",
+              f"{rtl_1000['total_cycles_opt']:,}",
+              f"{nano_rtl['aggregate']['total_cycles']:,}",
+              f"{nano_gate['total_gate_checked_cycles']:,}",
+              f"{power['overall_mean_total_mw']:.2f}",
+          ):
+              assert tok in report, f"Missing {tok!r} in OPTIMIZATION_REPORT.md"
+
+          for req in (
+              "visualizations/experiments/exp17_hand_model_vs_sim.json",
+              "visualizations/experiments/exp18_gpu_sw_opt.json",
+              "visualizations/experiments/exp19_format_and_migration.json",
+              "visualizations/report_tables.md",
+              "visualizations/report_tables.tex",
+              "visualizations/gallery.html",
+              "report/report.pdf",
+              "report/report-print.pdf",
+              "demo/index.html",
+          ):
+              p = root / req
+              assert p.is_file() and p.stat().st_size > 0, f"Missing or empty: {req}"
+
+          fig_dir = root / "visualizations/figures"
+          svgs = sorted(fig_dir.glob("fig*.svg"))
+          pngs = sorted(fig_dir.glob("fig*.png"))
+          assert len(svgs) >= 37 and len(pngs) >= 37, f"Expected >=37 SVG+PNG pairs, got {len(svgs)}/{len(pngs)}"
+          for p in svgs + pngs:
+              assert p.stat().st_size > 0, f"Empty figure: {p}"
+          print(f"SUMMARIES_AND_ARTIFACTS: OK (CPU 10/10, GPU 10/10, {len(svgs)} SVG + {len(pngs)} PNG)")
+          PY
+
+      - name: Verify demo build parity & assets
+        run: |
+          node demo/build.mjs
+          git diff --exit-code demo/index.html
+          python3 -B - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("demo/index.html").read_text(encoding="utf-8")
+          refs = sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html)))
+          assert refs, "Expected asset references in demo/index.html"
+          for rf in refs:
+              p = Path("demo") / rf
+              assert p.is_file() and p.stat().st_size > 0, f"Missing demo asset: {rf}"
+          print(f"DEMO_PARITY_AND_ASSETS: OK ({len(refs)} assets)")
+          PY
+
+      - name: Verify script syntax, relative symlinks & path portability
+        run: |
+          python3 -B - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+
+          repo = Path(".").resolve()
+
+          # 1. Shell syntax check
+          sh_files = [
+              f for f in subprocess.check_output(["git", "ls-files", "*.sh"], text=True).splitlines()
+              if f and not f.startswith("source/")
+          ]
+          for f in sh_files:
+              subprocess.check_call(["bash", "-n", f])
+          print(f"BASH_SYNTAX: OK ({len(sh_files)} scripts)")
+
+          # 2. Python syntax check
+          py_files = [
+              f for f in subprocess.check_output(["git", "ls-files", "*.py"], text=True).splitlines()
+              if f and not f.startswith("source/")
+          ]
+          for f in py_files:
+              subprocess.check_call(["python3", "-B", "-m", "py_compile", f])
+          print(f"PYTHON_SYNTAX: OK ({len(py_files)} scripts)")
+
+          # 3. Tracked symlinks: 0 absolute, 0 broken
+          sym_count = 0
+          for line in subprocess.check_output(["git", "ls-files", "-s"], text=True).splitlines():
+              mode, _, _, rel = line.split(None, 3)
+              if mode != "120000":
+                  continue
+              sym_count += 1
+              p = repo / rel
+              tgt = os.readlink(p)
+              assert not tgt.startswith("/"), f"Absolute symlink: {rel} -> {tgt}"
+              assert p.exists(), f"Broken symlink: {rel} -> {tgt}"
+          print(f"SYMLINKS: OK ({sym_count} relative, 0 absolute, 0 broken)")
+
+          # 4. No non-comment /mnt/hotmodels paths in scripts/Makefiles
+          r = subprocess.run(
+              ["git", "grep", "-n", "/mnt/hotmodels", "--",
+               "*.py", "*.sh", "*.tcl", "*.mk", "*Makefile*",
+               ":!source/", ":!report/", ":!demo/"],
+              capture_output=True, text=True,
+          )
+          bad = [
+              l for l in r.stdout.splitlines()
+              if not l.split(":", 2)[2].lstrip().startswith("#")
+              and "# /mnt/hotmodels" not in l
+          ]
+          assert not bad, f"Hardcoded /mnt/hotmodels found: {bad}"
+          print("PATH_PORTABILITY: OK (0 hardcoded /mnt/hotmodels in scripts/Makefiles)")
+          PY
