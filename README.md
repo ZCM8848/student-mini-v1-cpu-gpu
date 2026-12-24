@@ -146,3 +146,9 @@ bash deliverables/gpu-p3-optimize/reproduce.sh --verify-only
   git reset --hard HEAD
   ```
 - 此外，`deliverables/p3-optimize/verify_release.py` 在检测到 CRLF 文本文件时会自动执行安全的 LF 归一化回退校验并给出提示；如需关闭回退、强制原始字节逐位比对，请追加 `--strict`。
+
+---
+
+## 许可证（License）
+
+本仓库原创内容（`deliverables/`、`report/`、`demo/`、`visualizations/`、脚本与文档）采用 [**MIT + NO CLAUDE License (MITNC-1.0)**](LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。只读课程基线 `source/` 及其中包含的第三方上游项目（如 VexRiscv、Vortex、OpenRAM、LiteX、SKY130 PDK 等）继续保留其各自原始许可证。
